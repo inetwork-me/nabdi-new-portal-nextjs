@@ -25,7 +25,7 @@ import { FieldError } from '@/components/ui/field'
 import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
 import { Textarea } from '@/components/ui/textarea'
-import { ChannelChoices } from './send-to-user'
+import { ChannelChoices, withRequired } from './send-to-user'
 import { hasTextChannel } from './channels'
 
 const BUBBLE = {
@@ -82,20 +82,23 @@ export function TicketMessage({ kind = 'user', name, meta, initials, body, class
 }
 
 /**
- * Reply composer. value / onChange (text). channels / onChannelsChange (string[]; default SMS, WhatsApp, Nabdi app).
+ * Reply composer. value / onChange (text). channels / onChannelsChange (string[]; default `defaultChannels`, else SMS,
+ * WhatsApp, Nabdi app). rows: the opener's channel rows (useUserChannels, or the provider's portal · email · SMS); a row
+ * without a contact is disabled with its reason, and only allowed channels are sent. keepOneReason: as ChannelChoices.
  * onSend({ text, channels }) · onNote({ text }). Both buttons stay enabled (Figma B 1007:3656 / 1007:4890) and validate
  * on click: no text → field error under the Textarea; Send with no SMS / WhatsApp → error under the channels.
  * The internal note needs text only (it never reaches the user).
  */
-export function ReplyComposer({ value, onChange, channels, onChannelsChange, onSend, onNote, className }) {
+export function ReplyComposer({ value, onChange, channels, onChannelsChange, rows, defaultChannels, keepOneReason, onSend, onNote, className }) {
   const t = useTranslations('portal.ops.ticket.reply')
   const tSend = useTranslations('portal.ops.send')
   const locale = useLocale()
   const id = React.useId()
   const [innerText, setInnerText] = React.useState('')
-  const [innerCh, setInnerCh] = React.useState(['sms', 'whatsapp', 'app'])
+  const [innerCh, setInnerCh] = React.useState(() => defaultChannels ?? ['sms', 'whatsapp', 'app'])
   const text = value ?? innerText
   const ch = channels ?? innerCh
+  const sendTo = withRequired(rows, ch, [])
   const setText = (v) => {
     if (value === undefined) setInnerText(v)
     onChange?.(v)
@@ -131,7 +134,9 @@ export function ReplyComposer({ value, onChange, channels, onChannelsChange, onS
         {textError && <FieldError id={`${id}-err`}>{t(error)}</FieldError>}
       </div>
       <ChannelChoices
-        value={ch}
+        channels={rows}
+        value={sendTo}
+        keepOneReason={keepOneReason}
         onChange={(v) => {
           setCh(v)
           if (error === 'channel') setError(null)
@@ -160,9 +165,9 @@ export function ReplyComposer({ value, onChange, channels, onChannelsChange, onS
               key="send"
               onClick={() => {
                 if (!hasText) return setError('emptyReply')
-                if (!hasTextChannel(ch)) return setError('channel')
+                if (!hasTextChannel(sendTo)) return setError('channel')
                 setError(null)
-                onSend?.({ text, channels: ch })
+                onSend?.({ text, channels: sendTo })
                 clear()
               }}
             >

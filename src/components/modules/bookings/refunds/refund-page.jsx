@@ -2,9 +2,12 @@
 
 // Refund `/bookings/refunds/[id]` (B 1002:2 RF-0912: finance view 1008:4583 / EN 1014:16436 · support view 1008:5045 /
 // EN 1014:17166 · 768 1008:5534 / EN 1014:17921; WAVE4_MAP §7). Every refund opens this layout with its own ladder state.
-// Page top (no tabs): Outline «ارفض» (close-circle) + Primary «وافق على الاسترداد» (tick-circle); below 1024 a round
-// primary + ⋯ (Decline). A role that can't decide sees both disabled with the role tooltip («توافق عليه المالية: المبلغ
-// فوق 500 ر.س») and an Info alert under the header (support view). Decided refunds: an Outline «افتح التسوية» instead.
+// Page top (no tabs): Outline «ارفض» (close-circle, the `export` slot = "Tab end", WAVE4_MAP §7.1) + Primary «وافق على
+// الاسترداد» (tick-circle); below 1024 a round primary + ⋯ (Decline). A role that can't decide sees both disabled with
+// the tooltip: a ladder role below the level gets the amount reason («توافق عليه المالية: المبلغ فوق 500 ر.س») and the
+// Info alert under the header (support view); a role off the ladder (auditor…) gets the role reason and no alert.
+// Decided refunds: an Outline «افتح التسوية» instead. The provider-fault switch confirms first (AlertDialog) and writes
+// an audit entry (brief §7 rule 11).
 // Layout 1440: Main (header · alert · ladder · details · who pays) + Side 360 (patient · activity); one column below 1024
 // in the 768 order. Column heights are not equal (stacks, WAVE4_MAP §12 #17).
 import * as React from 'react'
@@ -23,6 +26,8 @@ import {
   denyKey,
   isPending,
   ladderState,
+  openSettlement,
+  providerNameOf,
   refundById,
   refundOf,
   refundTitle,
@@ -35,6 +40,16 @@ import {
 import { notify } from '@/components/nabdi/notify'
 import { ChoiceRow } from '@/components/nabdi/choice-row'
 import { Alert, AlertDescription } from '@/components/ui/alert'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
 import { Card } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -97,7 +112,7 @@ function RefundView({ refund }) {
 
   const actions = pending
     ? {
-        secondary: { label: t('actions.decline'), icon: 'close-circle', onClick: () => setDialog('decline'), disabledReason: reason },
+        export: { label: t('actions.decline'), icon: 'close-circle', onClick: () => setDialog('decline'), disabledReason: reason },
         primary: { label: t('actions.approve'), icon: 'tick-circle', onClick: () => setDialog('approve'), disabledReason: reason },
       }
     : settlement && refund.status !== 'declined'
@@ -123,7 +138,7 @@ function RefundView({ refund }) {
             meta={meta}
             badge={key ? { label: td(key), variant: REFUND_TONE[key] ?? 'secondary' } : null}
           />
-          {deny && (
+          {deny && deny !== 'role' && (
             <Alert variant="info" data-testid="refund-role-alert">
               <AlertDescription>{t(`alert.${deny}`)}</AlertDescription>
             </Alert>
@@ -221,6 +236,7 @@ function WhoPays({ refund, role }) {
   const td = useTranslations('bookings.refunds.deny')
   const x = useRefundText()
   const uid = React.useId()
+  const [asking, setAsking] = React.useState(null) // null | true (charge the provider) | false (charge Nabdi)
   const settlement = useStore((s) => settlementOf(s, refund))
   const fault = refund.chargedTo === 'provider'
   const can = canDecide(role, refund)
@@ -228,12 +244,7 @@ function WhoPays({ refund, role }) {
   const blocked = can ? null : deny ? td(deny) : t('decided')
   const provider = x.pick(refund.providerName)
   const description = !fault ? t('off') : settlement ? t('on', { provider, day: x.weekday(settlement.transferOn) }) : t('onNoSettlement')
-  const toggle = (v) => {
-    const res = setProviderFault({ refundId: refund.id, providerFault: Boolean(v) })
-    if (!res) return
-    notify.success(res.chargedTo === 'provider' ? t('toastOn', { provider }) : t('toastOff'))
-  }
-  const row = <ChoiceRow id={`${uid}-fault`} control="switch" label={t('label')} description={description} checked={fault} onCheckedChange={toggle} disabled={!can} />
+  const row = <ChoiceRow id={`${uid}-fault`} control="switch" label={t('label')} description={description} checked={fault} onCheckedChange={(v) => setAsking(Boolean(v))} disabled={!can} />
   const released = refund.status === 'declined' && refund.settlementRelease
   return (
     <Card data-testid="refund-who-pays" className={FLOW_CARD}>
@@ -258,12 +269,13 @@ function WhoPays({ refund, role }) {
               {
                 key: 'settlement',
                 label: t('settlement'),
+                // «الأحد 11 رجب · ST-1448-28» / "Sun 11 Rajab · ST-1448-28": the day first, then the id (1008:4583).
                 value: (
                   <>
+                    {`${x.weekday(settlement.transferOn, 'short')} · `}
                     <RowLink href={`/finance/settlements/${encodeURIComponent(settlement.id)}`} ltr>
                       {settlement.id}
                     </RowLink>
-                    {` · ${x.weekday(settlement.transferOn, 'short')}`}
                   </>
                 ),
               },
@@ -272,7 +284,56 @@ function WhoPays({ refund, role }) {
           />
         </>
       )}
+      <FaultConfirm refund={refund} on={asking} onOpenChange={(o) => !o && setAsking(null)} />
     </Card>
+  )
+}
+
+/**
+ * Confirm of the provider-fault switch (new: Figma draws no confirm; brief §7 rule 11 sensitive change → confirm → toast
+ * → audit). on: true = charge the provider (off the open settlement), false = Nabdi pays; null = closed.
+ */
+function FaultConfirm({ refund, on: asked, onOpenChange }) {
+  const t = useTranslations('bookings.refunds.fault')
+  // Keep the last choice while the dialog animates out (asked turns null on close).
+  const [last, setLast] = React.useState(asked)
+  if (asked !== null && asked !== last) setLast(asked)
+  const on = asked ?? last
+  const te = useTranslations('bookings.refunds')
+  const x = useRefundText()
+  const current = useStore((s) => settlementOf(s, refund))
+  const open = useStore(openSettlement)
+  const providerName = useStore((s) => {
+    const b = bookingOf(s, refund)
+    return (b ? providerNameOf(s, b) : null) ?? refund.providerName
+  })
+  const provider = x.pick(providerName)
+  const settlement = current ?? open
+  const amount = x.money(refund.amount)
+  const ltr = (id) => `\u202A${id}\u202C`
+  const body = on
+    ? settlement
+      ? t('confirm.bodyOn', { amount, provider, settlement: ltr(settlement.id), day: x.weekday(settlement.transferOn) })
+      : t('confirm.bodyOnNoSettlement', { amount, provider })
+    : t('confirm.bodyOff', { amount, provider })
+  const confirm = () => {
+    const res = setProviderFault({ refundId: refund.id, providerFault: Boolean(on) })
+    if (!res) return notify.error(te('error'))
+    notify.success(res.chargedTo === 'provider' ? t('toastOn', { provider }) : t('toastOff'), { description: t('toastBody') })
+  }
+  return (
+    <AlertDialog open={asked !== null} onOpenChange={onOpenChange}>
+      <AlertDialogContent size="confirm" data-testid="refund-fault-confirm">
+        <AlertDialogHeader>
+          <AlertDialogTitle>{on ? t('confirm.titleOn', { provider }) : t('confirm.titleOff')}</AlertDialogTitle>
+          <AlertDialogDescription>{body}</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>{t('confirm.back')}</AlertDialogCancel>
+          <AlertDialogAction onClick={confirm}>{on ? t('confirm.confirmOn') : t('confirm.confirmOff')}</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   )
 }
 

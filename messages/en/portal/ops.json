@@ -33,7 +33,8 @@
       "sms": "SMS",
       "whatsapp": "WhatsApp",
       "email": "Email",
-      "app": "Nabdi app"
+      "app": "Nabdi app",
+      "portal": "Provider portal"
     },
     "send": {
       "legend": "Send by",
@@ -44,9 +45,11 @@
         "noMobile": "No mobile on file",
         "noWhatsapp": "No WhatsApp on this number",
         "noEmail": "No email on file",
+        "noPortal": "No provider portal account",
         "noApp": "Hasn't installed the Nabdi app"
       },
       "keepOne": "SMS or WhatsApp has to stay on. We never send by the app alone.",
+      "keepOneProvider": "SMS or WhatsApp has to stay on. We never send by the portal alone.",
       "appDetail": "In-app notification",
       "required": "This channel has to stay on here.",
       "requiredResolve": "When we resolve a ticket we always tell the user by SMS, WhatsApp and the app.",

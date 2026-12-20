@@ -10,12 +10,14 @@
 //                     (warning).
 //   ResolveDialog     Dialog 512 (1009:6760): resolution · message to the user · «أرسلها عبر» SMS ✓ WhatsApp ✓ Email ☐
 //                     App ✓ (never app-only; a channel without a contact is disabled with its reason) · hint → toast 10.4.
+//                     A provider-opened ticket (NB-T-2310): «رسالة للمزود», rows «بوابة المزود» · email · SMS from the
+//                     provider record, and no satisfaction-question line.
 // Footers: Outline «إلغاء» + Primary (the DS footer puts the primary rightmost in Arabic, last in English).
 // Every change goes through the store (src/lib/domain/tickets.js) before the toast. Drawn copy prefills NB-T-2304 only.
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { useStore } from '@/lib/store/use-store'
-import { userRecords, profileOf } from '@/lib/domain/users'
+import { userRecords } from '@/lib/domain/users'
 import {
   DEFAULT_SLA,
   ESCALATE_REASONS,
@@ -53,9 +55,9 @@ import { Button } from '@/components/ui/button'
 import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
-import { ChannelChoices, defaultUserChannels, useUserChannels } from '@/components/portal/compositions/ops'
+import { ChannelChoices } from '@/components/portal/compositions/ops'
 import { Ltr, useTicketText } from './text'
-import { useOpener } from './parts'
+import { useOpener, useOpenerChannels } from './parts'
 
 const LRE = '‪'
 const PDF = '‬'
@@ -211,10 +213,13 @@ export function ReassignDialog({ ticket, open, onOpenChange }) {
   const admins = useStore((s) => s.data.admins)
   const targets = useStore((s) => reassignTargets(s, ticket), (a, b) => a.length === b.length && a.every((v, i) => v === b[i]))
   const fallback = useStore((s) => defaultReassignTarget(s, ticket))
-  const { form, set } = useOpenReset(open, () => ({ toId: fallback?.id ?? '', note: ticket.id === DRAWN ? t('drawn') : '' }))
+  const { form, set, tried, setTried } = useOpenReset(open, () => ({ toId: fallback?.id ?? '', note: ticket.id === DRAWN ? t('drawn') : '' }))
   const current = (admins ?? []).find((a) => a.id === ticketOwnerId(ticket))
   const ml = minutesLeft(ticket.dueAt)
+  const error = !targets.some((a) => a.id === form.toId) ? t('errors.to') : null
   const submit = () => {
+    setTried(true)
+    if (error) return
     const res = reassignTicket({ ticketId: ticket.id, toId: form.toId, note: form.note })
     onOpenChange(false)
     if (!res) return notify.error(tErr('server'))
@@ -236,7 +241,7 @@ export function ReassignDialog({ ticket, open, onOpenChange }) {
         <FieldLabel htmlFor={`${uid}-current`}>{t('current', { sex: x.adminSex(current?.id) })}</FieldLabel>
         <Input id={`${uid}-current`} value={x.person(current)} disabled readOnly />
       </Field>
-      <SelectField id={`${uid}-to`} label={t('to')} value={form.toId} onChange={set('toId')} options={targets.map(personOption(x))} />
+      <SelectField id={`${uid}-to`} label={t('to')} value={form.toId} onChange={set('toId')} options={targets.map(personOption(x))} placeholder={t('toPlaceholder')} error={tried ? error : null} />
       <Field>
         <FieldLabel htmlFor={`${uid}-note`}>{t('note')}</FieldLabel>
         <Textarea id={`${uid}-note`} value={form.note} onChange={set('note')} placeholder={t('notePlaceholder')} className="min-h-24" />
@@ -293,13 +298,6 @@ export function EscalateDialog({ ticket, open, onOpenChange }) {
 
 /* ------------------------------------------------------------------ Resolve */
 
-/** Contacts for the channel rows: masked mobile (WhatsApp when the user is reachable there), email, app. */
-function contactsOf(user) {
-  if (!user) return null
-  const p = profileOf(user)
-  return { mobile: user.mobile ?? p.mobile, whatsapp: p.reach?.includes('whatsapp') ? undefined : false, email: p.email, hasApp: p.hasApp }
-}
-
 export function ResolveDialog({ ticket, open, onOpenChange }) {
   const t = useTranslations('bookings.tickets.resolve')
   const tSend = useTranslations('portal.ops.send')
@@ -307,15 +305,14 @@ export function ResolveDialog({ ticket, open, onOpenChange }) {
   const x = useTicketText()
   const uid = React.useId()
   const opener = useOpener(ticket)
-  const user = opener.kind === 'user' ? opener.record : null
-  const contacts = React.useMemo(() => contactsOf(user), [user])
-  const rows = useUserChannels(contacts, { showContacts: false })
+  const { rows, defaults, keepOneReason } = useOpenerChannels(ticket)
+  const isProvider = opener.kind === 'provider'
   const drawn = ticket.id === DRAWN
   const first = opener.kind === 'user' ? x.pick(opener.name).split(' ')[0] : x.pick(opener.name)
   const { form, set, tried, setTried } = useOpenReset(open, () => ({
     resolution: drawn ? 'itemRefunded' : '',
-    message: drawn ? t('drawn') : t('messageStart', { name: first }),
-    channels: defaultUserChannels(rows),
+    message: drawn ? t('drawn') : t(isProvider ? 'messageStartProvider' : 'messageStart', { name: first }),
+    channels: defaults,
   }))
   const sendTo = form.channels.filter((k) => rows.some((r) => r.key === k && !r.disabledReason))
   const error = resolveError({ resolution: form.resolution, message: form.message, channels: sendTo })
@@ -337,16 +334,16 @@ export function ResolveDialog({ ticket, open, onOpenChange }) {
       description={<TicketLine ticket={ticket} tail={x.pick(opener.name)} />}
       testId="resolve-ticket-dialog"
       cancel={t('cancel')}
-      submit={t('submit', { sex: opener.sex })}
+      submit={isProvider ? t('submitProvider') : t('submit', { sex: opener.sex })}
       onSubmit={submit}
     >
       <SelectField id={`${uid}-resolution`} label={t('resolution')} value={form.resolution} onChange={set('resolution')} options={options} placeholder={t('resolutionPlaceholder')} error={show('resolution')} />
       <Field data-invalid={Boolean(show('message')) || undefined}>
-        <FieldLabel htmlFor={`${uid}-message`}>{t('message', { sex: opener.sex })}</FieldLabel>
+        <FieldLabel htmlFor={`${uid}-message`}>{isProvider ? t('messageProvider') : t('message', { sex: opener.sex })}</FieldLabel>
         <Textarea id={`${uid}-message`} value={form.message} onChange={set('message')} aria-invalid={Boolean(show('message')) || undefined} className="min-h-28" />
         {show('message') && <FieldError>{show('message')}</FieldError>}
       </Field>
-      <ChannelChoices channels={rows} value={sendTo} onChange={set('channels')} caption={t('hint', { sex: opener.sex })} error={show('channels')} />
+      <ChannelChoices channels={rows} value={sendTo} onChange={set('channels')} keepOneReason={keepOneReason} caption={isProvider ? null : t('hint', { sex: opener.sex })} error={show('channels')} />
     </TicketDialog>
   )
 }

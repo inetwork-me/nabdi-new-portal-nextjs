@@ -2,7 +2,7 @@
 // note. Brief §6e (one owner, SLA 48 h by default, escalate → support lead), §6g (never app-only); WAVE4_MAP §5, §6, §9.1–9.4,
 // §10, §11.2, §13.
 // Pure helpers take the store document; every action has a draft form (apply…(draft, args), unit-tested) and a store
-// form (…(args) → write()). No audit entries: Figma says «يتسجّل في سجل التدقيق» only on refund approve / decline
+// form (…(args) → write()). Every action needs roles.js 'ticket.handle' (the auditor acts on nothing). No audit entries: Figma says «يتسجّل في سجل التدقيق» only on refund approve / decline
 // (WAVE4_MAP §13), so ticket actions only go to the demo log (logEvent).
 // Owner rule: an escalated ticket belongs to `escalatedTo` (the lead it went to); `ownerId` keeps the owner before it
 // (Figma «قبله»). Use ticketOwnerId() everywhere a ticket's owner is shown (lists, Complaints tab).
@@ -11,6 +11,7 @@ import { write, logEvent } from '@/lib/store/store'
 import { DEMO_NOW } from '@/lib/clock'
 import { nextId } from './audit'
 import { currentUser } from './session'
+import { can } from './roles'
 import { isShe } from './providers'
 import { profileOf } from './users'
 
@@ -102,6 +103,28 @@ export const adminSex = (adminId) => (isShe(adminId) ? 'female' : 'male')
 /** 'female' | 'male' for a user record (profile sex). */
 export const userSex = (u) => (profileOf(u).sex === 'female' ? 'female' : 'male')
 
+/** Team-lead words in the ticket context (B 1007:3656 «قائدة الدعم» / "Support lead"; 1007:4890 «قائد العمليات»). */
+const LEAD_WORD = {
+  support: { female: { ar: 'قائدة الدعم', en: 'Support lead' }, male: { ar: 'قائد الدعم', en: 'Support lead' } },
+  operations: { female: { ar: 'قائدة العمليات', en: 'Operations lead' }, male: { ar: 'قائد العمليات', en: 'Operations lead' } },
+}
+/**
+ * An admin's role word on ticket screens → {ar, en}: a team lead reads «قائدة الدعم» / "Support lead" (gendered in
+ * Arabic), everyone else their own title as drawn («الدعم», «العمليات»). Settings keeps the admin-team title.
+ */
+export function ticketRoleLabel(admin) {
+  if (!admin) return null
+  const lead = admin.teamLead ? LEAD_WORD[admin.role]?.[adminSex(admin.id)] : null
+  return lead ?? admin.title ?? null
+}
+/** «نوال الحربي · قائدة الدعم» / "Nawal Al-Harbi · Support lead" · «سارة العنزي · الدعم» → {ar, en}. */
+export function ticketPersonLabel(admin) {
+  if (!admin) return null
+  const role = ticketRoleLabel(admin)
+  const join = (l) => [admin.name?.[l], role?.[l]].filter(Boolean).join(' · ')
+  return { ar: join('ar'), en: join('en') }
+}
+
 /* ------------------------------------------------------------------ rules */
 
 export const RESOLUTIONS = ['itemRefunded', 'fullRefund', 'points', 'providerFixed', 'explained']
@@ -164,6 +187,11 @@ const ensureDetail = (t) => {
   return t.detail
 }
 const nextMsgId = (t) => `M${(t.detail?.messages?.length ?? 0) + 1}`
+/** The acting admin when the role may handle tickets (super · support · operations), else null (brief §6b, §6i). */
+const handler = (draft) => {
+  const who = currentUser(draft)
+  return who && can(who.role, 'ticket.handle') ? who : null
+}
 const findTicket = (draft, id) => (draft.data.tickets ?? []).find((t) => t.id === id) ?? null
 
 /**
@@ -172,8 +200,8 @@ const findTicket = (draft, id) => (draft.data.tickets ?? []).find((t) => t.id ==
  * Returns { id, ownerId, slaHours } or null.
  */
 export function applyNewTicket(draft, { userId, bookingId = null, category, slaHours = DEFAULT_SLA, ownerId, description }) {
-  if (newTicketError({ userId, category, slaHours, ownerId, description })) return null
-  const who = currentUser(draft)
+  const who = handler(draft)
+  if (!who || newTicketError({ userId, category, slaHours, ownerId, description })) return null
   const id = nextTicketId(draft)
   const text = String(description).trim()
   const hours = Number(slaHours)
@@ -212,8 +240,8 @@ export function applyNewTicket(draft, { userId, bookingId = null, category, slaH
 /** Reply in the thread (toast 10.9): a staff bubble, sent to the user by the ticked channels (never app-only). */
 export function applyReply(draft, { ticketId, text, channels }) {
   const t = findTicket(draft, ticketId)
-  if (!t || !isOpenTicket(t) || replyError({ text, channels })) return null
-  const who = currentUser(draft)
+  const who = handler(draft)
+  if (!who || !t || !isOpenTicket(t) || replyError({ text, channels })) return null
   const msg = { id: nextMsgId(t), kind: 'staff', authorId: who?.id ?? null, at: DEMO_NOW, channels: [...channels], body: { ar: text.trim(), en: text.trim() } }
   ensureDetail(t).messages.push(msg)
   logEvent(draft, { type: 'ticketReply', ticketId, userId: t.userId, channels: [...channels] })
@@ -223,8 +251,8 @@ export function applyReply(draft, { ticketId, text, channels }) {
 /** Internal note (toast 10.10): Nabdi teams only, never sent. */
 export function applyNote(draft, { ticketId, text }) {
   const t = findTicket(draft, ticketId)
-  if (!t || !isOpenTicket(t) || !hasText(text)) return null
-  const who = currentUser(draft)
+  const who = handler(draft)
+  if (!who || !t || !isOpenTicket(t) || !hasText(text)) return null
   const msg = { id: nextMsgId(t), kind: 'note', authorId: who?.id ?? null, at: DEMO_NOW, body: { ar: text.trim(), en: text.trim() } }
   ensureDetail(t).messages.push(msg)
   logEvent(draft, { type: 'ticketNote', ticketId })
@@ -238,9 +266,9 @@ export function applyNote(draft, { ticketId, text }) {
  */
 export function applyReassign(draft, { ticketId, toId, note = '' }) {
   const t = findTicket(draft, ticketId)
-  if (!t || blockedReason(draft, t, 'reassign')) return null
+  const who = handler(draft)
+  if (!who || !t || blockedReason(draft, t, 'reassign')) return null
   if (!reassignTargets(draft, t).some((a) => a.id === toId)) return null
-  const who = currentUser(draft)
   const from = ticketOwnerId(t)
   if (t.status === 'escalated') t.escalatedTo = toId
   else {
@@ -263,7 +291,8 @@ export function applyEscalate(draft, { ticketId, toId, reason, note = '' }) {
   const t = findTicket(draft, ticketId)
   if (!t || blockedReason(draft, t, 'escalate')) return null
   if (!escalationTargets(draft, t).some((a) => a.id === toId) || !ESCALATE_REASONS.includes(reason)) return null
-  const who = currentUser(draft)
+  const who = handler(draft)
+  if (!who) return null
   const from = ticketOwnerId(t)
   t.previousOwnerId = from
   t.ownerId = from
@@ -285,8 +314,8 @@ export function applyEscalate(draft, { ticketId, toId, reason, note = '' }) {
  */
 export function applyResolve(draft, { ticketId, resolution, message, channels }) {
   const t = findTicket(draft, ticketId)
-  if (!t || !isOpenTicket(t) || resolveError({ resolution, message, channels })) return null
-  const who = currentUser(draft)
+  const who = handler(draft)
+  if (!who || !t || !isOpenTicket(t) || resolveError({ resolution, message, channels })) return null
   const holder = ticketOwnerId(t)
   t.status = 'resolved'
   t.resolvedAt = DEMO_NOW

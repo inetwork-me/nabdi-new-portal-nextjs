@@ -90,12 +90,17 @@ export function approversOf(r) {
 /** May `role` approve or decline this refund now? */
 export const canDecide = (role, r) => isPending(r) && approversOf(r).includes(role)
 
+/** Roles on the refund ladder at all (refunds.js: support · finance · finance manager, plus the super admin). */
+export const LADDER_ROLES = ['super', ...REFUND_LEVELS.slice(1)]
+
 /**
  * Why a role can't approve / decline a pending refund → 'finance' («توافق عليه المالية: المبلغ فوق 500 ر.س») |
- * 'manager' («يوافق عليه المدير المالي: المبلغ فوق 2,000 ر.س»); null when it can (or the refund is decided).
+ * 'manager' («يوافق عليه المدير المالي: المبلغ فوق 2,000 ر.س») for a ladder role below the level · 'role' for a role
+ * that approves no refund at all (auditor, operations, marketing, supply); null when it can (or the refund is decided).
  */
 export function denyKey(role, r) {
   if (!isPending(r) || canDecide(role, r)) return null
+  if (!LADDER_ROLES.includes(role)) return 'role'
   return r.level >= 3 ? 'manager' : 'finance'
 }
 
@@ -115,6 +120,15 @@ export function ladderState(r) {
   if (r.status === 'declined') return { current: r.level, here: null }
   return { current: r.level, here: r.level }
 }
+
+/* ------------------------------------------------------------------ audit helpers */
+
+const sarText = (h) => tx(`${formatAmount(h, { decimals: 'auto' })} ر.س`, `SAR ${formatAmount(h, { decimals: 'auto' })}`)
+const nameOf = (state, r) => userOf(state, r)?.name ?? tx(r.userId ?? '', r.userId ?? '')
+/** «تسوية ST-1448-28» / «على حساب نبضي» (the audit entry's «يطبّق على»). */
+const appliesToOf = (r) => (r.chargedTo === 'provider' && r.settlementId ? tx(`تسوية ${r.settlementId}`, `Settlement ${r.settlementId}`) : tx('على حساب نبضي', 'Charged to Nabdi'))
+/** «على المزود» / «على نبضي» (before / after of the provider-fault switch). */
+const chargedText = (chargedTo) => (chargedTo === 'provider' ? tx('على المزود', 'Charged to the provider') : tx('على نبضي', 'Charged to Nabdi'))
 
 /* ------------------------------------------------------------------ request */
 
@@ -221,6 +235,29 @@ export function applyRequest(draft, { bookingId, ticketId = null, amount, reason
     rec.decidedBy = who.id
   }
   draft.data.refunds.unshift(rec)
+  // Approved at once at the support level: money still moves, so it goes in the audit log like Approve does.
+  if (status === 'approved') {
+    const name = nameOf(draft, rec)
+    const sar = sarText(amount)
+    const audit = addAudit(draft, {
+      area: 'refunds',
+      section: 'finance',
+      kind: 'status',
+      action: 'refund.approve',
+      change: tx(`استرداد ${sar.ar} لـ${name.ar}`, `${sar.en} refund for ${name.en}`),
+      target: { type: 'refund', id, name: tx(id, id) },
+      before: tx('طلب جديد', 'New request'),
+      after: tx('اعتمده الدعم', 'Approved by support'),
+      appliesTo: appliesToOf(rec),
+      reason: rec.reason,
+      href: `/bookings/refunds/${id}`,
+      timeline: [
+        { text: tx(`${isShe(who.id) ? 'طلبته واعتمدته' : 'طلبه واعتمده'} ${who.name.ar}`, `Requested and approved by ${who.name.en}`), at: DEMO_NOW },
+        { text: tx('يرجع للبطاقة خلال 3 لين 5 أيام عمل', 'Back to the card in 3 to 5 working days'), at: DEMO_NOW },
+      ],
+    })
+    rec.auditId = audit.id
+  }
   logEvent(draft, { type: 'refundRequest', refundId: id, bookingId: b.id, ticketId: rec.ticketId, amount, level, status, chargedTo: rec.chargedTo })
   if (status === 'approved') logEvent(draft, { type: 'refundNotice', refundId: id, userId: b.userId, channels: ['sms', 'whatsapp'] })
   return { id, level, status, refund: rec }
@@ -228,8 +265,6 @@ export function applyRequest(draft, { bookingId, ticketId = null, amount, reason
 
 /* ------------------------------------------------------------------ approve / decline */
 
-const sarText = (h) => tx(`${formatAmount(h, { decimals: 'auto' })} ر.س`, `SAR ${formatAmount(h, { decimals: 'auto' })}`)
-const nameOf = (state, r) => userOf(state, r)?.name ?? tx(r.userId ?? '', r.userId ?? '')
 
 /** Approve (B 1009:7066 → toast 10.6). Returns { auditId, refund } or null (not pending / no right). */
 export function applyApprove(draft, { refundId }) {
@@ -252,7 +287,7 @@ export function applyApprove(draft, { refundId }) {
     target: { type: 'refund', id: r.id, name: tx(r.id, r.id) },
     before: tx(before === 'waitingManager' ? 'بانتظار المدير المالي' : 'بانتظار المالية', before === 'waitingManager' ? 'Waiting for finance manager' : 'Waiting for finance'),
     after: tx('معتمد', 'Approved'),
-    appliesTo: r.chargedTo === 'provider' && r.settlementId ? tx(`تسوية ${r.settlementId}`, `Settlement ${r.settlementId}`) : tx('على حساب نبضي', 'Charged to Nabdi'),
+    appliesTo: appliesToOf(r),
     reason: r.detail?.reasonDetail ?? r.reason ?? null,
     href: `/bookings/refunds/${r.id}`,
     timeline: [
@@ -329,8 +364,9 @@ export function applyDecline(draft, { refundId, reason, note }) {
 }
 
 /**
- * Provider-fault switch on a waiting refund (card «على مين؟»): same role gate as approve. On → charged to the provider,
- * off the open settlement; off → Nabdi pays, no settlement. Returns { chargedTo } or null.
+ * Provider-fault switch on a waiting refund (card «على مين؟», after its confirm): same role gate as approve. On → charged
+ * to the provider, off the open settlement; off → Nabdi pays, no settlement. Audit entry area refunds, before / after
+ * «على المزود» / «على نبضي», with the settlement id (brief §7 rule 11). Returns { chargedTo, settlementId, auditId } or null.
  */
 export function applyProviderFault(draft, { refundId, providerFault }) {
   const r = refundById(draft, refundId)
@@ -338,17 +374,34 @@ export function applyProviderFault(draft, { refundId, providerFault }) {
   if (!r || !who || !canDecide(who.role, r)) return null
   const b = bookingOf(draft, r)
   const fault = Boolean(providerFault)
-  r.chargedTo = fault ? 'provider' : 'nabdi'
+  const before = r.chargedTo === 'provider' ? 'provider' : 'nabdi'
+  const settlementBefore = r.settlementId ?? null
   if (fault) {
-    r.providerId = r.providerId ?? b?.providerId ?? null
-    if (!r.providerId) return null
+    const providerId = r.providerId ?? b?.providerId ?? null
+    if (!providerId) return null
+    r.providerId = providerId
     r.providerName = (b ? providerNameOf(draft, b) : null) ?? r.providerName
     r.settlementId = r.settlementId ?? openSettlement(draft)?.id ?? null
   } else {
     r.settlementId = null
   }
-  logEvent(draft, { type: 'refundProviderFault', refundId: r.id, chargedTo: r.chargedTo })
-  return { chargedTo: r.chargedTo }
+  r.chargedTo = fault ? 'provider' : 'nabdi'
+  const settlementId = r.settlementId ?? settlementBefore
+  const audit = addAudit(draft, {
+    area: 'refunds',
+    section: 'finance',
+    kind: 'change',
+    action: 'refund.chargedTo',
+    change: tx(`غيّر مين يتحمّل استرداد ${r.id}`, `Changed who pays refund ${r.id}`),
+    target: { type: 'refund', id: r.id, name: tx(r.id, r.id) },
+    before: chargedText(before),
+    after: chargedText(r.chargedTo),
+    appliesTo: settlementId ? tx(`تسوية ${settlementId}`, `Settlement ${settlementId}`) : null,
+    settlementId,
+    href: `/bookings/refunds/${r.id}`,
+  })
+  logEvent(draft, { type: 'refundProviderFault', refundId: r.id, chargedTo: r.chargedTo, settlementId, auditId: audit.id })
+  return { chargedTo: r.chargedTo, settlementId, auditId: audit.id }
 }
 
 /* ------------------------------------------------------------------ activity («السجل») */
@@ -357,11 +410,17 @@ export function applyProviderFault(draft, { refundId, providerFault }) {
  * The refund's activity steps, as data: [{ key, state: done | current | future, at?, by? }]. The page writes the copy
  * (messages bookings.refunds.trail.<key>). Drawn RF-0912: requested ✓ · aboveSupport ✓ · waiting (current) · payback.
  */
+/** When the provider cancelled (the booking's Activity «providerCancelled» step, BK-48172 2:10 pm), else the request. */
+function cancelledAt(state, r) {
+  const step = (bookingOf(state, r)?.detail?.activity ?? []).find((a) => a.kind === 'providerCancelled' && a.at)
+  return step?.at ?? r.requestedAt
+}
+
 export function refundTrail(state, r) {
   if (!r) return []
   if (r.status === 'auto') {
     return [
-      { key: 'providerCancelled', state: 'done', at: r.requestedAt },
+      { key: 'providerCancelled', state: 'done', at: cancelledAt(state, r) },
       { key: 'autoApproved', state: 'done', at: r.decidedAt ?? r.requestedAt },
       { key: 'notified', state: 'done', at: r.decidedAt ?? r.requestedAt },
     ]

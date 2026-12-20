@@ -25,6 +25,10 @@ const COPY = {
     declinedToastBody: 'أبلغنا سارة العنزي ترد على نورة',
     declineReason: 'الزيارة اكتملت حسب تقرير الفريق',
     deny: 'توافق عليه المالية: المبلغ فوق 500 ر.س',
+    denyRole: 'المالية والمدير المالي والمشرف العام بس يوافقون على الاسترداد',
+    faultTitleOff: 'تخليه على حساب نبضي؟',
+    faultConfirmOff: 'خلّه على نبضي',
+    faultToastOff: 'صار على حساب نبضي',
     roleAlert: 'المبلغ فوق سقف الدعم (500 ر.س)، فالموافقة عند المالية. تقدر تتابعه من هنا.',
     ladderHere: 'لين 2,000 ر.س · هنا الحين',
     patient: 'المريضة',
@@ -48,6 +52,10 @@ const COPY = {
     declinedToastBody: 'We told Sara Al-Anazi to reply to Noura',
     declineReason: 'The visit was completed per the team’s report',
     deny: 'Finance approves this: the amount is above SAR 500',
+    denyRole: 'Only Finance, the finance manager and the super admin approve refunds',
+    faultTitleOff: 'Charge it to Nabdi?',
+    faultConfirmOff: 'Charge Nabdi',
+    faultToastOff: 'Now charged to Nabdi',
     roleAlert: 'The amount is above the support ceiling (SAR 500), so finance approves it. You can follow it from here.',
     ladderHere: 'Up to SAR 2,000 · here now',
     patient: 'Patient',
@@ -63,9 +71,9 @@ test.beforeEach(async ({ page }) => {
   await page.goto('ar/?reset=1&as=me', { waitUntil: 'networkidle' })
 })
 
-/** Decline sits on the tabs row at 1440; below 1024 it is in the ⋯ menu next to the round primary. */
+/** Decline sits on the tabs row at 1440 (the `export` slot, Outline sm "Tab end"); below 1024 it is in the ⋯ menu. */
 async function openDecline(page, label) {
-  if (desktop()) return page.locator('[data-tour="page-secondary"]:visible').first().click()
+  if (desktop()) return page.locator('[data-tour="page-export"]:visible').first().click()
   await page.locator('[data-tour="page-more"]:visible').first().click()
   await page.getByRole('menuitem', { name: label }).filter({ visible: true }).first().click()
 }
@@ -124,10 +132,31 @@ for (const locale of ['ar', 'en']) {
     await page.goto(`${locale}/bookings/refunds/RF-0912/?as=support`, { waitUntil: 'networkidle' })
     await expect(primary(page)).toHaveAttribute('aria-disabled', 'true')
     await expect(primary(page)).toHaveAttribute('data-disabled-reason', c.deny)
-    if (desktop()) await expect(page.locator('[data-tour="page-secondary"]:visible').first()).toHaveAttribute('data-disabled-reason', c.deny)
+    if (desktop()) await expect(page.locator('[data-tour="page-export"]:visible').first()).toHaveAttribute('data-disabled-reason', c.deny)
     await expect(page.getByTestId('refund-role-alert')).toHaveText(c.roleAlert)
     await primary(page).focus()
     await expect(page.getByRole('tooltip').filter({ hasText: c.deny }).first()).toBeVisible()
+  })
+
+  test(`${locale}: ?as=auditor gets the role tooltip and no amount alert`, async ({ page }) => {
+    await page.goto(`${locale}/bookings/refunds/RF-0912/?as=auditor`, { waitUntil: 'networkidle' })
+    await expect(primary(page)).toHaveAttribute('data-disabled-reason', c.denyRole)
+    await expect(page.getByTestId('refund-role-alert')).toHaveCount(0)
+  })
+
+  test(`${locale}: the provider-fault switch confirms first, then writes an audit entry`, async ({ page }) => {
+    await page.goto(`${locale}/bookings/refunds/RF-0912/`, { waitUntil: 'networkidle' })
+    await page.getByTestId('refund-who-pays').getByRole('switch').click()
+    const dialog = page.getByTestId('refund-fault-confirm')
+    await expect(dialog).toContainText(c.faultTitleOff)
+    await dialog.getByRole('button', { name: c.faultConfirmOff }).click()
+    await expect(toast(page, c.faultToastOff)).toBeVisible()
+    const state = await stored(page)
+    expect(state.data.refunds.find((x) => x.id === 'RF-0912').chargedTo).toBe('nabdi')
+    const entry = state.data.audit.find((a) => a.action === 'refund.chargedTo')
+    expect(entry).toMatchObject({ area: 'refunds', settlementId: 'ST-1448-28' })
+    expect(entry.before.ar).toBe('على المزود')
+    expect(entry.after.ar).toBe('على نبضي')
   })
 }
 

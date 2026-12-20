@@ -12,7 +12,7 @@ globalThis.localStorage = {
   clear: () => mem.clear(),
 }
 globalThis.window = { localStorage: globalThis.localStorage, addEventListener() {} }
-const { getState, __resetForTests } = await import('@/lib/store/store')
+const { getState, write, __resetForTests } = await import('@/lib/store/store')
 const B = await import('@/lib/domain/bookings')
 const { toHijri } = await import('@/lib/dates')
 
@@ -190,8 +190,26 @@ describe('message patient (never app-only)', () => {
     expect(B.messagePatient({ recordId: 'BK-48172', body: 'x', channels: ['app'] })).toBeNull()
     expect(B.messagePatient({ recordId: 'BK-00000', body: 'x', channels: ['sms'] })).toBeNull()
   })
+  it('role booking.message: the auditor and finance are refused in the domain (S1)', () => {
+    for (const role of ['auditor', 'finance']) {
+      write((d) => void (d.session.asRole = role))
+      expect(B.messagePatient({ recordId: 'BK-48172', body: 'هلا', channels: ['sms'] }), role).toBeNull()
+    }
+    expect(getState().log.some((e) => e.type === 'patientMessage')).toBe(false)
+  })
   it('contacts come from the profile: WhatsApp only when reachable there', () => {
     const u = getState().data.users.find((x) => x.id === 'U-20417')
     expect(B.patientContacts(u)).toMatchObject({ mobile: '0551 420 214', hasApp: true })
+  })
+})
+
+describe('export (S8)', () => {
+  it('every export writes an audit entry, area bookings, with the file name and row count', () => {
+    const file = B.exportFileName('pharmacy', toHijri('2026-12-17'))
+    const entry = B.logBookingsExport({ file, tab: 'pharmacy', rows: 12 })
+    expect(entry).toMatchObject({ area: 'bookings', action: 'bookings.export', file, rows: 12, change: { ar: 'صدّر ملف طلبات الصيدلية', en: 'Exported the pharmacy orders file' } })
+    expect(entry.after.ar).toBe(`${file} · 12 صف`)
+    expect(getState().data.audit[0].id).toBe(entry.id)
+    expect(getState().log.some((e) => e.type === 'bookingsExport' && e.file === file)).toBe(true)
   })
 })

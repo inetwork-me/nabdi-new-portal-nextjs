@@ -8,6 +8,9 @@ import { AGGREGATES } from '@/data/seed'
 import { recordHref } from './record-href'
 import { profileOf } from './users'
 import { minutesLeft, ticketOwnerId } from './tickets'
+import { addAudit } from './audit'
+import { currentUser } from './session'
+import { can } from './roles'
 
 /* ------------------------------------------------------------------ tabs, kinds, tones */
 
@@ -270,12 +273,50 @@ export function patientMessageError({ body, channels = [] }) {
   return null
 }
 
-/** Logs the (mocked) send with the record and the channels. → { channels } or null. */
+/** Logs the (mocked) send with the record and the channels (role 'booking.message'). → { channels } or null. */
 export function applyPatientMessage(draft, { recordId, body, channels }) {
+  const who = currentUser(draft)
+  if (!who || !can(who.role, 'booking.message')) return null
   const rec = (draft.data.bookings ?? []).find((b) => b.id === recordId)
   if (!rec || patientMessageError({ body, channels })) return null
   logEvent(draft, { type: 'patientMessage', recordId: rec.id, userId: rec.userId, body: String(body).trim(), channels })
   return { channels, userId: rec.userId }
+}
+
+/* ------------------------------------------------------------------ export (brief §6f: every export is in the audit log) */
+
+/** What each tab's file holds, for the audit entry («صدّر ملف الحجوزات» / "Exported the bookings file"). */
+const EXPORT_WHAT = {
+  bookings: { ar: 'الحجوزات', en: 'bookings' },
+  'home-visits': { ar: 'الزيارات المنزلية', en: 'home visits' },
+  pharmacy: { ar: 'طلبات الصيدلية', en: 'pharmacy orders' },
+  tickets: { ar: 'التذاكر', en: 'tickets' },
+}
+
+/**
+ * A list export (.xlsx, no patient names: brief §7 rule 10): log + audit entry, area bookings, with the file name and
+ * the row count. → the audit entry.
+ */
+export function applyBookingsExport(draft, { file, tab, rows }) {
+  const what = EXPORT_WHAT[tab] ?? EXPORT_WHAT.bookings
+  const n = Number(rows ?? 0)
+  const count = { ar: `${n.toLocaleString('en-US')} صف`, en: `${n.toLocaleString('en-US')} ${n === 1 ? 'row' : 'rows'}` }
+  logEvent(draft, { type: 'bookingsExport', file, tab, rows: n })
+  return addAudit(draft, {
+    area: 'bookings',
+    section: 'bookings',
+    kind: 'export',
+    action: 'bookings.export',
+    change: { ar: `صدّر ملف ${what.ar}`, en: `Exported the ${what.en} file` },
+    target: { type: 'file', id: file, name: { ar: file, en: file } },
+    before: null,
+    after: { ar: `${file} · ${count.ar}`, en: `${file} · ${count.en}` },
+    appliesTo: null,
+    file,
+    rows: n,
+    tab,
+    href: `/bookings?tab=${tab}`,
+  })
 }
 
 /* ------------------------------------------------------------------ store form */
@@ -288,4 +329,4 @@ const run = (fn) => (args) => {
   return out
 }
 export const messagePatient = run(applyPatientMessage)
-export const logBookingsExport = run((d, { file, tab, rows }) => logEvent(d, { type: 'bookingsExport', file, tab, rows }))
+export const logBookingsExport = run(applyBookingsExport)

@@ -8,7 +8,7 @@
     "deny": {
       "finance": "Finance approves this: the amount is above SAR 500",
       "manager": "The finance manager approves this: the amount is above SAR 2,000",
-      "request": "Only support and finance request refunds"
+      "role": "Only Finance, the finance manager and the super admin approve refunds"
     },
     "header": {
       "requested": "{name} · requested by {by} {when}",
@@ -61,7 +61,18 @@
       "released": "Back to the provider",
       "decided": "The decision is saved and can’t change now",
       "toastOn": "Now charged to {provider}",
-      "toastOff": "Now charged to Nabdi"
+      "toastOff": "Now charged to Nabdi",
+      "toastBody": "In the audit log",
+      "confirm": {
+        "titleOn": "Charge it to {provider}?",
+        "titleOff": "Charge it to Nabdi?",
+        "bodyOn": "{amount} comes off {provider}’s settlement {settlement} on {day}. It is logged in the audit log under your name.",
+        "bodyOnNoSettlement": "{amount} comes off {provider}’s next settlement. It is logged in the audit log under your name.",
+        "bodyOff": "Nabdi pays {amount}, and nothing comes off {provider}’s settlement. It is logged in the audit log under your name.",
+        "back": "Back",
+        "confirmOn": "Charge the provider",
+        "confirmOff": "Charge Nabdi"
+      }
     },
     "patient": {
       "title": "Patient",

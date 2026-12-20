@@ -6,7 +6,7 @@
       "reassign": "غيّر المسؤول"
     },
     "deny": {
-      "handle": "الدعم والتشغيل والمشرف العام بس يتعاملون مع التذاكر",
+      "handle": "الدعم والعمليات والمشرف العام بس يتعاملون مع التذاكر",
       "resolved": "التذكرة محلولة، ما فيه شي ينسوّى عليها",
       "alreadyEscalated": "التذكرة متصعّدة من قبل. لو تبي تحوّلها لأحد ثاني غيّر المسؤول",
       "noTargets": "ما فيه أحد ثاني نحوّلها له"
@@ -26,8 +26,7 @@
       "ends": "ينتهي",
       "escalatesTo": "بعدها تتصعّد إلى",
       "resolvedOn": "انحلّت",
-      "resolution": "الحل",
-      "person": "{name} · {title}"
+      "resolution": "الحل"
     },
     "duration": {
       "hours": "{n, plural, one {ساعة} two {ساعتين} few {{count} ساعات} other {{count} ساعة}}",
@@ -125,6 +124,7 @@
       "title": "غيّر المسؤول",
       "current": "{sex, select, female {المسؤولة الحين} other {المسؤول الحين}}",
       "to": "المسؤول الجديد",
+      "toPlaceholder": "اختر المسؤول",
       "note": "ملاحظة للمسؤول الجديد",
       "notePlaceholder": "وش باقي على التذكرة؟",
       "hint": "وقت الرد ما يتغيّر: {left}.",
@@ -132,7 +132,10 @@
       "submit": "غيّر المسؤول",
       "toast": "صارت التذكرة عند {name}",
       "toastBody": "{sex, select, female {أبلغناها} other {أبلغناه}} برسالة داخلية",
-      "drawn": "الصيدلية وافقت تتحمّل قيمة الكريم. باقي الاسترداد وإبلاغ نورة."
+      "drawn": "الصيدلية وافقت تتحمّل قيمة الكريم. باقي الاسترداد وإبلاغ نورة.",
+      "errors": {
+        "to": "اختر المسؤول الجديد"
+      }
     },
     "escalate": {
       "title": "صعّد التذكرة",
@@ -157,6 +160,9 @@
       "resolutionPlaceholder": "اختر الحل",
       "message": "{sex, select, female {رسالة للمستخدمة} other {رسالة للمستخدم}}",
       "messageStart": "هلا {name}، ",
+      "messageProvider": "رسالة للمزود",
+      "messageStartProvider": "هلا فريق {name}، ",
+      "submitProvider": "حلّ وأبلغ المزود",
       "hint": "{sex, select, female {نسألها بعدها عن رضاها عن الحل.} other {نسأله بعدها عن رضاه عن الحل.}}",
       "cancel": "إلغاء",
       "submit": "{sex, select, female {حلّ وأبلغها} other {حلّ وأبلغه}}",

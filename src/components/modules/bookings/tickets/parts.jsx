@@ -6,7 +6,9 @@
 //                      Badges status (Info مفتوحة · Destructive متصعّدة · Success محلولة) + class (Secondary)
 //   ResponseTimeCard   «وقت الرد» info rows: open 5 rows (owner, agreed, time left / over by, ends, then escalates to) ·
 //                      escalated 4–5 rows (owner now, before, agreed, over by | time left + ends) · resolved 4 rows
-//   ThreadCard         «المحادثة»: messages + Separators, then the reply composer (open) or the closed line (resolved)
+//   ThreadCard         «المحادثة»: messages + Separators, then the reply composer (open) or the closed line (resolved).
+//                      The composer's channel rows are the opener's (useOpenerChannels): a user's contacts (never
+//                      app-only) or a provider's portal · email · SMS (+ WhatsApp where it has one).
 //   LinkedRecordCard   «الطلب المرتبط»: icon tile + «طلب صيدلية · 186 ر.س» + «‏OR-11846 · صنف واحد ناقص» + Outline sm
 //                      «افتح»; full-width Outline «اطلب استرداد» on provider / payment tickets (not on shipping, as drawn)
 //   TicketTrailCard    «مسار التذكرة» from detail.events + the SLA clock (current `clock` step, future empty dot)
@@ -15,6 +17,7 @@ import { useTranslations } from 'next-intl'
 import { useStore } from '@/lib/store/use-store'
 import { recordHref } from '@/lib/domain/record-href'
 import { profileOf } from '@/lib/domain/users'
+import { profileOf as providerProfileOf } from '@/lib/domain/providers'
 import {
   ESCALATE_REASON_TEXT,
   TICKET_STATUS_TONE,
@@ -30,10 +33,12 @@ import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardTitle } from '@/components/ui/card'
+import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
+import { Textarea } from '@/components/ui/textarea'
 import { IconTile } from '@/components/portal/icon-tile'
 import { FLOW_CARD, InfoCard, RoleBlocked } from '@/components/portal/compositions/flow'
-import { ActivityTimelineCard, EscalationAlert, ReplyComposer, TicketMessage } from '@/components/portal/compositions/ops'
+import { ActivityTimelineCard, ChannelChoices, EscalationAlert, ReplyComposer, TicketMessage, defaultUserChannels, useUserChannels } from '@/components/portal/compositions/ops'
 import { Ltr, useTicketText } from './text'
 
 /* ------------------------------------------------------------------ people */
@@ -58,6 +63,41 @@ export function useOpener(ticket) {
   if (user) return { kind: 'user', record: user, name: user.name, initials: user.initials, sex: profileOf(user).sex === 'female' ? 'female' : 'male' }
   const name = first?.name ?? provider?.name ?? { ar: '—', en: '—' }
   return { kind: 'provider', record: provider, name, initials: first?.initials ?? provider?.initials, sex: 'male' }
+}
+
+/* ------------------------------------------------------------------ channels (brief §6g) */
+
+/** A user's contacts for the channel rows: mobile (WhatsApp when the user is reachable there), email, app. */
+export function contactsOf(user) {
+  if (!user) return null
+  const p = profileOf(user)
+  return { mobile: user.mobile ?? p.mobile, whatsapp: p.reach?.includes('whatsapp') ? undefined : false, email: p.email, hasApp: p.hasApp }
+}
+
+/**
+ * The channel rows for whoever opened the ticket → { kind, rows, defaults, keepOneReason }.
+ * User: useUserChannels(contactsOf(user)), default every available row but email (as drawn). Provider: «بوابة المزود» ·
+ * email · SMS from the provider record's contact (+ WhatsApp only where the contact has one); a row without its contact
+ * is disabled with the reason; default every available row. Never app- or portal-only (SMS or WhatsApp stays on).
+ */
+export function useOpenerChannels(ticket) {
+  const t = useTranslations('portal.ops.send')
+  const opener = useOpener(ticket)
+  const user = opener.kind === 'user' ? opener.record : null
+  const provider = opener.kind === 'provider' ? opener.record : null
+  const contacts = React.useMemo(() => contactsOf(user), [user])
+  const userRows = useUserChannels(contacts, { showContacts: false })
+  return React.useMemo(() => {
+    if (opener.kind !== 'provider') return { kind: 'user', rows: userRows, defaults: defaultUserChannels(userRows), keepOneReason: undefined }
+    const c = provider ? providerProfileOf(provider).contact : null
+    const rows = [
+      { key: 'portal', disabledReason: provider ? null : t('reason.noPortal') },
+      { key: 'email', disabledReason: c?.email ? null : t('reason.noEmail') },
+      { key: 'sms', disabledReason: c?.mobile ? null : t('reason.noMobile') },
+      ...(c?.whatsapp ? [{ key: 'whatsapp', disabledReason: null }] : []),
+    ]
+    return { kind: 'provider', rows, defaults: rows.filter((r) => !r.disabledReason).map((r) => r.key), keepOneReason: t('keepOneProvider') }
+  }, [opener.kind, provider, userRows, t])
 }
 
 /* ------------------------------------------------------------------ header */
@@ -185,7 +225,7 @@ function useMessages(ticket) {
     }
     // note / staff
     const a = admin(m.authorId)
-    const parts = [x.pick(a?.title), m.kind === 'staff' && m.channels?.length ? x.channels(m.channels) : null, x.tight(m.at)]
+    const parts = [x.role(a), m.kind === 'staff' && m.channels?.length ? x.channels(m.channels) : null, x.tight(m.at)]
     return { ...base, name: x.name(a), initials: x.pick(a?.initials), meta: parts.filter(Boolean).join(' · ') }
   })
 }
@@ -198,6 +238,7 @@ export function ThreadCard({ ticket, composer }) {
   const t = useTranslations('portal.ops.ticket')
   const tt = useTranslations('bookings.tickets.thread')
   const messages = useMessages(ticket)
+  const channels = useOpenerChannels(ticket)
   const open = ticket.status !== 'resolved'
   return (
     <Card data-slot="ticket-thread" className="gap-4">
@@ -213,9 +254,16 @@ export function ThreadCard({ ticket, composer }) {
       <Separator />
       {open ? (
         composer?.disabledReason ? (
-          <BlockedComposer reason={composer.disabledReason} />
+          <BlockedComposer reason={composer.disabledReason} channels={channels} />
         ) : (
-          <ReplyComposer onSend={composer?.onSend} onNote={composer?.onNote} />
+          <ReplyComposer
+            key={ticket.id}
+            rows={channels.rows}
+            defaultChannels={channels.defaults}
+            keepOneReason={channels.keepOneReason}
+            onSend={composer?.onSend}
+            onNote={composer?.onNote}
+          />
         )
       ) : (
         <p data-slot="ticket-closed" className="type-body-sm text-muted-foreground">
@@ -226,10 +274,11 @@ export function ThreadCard({ ticket, composer }) {
   )
 }
 
-/** The composer for a role without ticket.handle: the same fields, read-only, both buttons with the role tooltip. */
-function BlockedComposer({ reason }) {
+/** The composer for a role without ticket.handle: the same fields and channel rows, disabled; both buttons with the role tooltip. */
+function BlockedComposer({ reason, channels }) {
   const t = useTranslations('portal.ops.ticket.reply')
   const { locale } = useTicketText()
+  const id = React.useId()
   const note = (
     <RoleBlocked key="note" reason={reason} label={t('note')}>
       <Button variant="outline" disabled tabIndex={-1} aria-hidden="true">
@@ -248,7 +297,13 @@ function BlockedComposer({ reason }) {
   )
   return (
     <div data-slot="reply-composer" data-blocked="true" className="flex flex-col gap-4">
-      <span className="type-label-sm text-foreground">{t('label')}</span>
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor={`${id}-text`} className="type-label-sm text-foreground">
+          {t('label')}
+        </Label>
+        <Textarea id={`${id}-text`} placeholder={t('placeholder')} disabled />
+      </div>
+      <ChannelChoices channels={channels.rows} value={channels.defaults} disabled legend={null} caption={null} />
       <div className="flex flex-wrap items-center justify-end gap-2">{locale === 'ar' ? [send, note] : [note, send]}</div>
     </div>
   )
@@ -338,7 +393,7 @@ export function TicketTrailCard({ ticket }) {
         return { ...step, title: t('classed', { category: tb(`ticketClass.${e.category ?? ticket.category}`) }), desc: e.auto ? t('automatic') : x.when(e.at) }
       case 'taken': {
         const a = admin(e.adminId)
-        return { ...step, title: t('taken', { sex: x.adminSex(a?.id), name: x.name(a) }), desc: t('takenDesc', { when: x.when(e.at), title: x.pick(a?.title) }) }
+        return { ...step, title: t('taken', { sex: x.adminSex(a?.id), name: x.name(a) }), desc: t('takenDesc', { when: x.when(e.at), title: x.role(a) }) }
       }
       case 'expired':
         return { ...step, title: t('expired'), desc: x.when(e.at) }

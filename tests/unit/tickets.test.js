@@ -209,4 +209,34 @@ describe('roles', () => {
     T.replyToTicket({ ticketId: 'NB-T-2304', text: 'هلا', channels: ['sms'] })
     expect(ticket('NB-T-2304').detail.messages.at(-1).authorId).toBe('AD-07')
   })
+
+  it('the auditor acts on nothing: every ticket action is refused in the domain and the store is untouched', () => {
+    asRole('auditor')
+    const before = JSON.stringify(getState().data.tickets)
+    expect(T.newTicket({ userId: 'U-20417', bookingId: 'OR-11846', category: 'provider', slaHours: 48, ownerId: 'AD-07', description: 'الطلب وصل ناقص.' })).toBe(null)
+    expect(T.replyToTicket({ ticketId: 'NB-T-2304', text: 'هلا', channels: ['sms'] })).toBe(null)
+    expect(T.addTicketNote({ ticketId: 'NB-T-2304', text: 'ملاحظة' })).toBe(null)
+    expect(T.reassignTicket({ ticketId: 'NB-T-2304', toId: 'AD-03' })).toBe(null)
+    expect(T.escalateTicket({ ticketId: 'NB-T-2304', toId: 'AD-03', reason: 'refundDecision' })).toBe(null)
+    expect(T.resolveTicket({ ticketId: 'NB-T-2304', resolution: 'points', message: 'هلا', channels: ['sms'] })).toBe(null)
+    expect(JSON.stringify(getState().data.tickets)).toBe(before)
+  })
+
+  it('finance and marketing are refused too', () => {
+    for (const role of ['finance', 'marketing']) {
+      asRole(role)
+      expect(T.replyToTicket({ ticketId: 'NB-T-2304', text: 'هلا', channels: ['sms'] }), role).toBe(null)
+    }
+  })
+})
+
+describe('ticket person label (M2)', () => {
+  const admin = (id) => getState().data.admins.find((a) => a.id === id)
+  it('a team lead reads by her ticket role; others by their title; male lead form', () => {
+    expect(T.ticketPersonLabel(admin('AD-03'))).toEqual({ ar: 'نوال الحربي · قائدة الدعم', en: 'Nawal Al-Harbi · Support lead' })
+    expect(T.ticketPersonLabel(admin('AD-07'))).toEqual({ ar: 'سارة العنزي · الدعم', en: 'Sara Al-Anazi · Support' })
+    expect(T.ticketRoleLabel({ ...admin('AD-02'), teamLead: true })).toEqual({ ar: 'قائد العمليات', en: 'Operations lead' })
+    expect(T.ticketRoleLabel({ id: 'AD-99', role: 'support', teamLead: true, title: { ar: 'x', en: 'x' } })).toEqual({ ar: 'قائد الدعم', en: 'Support lead' })
+    expect(T.ticketPersonLabel(null)).toBe(null)
+  })
 })

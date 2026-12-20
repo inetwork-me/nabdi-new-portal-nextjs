@@ -40,6 +40,7 @@ import {
   ticketHref,
   ticketOwnerId,
 } from '@/lib/domain/bookings'
+import { ticketPersonLabel } from '@/lib/domain/tickets'
 import { Icon } from '@/components/icons'
 import { notify } from '@/components/nabdi/notify'
 import { DataTable, TwoLine } from '@/components/nabdi/data-table'
@@ -139,16 +140,17 @@ function ListBody({ tab, forced }) {
     const file = exportFileName(tab, toHijri(DEMO_TODAY))
     const c = (k) => t(`export.cols.${k}`)
     const amount = (h) => Number(((h ?? 0) / 100).toFixed(2))
-    const who = (r) => x.name(lookups.users.get(r.userId)) || x.pick(lookups.providers.get(r.providerId)?.name)
+    // No patient details in files (brief §7 rule 10): the user id stands in for the name; tickets carry no subject.
+    const userNo = (r) => r.userId ?? '—'
     const table =
       tab === 'tickets'
         ? [
-            [c('id'), c('subject'), c('user'), c('owner'), c('class'), c('timeLeft'), c('dueAt')],
-            ...filtered.map((r) => [r.id, x.pick(r.subject), who(r), x.admin(lookups.admins.get(ticketOwnerId(r))), x.ticketClass(r.category), sla(minutesLeft(r.dueAt)), x.atFull(r.dueAt)]),
+            [c('id'), c('userId'), c('class'), c('owner'), c('timeLeft'), c('dueAt'), c('status')],
+            ...filtered.map((r) => [r.id, userNo(r), x.ticketClass(r.category), x.pick(ticketPersonLabel(lookups.admins.get(ticketOwnerId(r)))) || '—', sla(minutesLeft(r.dueAt)), x.atFull(r.dueAt), x.ticketStatus(r.status)]),
           ]
         : [
-            [c('id'), c('patient'), c('service'), c('provider'), c('when'), c('status'), c('amount')],
-            ...filtered.map((r) => [r.id, who(r), x.pick(r.service), x.pick(r.providerName), x.at(r.at), x.status(r, lookups.users.get(r.userId)), amount(r.amount)]),
+            [c('id'), c('userId'), c('service'), c('provider'), c('when'), c('status'), c('amount')],
+            ...filtered.map((r) => [r.id, userNo(r), x.pick(r.service), x.pick(r.providerName), x.at(r.at), x.status(r, lookups.users.get(r.userId)), amount(r.amount)]),
           ]
     const bytes = xlsxDocument(table, { sheet: t(`tabs.${tab}`), rtl: x.locale === 'ar' })
     downloadBlob(file, new Blob([bytes], { type: XLSX_TYPE }))
@@ -359,7 +361,7 @@ function RecordsTable({ tab, rows, lookups, onDialog }) {
     { key: 'provider', header: t(pharmacy ? 'cols.pharmacy' : 'cols.provider'), width: 260, mobile: 'meta', cell: (r) => x.pick(r.providerName) },
     { key: 'when', header: t(pharmacy ? 'cols.date' : 'cols.appointment'), width: 170, cell: (r) => <span className="whitespace-nowrap">{x.at(r.at)}</span> },
     { key: 'status', header: t('cols.status'), width: 150, mobile: 'status', cell: (r) => <BookingStatusBadge record={r} user={lookups.users.get(r.userId)} /> },
-    { key: 'amount', header: t('cols.amount'), width: 120, align: 'end', mobile: 'amount', cell: (r) => <span className="whitespace-nowrap tabular-nums">{x.money(r.amount)}</span> },
+    { key: 'amount', header: t('cols.amount'), width: 120, align: 'end', mobile: 'amount', cell: (r) => <span className="whitespace-nowrap type-label-sm tabular-nums">{x.money(r.amount)}</span> },
   ]
   return (
     <DataTable
@@ -429,7 +431,7 @@ function useTicketParts(lookups) {
   const x = useBookingText()
   return {
     who: (r) => x.name(lookups.users.get(r.userId)) || x.pick(lookups.providers.get(r.providerId)?.name) || '—',
-    owner: (r) => x.admin(lookups.admins.get(ticketOwnerId(r))),
+    owner: (r) => x.pick(ticketPersonLabel(lookups.admins.get(ticketOwnerId(r)))) || '—',
   }
 }
 

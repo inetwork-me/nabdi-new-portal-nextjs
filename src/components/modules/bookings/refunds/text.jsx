@@ -1,6 +1,6 @@
 'use client'
 
-// Refund display helpers (local: the Bookings shared folder isn't there yet — swap for its useBookingText / Ltr once it is).
+// Refund display helpers (Ltr comes from the Bookings shared folder).
 // Dates as the refund frames write them: «8 رجب 11:20 ص» / "8 Rajab 11:20 am" (header), «8 رجب · 11:20 ص» (activity),
 // «الأحد 11 رجب» / "Sunday 11 Rajab" (settlement day). Money «1,800 ر.س» / "SAR 1,800". First names for the copy
 // that speaks of the patient («لبطاقة نورة»). Gender of admins from isShe(), of patients from the user profile.
@@ -12,7 +12,8 @@ import { formatMoney } from '@/lib/money'
 import { isShe } from '@/lib/domain/providers'
 import { ROLE_LABELS } from '@/lib/domain/roles'
 import { patientSex } from '@/lib/domain/refund-flow'
-import { hijriText, Ltr } from '@/components/modules/providers/shared/text'
+import { hijriText } from '@/components/modules/providers/shared/text'
+import { Ltr } from '../shared/text'
 import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 

@@ -69,17 +69,20 @@ export function withRequired(channels, value = [], required = []) {
  * required: keys that are always ticked and can't be unticked (e.g. ['sms', 'whatsapp', 'app'] for Resolve);
  * requiredReason: their tooltip (default «لازم تبقى هذي القناة هنا.»). error: message shown under the rows.
  * legend: text above (default «أرسلها عبر»; pass null to hide, e.g. inside the reply composer). caption: text under
- * (default «ما نرسل للمستخدم عبر التطبيق بس، دايم معه قناة ثانية.»; null hides it).
+ * (default «ما نرسل للمستخدم عبر التطبيق بس، دايم معه قناة ثانية.»; null hides it). keepOneReason: the lock tooltip of
+ * the last SMS / WhatsApp (default «لازم تبقى رسالة نصية أو واتساب، ما نرسل عبر التطبيق بس.»; providers: the portal).
+ * disabled: every row read-only (a role that can't send sees the same rows, greyed).
+ * Rows may also hold `portal` (provider tickets: «بوابة المزود»).
  */
-export function ChannelChoices({ channels, value = [], onChange, neverAppOnly = true, required = [], requiredReason, error, legend, caption, className }) {
+export function ChannelChoices({ channels, value = [], onChange, neverAppOnly = true, required = [], requiredReason, keepOneReason, disabled = false, error, legend, caption, className }) {
   const t = useTranslations('portal.ops')
   const id = React.useId()
   const rows = channels ?? USER_CHANNELS.map((key) => ({ key }))
   const ticked = withRequired(rows, value, required)
   const locked = neverAppOnly ? lockedTextChannel(ticked) : null
-  const lockReason = (key) => (required.includes(key) ? (requiredReason ?? t('send.required')) : key === locked ? t('send.keepOne') : null)
+  const lockReason = (key) => (required.includes(key) ? (requiredReason ?? t('send.required')) : key === locked ? (keepOneReason ?? t('send.keepOne')) : null)
   const toggle = (key, on) => {
-    if (!on && lockReason(key)) return
+    if (disabled || (!on && lockReason(key))) return
     onChange?.(on ? [...new Set([...ticked, key])] : ticked.filter((k) => k !== key))
   }
   const legendText = legend === undefined ? t('send.legend') : legend
@@ -92,16 +95,17 @@ export function ChannelChoices({ channels, value = [], onChange, neverAppOnly = 
         {rows.map((c) => {
           const cid = `${id}-${c.key}`
           const off = !!c.disabledReason
-          const reason = off ? null : lockReason(c.key)
+          const inert = off || disabled
+          const reason = inert ? null : lockReason(c.key)
           const isLocked = !!reason
           const checked = !off && ticked.includes(c.key)
           const desc = off ? c.disabledReason : c.detail
-          const isContact = !off && !!c.detail && c.key !== 'app'
+          const isContact = !off && !!c.detail && c.key !== 'app' && c.key !== 'portal'
           const box = (
             <Checkbox
               id={cid}
               checked={checked}
-              disabled={off}
+              disabled={inert}
               aria-disabled={isLocked || undefined}
               aria-describedby={desc || isLocked ? `${cid}-d` : undefined}
               onCheckedChange={(v) => toggle(c.key, v === true)}
@@ -109,13 +113,13 @@ export function ChannelChoices({ channels, value = [], onChange, neverAppOnly = 
             />
           )
           return (
-            <div key={c.key} data-slot="channel-choice" data-disabled={off || undefined} data-locked={isLocked || undefined} className="flex min-h-11 items-start gap-3 md:min-h-0">
+            <div key={c.key} data-slot="channel-choice" data-channel={c.key} data-disabled={inert || undefined} data-locked={isLocked || undefined} className="flex min-h-11 items-start gap-3 md:min-h-0">
               <span className="flex h-(--lh-label-sm) items-center">{isLocked ? <SimpleTooltip label={reason}>
                   {/* Tooltip on a wrapper: TooltipTrigger asChild would overwrite the checkbox's data-state. */}
                   <span className="inline-flex">{box}</span>
                 </SimpleTooltip> : box}</span>
-              <span className={cn('flex min-w-0 flex-1 flex-col gap-0.5', off && 'opacity-50')}>
-                <label htmlFor={cid} className={cn('type-label-sm text-foreground', off || isLocked ? 'cursor-not-allowed' : 'cursor-pointer')}>
+              <span className={cn('flex min-w-0 flex-1 flex-col gap-0.5', inert && 'opacity-50')}>
+                <label htmlFor={cid} className={cn('type-label-sm text-foreground', inert || isLocked ? 'cursor-not-allowed' : 'cursor-pointer')}>
                   {t(`channel.${c.key}`)}
                 </label>
                 {(desc || isLocked) && (

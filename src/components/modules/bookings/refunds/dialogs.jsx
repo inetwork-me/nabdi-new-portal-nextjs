@@ -94,18 +94,19 @@ const toHalalas = (s) => (String(s).trim() === '' ? NaN : Math.round(Number(s) *
 
 const LEVEL_KEY = (level) => (level >= 3 ? 'manager' : level === 2 ? 'finance' : 'support')
 
-/** Who may request a refund: roles.js 'refund.request' → { allowed, reason } (reason = the role tooltip). */
+/** Who may request a refund: roles.js 'refund.request' → { allowed, reason } (reason = the role tooltip bookings.deny.refund). */
 export function useRefundRequestAccess() {
-  const t = useTranslations('bookings.refunds.deny')
+  const t = useTranslations('bookings.deny')
   const { can } = useAccess()
   const allowed = can('refund.request')
-  return { allowed, reason: allowed ? null : t('request') }
+  return { allowed, reason: allowed ? null : t('refund') }
 }
 
 /* ------------------------------------------------------------------ Request refund */
 
 export function RequestRefundDialog({ open, onOpenChange, bookingId, ticketId = null, onDone }) {
   const t = useTranslations('bookings.refunds.request')
+  const te = useTranslations('bookings.refunds')
   const x = useRefundText()
   const uid = React.useId()
   const access = useRefundRequestAccess()
@@ -141,7 +142,7 @@ export function RequestRefundDialog({ open, onOpenChange, bookingId, ticketId = 
     setTried(true)
     if (Object.keys(errors).length || !access.allowed) return
     const res = requestRefund({ bookingId, ticketId, amount, reason: form.reason, providerFault: form.fault })
-    if (!res) return notify.error(t('errors.required'))
+    if (!res) return notify.error(te('error'))
     onOpenChange(false)
     const rec = res.refund
     const charged = rec.chargedTo === 'provider' ? x.pick(rec.providerName) : x.pick({ ar: 'نبضي', en: 'Nabdi' })

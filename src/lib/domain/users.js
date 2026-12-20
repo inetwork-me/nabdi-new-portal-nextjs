@@ -171,6 +171,7 @@ const CH = {
   whatsapp: { ar: 'واتساب', en: 'WhatsApp' },
   email: { ar: 'البريد', en: 'email' },
   app: { ar: 'التطبيق', en: 'the app' },
+  portal: { ar: 'بوابة المزود', en: 'the provider portal' },
 }
 /** «برسالة نصية والبريد» / "By SMS and email". */
 export function channelsText(keys, locale) {

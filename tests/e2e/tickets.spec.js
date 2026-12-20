@@ -17,7 +17,7 @@ const COPY = {
     note: 'كلّمت الصيدلية، الكريم خلص من فرع الياسمين.',
     left: 'باقي 3 ساعات',
     ends: '8 رجب · 8:02 م',
-    escalatesTo: 'نوال الحربي',
+    escalatesTo: 'نوال الحربي · قائدة الدعم',
     placeholder: 'اكتب ردّك للمستخدم…',
     send: 'أرسل الرد',
     replyToast: 'أرسلنا ردّك لنورة',
@@ -32,7 +32,10 @@ const COPY = {
     category: 'التصنيف',
     details: 'الوصف',
     newToast: 'فتحنا التذكرة NB-T-2327',
-    deny: 'الدعم والتشغيل والمشرف العام بس يتعاملون مع التذاكر',
+    deny: 'الدعم والعمليات والمشرف العام بس يتعاملون مع التذاكر',
+    providerMessage: 'رسالة للمزود',
+    providerSubmit: 'حلّ وأبلغ المزود',
+    survey: 'رضاه',
   },
   en: {
     subject: 'Pharmacy order arrived incomplete',
@@ -40,7 +43,7 @@ const COPY = {
     note: 'I called the pharmacy: the cream ran out at the Al Yasmin branch.',
     left: '3 hours left',
     ends: '8 Rajab · 8:02 pm',
-    escalatesTo: 'Nawal Al-Harbi',
+    escalatesTo: 'Nawal Al-Harbi · Support lead',
     placeholder: 'Write your reply to the user…',
     send: 'Send reply',
     replyToast: 'Reply sent to Noura',
@@ -56,6 +59,9 @@ const COPY = {
     details: 'Description',
     newToast: 'Ticket NB-T-2327 opened',
     deny: 'Only Support, Operations and the super admin can handle tickets',
+    providerMessage: 'Message to the provider',
+    providerSubmit: 'Resolve and tell the provider',
+    survey: 'how happy',
   },
 }
 
@@ -155,5 +161,28 @@ for (const locale of ['ar', 'en']) {
     }
     await expect(page.locator('[data-slot="reply-composer"]')).toHaveAttribute('data-blocked', 'true')
     await expect(page.locator(`[data-slot="reply-composer"] [data-disabled-reason="${c.deny}"]:visible`)).toHaveCount(2)
+    // The same fields, read-only: the textarea and the channel rows show, disabled.
+    await expect(page.locator('[data-slot="reply-composer"] textarea')).toBeDisabled()
+    await expect(page.locator('[data-slot="reply-composer"] [data-slot="channel-choice"]')).toHaveCount(4)
+    await expect(page.locator('[data-slot="reply-composer"] [data-slot="channel-choice"][data-disabled]')).toHaveCount(4)
+  })
+
+  test(`${locale}: NB-T-2310 (opened by a provider) resolves to the provider by portal · email · SMS`, async ({ page }) => {
+    await page.goto(`${locale}/bookings/tickets/NB-T-2310/`, { waitUntil: 'networkidle' })
+    const composer = page.locator('[data-slot="reply-composer"]')
+    await expect(composer.locator('[data-slot="channel-choice"]')).toHaveCount(3)
+    await expect(composer.locator('[data-channel="portal"]')).toBeVisible()
+    test.skip(!desktop(), 'Selects open as Radix menus at 1440; the rows are the same below')
+    await primary(page).click()
+    const dialog = page.getByTestId('resolve-ticket-dialog')
+    await expect(dialog).toContainText(c.providerMessage)
+    await expect(dialog.locator('[data-slot="channel-choice"]')).toHaveCount(3)
+    await expect(dialog.locator('[data-channel="app"]')).toHaveCount(0)
+    await expect(dialog).not.toContainText(c.survey)
+    await dialog.getByRole('combobox').first().click()
+    await page.getByRole('option').first().click()
+    await dialog.getByRole('button', { name: c.providerSubmit }).click()
+    const state = JSON.parse(await page.evaluate(() => localStorage.getItem('nabdi-admin:v1')))
+    expect(state.log.find((e) => e.type === 'ticketResolve').channels).toEqual(['portal', 'email', 'sms'])
   })
 }

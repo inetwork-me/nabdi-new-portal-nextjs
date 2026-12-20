@@ -85,7 +85,8 @@ describe('ladder by amount and role', () => {
     expect(['super', 'finance', 'financeManager'].every((role) => F.canDecide(role, r))).toBe(true)
     expect(['support', 'operations', 'auditor', 'marketing'].some((role) => F.canDecide(role, r))).toBe(false)
     expect(F.denyKey('support', r)).toBe('finance')
-    expect(F.denyKey('auditor', r)).toBe('finance')
+    // Roles off the ladder get the role reason, not the amount one (S9).
+    expect(['auditor', 'operations', 'marketing', 'supply'].map((role) => F.denyKey(role, r))).toEqual(['role', 'role', 'role', 'role'])
     expect(F.denyKey('finance', r)).toBe(null)
   })
 
@@ -120,6 +121,19 @@ describe('request refund', () => {
     expect(getState().log.some((e) => e.type === 'refundNotice' && e.refundId === 'RF-0917')).toBe(true)
     expect(F.ladderState(r)).toEqual({ current: 4, here: null })
     expect(F.refundTrail(getState(), r).map((x) => x.key)).toEqual(['requested', 'underSupport', 'notified'])
+    // Approved at once at the support level → audit entry (S5).
+    const audit = getState().data.audit.find((a) => a.target?.id === 'RF-0917')
+    expect(audit).toMatchObject({ area: 'refunds', action: 'refund.approve', before: { ar: 'طلب جديد' }, after: { ar: 'اعتمده الدعم', en: 'Approved by support' } })
+    expect(audit.appliesTo.ar).toBe('تسوية ST-1448-28')
+    expect(audit.by.id).toBe('AD-07')
+    expect(r.auditId).toBe(audit.id)
+  })
+
+  it('a request that waits for finance writes no audit entry yet', () => {
+    asRole('support')
+    const before = getState().data.audit?.length ?? 0
+    expect(F.requestRefund({ bookingId: 'HC-3307', amount: SAR(900), reason: 'late' }).status).toBe('waitingFinance')
+    expect(getState().data.audit?.length ?? 0).toBe(before)
   })
 
   it('ids keep counting: a second request is RF-0918', () => {
@@ -256,11 +270,33 @@ describe('decline', () => {
 
 describe('provider fault switch', () => {
   it('off on RF-0912 → Nabdi pays (no settlement); on again → back on ST-1448-28; support is blocked', () => {
-    expect(F.setProviderFault({ refundId: 'RF-0912', providerFault: false })).toEqual({ chargedTo: 'nabdi' })
+    expect(F.setProviderFault({ refundId: 'RF-0912', providerFault: false })).toMatchObject({ chargedTo: 'nabdi', settlementId: 'ST-1448-28' })
     expect(refund('RF-0912')).toMatchObject({ chargedTo: 'nabdi', settlementId: null })
-    expect(F.setProviderFault({ refundId: 'RF-0912', providerFault: true })).toEqual({ chargedTo: 'provider' })
+    expect(F.setProviderFault({ refundId: 'RF-0912', providerFault: true })).toMatchObject({ chargedTo: 'provider', settlementId: 'ST-1448-28' })
     expect(refund('RF-0912')).toMatchObject({ chargedTo: 'provider', settlementId: 'ST-1448-28', providerId: 'PR-0009' })
     asRole('support')
     expect(F.setProviderFault({ refundId: 'RF-0912', providerFault: false })).toBe(null)
+  })
+
+  it('every switch writes an audit entry (area refunds, «على المزود» → «على نبضي», the settlement id) (S4)', () => {
+    const res = F.setProviderFault({ refundId: 'RF-0912', providerFault: false })
+    const audit = getState().data.audit.find((a) => a.id === res.auditId)
+    expect(audit).toMatchObject({ area: 'refunds', action: 'refund.chargedTo', before: { ar: 'على المزود' }, after: { ar: 'على نبضي' }, settlementId: 'ST-1448-28' })
+    expect(audit.target.id).toBe('RF-0912')
+    const back = F.setProviderFault({ refundId: 'RF-0912', providerFault: true })
+    expect(getState().data.audit.find((a) => a.id === back.auditId)).toMatchObject({ before: { ar: 'على نبضي' }, after: { ar: 'على المزود' } })
+  })
+
+  it('the auditor can’t switch it', () => {
+    asRole('auditor')
+    expect(F.setProviderFault({ refundId: 'RF-0912', providerFault: false })).toBe(null)
+  })
+})
+
+describe('activity', () => {
+  it('RF-0908: «المزود ألغى الموعد» at the booking’s cancellation time (2:10 pm), auto-approved at 2:11 pm (Nit 8)', () => {
+    const trail = F.refundTrail(getState(), refund('RF-0908'))
+    expect(trail[0]).toMatchObject({ key: 'providerCancelled', at: refund('RF-0908').requestedAt.replace('14:11', '14:10') })
+    expect(trail[1].at).toBe(refund('RF-0908').requestedAt)
   })
 })

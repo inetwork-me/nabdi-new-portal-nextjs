@@ -26,8 +26,7 @@
       "ends": "Ends",
       "escalatesTo": "Then escalates to",
       "resolvedOn": "Resolved",
-      "resolution": "Resolution",
-      "person": "{name} · {title}"
+      "resolution": "Resolution"
     },
     "duration": {
       "hours": "{n, plural, one {1 hour} other {{count} hours}}",
@@ -125,6 +124,7 @@
       "title": "Reassign",
       "current": "Current owner",
       "to": "New owner",
+      "toPlaceholder": "Choose an owner",
       "note": "Note for the new owner",
       "notePlaceholder": "What is left on this ticket?",
       "hint": "The response time stays the same: {left}.",
@@ -132,7 +132,10 @@
       "submit": "Reassign",
       "toast": "Ticket now with {name}",
       "toastBody": "We told {sex, select, female {her} other {him}} with an internal message",
-      "drawn": "The pharmacy agreed to cover the cream. Left: the refund and telling Noura."
+      "drawn": "The pharmacy agreed to cover the cream. Left: the refund and telling Noura.",
+      "errors": {
+        "to": "Choose the new owner"
+      }
     },
     "escalate": {
       "title": "Escalate ticket",
@@ -157,6 +160,9 @@
       "resolutionPlaceholder": "Choose a resolution",
       "message": "Message to the user",
       "messageStart": "Hi {name}, ",
+      "messageProvider": "Message to the provider",
+      "messageStartProvider": "Hi {name} team, ",
+      "submitProvider": "Resolve and tell the provider",
       "hint": "We then ask {sex, select, female {her how happy she is} other {him how happy he is}} with the fix.",
       "cancel": "Cancel",
       "submit": "Resolve and tell {sex, select, female {her} other {him}}",

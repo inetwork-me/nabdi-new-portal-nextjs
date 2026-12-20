@@ -33,8 +33,8 @@ const COPY = {
     send: 'أرسل الرسالة',
     bkToast: 'أرسلنا رسالتك لعبدالرحمن',
     channels: 'برسالة نصية وواتساب والتطبيق',
-    denyMessage: 'الدعم والتشغيل والمشرف العام بس يراسلون المرضى',
-    denyTicket: 'الدعم والتشغيل والمشرف العام بس يفتحون تذاكر',
+    denyMessage: 'الدعم والعمليات والمشرف العام بس يراسلون المرضى',
+    denyTicket: 'الدعم والعمليات والمشرف العام بس يفتحون تذاكر',
   },
   en: {
     tabs: ['Bookings', 'Home visits', 'Pharmacy orders', 'Complaints & tickets'],
@@ -127,6 +127,23 @@ for (const locale of ['ar', 'en']) {
     await expect(page.locator('[data-slot="payment-card"] a[href*="/bookings/refunds/RF-0915"]')).toBeVisible()
   })
 }
+
+test('ar: Export writes an audit entry with the file name and row count (no names in the file)', async ({ page }) => {
+  await page.goto('ar/bookings/?tab=pharmacy', { waitUntil: 'networkidle' })
+  const download = page.waitForEvent('download')
+  const exp = page.locator('[data-tour="page-export"]:visible, [data-tour="page-more"]:visible').first()
+  if (desktop()) await exp.click()
+  else {
+    await exp.click()
+    await page.getByRole('menuitem', { name: 'صدّر' }).filter({ visible: true }).first().click()
+  }
+  const file = (await download).suggestedFilename()
+  const state = JSON.parse(await page.evaluate(() => localStorage.getItem('nabdi-admin:v1')))
+  const entry = state.data.audit.find((a) => a.action === 'bookings.export')
+  expect(entry).toMatchObject({ area: 'bookings', file, tab: 'pharmacy' })
+  expect(entry.change.ar).toBe('صدّر ملف طلبات الصيدلية')
+  expect(entry.rows).toBeGreaterThan(0)
+})
 
 test('ar: Message patient on BK-48172 → toast with the ticked channels', async ({ page }) => {
   test.skip(!desktop(), 'the Outline button folds into ⋯ below 1024')

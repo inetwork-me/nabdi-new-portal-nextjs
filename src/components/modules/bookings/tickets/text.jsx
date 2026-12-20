@@ -9,20 +9,14 @@ import { useLocale, useTranslations } from 'next-intl'
 import { arTo, formatTime, pick } from '@/lib/format'
 import { formatHijri } from '@/lib/dates'
 import { channelsText } from '@/lib/domain/users'
-import { adminSex, durationParts, userSex } from '@/lib/domain/tickets'
+import { adminSex, durationParts, ticketPersonLabel, ticketRoleLabel, userSex } from '@/lib/domain/tickets'
 import { useSlaText } from '@/components/portal/compositions/ops'
+import { Ltr } from '../shared/text'
+
+export { Ltr }
 
 const riyadhDay = (iso) => new Date(Date.parse(iso) + 3 * 3600000).toISOString().slice(0, 10)
 const clean = (s) => String(s).replace(/ʻ/g, '')
-
-/** Value that stays LTR inside Arabic (ids, phones, amounts). */
-export function Ltr({ children, className }) {
-  return (
-    <bdi dir="ltr" className={className}>
-      {children}
-    </bdi>
-  )
-}
 
 export function useTicketText() {
   const locale = useLocale()
@@ -63,8 +57,10 @@ export function useTicketText() {
       channels: (keys) => channelsText(keys, locale),
       adminSex,
       userSex,
-      /** «سارة العنزي · الدعم». */
-      person: (admin) => (admin ? t('response.person', { name: name(admin), title: pick(admin.title, locale) }) : '—'),
+      /** «سارة العنزي · الدعم» · «نوال الحربي · قائدة الدعم» (ticketPersonLabel: team leads by their ticket role). */
+      person: (admin) => (admin ? pick(ticketPersonLabel(admin), locale) : '—'),
+      /** «الدعم» · «قائدة الدعم» / "Support lead" (thread meta, trail). */
+      role: (admin) => pick(ticketRoleLabel(admin), locale),
     }
   }, [locale, t, tb, sla])
 }

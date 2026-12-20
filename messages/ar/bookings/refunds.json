@@ -8,7 +8,7 @@
     "deny": {
       "finance": "توافق عليه المالية: المبلغ فوق 500 ر.س",
       "manager": "يوافق عليه المدير المالي: المبلغ فوق 2,000 ر.س",
-      "request": "الدعم والمالية بس يطلبون استرداد"
+      "role": "المالية والمدير المالي والمشرف العام بس يوافقون على الاسترداد"
     },
     "header": {
       "requested": "{name} · {sex, select, female {طلبته} other {طلبه}} {by} {when}",
@@ -61,7 +61,18 @@
       "released": "رجع للمزود",
       "decided": "انحفظ القرار، وما يتغيّر الحين",
       "toastOn": "صار على حساب {provider}",
-      "toastOff": "صار على حساب نبضي"
+      "toastOff": "صار على حساب نبضي",
+      "toastBody": "في سجل التدقيق",
+      "confirm": {
+        "titleOn": "تخليه على حساب {provider}؟",
+        "titleOff": "تخليه على حساب نبضي؟",
+        "bodyOn": "ينخصم {amount} من تسوية {provider} {settlement} يوم {day}. يتسجّل في سجل التدقيق باسمك.",
+        "bodyOnNoSettlement": "ينخصم {amount} من {provider} في التسوية الجاية. يتسجّل في سجل التدقيق باسمك.",
+        "bodyOff": "يصير {amount} على حساب نبضي، وما ينخصم من تسوية {provider}. يتسجّل في سجل التدقيق باسمك.",
+        "back": "رجوع",
+        "confirmOn": "خلّه على المزود",
+        "confirmOff": "خلّه على نبضي"
+      }
     },
     "patient": {
       "title": "{sex, select, female {المريضة} other {المريض}}",
