@@ -112,7 +112,7 @@ for (const locale of ['ar', 'en']) {
     await alert.getByRole('button', { name: c.activate }).click()
     await expect(toast(page, c.activatedToast)).toBeVisible()
     await expect(page).toHaveURL(new RegExp(`/${locale}/providers/?\\?tab=active`))
-    await expect(page.getByText(c.name).first()).toBeVisible()
+    await expect(page.getByText(c.name).filter({ visible: true }).first()).toBeVisible()
     if (desktop) await expect(navBadge(page)).toContainText('3')
   })
 

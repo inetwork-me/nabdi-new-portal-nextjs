@@ -63,16 +63,16 @@ for (const locale of ['ar', 'en']) {
 
   test(`${locale}: show more adds rows, search with no match shows No results`, async ({ page }) => {
     await page.goto(`${locale}/providers/?tab=active`, { waitUntil: 'networkidle' })
-    const more = page.getByRole('button', { name: c.showMore })
+    const more = page.getByRole('button', { name: c.showMore }).filter({ visible: true }).first()
     const rows = page.locator('[data-slot="providers-list"] a[href*="/providers/PR-"]:visible')
     const before = await rows.count()
     await more.click()
     await expect.poll(() => rows.count()).toBeGreaterThan(before)
 
-    await page.getByPlaceholder(c.search).first().fill('zzzz-nothing')
+    await page.getByPlaceholder(c.search).filter({ visible: true }).first().fill('zzzz-nothing')
     await expect(page.locator('[data-slot="providers-no-results"]')).toBeVisible()
     await expect(page.getByText(c.noResults)).toBeVisible()
-    await page.locator('[data-slot="providers-no-results"]').getByRole('button', { name: c.clear }).click()
+    await page.locator('[data-slot="providers-no-results"]').getByRole('button', { name: c.clear }).filter({ visible: true }).first().click()
     await expect(page.locator('[data-slot="providers-no-results"]')).toHaveCount(0)
   })
 
@@ -91,7 +91,7 @@ for (const locale of ['ar', 'en']) {
     await page.getByRole('button', { name: c.confirm }).click()
     await expect(toast(page, c.savedToast)).toBeVisible()
 
-    const history = page.locator('[data-slot="change-history"]')
+    const history = page.locator('[data-slot="commission-history"]')
     const row = history.locator('tr').filter({ hasText: c.scheduled })
     await expect(row).toHaveCount(1)
     await expect(row).toContainText('9%')
