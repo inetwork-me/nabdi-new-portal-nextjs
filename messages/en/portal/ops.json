@@ -3,12 +3,12 @@
     "sla": {
       "over": {
         "minutes": "{count} min over",
-        "hours": "{count} h over",
+        "hours": "{n, plural, one {1 hour} other {{count} hours}} over",
         "days": "{n, plural, one {1 day} other {{count} days}} over"
       },
       "left": {
         "minutes": "{count} min left",
-        "hours": "{count} h left",
+        "hours": "{n, plural, one {1 hour} other {{count} hours}} left",
         "days": "{n, plural, one {1 day} other {{count} days}} left"
       }
     },

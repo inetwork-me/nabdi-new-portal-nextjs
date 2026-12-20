@@ -66,8 +66,8 @@ describe('seed counts (Figma 4 · 1 · 3 · 1 · 3 · 12 · 3)', () => {
     expect(count(open, (t) => new Date(t.dueAt).getTime() < nowMs)).toBe(1) // «متأخرة 1»
     const nb2309 = d.tickets.find((t) => t.id === 'NB-T-2309')
     expect(nb2309.status).toBe('escalated')
-    expect((nowMs - new Date(nb2309.dueAt).getTime()) / 60000).toBe(40)
-    expect((new Date(d.tickets.find((t) => t.id === 'NB-T-2304').dueAt).getTime() - nowMs) / HOUR).toBe(5)
+    expect((nowMs - new Date(nb2309.dueAt).getTime()) / 60000).toBe(110) // Figma B 1007:4890: 24 h from 7 Rajab 2:40 pm; at 4:30 pm = 1 h 50 min over (Figma's «40 دقيقة» is computed instead)
+    expect((new Date(d.tickets.find((t) => t.id === 'NB-T-2304').dueAt).getTime() - nowMs) / 60000).toBe(212) // opened 6 Rajab 8:02 pm (B 1007:3656) → 3 h 32 min left, shown «باقي 3 ساعات»
     expect(count(d.providers, (p) => p.stage === 'new' && p.status === 'missingDocs')).toBe(2)
     expect(count(d.providers, (p) => p.stage === 'contract')).toBe(2)
     expect(count(d.providers, (p) => p.stage === 'suspended')).toBe(0)

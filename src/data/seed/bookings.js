@@ -40,21 +40,22 @@ export const bookings = [
   { id: 'OR-11839', kind: 'pharmacy', userId: 'U-19530', service: tx('خمسة أصناف', '5 items'), items: 5, providerId: 'PR-0035', providerName: tx('صيدليات نخيل', 'Nakheel Pharmacies'), at: ht(R, 5, '12:30'), status: 'incomplete', amount: sr(312), ticketId: 'NB-T-2301' },
 ]
 
-/** One ticket. Opens at `opened`, SLA 48 h unless `due` is given. */
+/** One ticket. Opens at `opened`, SLA `slaHours` (48 h by default; B 1007:4890 draws 24 h on NB-T-2309). */
 function t(id, subject, p) {
   const [om, od, ot] = p.opened
   const openedAt = ht(om, od, ot)
-  const due = new Date(Date.parse(openedAt) + 48 * 3600000 + 3 * 3600000)
+  const slaHours = p.slaHours ?? 48
+  const due = new Date(Date.parse(openedAt) + slaHours * 3600000 + 3 * 3600000)
   const dueAt = `${due.toISOString().slice(0, 16)}:00+03:00`
   const { opened, ...rest } = p
   void opened
-  return { id, subject, status: 'open', userId: null, providerId: null, bookingId: null, escalatedTo: null, createdAt: openedAt, dueAt, ...rest }
+  return { id, subject, status: 'open', userId: null, providerId: null, bookingId: null, escalatedTo: null, slaHours, createdAt: openedAt, dueAt, ...rest }
 }
 
 export const tickets = [
   // ---- Drawn
-  t('NB-T-2309', tx('الشحنة متأخرة يومين', 'Order two days late'), { userId: 'U-20951', ownerId: 'AD-02', category: 'shipping', bookingId: 'OR-11851', status: 'escalated', escalatedTo: 'AD-03', escalatedAt: ht(R, 8, '15:50'), opened: [R, 6, '15:50'] }), // due 15:50 today = 40 min over
-  t('NB-T-2304', tx('طلب صيدلية وصل ناقص', 'Pharmacy order arrived incomplete'), { userId: 'U-20417', ownerId: 'AD-07', category: 'provider', bookingId: 'OR-11846', opened: [R, 6, '21:30'] }), // 5 h left
+  t('NB-T-2309', tx('الشحنة متأخرة يومين', 'Order two days late'), { userId: 'U-20951', ownerId: 'AD-02', category: 'shipping', bookingId: 'OR-11851', status: 'escalated', escalatedTo: 'AD-03', escalatedAt: ht(R, 8, '14:40'), escalatedAuto: true, source: 'whatsapp', slaHours: 24, opened: [R, 7, '14:40'] }), // Figma B 1007:4890: 24 h from 7 Rajab 2:40 pm → over since 2:40 pm today (computed: 1 h 50 min over at 4:30 pm)
+  t('NB-T-2304', tx('طلب صيدلية وصل ناقص', 'Pharmacy order arrived incomplete'), { userId: 'U-20417', ownerId: 'AD-07', category: 'provider', bookingId: 'OR-11846', source: 'app', takenAt: ht(R, 7, '10:10'), opened: [R, 6, '20:02'] }), // Figma B 1007:3656: opened 8:02 pm (as the order + thread) → computed «باقي 3 ساعات» at 4:30 pm
   t('NB-T-2311', tx('الدفع انخصم مرتين', 'Charged twice'), { userId: 'U-17320', ownerId: 'AD-04', category: 'payment', opened: [R, 7, '01:30'] }), // 9 h left
   t('NB-T-2306', tx('نوف ما فهمت طلبي', 'Noof didn’t understand me'), { userId: 'U-21003', ownerId: 'AD-07', category: 'noof', opened: [R, 7, '16:30'] }), // 1 day left
   // ---- Extra, fictional: 2 more close to SLA (5 h 20 min and 5 h 40 min left)
@@ -80,9 +81,11 @@ export const tickets = [
   t('NB-T-2325', tx('الطلب راح لمدينة ثانية', 'The order went to another city'), { userId: 'U-15207', ownerId: 'AD-02', category: 'shipping', opened: [R, 8, '13:15'] }),
   t('NB-T-2326', tx('الحجز ما ظهر عند المزود', 'The booking didn’t show at the provider'), { userId: 'U-21003', ownerId: 'AD-07', category: 'provider', opened: [R, 8, '14:40'] }),
   // ---- Extra, fictional: resolved
-  t('NB-T-2296', tx('ما وصلني رابط التتبع', 'Didn’t get the tracking link'), { userId: 'U-15207', ownerId: 'AD-02', category: 'shipping', status: 'resolved', resolvedAt: ht(R, 5, '12:40'), opened: [R, 4, '17:20'] }),
+  t('NB-T-2295', tx('ما وصلني رابط التتبع', 'Didn’t get the tracking link'), { userId: 'U-15207', ownerId: 'AD-02', category: 'shipping', status: 'resolved', resolvedAt: ht(R, 5, '12:40'), opened: [R, 4, '17:20'] }),
   // Wave 3: Noura's closed complaints (Complaints tab A 32:7467; WAVE3_MAP §2.6). NB-T-2231 ended with 200 points.
   t('NB-T-2231', tx('تأخر الموعد ساعة', 'Appointment an hour late'), { userId: 'U-20417', ownerId: 'AD-07', category: 'provider', status: 'resolved', resolvedAt: ht(M.jumada2, 22, '13:10'), resolution: tx('انحلّت بتعويض 200 نقطة', 'resolved with 200 points'), opened: [M.jumada2, 21, '19:30'] }),
   t('NB-T-1988', tx('استرداد حجز ملغي', 'Refund for a cancelled booking'), { userId: 'U-20417', ownerId: 'AD-04', category: 'payment', bookingId: 'BK-47512', status: 'resolved', resolvedAt: ht(M.jumada2, 9, '15:45'), resolution: tx('رجع المبلغ كامل خلال يومين', 'full refund within two days'), opened: [M.jumada2, 9, '11:20'] }),
+  // Wave 4: the complaint behind RF-0912 (B 1008:4583 «التذكرة NB-T-2296»), closed once the partial refund was sent to Finance.
+  t('NB-T-2296', tx('الفريق وصل متأخر ساعتين', 'The team came 2 hours late'), { userId: 'U-20417', ownerId: 'AD-07', category: 'provider', bookingId: 'HC-3307', refundId: 'RF-0912', status: 'resolved', resolvedAt: ht(R, 8, '11:20'), resolution: tx('رفعنا طلب استرداد جزئي RF-0912', 'partial refund RF-0912 sent to Finance'), opened: [R, 7, '21:15'] }),
   t('NB-T-2299', tx('سعر الكشف يختلف عن التطبيق', 'Visit price differs from the app'), { userId: 'U-20338', ownerId: 'AD-07', category: 'provider', status: 'resolved', resolvedAt: ht(R, 6, '10:05'), opened: [R, 5, '20:10'] }),
 ]

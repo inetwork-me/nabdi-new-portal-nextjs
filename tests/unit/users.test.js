@@ -54,16 +54,16 @@ describe('seed + profile', () => {
     expect([...dates].sort().reverse()).toEqual(dates)
   })
 
-  it('complaints: open first, hours left from dueAt vs the demo clock (NB-T-2304 = 5 h)', () => {
+  it('complaints: open first, hours left from dueAt vs the demo clock (NB-T-2304 = 3 h, opened 8:02 pm)', () => {
     const list = U.userTickets(getState(), 'U-20417')
     expect(list[0].id).toBe('NB-T-2304')
-    expect(U.hoursLeft(list[0].dueAt)).toBe(5)
+    expect(U.hoursLeft(list[0].dueAt)).toBe(3)
     const closed = list.filter((t) => t.status === 'resolved').map((t) => t.id)
     expect(closed).toEqual(expect.arrayContaining(['NB-T-2231', 'NB-T-1988']))
     const s = U.profileStats(getState(), user('U-20417'))
     expect(s.points).toBe(1240)
     expect(s.pointsHalalas).toBe(6200)
-    expect(U.hoursLeft(s.soonestDueAt)).toBe(5)
+    expect(U.hoursLeft(s.soonestDueAt)).toBe(3)
   })
 })
 

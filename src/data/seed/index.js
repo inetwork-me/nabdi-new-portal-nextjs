@@ -22,6 +22,10 @@ import { PROVIDER_REQUESTS } from './provider-requests'
 import { USER_PROFILES } from './user-profiles'
 import { CHARITY_PROFILES } from './charity-profiles'
 import { CHARITY_REQUESTS } from './charity-requests'
+// Wave 4 slices (one per builder).
+import { BOOKING_DETAILS } from './booking-details'
+import { TICKET_DETAILS } from './ticket-details'
+import { REFUND_DETAILS } from './refund-details'
 
 const withSlices = (list, ...slices) => list.map((p) => Object.assign({}, p, ...slices.map((s) => s[p.id] ?? {})))
 
@@ -32,9 +36,9 @@ export const SEED = {
     providers: withSlices(providers, PROVIDER_PROFILES, PROVIDER_REQUESTS),
     users: withSlices(users, USER_PROFILES),
     charities: withSlices(charities, CHARITY_PROFILES, CHARITY_REQUESTS),
-    bookings,
-    tickets,
-    refunds,
+    bookings: withSlices(bookings, BOOKING_DETAILS),
+    tickets: withSlices(tickets, TICKET_DETAILS),
+    refunds: withSlices(refunds, REFUND_DETAILS),
     settlements,
     suppliers,
     facilities,

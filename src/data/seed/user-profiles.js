@@ -94,7 +94,7 @@ function generated(u) {
   return {
     sex: FEMALE.has(u.id) ? 'female' : 'male',
     source: n % 4 === 0 ? 'web' : 'app',
-    mobile: fullMobile(u.mobile, n),
+    mobile: u.id === 'U-19866' ? '0567 230 118' : fullMobile(u.mobile, n), // Abdulrahman as drawn (B 1004:2858)
     // Khalid (U-17320) is the drawn Block template, which ticks Email: he keeps an email.
     email: n % 5 === 0 && u.id !== 'U-17320' ? null : `${emailUser(u.name.en)}${n % 90}@mail.sa`,
     district: districts[n % districts.length],
