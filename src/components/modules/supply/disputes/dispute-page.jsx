@@ -15,7 +15,7 @@ import { useTranslations } from 'next-intl'
 import { Link, usePathname } from '@/i18n/navigation'
 import { PLACEHOLDER } from '@/lib/id-fallback'
 import { useHydrated, useStore } from '@/lib/store/use-store'
-import { disputeDaysLeft, supplyWeek } from '@/lib/domain/supply'
+import { disputeDaysLeft, holdReleased, supplyWeek } from '@/lib/domain/supply'
 import { DISPUTE_DECISIONS, canDecideDispute, disputeById, disputeTrail, facilityOf, isOpenDispute, isReturn, optionOf, orderOf, supplierOf, supplierWeekLine } from '@/lib/domain/supply-disputes'
 import { ChoiceRow } from '@/components/nabdi/choice-row'
 import { Alert, AlertDescription } from '@/components/ui/alert'
@@ -31,7 +31,7 @@ import { matchDetail } from '@/components/modules/placeholder/routes'
 import { LoadingCard, RecordNotFound } from '@/components/modules/placeholder/placeholder-parts'
 import { Ltr, MessageDialog, SupplyStatusBadge, useSupplyAccess, useSupplyText } from '../shared'
 import { AttachmentDialog, ResolveDisputeDialog } from './dialogs'
-import { useSettleLapsed } from './disputes-section'
+import { useSettleLapsed } from '../shared/settle'
 
 /** Waits one short beat on a `_` URL so <RestorePath> can put the real id back before we say Not found. */
 function useSettled(waiting, pathname) {
@@ -215,12 +215,15 @@ function Details({ dispute }) {
   const line = useStore((s) => (dispute.heldOnSettlement ? supplierWeekLine(s, dispute.heldOnSettlement, dispute.supplierId) : null))
   const admins = useStore((s) => s.data.admins)
   const decider = dispute.decision?.by ? (admins ?? []).find((a) => a.id === dispute.decision.by) : null
-  const released = Boolean(dispute.heldReleasedAt)
+  // Replace keeps the 2,400 held until the replacement arrives (review S1): the planned day shows as its own row.
+  const released = holdReleased(dispute)
+  const releaseOn = !released && dispute.decision?.key === 'replace' ? dispute.decision.releaseOn : null
   const rows = [
     dispute.orderId && { key: 'order', label: t('order'), value: order ? <RowLink href={`/supply/orders/${enc(order.id)}`} ltr>{order.id}</RowLink> : <Ltr>{dispute.orderId}</Ltr> },
     { key: 'facility', label: t('facility'), value: facility ? <RowLink href={`/supply/facilities/${enc(facility.id)}`}>{x.pick(dispute.facilityName) || x.short(facility)}</RowLink> : x.pick(dispute.facilityName) },
     { key: 'supplier', label: t('supplier'), value: supplier ? <RowLink href={`/supply/suppliers/${enc(supplier.id)}`}>{x.short(supplier)}</RowLink> : '—' },
     dispute.held != null ? { key: 'held', label: released ? t('released') : t('held'), amount: dispute.held } : { key: 'amount', label: t('amount'), amount: dispute.amount },
+    releaseOn && { key: 'releaseOn', label: t('releaseOn'), value: t('releaseOnValue', { day: x.day(releaseOn) }) },
     dispute.heldOnSettlement && {
       key: 'settlement',
       label: t('settlement'),

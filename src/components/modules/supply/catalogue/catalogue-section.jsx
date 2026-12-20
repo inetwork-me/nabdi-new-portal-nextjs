@@ -27,8 +27,10 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Empty } from '@/components/ui/empty'
 import { RowMenuTrigger } from '@/components/portal/row-menu-trigger'
+import { useRouter } from '@/i18n/navigation'
 import { SupplyStatusBadge, useSupplyAccess, useSupplyExport, useSupplyText } from '../shared'
 import { SupplyActions } from '../shared/top'
+import { supplierLinks } from '../shared/row-menus'
 import { SupplyLoading, SupplyStatsRow } from '../shared/parts'
 import { AddItemDialog, MergeItemsDialog } from './dialogs'
 
@@ -179,7 +181,13 @@ export function CatalogueSection() {
               }}
               rowLabel={(c) => `${x.pick(c.name)} · ${c.id}`}
               actionsHeader={ts('actions.options', { name: '' }).trim()}
-              rowActions={(c) => (c.status === 'duplicate' && !c.mergedInto ? <DuplicateMenu item={c} onMerge={() => setMerge(groupOf(state, c.id)?.barcode ?? null)} /> : null)}
+              rowActions={(c) =>
+                c.status === 'duplicate' && !c.mergedInto ? (
+                  <DuplicateMenu item={c} suppliers={supplierLinks(c.supplierIds, supplierName)} onMerge={() => setMerge(groupOf(state, c.id)?.barcode ?? null)} />
+                ) : (
+                  <ItemMenu item={c} suppliers={supplierLinks(c.supplierIds, supplierName)} />
+                )
+              }
             />
           </div>
         )}
@@ -213,10 +221,22 @@ function NoDuplicates({ onOpen }) {
   )
 }
 
-function DuplicateMenu({ item, onMerge }) {
+function DuplicateMenu({ item, suppliers = [], onMerge }) {
   const t = useTranslations('supply.catalogue.table')
   const ts = useTranslations('supply.actions')
   const x = useSupplyText()
+  const router = useRouter()
   const label = ts('options', { name: x.pick(item.name) })
-  return <ResponsiveMenu title={label} trigger={<RowMenuTrigger label={label} />} items={[{ key: 'merge', label: t('merge'), icon: 'layer', onSelect: onMerge }]} />
+  const links = suppliers.map((s, i) => ({ ...s, separatorBefore: i === 0, onSelect: () => router.push(s.href) }))
+  return <ResponsiveMenu title={label} trigger={<RowMenuTrigger label={label} />} items={[{ key: 'merge', label: t('merge'), icon: 'layer', onSelect: onMerge }, ...links]} />
+}
+
+/** ⋯ on a unified / pending item (review S9): open each supplier selling it. */
+function ItemMenu({ item, suppliers }) {
+  const ts = useTranslations('supply.actions')
+  const x = useSupplyText()
+  const router = useRouter()
+  if (!suppliers.length) return null
+  const label = ts('options', { name: x.pick(item.name) })
+  return <ResponsiveMenu title={label} trigger={<RowMenuTrigger label={label} />} items={suppliers.map((s) => ({ ...s, onSelect: () => router.push(s.href) }))} />
 }

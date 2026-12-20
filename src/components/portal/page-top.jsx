@@ -44,9 +44,14 @@ function Blocked({ reason, label, tour, children }) {
   )
 }
 
-/** One action: { label, icon, compactIcon, onClick, href, disabled, disabledReason, loading }. */
-function ActionButton({ action, variant, tour }) {
+/**
+ * One action: { label, icon, compactIcon, onClick, href, disabled, disabledReason, loading, variant?, size? }.
+ * The action's own `variant` ('destructive', …) / `size` ('sm') win over the slot's (used by the `after` slot).
+ */
+function ActionButton({ action, variant: slotVariant, tour }) {
   const { label, icon, onClick, href, disabled, disabledReason, loading } = action
+  const variant = action.variant ?? slotVariant
+  const size = action.size
   const content = (
     <>
       {icon && <Icon name={icon} size={16} />}
@@ -56,7 +61,7 @@ function ActionButton({ action, variant, tour }) {
   if (disabledReason) {
     return (
       <Blocked reason={disabledReason} label={label} tour={tour}>
-        <Button variant={variant} disabled tabIndex={-1} aria-hidden="true">
+        <Button variant={variant} size={size} disabled tabIndex={-1} aria-hidden="true">
           {content}
         </Button>
       </Blocked>
@@ -64,7 +69,7 @@ function ActionButton({ action, variant, tour }) {
   }
   if (href) {
     return (
-      <Button variant={variant} asChild>
+      <Button variant={variant} size={size} asChild>
         <Link href={href} data-tour={tour}>
           {content}
         </Link>
@@ -72,7 +77,7 @@ function ActionButton({ action, variant, tour }) {
     )
   }
   return (
-    <Button variant={variant} onClick={onClick} disabled={disabled} loading={loading} data-tour={tour}>
+    <Button variant={variant} size={size} onClick={onClick} disabled={disabled} loading={loading} data-tour={tour}>
       {content}
     </Button>
   )
@@ -150,7 +155,11 @@ function MoreMenu({ items, tour }) {
 }
 
 /**
- * actions = { export, secondary, primary, more, menu } (any can be missing). Export defaults to the `export` icon.
+ * actions = { export, secondary, after, primary, more, menu } (any can be missing). Export defaults to the `export` icon.
+ * after = an action that comes right after `secondary` in reading order in BOTH languages (EN: secondary · after ·
+ * primary, left → right; AR: primary · secondary · after, right → left), e.g. Supply's Destructive «ارفض» / «أوقف
+ * المزوّد» or «حمّل الفاتورة» (WAVE6 review M2/M3). Outline unless it carries its own `variant` / `size`. Without
+ * `after` the row renders exactly as before.
  * more = [{ key, label, icon, onSelect, disabled, disabledReason, variant }]: extra rows of the ⋯ menu below 1024 only
  * (e.g. a destructive cancel); never shown as buttons ≥ 1024.
  * menu = rows of the same shape that live in a ⋯ menu at every width: ≥ 1024 a round Outline ⋯ at the far end from the
@@ -164,28 +173,30 @@ function MoreMenu({ items, tour }) {
 export function PageActions({ actions, collapse = true, tour = 'page', className }) {
   const locale = useLocale()
   if (!actions) return null
-  const { export: exp, secondary, primary, more = [], menu = [], moreOnly = false } = actions
+  const { export: exp, secondary, after, primary, more = [], menu = [], moreOnly = false } = actions
   const menuRows = Array.isArray(menu) ? menu : []
-  if (!exp && !secondary && !primary && !menuRows.length) return null
+  if (!exp && !secondary && !after && !primary && !menuRows.length) return null
   // moreOnly (no primary): below 1024 the actions fold into the ⋯ menu alone (Charity Compare 768, B 2016:2951).
   const folds = collapse && (primary || moreOnly)
   const hidden = folds
     ? [
         exp && { key: 'export', ...exp, icon: exp.icon ?? 'export' },
         secondary && { key: 'secondary', ...secondary },
+        after && { key: 'after', ...after },
         ...(Array.isArray(more) ? more : []),
         ...menuRows,
       ].filter((a) => a && !a.wideOnly) // wideOnly: shown ≥ 1024 only, never folded into ⋯ (Charity case offers 768, B 2016:3436)
     : []
-  const full = [
-    menuRows.length > 0 && <MoreMenu key="menu" items={menuRows} tour={tour ? `${tour}-more` : undefined} />,
-    exp && <ActionButton key="export" variant="outline" action={{ ...exp, icon: exp.icon ?? 'export' }} tour={tour ? `${tour}-export` : undefined} />,
-    secondary && <ActionButton key="secondary" variant="outline" action={secondary} tour={tour ? `${tour}-secondary` : undefined} />,
-    primary && <ActionButton key="primary" variant="default" action={primary} tour={tour ? `${tour}-primary` : undefined} />,
-  ].filter(Boolean)
+  const menuEl = menuRows.length > 0 && <MoreMenu key="menu" items={menuRows} tour={tour ? `${tour}-more` : undefined} />
+  const expEl = exp && <ActionButton key="export" variant="outline" action={{ ...exp, icon: exp.icon ?? 'export' }} tour={tour ? `${tour}-export` : undefined} />
+  const secondaryEl = secondary && <ActionButton key="secondary" variant="outline" action={secondary} tour={tour ? `${tour}-secondary` : undefined} />
+  const afterEl = after && <ActionButton key="after" variant="outline" action={after} tour={tour ? `${tour}-after` : undefined} />
+  const primaryEl = primary && <ActionButton key="primary" variant="default" action={primary} tour={tour ? `${tour}-primary` : undefined} />
+  // DOM = reading order. Without `after` this is primaryRightmost([menu, export, secondary, primary]) as before.
+  const full = (locale === 'ar' ? [primaryEl, secondaryEl, afterEl, expEl, menuEl] : [menuEl, expEl, secondaryEl, afterEl, primaryEl]).filter(Boolean)
   return (
     <div data-slot="page-actions" className={cn('flex shrink-0 items-center gap-2', className)}>
-      <div className={cn('flex items-center gap-2', folds && 'max-lg:hidden')}>{primaryRightmost(full, locale)}</div>
+      <div className={cn('flex items-center gap-2', folds && 'max-lg:hidden')}>{full}</div>
       {folds && (
         <div className="flex items-center gap-2 lg:hidden">
           {primaryRightmost(
@@ -208,7 +219,7 @@ export function PageActions({ actions, collapse = true, tour = 'page', className
 export function TabsRow({ tabs, value, onValueChange, label, actions, className }) {
   const router = useRouter()
   const hasTabs = tabs?.length > 0
-  const hasActions = actions && (actions.export || actions.secondary || actions.primary)
+  const hasActions = actions && (actions.export || actions.secondary || actions.after || actions.primary)
   if (!hasTabs && !hasActions) return null
   const change = (v) => {
     if (onValueChange) return onValueChange(v)

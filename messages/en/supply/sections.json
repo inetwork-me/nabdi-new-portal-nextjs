@@ -169,7 +169,8 @@
           "body": "Saved in the audit log",
           "error": "We couldn’t save the change, try again"
         }
-      }
+      },
+      "nextCharge": "Next week’s settlement {week} takes off {label} from {supplier}: {amount}"
     },
     "noof": {
       "assistant": {

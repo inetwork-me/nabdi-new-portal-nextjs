@@ -13,7 +13,7 @@ import { formatAmount } from '@/lib/money'
 import { addAudit, nextId } from './audit'
 import { currentUser } from './session'
 import { can } from './roles'
-import { duplicateGroups, duplicatesCount } from './supply'
+import { duplicateGroups, duplicatesCount, shownCatalogue, suspendedSupplierIds } from './supply'
 
 const tx = (ar, en) => ({ ar, en })
 const len = (a, f) => (a ?? []).filter(f).length
@@ -27,10 +27,13 @@ export const STATUS_FILTERS = ['listed', 'duplicate', 'unified', 'pendingReview'
 export const itemById = (state, id) => (state.data.catalogue ?? []).find((c) => c.id === id) ?? null
 const live = (c) => !c.mergedInto
 
-/** Rows for a filter (seed order: the duplicate group first, as drawn). */
+/**
+ * Rows for a filter (seed order: the duplicate group first, as drawn). Read through shownCatalogue: a suspended
+ * supplier's offers are left out and items only they sell are hidden (review S2).
+ */
 export function catalogueRows(state, { status = 'listed', category = 'all', query = '' } = {}, pickName = (n) => n?.ar ?? '') {
   const q = String(query ?? '').trim().toLowerCase()
-  return (state.data.catalogue ?? []).filter((c) => {
+  return shownCatalogue(state).filter((c) => {
     if (!live(c)) return false
     if (status === 'listed' ? c.status === 'pendingReview' : c.status !== status) return false
     if (category !== 'all' && c.category !== category) return false
@@ -54,14 +57,18 @@ export function priceOf(c) {
 
 const SEED_BASE = (AGGREGATES.supply?.catalogue ?? []).find((s) => s.key === 'products')?.value ?? 0
 
-/** «منتجات الكتالوج 3,412»: the platform total + items added in this browser − items merged away. */
+/**
+ * «منتجات الكتالوج 3,412»: the platform total + items added in this browser − items merged away − items hidden while
+ * their only suppliers are suspended.
+ */
 export function catalogueTotal(state) {
   const added = len(state.data.catalogue, (c) => c.addedBy)
   const merged = len(state.data.catalogue, (c) => c.mergedInto)
-  return SEED_BASE + added - merged
+  const hidden = len(state.data.catalogue, live) - len(shownCatalogue(state), live)
+  return SEED_BASE + added - merged - hidden
 }
 
-export const pendingReviewCount = (state) => len(state.data.catalogue, (c) => live(c) && c.status === 'pendingReview')
+export const pendingReviewCount = (state) => len(shownCatalogue(state), (c) => live(c) && c.status === 'pendingReview')
 
 export function catalogueStats(state) {
   return { total: catalogueTotal(state), duplicates: duplicatesCount(state), pendingReview: pendingReviewCount(state) }
@@ -96,10 +103,11 @@ export function applyMerge(draft, { barcode, keepId }) {
   const keep = itemById(draft, keepId)
   const others = g.items.filter((c) => c.id !== keepId).map((c) => itemById(draft, c.id))
   const all = [keep, ...others]
+  const suspended = suspendedSupplierIds(draft)
   const offers = []
   for (const c of all) {
     const list = c.offers?.length ? c.offers : (c.supplierIds ?? []).map((supplierId) => ({ supplierId, price: c.price }))
-    for (const o of list) if (!offers.some((x) => x.supplierId === o.supplierId)) offers.push({ supplierId: o.supplierId, price: o.price, itemId: c.id })
+    for (const o of list) if (!suspended.has(o.supplierId) && !offers.some((x) => x.supplierId === o.supplierId)) offers.push({ supplierId: o.supplierId, price: o.price, itemId: c.id })
   }
   keep.status = 'unified'
   keep.offers = offers

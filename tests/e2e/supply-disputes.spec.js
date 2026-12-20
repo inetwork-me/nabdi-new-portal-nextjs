@@ -16,6 +16,9 @@ const COPY = {
     deadline: 'باقي يومين على مهلة الحسم. لو ما انحسم، يرجع المبلغ المعلّق للمنشأة تلقائي.',
     claim: 'وصلت 10 علب قفازات من 30 ممزّقة والتغليف مبلول.',
     partOnHold: 'جزء معلّق',
+    releaseOn: 'بعد الاستلام · 10 رجب',
+    nextCharge: 'تسوية الأسبوع الجاي',
+    chargeLabel: 'خصم استرداد نزاع',
     ready: 'جاهزة',
     attachments: 'المرفقات · 7',
     resolve: 'احسم النزاع',
@@ -44,6 +47,7 @@ const COPY = {
     deadline: '2 days left to resolve. If not resolved, the held amount goes back to the facility automatically.',
     claim: '10 of 30 glove boxes arrived torn and the packing was wet.',
     partOnHold: 'Part on hold',
+    releaseOn: 'On receipt · 10 Rajab',
     ready: 'Ready',
     attachments: 'Attachments · 7',
     resolve: 'Resolve dispute',
@@ -119,8 +123,13 @@ for (const locale of ['ar', 'en']) {
     const state = await stored(page)
     const d = state.data.disputes.find((x) => x.id === 'DR-0142')
     expect(d).toMatchObject({ status: 'closed', resolution: 'replace', decision: { key: 'replace' } })
-    expect(d.heldReleasedAt).toBeTruthy()
+    expect(d.heldReleasedAt).toBeTruthy() // the planned day on receipt (10 Rajab), not now
     expect(state.data.audit.find((a) => a.id === d.decision.auditId)).toMatchObject({ area: 'supply', action: 'supply.dispute' })
+
+    // Review S1: until the replacement arrives the 2,400 stays held — the case still reads «جزء معلّق».
+    await page.goto(`${locale}/supply/disputes/DR-0142/`, { waitUntil: 'networkidle' })
+    await expect(page.getByTestId('dispute-details')).toContainText(c.partOnHold)
+    await expect(page.getByTestId('dispute-details')).toContainText(c.releaseOn)
   })
 
   test(`${locale}: RT-0388 opens the return detail linked to SO-20431`, async ({ page }) => {
@@ -188,6 +197,16 @@ test('ar: the refund decision → a 2,400 charge on Nukhba’s next supply week'
   await expect(page.getByTestId('dispute-resolved')).toHaveAttribute('data-decision', 'refund')
   await expect(page.getByTestId('dispute-details')).toContainText(c.ready)
   await expect(page.locator('[data-tour="page-primary"]:visible')).toHaveCount(0)
+
+  // Review S6: the −2,400 on next week's settlement shows on Commissions and on Nukhba's week card.
+  await page.goto('ar/supply/commissions/', { waitUntil: 'networkidle' })
+  const charge = page.getByTestId('supply-settlement-charge')
+  await expect(charge).toContainText(c.nextCharge)
+  await expect(charge).toContainText(c.chargeLabel)
+  await expect(charge).toContainText('SST-1448-29')
+  await expect(charge).toContainText('2,400')
+  await page.goto('ar/supply/suppliers/SP-0251/', { waitUntil: 'networkidle' })
+  await expect(page.locator('[data-slot="supplier-week"]').first()).toContainText(c.chargeLabel)
 })
 
 test('ar: «اطلب صور زيادة» → the facility message, prefilled → toast + case path step', async ({ page }) => {

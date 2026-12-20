@@ -376,6 +376,8 @@ export function applySupplyCommission(draft, { rate, appliesFrom, reason, note =
     href: '/supply/commissions',
     timeline: [
       { text: verb, at: DEMO_NOW },
+      // The suppliers' notice (logged below as suppliersNotice), as the other Supply actions show theirs (nit 8).
+      { text: tx('نبلغ المزوّدين بالبوابة والإيميل والرسائل النصية قبلها بأسبوع', 'Suppliers told by portal, email and SMS a week before'), at: addDays(appliesFrom, -7) },
       { text: tx(`تبدأ من ${formatHijri(appliesFrom, 'ar')}`, `Starts ${formatHijri(appliesFrom, 'en').replace(/ʻ/g, '')}`), at: appliesFrom },
     ],
   })

@@ -41,7 +41,8 @@ import { ActivityTimelineCard } from '@/components/portal/compositions/ops/activ
 import { matchDetail } from '@/components/modules/placeholder/routes'
 import { LoadingCard, RecordNotFound } from '@/components/modules/placeholder/placeholder-parts'
 import { ConfirmAlert, RejectSupplierDialog, ReturnSupplierDialog } from './request-dialogs'
-import { Ltr, useSettled, useSupplyAccess, useSupplyText } from './text'
+import { Ltr, useSettled, useSupplyText } from './text'
+import { useSupplyAccess } from '../shared/access'
 
 export const DOC_ICON = { cr: 'document-text', vatCertificate: 'receipt-2', warehouseLicence: 'box' }
 const ALERT = { docs: 'warning', ready: 'success', returned: 'warning', rejected: 'destructive', approved: 'success', suspended: 'info' }
@@ -126,7 +127,7 @@ function RequestBody({ s, router }) {
   const p = docsProgress(s)
   const name = x.name(s)
   const short = x.short(s)
-  const reviewDeny = access.reason('review') ?? undefined
+  const reviewDeny = access.reason('supplier.review') ?? undefined
   const failed = () => notify.error(te('server'))
   const isOpen = phase === 'docs' || phase === 'ready'
   const firstOpenDoc = (s.documents ?? []).find((d) => d.key === p.firstOpen)
@@ -142,7 +143,7 @@ function RequestBody({ s, router }) {
     if (!approveSupplier({ supplierId: s.id })) return failed()
     setDialog(null)
     notify.success(t('approve.toast', { short }), { description: t('approve.toastBody') })
-    router.push(`/supply/suppliers/${encodeURIComponent(s.id)}`)
+    router.push(LIST) // Figma flow 1 / toast 10.1 lands on the Suppliers list (review S5)
   }
   const onReturn = ({ missing, note }) => {
     if (!returnSupplier({ supplierId: s.id, missing, note })) return failed()
@@ -161,13 +162,14 @@ function RequestBody({ s, router }) {
     notify.success(t('remind.toast', { short }), { description: t('remind.toastBody') })
   }
 
-  // ---- page actions (reading order: reject (tab end) · return / remind · approve)
-  const reject = canRejectSupplier(s) ? { label: t('actions.reject'), icon: 'close-circle', onClick: open('reject'), disabledReason: reviewDeny } : undefined
+  // ---- page actions (WAVE6_MAP §3.1): EN "Return for changes · Reject · Approve supplier" left → right; AR reading order
+  // «اعتمد المزوّد» · «رجّعه للتعديل» · «ارفض» (Destructive sm) from the right.
+  const reject = canRejectSupplier(s) ? { label: t('actions.reject'), icon: 'close-circle', variant: 'destructive', size: 'sm', onClick: open('reject'), disabledReason: reviewDeny } : undefined
   const approveDeny = reviewDeny ?? (phase === 'returned' ? ts('deny.returned') : p.firstOpen ? ts('deny.doc', { doc: ts(`docShort.${p.firstOpen}`) }) : undefined)
   let actions = null
   if (isOpen || phase === 'returned') {
     actions = {
-      export: reject,
+      after: reject,
       secondary: canReturnSupplier(s)
         ? { label: t('actions.return'), icon: 'refresh', onClick: open('return', { doc: p.firstOpen }), disabledReason: reviewDeny }
         : { label: t('actions.remind'), icon: 'sms', onClick: onRemind, disabledReason: reviewDeny },
@@ -291,7 +293,8 @@ function RequestBody({ s, router }) {
             className="h-auto"
           />
         </div>
-        <ActivityTimelineCard data-slot="supplier-request-path" title={t('path.title')} steps={steps} className="h-auto max-lg:hidden" />
+        {/* Stretches to the main column's height, as drawn (1036:14126: both end at y 632; nit 7). */}
+        <ActivityTimelineCard data-slot="supplier-request-path" title={t('path.title')} steps={steps} className="max-lg:hidden lg:self-stretch" />
       </div>
 
       <DocumentViewerDialog

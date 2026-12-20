@@ -46,17 +46,29 @@ const COPY = {
     unblock: 'رجّع الشراء',
     unblockedToast: 'رجّعنا الشراء لصيدليات الريحان',
     inviteName: 'شركة الإمداد الأولى للتوريد',
+    auditorGate: 'المدقق يشوف بس',
+    exportLabel: 'صدّر',
+    exportToast: 'جهّزنا الملف',
+    otherReason: 'سبب ثاني',
+    noteError: 'اكتب السبب',
+    requestOrder: ['اعتمد المزوّد', 'رجّعه للتعديل', 'ارفض'],
+    facilityOrder: ['راسل المنشأة', 'أوقف الشراء'],
+    orderOrder: ['راسل المزوّد', 'حمّل الفاتورة'],
     inviteEmail: 'procurement@alimdad-supply.sa',
     inviteSend: 'أرسل الدعوة',
     inviteNameError: 'اكتب اسم المنشأة',
     invitedToast: 'أرسلنا الدعوة',
-    reviewGate: 'إدارة التوريد والمشرف العام بس يعتمدون',
-    suspendGate: 'إدارة التوريد والمشرف العام بس يوقفون المزوّدين',
-    blockGate: 'إدارة التوريد والمشرف العام بس يوقفون الشراء',
-    messageGate: 'إدارة التوريد والمشرف العام بس يراسلون',
-    inviteGate: 'إدارة التوريد والمشرف العام بس يدعون مزوّدين',
   },
   en: {
+    auditorGate: 'Auditors can only view',
+    exportLabel: 'Export',
+    exportToast: 'File ready',
+    otherReason: 'Another reason',
+    noteError: 'Write the reason',
+    requestOrder: ['Return for changes', 'Reject', 'Approve supplier'],
+    facilityOrder: ['Message facility', 'Block buying'],
+    orderOrder: ['Message supplier', 'Download invoice'],
+    rayhan: 'Al Rayhan Pharmacies',
     docs23: 'Documents · 2 of 3',
     docs33: 'Documents · 3 of 3',
     licenceFirst: 'Check the warehouse licence first',
@@ -93,11 +105,6 @@ const COPY = {
     inviteSend: 'Send invite',
     inviteNameError: 'Enter the business name',
     invitedToast: 'Invite sent',
-    reviewGate: 'Only Supply admins and super admins approve',
-    suspendGate: 'Only Supply admins and super admins suspend',
-    blockGate: 'Only Supply admins and super admins block',
-    messageGate: 'Only Supply admins and super admins message',
-    inviteGate: 'Only Supply admins and super admins invite',
   },
 }
 
@@ -131,7 +138,7 @@ test.beforeEach(async ({ page }) => {
 for (const locale of ['ar', 'en']) {
   const c = COPY[locale]
 
-  test(`${locale}: SP-0318 at 2 of 3 → verify the licence → ready → approve → the supplier page`, async ({ page }) => {
+  test(`${locale}: SP-0318 at 2 of 3 → verify the licence → ready → approve → the Suppliers list`, async ({ page }) => {
     await page.goto(`${locale}/supply/suppliers/requests/SP-0318/`, { waitUntil: 'networkidle' })
     await expect(request(page)).toHaveAttribute('data-phase', 'docs')
     await expect(page.locator('[data-slot="supplier-documents"]')).toContainText(c.docs23)
@@ -154,7 +161,9 @@ for (const locale of ['ar', 'en']) {
     await expect(alert).toContainText(c.approveTitle)
     await alert.getByRole('button', { name: c.approveConfirm, exact: true }).click()
     await expect(toast(page, c.approvedToast)).toBeVisible()
-    await expect(page).toHaveURL(new RegExp(`/${locale}/supply/suppliers/SP-0318/?$`))
+    // Review S5: Approve lands on the Suppliers list, as Figma's flow 1 draws.
+    await expect(page).toHaveURL(new RegExp(`/${locale}/supply/suppliers/?$`))
+    await page.goto(`${locale}/supply/suppliers/SP-0318/`, { waitUntil: 'networkidle' })
     await expect(page.locator('[data-slot="supplier-profile"]')).toHaveAttribute('data-stage', 'approved')
     // No record header on the profile: the supplier's short name is the last crumb.
     await expect(page.locator('[data-slot="breadcrumb-page"]:visible').last()).toHaveText(c.short)
@@ -180,7 +189,7 @@ for (const locale of ['ar', 'en']) {
 
   test(`${locale}: SP-0318 reject needs a reason → toast → the request shows rejected`, async ({ page }) => {
     await page.goto(`${locale}/supply/suppliers/requests/SP-0318/`, { waitUntil: 'networkidle' })
-    await pageAction(page, 'export', c.reject)
+    await pageAction(page, 'after', c.reject)
     const d = dialog(page, 'supplier-reject-dialog')
     await expect(d).toContainText(c.rejectTitle)
     // No reason yet: the dialog stays open.
@@ -214,15 +223,19 @@ for (const locale of ['ar', 'en']) {
     await expect(page.locator('[data-slot="supplier-orders"]')).toBeVisible()
     await expect(page.locator('[data-slot="supplier-week"]').first()).toBeVisible()
 
-    await pageAction(page, 'export', c.suspend)
+    await pageAction(page, 'after', c.suspend)
     const d = dialog(page, 'supplier-suspend-dialog')
     await expect(d).toContainText(c.suspendTitle)
+    // Review S3: an optional note (DS Textarea), kept on the record.
+    await d.locator('textarea').fill('Licence renewal pending')
     await d.getByRole('button', { name: c.suspendConfirm, exact: true }).click() // the drawn reason is preselected
     await expect(toast(page, c.suspendedToast)).toBeVisible()
     await expect(profile).toHaveAttribute('data-stage', 'suspended')
     await expect(page.locator('[data-slot="supplier-suspended"]')).toBeVisible()
+    const saved = JSON.parse(await page.evaluate(() => localStorage.getItem('nabdi-admin:v1')))
+    expect(saved.data.suppliers.find((x) => x.id === 'SP-0274').suspension.note).toEqual({ ar: 'Licence renewal pending', en: 'Licence renewal pending' })
 
-    await pageAction(page, 'export', c.unsuspend)
+    await pageAction(page, 'after', c.unsuspend)
     const alert = dialog(page, 'supplier-unsuspend-alert')
     await alert.getByRole('button', { name: c.unsuspendConfirm, exact: true }).click()
     await expect(toast(page, c.unsuspendedToast)).toBeVisible()
@@ -236,7 +249,7 @@ for (const locale of ['ar', 'en']) {
     await expect(profile).toHaveAttribute('data-blocked', 'false')
     await expect(page.locator('[data-slot="facility-orders"]')).toBeVisible()
 
-    await pageAction(page, 'export', c.block)
+    await pageAction(page, 'after', c.block)
     const alert = dialog(page, 'facility-block-alert')
     await expect(alert).toContainText(c.blockTitle)
     await alert.getByRole('button', { name: c.block, exact: true }).click()
@@ -244,7 +257,7 @@ for (const locale of ['ar', 'en']) {
     await expect(profile).toHaveAttribute('data-blocked', 'true')
     await expect(page.locator('[data-slot="facility-blocked"]')).toBeVisible()
 
-    await pageAction(page, 'export', c.unblock)
+    await pageAction(page, 'after', c.unblock)
     await dialog(page, 'facility-unblock-alert').getByRole('button', { name: c.unblock, exact: true }).click()
     await expect(toast(page, c.unblockedToast)).toBeVisible()
     await expect(profile).toHaveAttribute('data-blocked', 'false')
@@ -269,33 +282,64 @@ for (const locale of ['ar', 'en']) {
     await expect(d).toBeHidden()
   })
 
+  test(`${locale}: page actions follow Figma's order; Reject / Block buying are Destructive (review M2, M3)`, async ({ page }) => {
+    test.skip(!desktop(), 'the full action row is drawn at 1440')
+    const labels = async () => {
+      const row = page.locator('[data-slot="page-actions"]:visible').first().locator('[data-tour^="page-"]:visible')
+      const boxes = await row.evaluateAll((els) => els.map((e) => ({ text: e.textContent.trim() || e.getAttribute('aria-label') || '', x: e.getBoundingClientRect().x })))
+      return boxes.sort((a, b) => a.x - b.x).map((b) => b.text)
+    }
+    // Left → right on screen: EN as Figma; AR is the reading order from the right, so reversed.
+    const onScreen = (order) => (locale === 'ar' ? [...order].reverse() : order)
+    await page.goto(`${locale}/supply/suppliers/requests/SP-0318/`, { waitUntil: 'networkidle' })
+    expect(await labels()).toEqual(onScreen(c.requestOrder))
+    await expect(page.locator('[data-tour="page-after"]:visible').first()).toHaveAttribute('data-variant', 'destructive')
+    await page.goto(`${locale}/supply/facilities/FC-0112/`, { waitUntil: 'networkidle' })
+    expect(await labels()).toEqual(onScreen(c.facilityOrder))
+    await expect(page.locator('[data-tour="page-after"]:visible').first()).toHaveAttribute('data-variant', 'destructive')
+    await page.goto(`${locale}/supply/orders/SO-20488/`, { waitUntil: 'networkidle' })
+    expect(await labels()).toEqual(onScreen(c.orderOrder))
+    await expect(page.locator('[data-tour="page-after"]:visible').first()).toHaveAttribute('data-variant', 'outline')
+  })
+
+  test(`${locale}: Suppliers and Facilities export (review M1); one Suppliers table, no tabs`, async ({ page }) => {
+    await page.goto(`${locale}/supply/suppliers/`, { waitUntil: 'networkidle' })
+    await expect(page.locator('[data-slot="supply-suppliers"] [role="tablist"]')).toHaveCount(0)
+    await pageAction(page, 'export', c.exportLabel)
+    await expect(toast(page, c.exportToast)).toContainText('supply-suppliers-')
+    await page.goto(`${locale}/supply/facilities/`, { waitUntil: 'networkidle' })
+    if (c.rayhan) await expect(page.locator('[data-slot="supply-facilities"]')).toContainText(c.rayhan)
+    await pageAction(page, 'export', c.exportLabel)
+    await expect(toast(page, c.exportToast)).toContainText('supply-facilities-')
+  })
+
   test(`${locale}: ?as=auditor acts on nothing (request, profile, facility, invite)`, async ({ page }) => {
     await page.goto(`${locale}/supply/suppliers/requests/SP-0318/?as=auditor`, { waitUntil: 'networkidle' })
     await expect(slot(page, 'primary')).toHaveAttribute('aria-disabled', 'true')
-    await expect(slot(page, 'primary')).toHaveAttribute('data-disabled-reason', new RegExp(c.reviewGate))
+    await expect(slot(page, 'primary')).toHaveAttribute('data-disabled-reason', c.auditorGate)
     // Role-only actions stay visible: the RoleBlocked wrapper (role=button) carries aria-disabled + the reason.
     const verify = docRows(page).nth(2).getByRole('button', { name: c.verify })
     await expect(verify).toHaveAttribute('aria-disabled', 'true')
-    await expect(verify).toHaveAttribute('data-disabled-reason', new RegExp(c.reviewGate))
-    if (desktop()) await expect(slot(page, 'export')).toHaveAttribute('aria-disabled', 'true')
+    await expect(verify).toHaveAttribute('data-disabled-reason', c.auditorGate)
+    if (desktop()) await expect(slot(page, 'after')).toHaveAttribute('aria-disabled', 'true')
 
     await page.goto(`${locale}/supply/suppliers/SP-0274/?as=auditor`, { waitUntil: 'networkidle' })
-    const suspend = await foldedAction(page, 'export', c.suspend)
+    const suspend = await foldedAction(page, 'after', c.suspend)
     await expect(suspend).toHaveAttribute('aria-disabled', 'true')
     if (desktop()) {
-      await expect(slot(page, 'export')).toHaveAttribute('data-disabled-reason', new RegExp(c.suspendGate))
-      await expect(slot(page, 'secondary')).toHaveAttribute('data-disabled-reason', new RegExp(c.messageGate))
+      await expect(slot(page, 'after')).toHaveAttribute('data-disabled-reason', c.auditorGate)
+      await expect(slot(page, 'secondary')).toHaveAttribute('data-disabled-reason', c.auditorGate)
     } else await page.keyboard.press('Escape')
 
     await page.goto(`${locale}/supply/facilities/FC-0112/?as=auditor`, { waitUntil: 'networkidle' })
-    const block = await foldedAction(page, 'export', c.block)
+    const block = await foldedAction(page, 'after', c.block)
     await expect(block).toHaveAttribute('aria-disabled', 'true')
-    if (desktop()) await expect(slot(page, 'export')).toHaveAttribute('data-disabled-reason', new RegExp(c.blockGate))
+    if (desktop()) await expect(slot(page, 'after')).toHaveAttribute('data-disabled-reason', c.auditorGate)
     else await page.keyboard.press('Escape')
 
     await page.goto(`${locale}/supply/suppliers/?as=auditor`, { waitUntil: 'networkidle' })
     await expect(slot(page, 'primary')).toHaveAttribute('aria-disabled', 'true')
-    await expect(slot(page, 'primary')).toHaveAttribute('data-disabled-reason', new RegExp(c.inviteGate))
+    await expect(slot(page, 'primary')).toHaveAttribute('data-disabled-reason', c.auditorGate)
   })
 }
 

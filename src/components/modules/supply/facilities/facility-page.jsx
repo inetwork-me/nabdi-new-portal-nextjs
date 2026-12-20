@@ -30,7 +30,9 @@ import { LoadingCard, RecordNotFound } from '@/components/modules/placeholder/pl
 import { MessageDialog } from '../shared'
 import { ConfirmAlert } from '../suppliers/request-dialogs'
 import { useSupplyCrumbs } from '../suppliers/request-page'
-import { IdMeta, Ltr, OrderStatusBadge, useSettled, useSupplyAccess, useSupplyText } from '../suppliers/text'
+import { IdMeta, Ltr, OrderStatusBadge, useSettled, useSupplyText } from '../suppliers/text'
+import { useSupplyAccess } from '../shared/access'
+import { OrderRowMenu } from '../shared/row-menus'
 
 const LIST = '/supply/facilities'
 
@@ -64,11 +66,13 @@ function Profile({ f }) {
   const blocked = Boolean(f.buyingBlocked)
   const toastName = t.has(`toastName.${f.id}`) ? t(`toastName.${f.id}`) : x.short(f)
   const to = (name) => (x.locale === 'ar' ? arTo(name) : name)
+  // Reading order (WAVE6_MAP §5): Outline «راسل المنشأة» · Destructive sm «أوقف الشراء» — EN "Message facility · Block
+  // buying" left → right; unblock (not drawn) takes the same place as an Outline sm.
   const actions = {
-    export: blocked
-      ? { label: t('actions.unblock'), icon: 'unlock', onClick: () => setDialog('unblock'), disabledReason: access.reason('blockBuying') ?? undefined }
-      : { label: t('actions.block'), icon: 'lock', onClick: () => setDialog('block'), disabledReason: access.reason('blockBuying') ?? undefined },
-    secondary: { label: t('actions.message'), icon: 'sms', onClick: () => setDialog('message'), disabledReason: access.reason('message') ?? undefined },
+    secondary: { label: t('actions.message'), icon: 'sms', onClick: () => setDialog('message'), disabledReason: access.reason('supply.message') ?? undefined },
+    after: blocked
+      ? { label: t('actions.unblock'), icon: 'unlock', size: 'sm', onClick: () => setDialog('unblock'), disabledReason: access.reason('supply.blockBuying') ?? undefined }
+      : { label: t('actions.block'), icon: 'lock', variant: 'destructive', size: 'sm', onClick: () => setDialog('block'), disabledReason: access.reason('supply.blockBuying') ?? undefined },
   }
   const onBlock = () => {
     if (!blockFacilityBuying({ facilityId: f.id })) return notify.error(te('server'))
@@ -150,6 +154,7 @@ function Stats({ f }) {
 
 function OrdersCard({ f }) {
   const t = useTranslations('supply.facilities.profile.orders')
+  const ta = useTranslations('supply.actions')
   const x = useSupplyText()
   const orders = useStore(React.useCallback((st) => facilityOrders(st, f.id).slice(0, 5), [f.id]))
   const branchName = (key) => x.pick((f.branchList ?? []).find((b) => b.key === key)?.name) || '—'
@@ -163,7 +168,15 @@ function OrdersCard({ f }) {
     <Card data-slot="facility-orders" className={FLOW_CARD}>
       <FlowCardHead title={t('title')} />
       {orders.length ? (
-        <DataTable columns={columns} rows={orders} rowHref={(o) => recordHref('supplyOrders', o)} rowLabel={(o) => o.id} caption={t('title')} />
+        <DataTable
+          columns={columns}
+          rows={orders}
+          rowHref={(o) => recordHref('supplyOrders', o)}
+          rowLabel={(o) => o.id}
+          caption={t('title')}
+          actionsHeader={ta('options', { name: '' }).trim()}
+          rowActions={(o) => <OrderRowMenu order={o} />}
+        />
       ) : (
         <p className="type-body-sm text-muted-foreground">{t('empty')}</p>
       )}

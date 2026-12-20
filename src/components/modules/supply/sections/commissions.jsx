@@ -11,11 +11,12 @@
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { useHydrated } from '@/lib/store/use-store'
-import { supplyRate, supplyWeek } from '@/lib/domain/supply'
+import { supplyRate, supplyWeek, upcomingSupplyCharges } from '@/lib/domain/supply'
+import { supplierById } from '@/lib/domain/supply-sections'
 import { commissionStats, settlementRows, supplyExportRows } from '@/lib/domain/supply-sections'
 import { DataTable, TwoLine } from '@/components/nabdi/data-table'
 import { Alert, AlertDescription } from '@/components/ui/alert'
-import { Ltr, SupplyActions, SupplyLoading, SupplyStatsRow, SupplyStatusBadge, useSupplyAccess, useSupplyExport, useSupplyText } from '../shared'
+import { Ltr, SupplierRowMenu, SupplyActions, SupplyLoading, SupplyStatsRow, SupplyStatusBadge, useSupplyAccess, useSupplyExport, useSupplyText } from '../shared'
 import { CommissionChangeFlow } from './commission-dialog'
 import { useSupplyState } from './use-supply-state'
 
@@ -31,6 +32,8 @@ export function CommissionsSection() {
   const stats = React.useMemo(() => commissionStats(state), [state])
   const rows = React.useMemo(() => settlementRows(state), [state])
   const week = React.useMemo(() => supplyWeek(state), [state])
+  // Charges on next week's settlement (a dispute refund, SST-1448-29 −2,400 on Nukhba; review S6).
+  const charges = React.useMemo(() => upcomingSupplyCharges(state), [state])
   const rate = supplyRate(state)
 
   const exportTable = () => {
@@ -103,7 +106,14 @@ export function CommissionsSection() {
               rowHref={(l) => `/supply/suppliers/${l.supplierId}`}
               rowLabel={(l) => `${x.short(l.supplier)} ${l.supplierId}`}
               caption={t('caption', { id: week?.id ?? '' })}
+              actionsHeader={ts('actions.options', { name: '' }).trim()}
+              rowActions={(l) => <SupplierRowMenu supplierId={l.supplierId} name={x.short(l.supplier)} />}
             />
+            {charges.map((c) => (
+              <p key={c.id} data-testid="supply-settlement-charge" data-charge={c.id} className="type-caption text-muted-foreground">
+                {t('nextCharge', { week: x.isolate(c.weekId), label: ts('charges.disputeRefund', { id: x.isolate(c.source?.id ?? '') }), supplier: x.short(supplierById(state, c.supplierId)) || c.supplierId, amount: x.money(c.amount) })}
+              </p>
+            ))}
             {others?.suppliers > 0 && (
               <p data-testid="supply-settlement-others" className="type-caption text-muted-foreground">
                 {t('others', { suppliers: x.count('suppliers', others.suppliers), orders: x.count('orders', others.orders), sales: x.money(others.sales) })}

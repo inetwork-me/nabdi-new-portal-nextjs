@@ -5,7 +5,7 @@
 // see useSupplierInvite in ./invite-dialog). Body:
 //   3 stat cards (equal height): مزوّدون معتمدون = approvedSuppliersCount (46 ± demo changes) «في 9 مدن» · طلبات انضمام
 //   = joinRequests (2 «وحدة تنتظر مستند») · متوسط تقييم المزوّد 4.6 (platform figure) — not drawn at 768.
-//   Tabs (lead brief; not drawn — Figma has one table): الكل (= the drawn table) · طلبات الانضمام [n] · المعتمدون · الموقوفون.
+//   One table, as drawn (no tabs: WAVE6 review lead decision 1).
 //   ≥ 1024 the table (المزوّد · المستندات · المدينة · الوضع · مبيعات هالشهر · ⋯), rows → request (new / returned /
 //   rejected) or profile; < 1024 one column of cards (tile `box`, name, «‏SP-0318 · الرياض», badge, 2 icon lines).
 //   Info alert under the table (1440 only, as drawn).
@@ -16,7 +16,7 @@ import { AGGREGATES } from '@/data/seed'
 import { recordHref } from '@/lib/domain/record-href'
 import { useHydrated, useStore, shallowEqual } from '@/lib/store/use-store'
 import { approvedSuppliersCount, docsProgress, joinRequests, supplierScore } from '@/lib/domain/supply'
-import { REJECT_REASON_TEXT, RETURN_MISSING_TEXT, SUPPLIER_TABS, supplierStatus, suppliersForTab } from '@/lib/domain/supply-suppliers'
+import { REJECT_REASON_TEXT, RETURN_MISSING_TEXT, supplierStatus } from '@/lib/domain/supply-suppliers'
 import { Icon } from '@/components/icons'
 import { DataTable, TwoLine } from '@/components/nabdi/data-table'
 import { StatCard } from '@/components/nabdi/stat-card'
@@ -24,40 +24,52 @@ import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Card } from '@/components/ui/card'
 import { Empty } from '@/components/ui/empty'
 import { Separator } from '@/components/ui/separator'
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { IconTile } from '@/components/portal/icon-tile'
 import { ProviderRowMenu } from '@/components/modules/providers/shared/row-menu'
 import { LoadingCard } from '@/components/modules/placeholder/placeholder-parts'
 import { IdMeta, SupplierStatusBadge, useSupplyText } from './text'
+import { useSupplyAccess } from '../shared/access'
+import { useSupplyExport } from '../shared/export'
 
 const agg = (key) => (AGGREGATES.supply?.suppliers ?? []).find((s) => s.key === key) ?? null
 const supplierHref = (s) => recordHref('suppliers', s)
 const countsOf = (s) => ({ approved: approvedSuppliersCount(s), ...joinRequests(s) })
+const NONE = []
+const suppliersOf = (s) => s.data.suppliers ?? NONE
+/** halalas → riyals for the .xlsx cells (as the Orders export). */
+const riyals = (h) => (h == null ? null : Number((h / 100).toFixed(2)))
+
+/** The Suppliers «صدّر» action (Figma 1025:1483 / EN 1036:8857, review M1): id · name · documents n/3 · city · status · sales. */
+export function useSuppliersExportAction() {
+  const t = useTranslations('supply.suppliers.list')
+  const ts = useTranslations('supply')
+  const x = useSupplyText()
+  const access = useSupplyAccess()
+  const doExport = useSupplyExport()
+  const rows = useStore(suppliersOf)
+  const table = () => [
+    ['id', 'supplier', 'documents', 'city', 'status', 'sales'].map((k) => t(`export.${k}`)),
+    ...rows.map((s) => {
+      const p = docsProgress(s)
+      return [s.id, x.name(s), `${p.done}/${p.total}`, x.city(s.city), x.supplierStatus(supplierStatus(s)), hasSales(s) ? riyals(s.salesThisMonth) : null]
+    }),
+  ]
+  return { label: ts('actions.export'), icon: 'export', onClick: () => doExport('suppliers', table()), disabledReason: access.reason('supply.export') ?? undefined }
+}
 
 export function SuppliersSection({ className }) {
   const t = useTranslations('supply.suppliers.list')
   const hydrated = useHydrated()
-  const [tab, setTab] = React.useState('all')
   const counts = useStore(countsOf, shallowEqual)
-  const rows = useStore(React.useCallback((s) => suppliersForTab(s, tab), [tab]))
+  const rows = useStore(suppliersOf)
   if (!hydrated) return <LoadingCard />
-  const tabs = SUPPLIER_TABS.map((value) => ({ value, label: t(`tabs.${value}`), count: value === 'requests' && counts.total ? counts.total : undefined }))
   return (
-    <div data-slot="supply-suppliers" data-tab={tab} className={className ?? 'flex min-w-0 flex-1 flex-col gap-6'}>
+    <div data-slot="supply-suppliers" className={className ?? 'flex min-w-0 flex-1 flex-col gap-6'}>
       <Stats counts={counts} />
-      <Tabs value={tab} onValueChange={setTab} className="min-w-0">
-        <TabsList aria-label={t('tabs.label')} className="max-w-full overflow-x-auto">
-          {tabs.map((x) => (
-            <TabsTrigger key={x.value} value={x.value} count={x.count} data-tour={`supply-suppliers-tab-${x.value}`} className="max-lg:h-11">
-              {x.label}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </Tabs>
       {rows.length ? (
         <>
-          <SuppliersTable rows={rows} tab={tab} />
-          <SupplierCards rows={rows} tab={tab} />
+          <SuppliersTable rows={rows} />
+          <SupplierCards rows={rows} />
         </>
       ) : (
         <Card data-slot="supply-suppliers-empty" className="items-center justify-center py-12 shadow-none">
@@ -110,7 +122,7 @@ function useMetaRest() {
 
 const hasSales = (s) => (s.stage === 'approved' || s.stage === 'suspended') && s.salesThisMonth != null
 
-function SuppliersTable({ rows, tab }) {
+function SuppliersTable({ rows }) {
   const t = useTranslations('supply.suppliers.list')
   const x = useSupplyText()
   const rest = useMetaRest()
@@ -153,7 +165,7 @@ function SuppliersTable({ rows, tab }) {
         rowLabel={(s) => x.name(s)}
         actionsHeader={t('cols.actions')}
         rowActions={menu}
-        caption={t(`tabs.${tab}`)}
+        caption={t('label')}
       />
     </div>
   )
@@ -168,7 +180,7 @@ function Line({ icon, tone, children }) {
   )
 }
 
-function SupplierCards({ rows, tab }) {
+function SupplierCards({ rows }) {
   const t = useTranslations('supply.suppliers.list')
   const x = useSupplyText()
   const lines = (s) => {
@@ -226,7 +238,7 @@ function SupplierCards({ rows, tab }) {
     ]
   }
   return (
-    <ul data-slot="supply-suppliers-cards" className="grid gap-4 lg:hidden" aria-label={t(`tabs.${tab}`)}>
+    <ul data-slot="supply-suppliers-cards" className="grid gap-4 lg:hidden" aria-label={t('label')}>
       {rows.map((s) => (
         <li key={s.id} data-row={s.id}>
           <Card className="relative h-full gap-4 p-4 shadow-none hover:bg-muted/50 md:p-5">

@@ -16,7 +16,7 @@ import { PLACEHOLDER } from '@/lib/id-fallback'
 import { weekdayName } from '@/lib/dates'
 import { recordHref } from '@/lib/domain/record-href'
 import { useHydrated, useStore } from '@/lib/store/use-store'
-import { SCORE_KEYS, SCORE_WEIGHTS, docsProgress, onTimePercent, supplierScore, supplyWeek, supplyWeekLines } from '@/lib/domain/supply'
+import { SCORE_KEYS, SCORE_WEIGHTS, docsProgress, onTimePercent, supplierScore, supplyWeek, supplyWeekLines, upcomingSupplyCharges } from '@/lib/domain/supply'
 import { isRequestStage, supplierById, supplierOrders } from '@/lib/domain/supply-suppliers'
 import { DataTable, TwoLine } from '@/components/nabdi/data-table'
 import { StatCard } from '@/components/nabdi/stat-card'
@@ -32,7 +32,8 @@ import { LoadingCard, RecordNotFound } from '@/components/modules/placeholder/pl
 import { MessageDialog } from '../shared'
 import { SuspendSupplierDialog, UnsuspendSupplierAlert } from './profile-dialogs'
 import { DOC_ICON, docNumber, useSupplyCrumbs } from './request-page'
-import { IdMeta, Ltr, OrderStatusBadge, useSettled, useSupplyAccess, useSupplyText } from './text'
+import { IdMeta, Ltr, OrderStatusBadge, useSettled, useSupplyText } from './text'
+import { useSupplyAccess } from '../shared/access'
 
 const LIST = '/supply/suppliers'
 
@@ -68,11 +69,13 @@ function Profile({ s }) {
   const [dialog, setDialog] = React.useState(null) // message | suspend | unsuspend
   const close = (o) => !o && setDialog(null)
   const suspended = s.stage === 'suspended'
+  // Reading order (WAVE6_MAP §4): Outline «راسل المزوّد» · Destructive sm «أوقف المزوّد» (EN "Message supplier · Suspend
+  // supplier"); reactivate (not drawn) takes the same place as an Outline sm.
   const actions = {
-    export: suspended
-      ? { label: t('actions.unsuspend'), icon: 'unlock', onClick: () => setDialog('unsuspend'), disabledReason: access.reason('suspend') ?? undefined }
-      : { label: t('actions.suspend'), icon: 'lock', onClick: () => setDialog('suspend'), disabledReason: access.reason('suspend') ?? undefined },
-    secondary: { label: t('actions.message'), icon: 'sms', onClick: () => setDialog('message'), disabledReason: access.reason('message') ?? undefined },
+    secondary: { label: t('actions.message'), icon: 'sms', onClick: () => setDialog('message'), disabledReason: access.reason('supply.message') ?? undefined },
+    after: suspended
+      ? { label: t('actions.unsuspend'), icon: 'unlock', size: 'sm', onClick: () => setDialog('unsuspend'), disabledReason: access.reason('supplier.suspend') ?? undefined }
+      : { label: t('actions.suspend'), icon: 'lock', variant: 'destructive', size: 'sm', onClick: () => setDialog('suspend'), disabledReason: access.reason('supplier.suspend') ?? undefined },
   }
   return (
     <>
@@ -210,14 +213,22 @@ function DetailsCard({ s }) {
 }
 
 const WEEK_TONE = { ready: 'success', partOnHold: 'warning' }
-const sameLine = (a, b) => a === b || (a && b && a.supplierId === b.supplierId && a.net === b.net && a.held === b.held && a.orders === b.orders)
+const sameLine = (a, b) => a === b || (a && b && a.supplierId === b.supplierId && a.net === b.net && a.held === b.held && a.charges === b.charges && a.orders === b.orders)
 
 function WeekCard({ s }) {
   const t = useTranslations('supply.suppliers.profile.week')
   const x = useSupplyText()
   const line = useStore(React.useCallback((st) => supplyWeekLines(st).find((l) => l.supplierId === s.id) ?? null, [s.id]), sameLine)
   const week = useStore((st) => supplyWeek(st))
+  // A dispute refund taken from NEXT week's settlement (SST-1448-29 −2,400; review S6).
+  const allCharges = useStore((st) => st.data.supplyCharges)
+  const charges = React.useMemo(() => upcomingSupplyCharges({ data: { supplyCharges: allCharges, supplySettlements: week ? [week] : [] } }, s.id), [allCharges, week, s.id])
+  const ts = useTranslations('supply')
+  const iso = (v) => (x.locale === 'ar' && v ? `\u2066${v}\u2069` : v)
+  const chargeRows = charges.map((c) => ({ key: `charge-${c.id}`, label: t('nextCharge', { label: ts('charges.disputeRefund', { id: iso(c.source?.id ?? '') }), week: iso(c.weekId) }), amount: -c.amount }))
   if (!line) {
+    if (chargeRows.length)
+      return <InfoCard data-slot="supplier-week" title={t('title')} rows={chargeRows} className="h-auto" />
     return (
       <InfoCard data-slot="supplier-week" title={t('title')} className="h-auto">
         <p className="type-body-sm text-muted-foreground">{t('none')}</p>
@@ -230,8 +241,10 @@ function WeekCard({ s }) {
     { key: 'sales', label: t('sales'), amount: line.sales },
     { key: 'commission', label: t('commission', { pct }), amount: -line.commission },
     line.held > 0 && { key: 'held', label: t('held'), amount: -line.held },
+    line.charges > 0 && { key: 'charges', label: t('charges'), amount: -line.charges },
     { key: 'net', label: t('net'), amount: line.net, strong: true },
     week?.transferOn && { key: 'transfer', label: t('transfer'), value: `${weekdayName(week.transferOn, x.locale, 'long')} ${x.hijri(week.transferOn, { year: false })}` },
+    ...chargeRows,
   ].filter(Boolean)
   return (
     <InfoCard

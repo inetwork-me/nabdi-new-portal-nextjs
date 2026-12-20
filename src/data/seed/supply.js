@@ -22,7 +22,7 @@ const F = { buyingBlocked: false }
 
 export const facilities = [
   {
-    id: 'FC-0112', name: tx('صيدليات الريحان الطبية', 'Al Rayhan Medical Pharmacies'), shortName: tx('صيدليات الريحان', 'Al Rayhan Pharmacies'), providerId: 'PR-0040',
+    id: 'FC-0112', name: tx('صيدليات الريحان الطبية', 'Al Rayhan Pharmacies'), shortName: tx('صيدليات الريحان', 'Al Rayhan Pharmacies'), providerId: 'PR-0040',
     branches: 14, city: 'riyadh', type: 'pharmacy', ordersThisMonth: 186, status: 'active', spendThisMonth: sr(214600), ...F,
     // Facility profile (B 1028:4828): contact, terms, limit, the three drawn branches (of 14), Noof stats.
     contact: { name: tx('نورة الشهري', 'Noura Al-Shehri'), title: tx('المشتريات', 'Purchasing'), mobile: '+966 55 000 0112', email: 'purchasing@alrayhan.example' },

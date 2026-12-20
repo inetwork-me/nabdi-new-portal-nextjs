@@ -8,15 +8,13 @@
 // Empty (lead decision): with no open dispute the side nav and the stats stay and only the list shows the Figma Empty
 // («ما فيه نزاعات مفتوحة» + Primary «افتح الطلبات»); the returns and closed cases stay one tap away («اعرض البلاغات
 // الثانية · 3», new). Figma's empty frame drops the side nav and stats (a reported difference).
-// Deadline lapse: on load, any open dispute past its deadline closes as a refund to the facility (never under the demo
-// clock; supply-disputes.js applyLapsedDisputes).
+// Deadline lapse: the Supply shell settles lapsed disputes (shared/settle.js); reads already leave them out.
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { AGGREGATES } from '@/data/seed'
-import { getState } from '@/lib/store/store'
 import { useHydrated, useStore } from '@/lib/store/use-store'
 import { primaryRightmost } from '@/lib/reading-order'
-import { disputeRows, hasLapsed, openDisputeStat, settleLapsedDisputes, supplierOf } from '@/lib/domain/supply-disputes'
+import { disputeRows, openDisputeStat, supplierOf } from '@/lib/domain/supply-disputes'
 import { Link, useRouter } from '@/i18n/navigation'
 import { DataTable, TwoLine } from '@/components/nabdi/data-table'
 import { ResponsiveMenu } from '@/components/nabdi/responsive-dialog'
@@ -31,13 +29,7 @@ import { SupplyLoading, SupplyStatsRow } from '../shared/parts'
 const agg = (key) => (AGGREGATES.supply?.disputes ?? []).find((s) => s.key === key) ?? null
 const href = (d) => `/supply/disputes/${encodeURIComponent(d.id)}`
 
-/** Close lapsed disputes once the browser document is in use (a no-op on the fixed demo clock). */
-export function useSettleLapsed() {
-  const hydrated = useHydrated()
-  React.useEffect(() => {
-    if (hydrated && hasLapsed(getState())) settleLapsedDisputes({})
-  }, [hydrated])
-}
+export { useSettleLapsed } from '../shared/settle'
 
 export function DisputesSection() {
   const t = useTranslations('supply.disputes')
@@ -48,7 +40,6 @@ export function DisputesSection() {
   const exportFile = useSupplyExport()
   const hydrated = useHydrated()
   const state = useStore()
-  useSettleLapsed()
   const rows = React.useMemo(() => disputeRows(state), [state])
   const stat = openDisputeStat(state)
   const [showOthers, setShowOthers] = React.useState(false)

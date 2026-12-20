@@ -1,15 +1,13 @@
 'use client'
 
-// Display helpers for the Supply suppliers + facilities pages (Wave 6). LOCAL STAND-INS for the shared Supply helpers
-// builder A owns in `supply/shared` (useSupplyText, Ltr, useSupplyAccess, SupplyStatusBadge): same shapes, so the lead
-// can switch the imports to `@/components/modules/supply/shared` once it lands.
+// Display helpers for the Supply suppliers + facilities pages (Wave 6): thin text / badge helpers. Role checks use the
+// one shared hook (`supply/shared/access.js` useSupplyAccess, roles.js keys, «المدقق يشوف بس» for the auditor).
 // Dates Hijri as Figma writes them («6 رجب», «12 صفر 1447»); money with ".00" dropped (formatMoney decimals 'auto');
 // ids, %, CR / VAT / IBAN / phones LTR via <Ltr>.
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { pick } from '@/lib/format'
 import { formatMoney } from '@/lib/money'
-import { useAccess } from '@/lib/domain/session'
 import { cn } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
 import { hijriText, Ltr } from '@/components/modules/providers/shared/text'
@@ -47,28 +45,6 @@ export function useSupplyText() {
     }),
     [locale, td, tf],
   )
-}
-
-/** key → roles.js action (lead decision 10). */
-export const SUPPLY_ACTION = {
-  review: 'supplier.review',
-  suspend: 'supplier.suspend',
-  invite: 'supplier.invite',
-  message: 'supply.message',
-  blockBuying: 'supply.blockBuying',
-}
-
-/** → { role, allowed(key), reason(key) }; reason = the role tooltip (null when allowed). The auditor acts on nothing. */
-export function useSupplyAccess() {
-  const ts = useTranslations('supply.suppliers.deny')
-  const tf = useTranslations('supply.facilities.deny')
-  const { role, can } = useAccess()
-  const allowed = (key) => can(SUPPLY_ACTION[key])
-  const reason = (key) => {
-    if (allowed(key)) return null
-    return key === 'blockBuying' ? tf('blockBuying') : ts(key)
-  }
-  return { role, allowed, reason }
 }
 
 export function SupplierStatusBadge({ status, className }) {

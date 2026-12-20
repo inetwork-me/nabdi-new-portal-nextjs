@@ -88,14 +88,6 @@ export function supplierStatus(s) {
   return s.stage
 }
 
-/** Suppliers list tabs (the lead's brief: all · join requests [n] · approved · suspended). */
-export const SUPPLIER_TABS = ['all', 'requests', 'approved', 'suspended']
-const TAB_STAGES = { requests: ['new', 'returned', 'rejected'], approved: ['approved'], suspended: ['suspended'] }
-export function suppliersForTab(state, tab = 'all') {
-  const all = state.data.suppliers ?? []
-  return tab === 'all' || !TAB_STAGES[tab] ? all : all.filter((s) => TAB_STAGES[tab].includes(s.stage))
-}
-
 /** A supplier's orders, newest first. */
 export function supplierOrders(state, supplierId) {
   return (state.data.supplyOrders ?? []).filter((o) => o.supplierId === supplierId).sort((a, b) => String(b.at).localeCompare(String(a.at)))
@@ -137,16 +129,6 @@ export function inviteErrors({ name = '', mobile = '', email = '' } = {}) {
   else if (!isMobile(mobile)) e.mobile = 'invalid'
   if (!String(email).trim()) e.email = 'required'
   else if (!isEmail(email)) e.email = 'invalid'
-  return e
-}
-
-/** Message channels for suppliers and facilities (brief §6g: portal + email + SMS). Never one alone: 2+, one outside the portal. */
-export const MESSAGE_CHANNELS = ['portal', 'email', 'sms']
-export const DEFAULT_MESSAGE_CHANNELS = ['portal', 'email']
-export function messageErrors({ body = '', channels = [] } = {}) {
-  const e = {}
-  if (!String(body).trim()) e.body = true
-  if (channels.length < 2 || !channels.some((k) => k !== 'portal')) e.channels = true
   return e
 }
 
@@ -214,7 +196,6 @@ export function applyApproveSupplier(draft, { supplierId }) {
   s.status = 'approved'
   s.approvedOn = DEMO_TODAY
   s.rate = rate
-  s.salesThisMonth ??= null
   s.ordersThisMonth ??= 0
   stampEvent(s, 'approved', w)
   const pct = `${Math.round(rate * 1000) / 10}%`
@@ -317,13 +298,15 @@ export function applyRejectSupplier(draft, { supplierId, reason, note = '' }) {
 }
 
 /**
- * Suspend (dialog 9.4 → toast 10.4): reason Select. Products leave the catalogue; open orders still deliver. Stage
- * suspended. → audit id or false.
+ * Suspend (dialog 9.4 → toast 10.4): reason Select + note (optional; required for «سبب ثاني», as on Reject). Products
+ * leave the catalogue (read-time, supply.js shownCatalogue); open orders still deliver. Stage suspended. → audit id or
+ * false.
  */
 export function applySuspendSupplier(draft, { supplierId, reason, note = '' }) {
   const s = findS(draft, supplierId)
   const text = String(note ?? '').trim()
   if (!s || s.stage !== 'approved' || !may(draft, 'supplier.suspend') || !SUSPEND_REASON_TEXT[reason]) return false
+  if (reason === 'other' && !text) return false
   const w = who(draft)
   const label = SUSPEND_REASON_TEXT[reason]
   const open = (draft.data.supplyOrders ?? []).filter((o) => o.supplierId === s.id && OPEN_ORDER_STATUSES.includes(o.status)).length
@@ -346,7 +329,7 @@ export function applySuspendSupplier(draft, { supplierId, reason, note = '' }) {
       { text: SENT, at: DEMO_NOW },
     ],
   })
-  s.suspension = { reason, text: { ...label }, at: DEMO_NOW, by: w.id, openOrders: open, auditId: audit.id }
+  s.suspension = { reason, text: { ...label }, note: text ? { ar: text, en: text } : null, at: DEMO_NOW, by: w.id, openOrders: open, auditId: audit.id }
   logEvent(draft, { type: 'supplierSuspended', supplierId: s.id, reason, channels: SMS_EMAIL, auditId: audit.id })
   return audit.id
 }
@@ -469,17 +452,7 @@ export function applyUnblockBuying(draft, { facilityId }) {
   return audit.id
 }
 
-/* ------------------------------------------------------------------ messages (supplier / facility) */
-
-/** Message a supplier or a facility (not drawn: §15). Logged only. → { channels } or false. */
-export function applyMessageParty(draft, { kind, id, body, channels = [] }) {
-  if (!may(draft, 'supply.message') || Object.keys(messageErrors({ body, channels })).length) return false
-  const rec = kind === 'facility' ? findF(draft, id) : kind === 'supplier' ? findS(draft, id) : null
-  if (!rec) return false
-  const keys = MESSAGE_CHANNELS.filter((k) => channels.includes(k))
-  logEvent(draft, { type: kind === 'facility' ? 'facilityMessage' : 'supplierMessage', [kind === 'facility' ? 'facilityId' : 'supplierId']: rec.id, body: String(body).trim(), channels: keys })
-  return { channels: keys }
-}
+// Messages to suppliers / facilities: supply-sections.js messageSupply (the shared MessageDialog, ≥ 2 channels).
 
 /* ------------------------------------------------------------------ store actions (pages call these) */
 
@@ -500,4 +473,3 @@ export const unsuspendSupplier = run(applyUnsuspendSupplier)
 export const inviteSupplier = run(applyInviteSupplier)
 export const blockFacilityBuying = run(applyBlockBuying)
 export const unblockFacilityBuying = run(applyUnblockBuying)
-export const messageSupplyParty = run(applyMessageParty)

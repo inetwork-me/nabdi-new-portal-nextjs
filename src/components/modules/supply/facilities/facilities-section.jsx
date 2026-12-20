@@ -1,7 +1,7 @@
 'use client'
 
 // Supply › Facilities section body (B 1025:923 / EN 1036:7936; WAVE6_MAP §2.2). Rendered by the Supply shell
-// (builder A) under its page-top row (Export only). Body: 3 stat cards (platform figures: منشآت مسجّلة 264 «218 نشطة» ·
+// (builder A); it places its own page action through <SupplyActions>: Outline «صدّر» (1025:923, review M1). Body: 3 stat cards (platform figures: منشآت مسجّلة 264 «218 نشطة» ·
 // مشتريات هالشهر 1.86 مليون ر.س «من 1 رجب» · أكبر منشأة الريحان «186 طلب هالشهر»), then ≥ 1024 the table
 // (المنشأة · النوع · طلبات هالشهر · الوضع · المشتريات · ⋯) and < 1024 one column of cards (not drawn at 768: the
 // Suppliers 768 card pattern). Rows → /supply/facilities/<id>. Status computed: buying blocked › open dispute ›
@@ -23,6 +23,9 @@ import { IconTile } from '@/components/portal/icon-tile'
 import { ProviderRowMenu } from '@/components/modules/providers/shared/row-menu'
 import { LoadingCard } from '@/components/modules/placeholder/placeholder-parts'
 import { FacilityStatusBadge, IdMeta, useSupplyText } from '../suppliers/text'
+import { useSupplyAccess } from '../shared/access'
+import { useSupplyExport } from '../shared/export'
+import { SupplyActions } from '../shared/top'
 
 const agg = (key) => (AGGREGATES.supply?.facilities ?? []).find((s) => s.key === key) ?? null
 const facilityHref = (f) => recordHref('facilities', f)
@@ -35,13 +38,27 @@ export function useFacilityMeta() {
   return (f) => [t('branches', { n: f.branches ?? 0 }), f.city ? x.city(f.city) : x.pick(f.cityText)].filter(Boolean).join(' · ')
 }
 
+const riyals = (h) => Number(((h ?? 0) / 100).toFixed(2))
+
 export function FacilitiesSection({ className }) {
   const t = useTranslations('supply.facilities.list')
+  const tf = useTranslations('supply.facilities')
+  const ts = useTranslations('supply')
+  const x = useSupplyText()
+  const access = useSupplyAccess()
+  const doExport = useSupplyExport()
   const hydrated = useHydrated()
   const rows = useStore(rowsOf)
+  // Export columns: id · name · type · branches · orders · status · purchases.
+  const table = () => [
+    ['id', 'facility', 'type', 'branches', 'orders', 'status', 'purchases'].map((k) => t(`export.${k}`)),
+    ...rows.map((f) => [f.id, x.name(f), f.type ? tf(`types.${f.type}`) : '', f.branches ?? 0, f.ordersThisMonth ?? 0, x.facilityStatus(f.statusKey), riyals(f.spendThisMonth)]),
+  ]
+  const actions = { export: { label: ts('actions.export'), icon: 'export', onClick: () => doExport('facilities', table()), disabledReason: access.reason('supply.export') ?? undefined } }
   if (!hydrated) return <LoadingCard />
   return (
     <div data-slot="supply-facilities" className={className ?? 'flex min-w-0 flex-1 flex-col gap-6'}>
+      <SupplyActions actions={actions} />
       <Stats />
       {rows.length ? (
         <>

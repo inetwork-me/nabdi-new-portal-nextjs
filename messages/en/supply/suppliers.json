@@ -1,10 +1,6 @@
 {
   "suppliers": {
     "deny": {
-      "review": "Only Supply admins and super admins approve or reject supplier requests",
-      "suspend": "Only Supply admins and super admins suspend or reactivate suppliers",
-      "invite": "Only Supply admins and super admins invite suppliers",
-      "message": "Only Supply admins and super admins message suppliers and facilities",
       "doc": "Check the {doc} first",
       "returned": "Returned for changes; waiting for their reply"
     },
@@ -33,13 +29,6 @@
         "requestsCaption": "{n, plural, =0 {None waiting for a document} other {# waiting for a document}}",
         "average": "Average supplier score",
         "averageCaption": "Out of 5 · last 90 days"
-      },
-      "tabs": {
-        "label": "Supplier views",
-        "all": "All",
-        "requests": "Join requests",
-        "approved": "Approved",
-        "suspended": "Suspended"
       },
       "cols": {
         "supplier": "Supplier",
@@ -82,6 +71,14 @@
         "options": "Options for {name}",
         "request": "Open request",
         "profile": "Open supplier page"
+      },
+      "export": {
+        "id": "Supplier id",
+        "supplier": "Supplier",
+        "documents": "Documents",
+        "city": "City",
+        "status": "Status",
+        "sales": "Sales this month (SAR)"
       }
     },
     "invite": {
@@ -288,7 +285,9 @@
         "held": "Part on hold",
         "net": "Net to the supplier",
         "transfer": "Transfer",
-        "none": "No orders in this week’s settlement"
+        "none": "No orders in this week’s settlement",
+        "nextCharge": "{label} · off settlement {week}",
+        "charges": "Charges"
       },
       "suspendedAlert": "Suspended since {date} · {reason}. Its open orders still get delivered; its products are hidden from the catalogue.",
       "suspend": {
@@ -296,9 +295,13 @@
         "description": "Their products leave the catalogue; open orders still get delivered.",
         "reason": "Reason",
         "reasonPlaceholder": "Choose a reason",
+        "note": "Note (optional)",
+        "noteRequired": "Note",
+        "notePlaceholder": "You can explain the reason further",
         "info": "The suspension is saved in the audit log; we tell the supplier by SMS and email.",
         "errors": {
-          "reason": "Choose a reason"
+          "reason": "Choose a reason",
+          "note": "Write the reason"
         },
         "cancel": "Cancel",
         "confirm": "Suspend",
@@ -313,40 +316,9 @@
         "toast": "{short} reactivated",
         "toastBody": "Saved in the audit log"
       }
-    },
-    "message": {
-      "supplierTitle": "Message supplier",
-      "facilityTitle": "Message facility",
-      "body": "Message",
-      "placeholder": "Write your message…",
-      "channels": "Send it by",
-      "portal": {
-        "supplier": "Supplier portal",
-        "facility": "Facility portal"
-      },
-      "email": "Email",
-      "sms": "SMS",
-      "noEmail": "No email on file",
-      "noMobile": "No mobile on file",
-      "errors": {
-        "body": "Write the message",
-        "channels": "Pick at least two channels, one outside the portal"
-      },
-      "via": {
-        "portal": "in the portal",
-        "email": "by email",
-        "sms": "by SMS"
-      },
-      "cancel": "Cancel",
-      "send": "Send message",
-      "toast": "Message sent to {to}"
     }
   },
   "facilities": {
-    "deny": {
-      "blockBuying": "Only Supply admins and super admins block or unblock buying",
-      "message": "Only Supply admins and super admins message suppliers and facilities"
-    },
     "types": {
       "pharmacy": "Pharmacy",
       "hospital": "Hospital",
@@ -384,6 +356,15 @@
       "menu": {
         "options": "Options for {name}",
         "profile": "Open facility page"
+      },
+      "export": {
+        "id": "Facility id",
+        "facility": "Facility",
+        "type": "Type",
+        "branches": "Branches",
+        "orders": "Orders this month",
+        "status": "Status",
+        "purchases": "Purchases (SAR)"
       }
     },
     "profile": {

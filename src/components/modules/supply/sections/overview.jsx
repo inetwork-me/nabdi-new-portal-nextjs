@@ -17,7 +17,7 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { IconTile } from '@/components/portal/icon-tile'
 import { FlowCardHead, InfoRows, SeparatedList } from '@/components/portal/compositions/flow'
-import { Ltr, SupplyActions, SupplyLoading, SupplyStatsRow, useSupplyAccess, useSupplyExport, useSupplyText } from '../shared'
+import { Ltr, OrderRowMenu, SupplyActions, SupplyLoading, SupplyStatsRow, useSupplyAccess, useSupplyExport, useSupplyText } from '../shared'
 import { lookupsOf, useOrderColumns } from './order-cells'
 import { useSupplyState } from './use-supply-state'
 
@@ -84,6 +84,8 @@ export function OverviewSection() {
             rowHref={(o) => `/supply/orders/${o.id}`}
             rowLabel={(o) => `${o.id} · ${x.name(lookups.facilities.get(o.facilityId))}`}
             caption={t('latest.title')}
+            actionsHeader={ts('actions.options', { name: '' }).trim()}
+            rowActions={(o) => <OrderRowMenu order={o} />}
           />
         </>
       )}

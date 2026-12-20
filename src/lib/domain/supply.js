@@ -5,11 +5,13 @@
 //        Commission = rate × itemsValue, half up, with no VAT on it, and it comes off the supplier's net.
 //        «المبيعات» on Overview / Commissions / profiles = pre-VAT item value; order amounts = facility totals.
 // Week   data.supplySettlements: one open week, lines per supplier { supplierId, orders, sales, rate } + `others`
-//        (the undrawn suppliers as one total). commission / held / net are computed here. Held = the open disputes
-//        whose `heldOnSettlement` is that week and whose hold is not released yet («جزء معلّق»).
+//        (the undrawn suppliers as one total). commission / held / net are computed here. Held = the disputes whose
+//        `heldOnSettlement` is that week and whose hold is not released yet («جزء معلّق»): a hold counts as released
+//        only once `heldReleasedAt` is at or before now (a Replace stamps the planned day on receipt — review S1).
 // Score  supplierScore(scores) = Σ weight × sub-score (30/25/20/15/10), shown to one decimal (4.79 → 4.8).
 import { AGGREGATES, SEED } from '@/data/seed'
 import { DEMO_TODAY, addDays } from '@/lib/dates'
+import { DEMO_NOW } from '@/lib/clock'
 import { vat } from '@/lib/money'
 import { COMMISSION_RATES, percentOf } from './settlement'
 import { rulesAt } from './finance-rules'
@@ -98,8 +100,12 @@ export function joinRequests(state) {
 
 /* ------------------------------------------------------------------ disputes */
 
-/** Disputes open for the admin. */
-export const openDisputes = (state) => (state.data.disputes ?? []).filter((x) => x.kind === 'dispute' && x.status === 'open')
+/**
+ * Disputes open for the admin. A dispute past its deadline with no decision is NOT open any more (pure read; the
+ * write that closes it as a refund runs from the Supply shell, shared/settle.js — WAVE6 review S9).
+ */
+export const openDisputes = (state, today = DEMO_TODAY) =>
+  (state.data.disputes ?? []).filter((x) => x.kind === 'dispute' && x.status === 'open' && !disputeLapsed(x, today))
 
 /** Whole days to the deadline (10 Rajab − 8 Rajab = 2); negative once passed; null without a deadline. */
 export function disputeDaysLeft(dispute, today = DEMO_TODAY) {
@@ -118,13 +124,48 @@ export const deadlineFor = (openedOn) => addDays(openedOn, DISPUTE_DAYS)
 
 const isDuplicate = (c) => c.status === 'duplicate' && !c.mergedInto
 
-/** Catalogue items still flagged as duplicates (not merged). */
-export const duplicatesCount = (state) => len(state.data.catalogue, isDuplicate)
+/** Ids of suspended suppliers (their offers leave the catalogue while suspended: «منتجاتهم تختفي من الكتالوج»). */
+export const suspendedSupplierIds = (state) => new Set((state.data.suppliers ?? []).filter((s) => s.stage === 'suspended').map((s) => s.id))
+
+/**
+ * One item as the catalogue shows it, with suspended suppliers' offers left out (read-time; nothing is deleted, so
+ * reactivating the supplier brings them back — review S2). → the item (same object when nothing changes), a trimmed
+ * copy (supplierIds / offers / supplierCount / «من N» price recomputed), or null when only suspended suppliers sell it.
+ * Items with no supplier yet (added by the admin) always show.
+ */
+export function shownItem(c, suspended) {
+  if (!c || !suspended?.size) return c
+  const ids = c.supplierIds ?? []
+  const offers = c.offers ?? []
+  const out = ids.filter((id) => suspended.has(id))
+  const outOffers = offers.filter((o) => suspended.has(o.supplierId))
+  if (!out.length && !outOffers.length) return c
+  const keepIds = ids.filter((id) => !suspended.has(id))
+  const keepOffers = offers.filter((o) => !suspended.has(o.supplierId))
+  if (!keepIds.length && !keepOffers.length) return null
+  const removed = new Set([...out, ...outOffers.map((o) => o.supplierId)]).size
+  const next = { ...c, supplierIds: keepIds, offers: keepOffers }
+  if (c.supplierCount != null) next.supplierCount = Math.max(keepIds.length, keepOffers.length, c.supplierCount - removed)
+  const priced = keepOffers.filter((o) => typeof o.price === 'number')
+  if (priced.length) next.price = Math.min(...priced.map((o) => o.price))
+  return next
+}
+
+/** The catalogue as shown (suspended suppliers' offers out; items only they sell gone). */
+export function shownCatalogue(state) {
+  const all = state.data.catalogue ?? []
+  const suspended = suspendedSupplierIds(state)
+  if (!suspended.size) return all
+  return all.map((c) => shownItem(c, suspended)).filter(Boolean)
+}
+
+/** Catalogue items still flagged as duplicates (not merged), suspended suppliers' items left out. */
+export const duplicatesCount = (state) => len(shownCatalogue(state), isDuplicate)
 
 /** Duplicate groups by barcode → [{ barcode, items }] (only groups with 2+ items from different suppliers). */
 export function duplicateGroups(state) {
   const by = new Map()
-  for (const c of (state.data.catalogue ?? []).filter(isDuplicate)) {
+  for (const c of shownCatalogue(state).filter(isDuplicate)) {
     const k = c.barcode ?? c.duplicateGroup
     by.set(k, [...(by.get(k) ?? []), c])
   }
@@ -150,9 +191,12 @@ export function supplyWeek(state, id) {
   return (id ? list.find((w) => w.id === id) : list.find((w) => w.status === 'open')) ?? null
 }
 
+/** A dispute's hold is released once `heldReleasedAt` is at or before `now` (a planned release still holds). */
+export const holdReleased = (d, now = DEMO_NOW) => Boolean(d?.heldReleasedAt) && Date.parse(d.heldReleasedAt) <= Date.parse(now)
+
 /** Open holds on a week for a supplier → { held, disputeIds }. */
-export function heldOn(state, weekId, supplierId) {
-  const ds = (state.data.disputes ?? []).filter((d) => d.heldOnSettlement === weekId && d.supplierId === supplierId && (d.held ?? 0) > 0 && !d.heldReleasedAt)
+export function heldOn(state, weekId, supplierId, now = DEMO_NOW) {
+  const ds = (state.data.disputes ?? []).filter((d) => d.heldOnSettlement === weekId && d.supplierId === supplierId && (d.held ?? 0) > 0 && !holdReleased(d, now))
   return { held: sum(ds, (d) => d.held), disputeIds: ds.map((d) => d.id) }
 }
 
@@ -179,6 +223,17 @@ export function supplyWeekLines(state, weekId) {
     lines.push({ supplierId, orders: 0, sales: 0, rate: COMMISSION_RATES.supply, commission: 0, held: 0, disputeIds: [], charges, chargeIds, net: -charges, status: 'ready' })
   }
   return lines
+}
+
+/**
+ * Charges waiting on a LATER week than the open one (a dispute refund lands on next week, SST-1448-29), newest first;
+ * optionally for one supplier. Shown on Commissions and the supplier's week card (review S6).
+ */
+export function upcomingSupplyCharges(state, supplierId) {
+  const open = supplyWeek(state)?.id ?? null
+  return (state.data.supplyCharges ?? [])
+    .filter((c) => c.status !== 'cancelled' && c.weekId && c.weekId !== open && (!supplierId || c.supplierId === supplierId))
+    .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
 }
 
 /** Supplier charges (dispute refunds) taken from a week → { charges, chargeIds }. */

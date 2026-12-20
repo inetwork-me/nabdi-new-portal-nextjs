@@ -13,6 +13,7 @@ import { SUPPLY_SECTIONS, supplySection } from '@/lib/domain/supply-sections'
 import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
 import { SectionNav } from '@/components/portal/section-nav'
 import { SupplyActionsSlot } from '../shared/top'
+import { useSettleLapsed } from '../shared/settle'
 
 /** Side nav icons (WAVE6_MAP §1, placeholder routes.js supply.sections). */
 export const SECTION_ICONS = {
@@ -34,6 +35,7 @@ export function SupplyShell({ section, children }) {
   const key = supplySection(section)
   const counts = useStore(supplyBadgeCounts, shallowEqual)
   const [slot, setSlot] = React.useState(null)
+  useSettleLapsed()
   const items = SUPPLY_SECTIONS.map((k) => ({ key: k, icon: SECTION_ICONS[k], label: t(`nav.${k}`), count: counts?.[k], href: sectionHref(k) }))
   return (
     <SupplyActionsSlot.Provider value={slot}>
@@ -41,7 +43,7 @@ export function SupplyShell({ section, children }) {
         <PageCrumbs items={[{ label: tc('home'), href: '/' }, { label: t('title'), href: '/supply' }, { label: t(`crumbs.${key}`) }]} />
         <div ref={setSlot} data-slot="tabs-row" className="flex min-h-9 min-w-0 items-center justify-end gap-4" />
         <div className="flex min-w-0 gap-6 max-lg:flex-col">
-          <SectionNav items={items} value={key} data-testid="supply-section-nav" />
+          <SectionNav items={items} value={key} wrap data-testid="supply-section-nav" />
           <div data-slot="supply-section" className="flex min-w-0 flex-1 flex-col gap-6">
             {children}
           </div>

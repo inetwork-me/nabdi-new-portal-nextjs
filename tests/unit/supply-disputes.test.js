@@ -56,7 +56,7 @@ describe('disputes list and DR-0142 as seeded', () => {
 })
 
 describe('resolve DR-0142', () => {
-  it('replace: closed · replaced, released on receipt (10 Rajab), Nukhba ready 94,387.20, audit, no charge', () => {
+  it('replace: closed · replaced, still held until receipt (10 Rajab): Nukhba «جزء معلّق» 91,987.20, audit, no charge', () => {
     expect(nukhba().status).toBe('partOnHold')
     const res = D.resolveDispute({ disputeId: 'DR-0142', decision: 'replace' })
     expect(res).toMatchObject({ decision: 'replace', chargeId: null })
@@ -64,7 +64,10 @@ describe('resolve DR-0142', () => {
     expect(d).toMatchObject({ status: 'closed', resolution: 'replace' })
     expect(d.decision).toMatchObject({ key: 'replace', at: DEMO_NOW, by: 'AD-01', releaseOn: fromHijri(1448, 7, 10) })
     expect(d.heldReleasedAt.slice(0, 10)).toBe(fromHijri(1448, 7, 10))
-    expect(nukhba()).toMatchObject({ held: 0, net: SAR(94387.2), status: 'ready' })
+    // Review S1: the 2,400 stays held until the replacement arrives (planned 10 Rajab), released before the Sun 11 transfer.
+    expect(S.holdReleased(d)).toBe(false)
+    expect(nukhba()).toMatchObject({ held: SAR(2400), net: SAR(91987.2), status: 'partOnHold' })
+    expect(S.heldOn(getState(), 'SST-1448-28', 'SP-0251', `${fromHijri(1448, 7, 10)}T12:00:00+03:00`)).toEqual({ held: 0, disputeIds: [] })
     const a = getState().data.audit[0]
     expect(a).toMatchObject({ id: res.auditId, area: 'supply', action: 'supply.dispute', target: { id: 'DR-0142' } })
     expect(a.after.ar).toBe('انقفل · استبدال')
@@ -85,6 +88,11 @@ describe('resolve DR-0142', () => {
     // This week: Nukhba back to ready 94,387.20, transfer 466,848 (the hold is gone).
     expect(nukhba()).toMatchObject({ held: 0, net: SAR(94387.2), status: 'ready' })
     expect(S.supplyWeekTotals(getState()).transfer).toBe(SAR(466848))
+    // Review S6: the charge is listed as upcoming (next week) for Commissions and Nukhba's week card.
+    expect(S.upcomingSupplyCharges(getState()).map((c) => c.id)).toEqual(['SSC-0001'])
+    expect(S.upcomingSupplyCharges(getState(), 'SP-0274')).toEqual([])
+    // Nit 5: refund → the order reads closed, not «وصل».
+    expect(getState().data.supplyOrders.find((o) => o.id === 'SO-20470').status).toBe('closed')
     // Next week exists (7 days later, upcoming) and carries −2,400 for Nukhba; the open week is still SST-1448-28.
     const next = getState().data.supplySettlements.find((w) => w.id === 'SST-1448-29')
     expect(next).toMatchObject({ status: 'upcoming', weekStart: fromHijri(1448, 7, 11), transferOn: fromHijri(1448, 7, 18), financeSettlementId: 'ST-1448-29' })
@@ -112,6 +120,13 @@ describe('resolve DR-0142', () => {
 })
 
 describe('deadline lapse (10 Rajab)', () => {
+  it('reads are pure: a lapsed dispute is no longer open (badge / needs attention) before anything writes', () => {
+    const later = fromHijri(1448, 7, 11)
+    expect(S.openDisputes(getState()).map((d) => d.id)).toEqual(['DR-0142'])
+    expect(S.openDisputes(getState(), later)).toEqual([])
+    expect(dispute('DR-0142').status).toBe('open')
+  })
+
   it('never fires on 8 Rajab; on 11 Rajab DR-0142 closes as a refund to the facility with the charge', () => {
     expect(D.hasLapsed(getState())).toBe(false)
     expect(D.settleLapsedDisputes({})).toEqual([])
@@ -132,6 +147,30 @@ describe('ask for more photos (shared MessageDialog → messageSupply, about = t
     expect(res).toBeTruthy()
     expect(D.photoRequestsOf(getState(), dispute('DR-0142'))).toHaveLength(1)
     expect(D.disputeTrail(getState(), dispute('DR-0142')).map((s) => s.key)).toEqual(['delivered', 'opened', 'photosAsked', 'waiting', 'release'])
+  })
+})
+
+describe('catalogue: a suspended supplier’s offers are hidden (review S2)', () => {
+  const suspend = (id) => write((s) => void (s.data.suppliers.find((x) => x.id === id).stage = 'suspended'))
+  const unsuspend = (id) => write((s) => void (s.data.suppliers.find((x) => x.id === id).stage = 'approved'))
+  it('Gulf suspended: CT-1180 (only Gulf) leaves, CT-0914 / CT-0420 lose one supplier; reactivating brings them back', () => {
+    suspend('SP-0274')
+    const rows = C.catalogueRows(getState())
+    expect(rows.map((c) => c.id)).toEqual(['CT-2207', 'CT-2251', 'CT-0914', 'CT-0420'])
+    expect(rows.find((c) => c.id === 'CT-0914')).toMatchObject({ supplierIds: ['SP-0251', 'SP-0262'], supplierCount: 5 })
+    expect(rows.find((c) => c.id === 'CT-0420')).toMatchObject({ supplierIds: ['SP-0251'], supplierCount: 3 })
+    expect(S.duplicatesCount(getState())).toBe(2)
+    expect(C.pendingReviewCount(getState())).toBe(8)
+    expect(item('CT-1180').supplierIds).toEqual(['SP-0274']) // nothing deleted
+    unsuspend('SP-0274')
+    expect(C.catalogueRows(getState()).map((c) => c.id)).toEqual(['CT-1180', 'CT-2207', 'CT-2251', 'CT-0914', 'CT-0420'])
+    expect(S.duplicatesCount(getState())).toBe(3)
+  })
+  it('a unified item recomputes «من N» without the suspended offer', () => {
+    const offers = [{ supplierId: 'SP-0251', price: 3900 }, { supplierId: 'SP-0274', price: 3500 }]
+    const shown = S.shownItem({ id: 'X', supplierIds: ['SP-0251', 'SP-0274'], offers, price: 3500, priceFrom: true }, new Set(['SP-0274']))
+    expect(shown).toMatchObject({ supplierIds: ['SP-0251'], offers: [offers[0]], price: 3900 })
+    expect(S.shownItem({ id: 'Y', supplierIds: [], offers: [] }, new Set(['SP-0274']))).toMatchObject({ id: 'Y' })
   })
 })
 

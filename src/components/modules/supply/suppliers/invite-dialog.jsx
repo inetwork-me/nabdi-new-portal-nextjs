@@ -25,7 +25,8 @@ import {
 import { Button } from '@/components/ui/button'
 import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
-import { useOpenReset, useSupplyAccess } from './text'
+import { useOpenReset } from './text'
+import { useSupplyAccess } from '../shared/access'
 
 const ERROR_KEY = { name: { required: 'name' }, mobile: { required: 'mobileRequired', invalid: 'mobileInvalid' }, email: { required: 'emailRequired', invalid: 'emailInvalid' } }
 
@@ -105,6 +106,6 @@ export function useSupplierInvite() {
   const t = useTranslations('supply.suppliers.invite')
   const access = useSupplyAccess()
   const [open, setOpen] = React.useState(false)
-  const action = { label: t('action'), icon: 'send-2', compactIcon: 'send-2', onClick: () => setOpen(true), disabledReason: access.reason('invite') ?? undefined }
+  const action = { label: t('action'), icon: 'send-2', compactIcon: 'send-2', onClick: () => setOpen(true), disabledReason: access.reason('supplier.invite') ?? undefined }
   return { action, open, setOpen, dialog: <InviteSupplierDialog open={open} onOpenChange={setOpen} /> }
 }

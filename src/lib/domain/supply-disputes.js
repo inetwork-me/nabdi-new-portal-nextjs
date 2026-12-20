@@ -3,9 +3,10 @@
 //   Decide   replace / refund from the next settlement / reject (role supply.dispute) → dispute closed with
 //            `decision { key, at, by, releaseOn?, chargeId? }`, `resolution` (the list badge «انقفل · …»), audit entry
 //            (area supply, action supply.dispute), both sides told (log). The hold on SST-1448-28 is released
-//            (`heldReleasedAt`), so Nukhba's line reads «جاهزة» 94,387.20 through supply.js supplyWeekLines:
+//            (`heldReleasedAt`), and once that time has come Nukhba's line reads «جاهزة» 94,387.20 (supply.js heldOn):
 //              replace  released on receipt: `releaseOn` = today + the option's days (10 Rajab, before the Sun 11 Rajab
-//                       transfer), and `heldReleasedAt` is stamped with that day;
+//                       transfer) and `heldReleasedAt` is that planned day, so until then the 2,400 stays held and the
+//                       line stays «جزء معلّق» 91,987.20 (review S1);
 //              refund   released now, and a pending supply charge (data.supplyCharges, kind disputeRefund) of the
 //                       amount comes off the supplier's NEXT supply week (SST-1448-29, created like ensureNextWeek);
 //              reject   released now, the supplier gets the full amount.
@@ -193,7 +194,8 @@ function closeWith(draft, d, { key, who }) {
   // The facility is no longer «عليها نزاع» once it has no open dispute; the order leaves «فيه نزاع».
   if (facility && facility.status === 'inDispute' && !openDisputes(draft).some((x) => x.facilityId === facility.id)) facility.status = 'active'
   const order = orderOf(draft, d)
-  if (order && order.status === 'disputed') order.status = 'delivered'
+  // Replace / reject: the order stands as delivered; refund / lapse: the money went back, so it reads closed (nit 5).
+  if (order && order.status === 'disputed') order.status = key === 'refund' || key === 'lapsed' ? 'closed' : 'delivered'
 
   const amountText = sarText(amount)
   const resolution = RESOLUTION_TEXT[d.resolution]

@@ -7,6 +7,8 @@
 // <1024: Field «القسم» / "Section" + the DS Select (ResponsiveSelect: Bottom Sheet below md).
 // Items: [{ key, label, icon, count?, href? }]. Controlled by `value` + `onValueChange`; with `href` the items
 // navigate (next-intl Link) and the Select routes too.
+// wrap: long labels wrap to two lines instead of truncating (Supply EN «Unified / catalogue», B 1036:12460; WAVE6 review
+// M5); rows then grow from h44 / h48 to fit. Off by default, so other navs render as before.
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
@@ -19,11 +21,11 @@ import { ResponsiveSelect } from '@/components/nabdi/responsive-select'
 const ITEM =
   'flex w-full min-w-0 items-center gap-3 rounded-md px-3 text-start outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50'
 
-function NavItem({ item, active, onSelect }) {
+function NavItem({ item, active, onSelect, wrap }) {
   const content = (
     <>
       {item.icon && <Icon name={item.icon} size={20} className={active ? 'text-primary' : 'text-muted-foreground'} />}
-      <span className={cn('min-w-0 flex-1 truncate', active ? 'type-label text-primary' : 'type-body-sm text-foreground')}>{item.label}</span>
+      <span className={cn('min-w-0 flex-1', wrap ? 'break-words whitespace-normal' : 'truncate', active ? 'type-label text-primary' : 'type-body-sm text-foreground')}>{item.label}</span>
       {item.count != null && item.count !== 0 && (
         <Badge variant="secondary" className="shrink-0 tabular-nums">
           {item.count}
@@ -35,7 +37,7 @@ function NavItem({ item, active, onSelect }) {
     'data-slot': 'section-nav-item',
     'data-active': active,
     'aria-current': active ? 'page' : undefined,
-    className: cn(ITEM, active ? 'h-12 bg-accent' : 'h-11 hover:bg-accent/60'),
+    className: cn(ITEM, wrap ? (active ? 'min-h-12 py-1.5 bg-accent' : 'min-h-11 py-1.5 hover:bg-accent/60') : active ? 'h-12 bg-accent' : 'h-11 hover:bg-accent/60'),
   }
   if (item.href)
     return (
@@ -51,7 +53,7 @@ function NavItem({ item, active, onSelect }) {
 }
 
 /** label: nav aria-label and the 768 field label (default «القسم» / "Section"). */
-export function SectionNav({ items = [], value, onValueChange, label, className, ...props }) {
+export function SectionNav({ items = [], value, onValueChange, label, wrap = false, className, ...props }) {
   const t = useTranslations('portal.ops.sectionNav')
   const router = useRouter()
   const id = React.useId()
@@ -65,7 +67,7 @@ export function SectionNav({ items = [], value, onValueChange, label, className,
     <div data-slot="section-nav" className={cn('lg:w-62 lg:shrink-0', className)} {...props}>
       <nav aria-label={text} className="flex flex-col gap-1 rounded-xl border border-border bg-card p-3 max-lg:hidden">
         {items.map((i) => (
-          <NavItem key={i.key} item={i} active={i.key === value} onSelect={choose} />
+          <NavItem key={i.key} item={i} active={i.key === value} onSelect={choose} wrap={wrap} />
         ))}
       </nav>
       <div className="flex flex-col gap-1.5 lg:hidden">

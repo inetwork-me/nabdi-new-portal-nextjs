@@ -2,9 +2,9 @@
 
 // Message a supplier or a facility («راسل المزوّد» / «راسل المنشأة», B 1028:4388 / 1028:4828 / 1030:4756; not drawn as a
 // dialog — Wave 5 Message provider 10.6 reused): Dialog 512 (Bottom Sheet below md), title, the record's name, Textarea
-// «الرسالة», «أرسلها عبر» بوابة التوريد ✓ · البريد ✓ · رسالة نصية ☐ (never one channel alone: at least two ticked, the
+// «الرسالة», «أرسلها عبر» بوابة التوريد ✓ · الإيميل ✓ · رسالة نصية ☐ (never one channel alone: at least two ticked, the
 // Wave 5 channelsError rule), footer Outline «إلغاء» + Primary «أرسل الرسالة» (primary rightmost in AR, last in EN).
-// Send → messageSupply (write() + log) → toast «أرسلنا رسالتك للخليج للمستلزمات · على البوابة والبريد».
+// Send → messageSupply (write() + log) → toast «أرسلنا رسالتك للخليج للمستلزمات · على البوابة والإيميل».
 // The caller gates the opening button with useSupplyAccess().reason('supply.message'); the domain guards it again.
 import * as React from 'react'
 import { useTranslations } from 'next-intl'

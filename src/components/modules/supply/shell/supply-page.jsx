@@ -6,7 +6,7 @@
 // own page actions through <SupplyActions>; the Suppliers body gets its Invite primary here (builder B's contract).
 import { supplySection } from '@/lib/domain/supply-sections'
 import { CommissionsSection, NoofSection, OrdersSection, OverviewSection } from '../sections'
-import { FacilitiesSection, SuppliersSection, useSupplierInvite } from '../suppliers'
+import { FacilitiesSection, SuppliersSection, useSupplierInvite, useSuppliersExportAction } from '../suppliers'
 import { DisputesSection } from '../disputes'
 import { CatalogueSection } from '../catalogue'
 import { SupplyActions } from '../shared'
@@ -14,9 +14,10 @@ import { SupplyShell } from './supply-shell'
 
 function SuppliersBody() {
   const invite = useSupplierInvite()
+  const exportAction = useSuppliersExportAction()
   return (
     <>
-      <SupplyActions actions={{ primary: invite.action }} />
+      <SupplyActions actions={{ export: exportAction, primary: invite.action }} />
       <SuppliersSection />
       {invite.dialog}
     </>

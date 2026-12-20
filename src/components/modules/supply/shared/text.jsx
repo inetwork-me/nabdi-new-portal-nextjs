@@ -4,7 +4,7 @@
 // keep the exports stable). useSupplyText(): money in halalas («18,450 ر.س» / "SAR 16,043.48", ".00" dropped; compact
 // «1.86 مليون ر.س» / "SAR 1.86M"), percents («4%», LTR), Hijri first («7 رجب», «7 رجب 1448», «7 رجب · 11:20 ص»,
 // «الأحد 11 رجب»), names (full / short), city, facility type, category, counts with Figma's Arabic plurals («14 فرع»,
-// «3 فروع», «فرعين», «فرع واحد»; «24 صنف», «9 أصناف»), statuses + Badge tones, the channel line («على البوابة والبريد»).
+// «3 فروع», «فرعين», «فرع واحد»; «24 صنف», «9 أصناف»), statuses + Badge tones, the channel line («على البوابة والإيميل»).
 // Latin digits everywhere; ids / amounts / percents stay LTR inside Arabic (<Ltr>).
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
@@ -72,6 +72,8 @@ export function useSupplyText() {
       pick: p,
       num,
       pct,
+      /** An id inside an Arabic string, isolated LTR («⁦SST-1448-29⁩»); bare in English. */
+      isolate: (s) => (locale === 'ar' && s ? `\u2066${s}\u2069` : (s ?? '')),
       /** «‪4%‬» inside Arabic (LTR-embedded), "4%" in English — for plain strings (toasts, titles). */
       pctText: (rate) => (locale === 'ar' ? `‪${pct(rate)}‬` : pct(rate)),
       /** «18,450 ر.س» / "SAR 16,043.48". */
@@ -116,7 +118,7 @@ export function useSupplyText() {
       /** «4.8» from a supplier (weighted score) or a number. */
       score: (sOrN) => scoreText(typeof sOrN === 'number' ? sOrN : supplierScore(sOrN)),
       channel: (k) => t(`channels.${k}`),
-      /** «على البوابة والبريد» / "By portal and email" (ticked channels, reading order). */
+      /** «على البوابة والإيميل» / "By portal and email" (ticked channels, reading order). */
       via: (keys = []) => t('via.prefix', { list: list(keys.map((k) => t(`via.${k}`))) }),
     }
   }, [locale, t, td])

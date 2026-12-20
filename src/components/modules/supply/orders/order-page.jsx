@@ -103,9 +103,10 @@ function OrderView({ order }) {
     }
   }
 
+  // Reading order (WAVE6_MAP §6): Outline «راسل المزوّد» · Outline sm «حمّل الفاتورة» (EN "Message supplier · Download invoice").
   const actions = {
     secondary: { label: ts('actions.messageSupplier'), icon: 'sms', onClick: () => setMessaging(true), disabledReason: access.reason('supply.message') ?? undefined },
-    export: { label: ts('actions.downloadInvoice'), icon: 'document-download', onClick: invoice, disabledReason: access.reason('supply.export') ?? undefined },
+    after: { label: ts('actions.downloadInvoice'), icon: 'document-download', size: 'sm', onClick: invoice, disabledReason: access.reason('supply.export') ?? undefined },
   }
 
   return (

@@ -141,6 +141,13 @@ describe('supplier profile: SP-0274 score, suspend, unsuspend', () => {
     expect(supplier('SP-0274').lastSuspension.reason).toBe('warehouseLicenceExpired')
   })
 
+  it('suspend note (review S3): optional, required for «سبب ثاني», kept on the record and the audit entry', () => {
+    expect(X.suspendSupplier({ supplierId: 'SP-0274', reason: 'other', note: '  ' })).toBe(false)
+    const id = X.suspendSupplier({ supplierId: 'SP-0274', reason: 'other', note: 'طلبوا يوقفون مؤقتاً' })
+    expect(supplier('SP-0274').suspension.note).toEqual({ ar: 'طلبوا يوقفون مؤقتاً', en: 'طلبوا يوقفون مؤقتاً' })
+    expect(audit(id).note).toEqual({ ar: 'طلبوا يوقفون مؤقتاً', en: 'طلبوا يوقفون مؤقتاً' })
+  })
+
   it('SP-0233 (suspended, licence expired) can be reactivated; an approved supplier cannot be unsuspended', () => {
     expect(X.unsuspendSupplier({ supplierId: 'SP-0251' })).toBe(false)
     const id = X.unsuspendSupplier({ supplierId: 'SP-0233' })
@@ -190,16 +197,6 @@ describe('invite', () => {
   })
 })
 
-describe('messages', () => {
-  it('never one channel alone, never portal + nothing else', () => {
-    expect(X.messageErrors({ body: 'x', channels: ['email'] })).toEqual({ channels: true })
-    expect(X.messageErrors({ body: 'x', channels: ['portal'] })).toEqual({ channels: true })
-    expect(X.messageErrors({ body: '', channels: ['portal', 'email'] })).toEqual({ body: true })
-    expect(X.messageSupplyParty({ kind: 'facility', id: 'FC-0112', body: 'مرحبا', channels: ['portal', 'sms'] })).toEqual({ channels: ['portal', 'sms'] })
-    expect(getState().log[0]).toMatchObject({ type: 'facilityMessage', facilityId: 'FC-0112' })
-  })
-})
-
 describe('role guards (domain)', () => {
   for (const role of ['auditor', 'finance', 'financeManager']) {
     it(`${role} is refused every action`, () => {
@@ -211,7 +208,6 @@ describe('role guards (domain)', () => {
       expect(X.unsuspendSupplier({ supplierId: 'SP-0233' })).toBe(false)
       expect(X.blockFacilityBuying({ facilityId: 'FC-0112' })).toBe(false)
       expect(X.inviteSupplier({ name: 'x', mobile: '500000000', email: 'a@b.sa' })).toBe(false)
-      expect(X.messageSupplyParty({ kind: 'supplier', id: 'SP-0274', body: 'x', channels: ['portal', 'email'] })).toBe(false)
       expect(supplier('SP-0318').stage).toBe('new')
       expect(supplier('SP-0274').stage).toBe('approved')
       expect(facility('FC-0112').buyingBlocked).toBe(false)

@@ -12,6 +12,7 @@ const sel = {
   disputes: (s) => s.data.disputes,
   catalogue: (s) => s.data.catalogue,
   supplySettlements: (s) => s.data.supplySettlements,
+  supplyCharges: (s) => s.data.supplyCharges,
   supplyNoof: (s) => s.data.supplyNoof,
   rules: (s) => s.data.rules,
 }
@@ -23,10 +24,11 @@ export function useSupplyState() {
   const disputes = useStore(sel.disputes)
   const catalogue = useStore(sel.catalogue)
   const supplySettlements = useStore(sel.supplySettlements)
+  const supplyCharges = useStore(sel.supplyCharges)
   const supplyNoof = useStore(sel.supplyNoof)
   const rules = useStore(sel.rules)
   return React.useMemo(
-    () => ({ data: { suppliers, facilities, supplyOrders, disputes, catalogue, supplySettlements, supplyNoof, rules } }),
-    [suppliers, facilities, supplyOrders, disputes, catalogue, supplySettlements, supplyNoof, rules],
+    () => ({ data: { suppliers, facilities, supplyOrders, disputes, catalogue, supplySettlements, supplyCharges, supplyNoof, rules } }),
+    [suppliers, facilities, supplyOrders, disputes, catalogue, supplySettlements, supplyCharges, supplyNoof, rules],
   )
 }

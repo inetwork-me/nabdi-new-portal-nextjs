@@ -101,6 +101,10 @@ for (const locale of ['ar', 'en']) {
         await expect(shell(page)).toHaveAttribute('data-section', key)
         await expect(nav.locator(`a[href$="/supply/${key}/"]`)).toHaveAttribute('aria-current', 'page')
       }
+      // Review M5: a long active label wraps instead of truncating (EN «Unified / catalogue» on two lines).
+      const label = nav.locator('a[href$="/supply/catalogue/"] span').first()
+      await nav.locator('a[href$="/supply/catalogue/"]').click()
+      expect(await label.evaluate((el) => el.scrollWidth <= el.clientWidth && getComputedStyle(el).textOverflow !== 'ellipsis')).toBe(true)
     } else {
       for (const key of SECTIONS) {
         const picker = page.getByRole('combobox', { name: c.section }).locator('visible=true').first()

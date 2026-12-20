@@ -62,7 +62,9 @@
       "decision": "Decision",
       "decidedBy": "Resolved by",
       "closed": "Closed",
-      "released": "Released"
+      "released": "Released",
+      "releaseOn": "Release",
+      "releaseOnValue": "On receipt · {day}"
     },
     "attachments": {
       "title": "Attachments · {n}",

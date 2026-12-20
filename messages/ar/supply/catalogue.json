@@ -62,7 +62,9 @@
       "decision": "القرار",
       "decidedBy": "حسمه",
       "closed": "انقفل",
-      "released": "انفك التعليق"
+      "released": "انفك التعليق",
+      "releaseOn": "يتحرّر",
+      "releaseOnValue": "بعد الاستلام · {day}"
     },
     "attachments": {
       "title": "المرفقات · {n}",
