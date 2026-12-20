@@ -1,1 +1,136 @@
-{}
+{
+  "deny": {
+    "block": "Only Support and the super admin can block and unblock users",
+    "points": "Only Support and the super admin can adjust points",
+    "message": "Only Support and the super admin can message users"
+  },
+  "status": { "active": "Active", "new": "New", "blocked": "Blocked" },
+  "actions": {
+    "export": "Export",
+    "messageGroup": "Message a group",
+    "message": "Message user",
+    "block": "Block user",
+    "unblock": "Lift block",
+    "adjustPoints": "Adjust points",
+    "viewProfile": "View profile",
+    "options": "Options for {name}"
+  },
+  "reasons": {
+    "abuse": "Abuse towards provider staff",
+    "repeatedCancellations": "Repeated cancellations",
+    "repeatedNoShows": "Repeated no-shows",
+    "chargebackFraud": "False chargeback on a payment"
+  },
+  "channels": { "sms": "SMS", "whatsapp": "WhatsApp", "email": "email", "app": "the app" },
+  "block": {
+    "title": "Block {name}?",
+    "lead": "They can’t sign in to the Nabdi app or book.",
+    "bookingsMale": "{count, plural, =0 {They have no upcoming bookings.} one {Their # upcoming booking is cancelled with a full refund.} other {Their # upcoming bookings are cancelled with a full refund.}}",
+    "bookingsFemale": "{count, plural, =0 {They have no upcoming bookings.} one {Their # upcoming booking is cancelled with a full refund.} other {Their # upcoming bookings are cancelled with a full refund.}}",
+    "reason": "Reason",
+    "reasonPlaceholder": "Choose a reason",
+    "note": "Internal note",
+    "notePlaceholder": "Only the team sees this",
+    "drawnNote": "Two reports from Taiba Hospital in one week, with the call recording.",
+    "channels": "We notify them by",
+    "hint": "The block is logged in the audit log under your name. You can lift it any time.",
+    "back": "Back",
+    "confirm": "Block user",
+    "errors": { "reason": "Choose a reason for the block", "channels": "Choose at least one channel" },
+    "toast": "{name} blocked",
+    "toastMale": "{count, plural, =0 {They had no upcoming bookings} one {We cancelled their booking and refunded it} other {We cancelled their # bookings and refunded them}}",
+    "toastFemale": "{count, plural, =0 {They had no upcoming bookings} one {We cancelled their booking and refunded it} other {We cancelled their # bookings and refunded them}}"
+  },
+  "unblock": {
+    "title": "Lift the block on {name}?",
+    "body": "They can sign in and book again. We notify them by SMS and email, and it is logged in the audit log.",
+    "back": "Back",
+    "confirm": "Lift block",
+    "toast": "Block lifted for {name}",
+    "toastBody": "We told them by SMS and email"
+  },
+  "message": {
+    "title": "Message user",
+    "subject": "Subject",
+    "subjectPlaceholder": "Write the subject",
+    "body": "Message",
+    "bodyPlaceholder": "Write your message",
+    "drawn": {
+      "subject": "About your dental appointment complaint",
+      "body": "Hi Noura, we contacted the clinic and will refund SAR 150 within 3 working days. Thanks for your patience."
+    },
+    "cancel": "Cancel",
+    "send": "Send message",
+    "errors": {
+      "subject": "Write a subject",
+      "body": "Write the message",
+      "channels": "Pick a channel besides the app. We never message by the app alone."
+    },
+    "toast": "Message sent to {to}"
+  },
+  "group": {
+    "title": "Message a group",
+    "description": "The message reaches every user in the group you choose",
+    "group": "Group",
+    "groups": {
+      "booked90": "Booked · last 90 days",
+      "pharmacy90": "Pharmacy order · last 90 days",
+      "inactive90": "No booking in 90 days",
+      "newMonth": "Joined this month",
+      "all": "All users"
+    },
+    "city": "City",
+    "allCities": "All cities",
+    "sendOn": "Send on",
+    "time": "Time",
+    "body": "Message",
+    "bodyPlaceholder": "Write your message",
+    "drawnBody": "Dental clinics in Riyadh now have evening slots until 11 pm. Book from the Nabdi app.",
+    "reach": "Reaches {n} users. Users who turned off marketing messages won’t get it.",
+    "cancel": "Cancel",
+    "send": "Schedule message",
+    "errors": {
+      "body": "Write the message",
+      "when": "Pick a time after now",
+      "channels": "Pick a channel besides the app. We never message by the app alone."
+    },
+    "toast": "Message scheduled for {n} users",
+    "toastBody": "Goes out {date} · {time}"
+  },
+  "points": {
+    "title": "Adjust points",
+    "description": "{name} · balance {balance} points",
+    "type": "Type",
+    "types": { "add": "Add points", "deduct": "Deduct points" },
+    "current": "Current balance",
+    "amount": "Points",
+    "worth": "Worth {amount}",
+    "reason": "Reason",
+    "reasonPlaceholder": "Why are you changing the points?",
+    "drawnReason": "Compensation for the clinic cancelling the dental appointment · NB-T-2304",
+    "info": {
+      "add": "Points are added to the balance straight away and logged in the audit log under your name with the reason.",
+      "deduct": "Points are taken off the balance straight away and logged in the audit log under your name with the reason."
+    },
+    "cancel": "Cancel",
+    "review": "Review change",
+    "errors": {
+      "amount": "Enter a whole number of points above zero",
+      "floor": "The balance can’t go below zero: deduct {balance} points at most",
+      "reason": "Write the reason for the change"
+    },
+    "confirm": {
+      "title": "Confirm points change",
+      "add": "We add {n} points for {name}, making {sex, select, female {her} male {his} other {their}} balance {balance} points. We tell {sex, select, female {her} male {him} other {them}} by SMS, and it is logged in the audit log.",
+      "deduct": "We deduct {n} points from {name}, making {sex, select, female {her} male {his} other {their}} balance {balance} points. We tell {sex, select, female {her} male {him} other {them}} by SMS, and it is logged in the audit log.",
+      "back": "Back",
+      "action": "Confirm change"
+    },
+    "toast": { "add": "{n} points added for {name}", "deduct": "{n} points deducted from {name}" },
+    "toastBody": "Balance now {balance} points · in the audit log"
+  },
+  "export": {
+    "toast": "Users file ready",
+    "cols": { "id": "User no.", "name": "Name", "city": "City", "status": "Status", "bookings": "Bookings", "points": "Points", "lastActive": "Last active" }
+  }
+}

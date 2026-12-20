@@ -1,1 +1,106 @@
-{}
+{
+  "profile": {
+    "tabsLabel": "User profile sections",
+    "tabs": { "details": "Details", "orders": "Bookings & orders", "points": "Points", "complaints": "Complaints" },
+    "stats": {
+      "label": "User figures",
+      "bookings": "Bookings",
+      "pharmacy": "Pharmacy orders",
+      "points": "Points balance",
+      "complaints": "Open complaints",
+      "latestToday": "Latest today",
+      "latestOn": "Latest on {date}",
+      "none": "None yet",
+      "worth": "Worth {amount}",
+      "hoursLeft": "{n, plural, =0 {Less than an hour left to reply} one {# hour left to reply} other {# hours left to reply}}",
+      "overdue": "{n, plural, one {Reply # hour late} other {Reply # hours late}}",
+      "noOpen": "Every complaint is resolved"
+    },
+    "blockedAlert": "Blocked since {date} · {reason}",
+    "details": {
+      "joined": "Joined {date}",
+      "joinedMale": "Joined {date}",
+      "source": { "app": "from the app", "web": "from the website" },
+      "mobile": "Mobile",
+      "email": "Email",
+      "noEmail": "No email on file",
+      "city": "City",
+      "dob": "Date of birth",
+      "sex": "Sex",
+      "sexes": { "female": "Female", "male": "Male" },
+      "insurance": "Insurance",
+      "noInsurance": "No insurance",
+      "family": "Family members",
+      "noFamily": "No family members added",
+      "relation": {
+        "son": "{sex, select, female {her son} male {his son} other {their son}}",
+        "daughter": "{sex, select, female {her daughter} male {his daughter} other {their daughter}}",
+        "mother": "{sex, select, female {her mother} male {his mother} other {their mother}}",
+        "father": "{sex, select, female {her father} male {his father} other {their father}}"
+      },
+      "account": "Account",
+      "signIn": "Sign-in",
+      "signInWays": { "mobileCode": "Mobile + code" },
+      "language": "Language",
+      "languages": { "ar": "Arabic", "en": "English" },
+      "lastSignIn": "Last sign-in",
+      "reach": "{sex, select, female {Reaches her by} male {Reaches him by} other {Reaches them by}}",
+      "activity": "Recent activity",
+      "noActivity": "No activity yet",
+      "act": {
+        "booked": "Booked {service} at {provider}",
+        "homeVisit": "Requested a home visit from {provider}",
+        "ordered": "Ordered from {provider}",
+        "ticket": "Opened complaint"
+      }
+    },
+    "orders": {
+      "title": "Bookings & orders",
+      "cols": { "item": "Booking or order", "provider": "Provider", "date": "Date", "status": "Status", "amount": "Amount", "actions": "Actions" },
+      "visit": "{service} visit",
+      "homeVisit": "Home visit · {service}",
+      "pharmacy": "Pharmacy order · {n, plural, one {# item} other {# items}}",
+      "meta": {
+        "booked": "booked through Nabdi",
+        "delivery": "home delivery",
+        "refunded": "cancelled and refunded",
+        "forFamily": "for {sex, select, female {her} male {his} other {their}} {rel, select, son {son} daughter {daughter} mother {mother} father {father} other {family member}} {name}"
+      },
+      "status": {
+        "confirmed": "Confirmed",
+        "scheduled": "Scheduled",
+        "attended": "Attended",
+        "completed": "Completed",
+        "onTheWay": "On the way",
+        "late": "Late",
+        "noShow": "No-show",
+        "providerCancelled": "Cancelled by provider",
+        "cancelled": "Cancelled",
+        "shipping": "Shipping",
+        "delivered": "Delivered",
+        "incomplete": "Delivered short"
+      },
+      "view": "View details",
+      "options": "Options for {id}",
+      "empty": "No bookings or orders yet",
+      "info": "Each booking, order and refund has its full detail in Bookings & orders."
+    },
+    "points": {
+      "title": "Points activity",
+      "adjust": "Adjust points",
+      "cols": { "activity": "Activity", "by": "By", "date": "Date", "points": "Points" },
+      "automatic": "Automatic",
+      "empty": "No points activity yet",
+      "info": "Each point is worth 5 halalas. Manual adjustments need a reason and are logged in the audit log."
+    },
+    "complaints": {
+      "title": "Complaints & tickets",
+      "opened": "Opened {date}",
+      "with": "with {team}",
+      "badge": { "open": "Open", "escalated": "Escalated", "resolved": "Closed" },
+      "resolvedNoNote": "resolved",
+      "empty": "No complaints or tickets",
+      "info": "Reply and escalate from Bookings & orders › Complaints & tickets."
+    }
+  }
+}

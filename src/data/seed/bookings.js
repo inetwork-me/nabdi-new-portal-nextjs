@@ -23,7 +23,7 @@ export const bookings = [
   { id: 'HC-3318', kind: 'homeVisit', userId: 'U-21118', service: tx('تمريض منزلي', 'Home nursing'), providerId: 'PR-0009', providerName: TAIBA_HOME, at: ht(R, 8, '11:30'), status: 'onTheWay', amount: sr(450) },
   { id: 'HC-3316', kind: 'homeVisit', userId: 'U-18742', service: tx('سحب عينات', 'Sample collection'), providerId: 'PR-0146', providerName: tx('مختبرات دقة الطبية', 'Diqqa Medical Labs'), at: ht(R, 8, '13:00'), status: 'late', lateMinutes: 20, amount: sr(180), ticketId: 'NB-T-2310' },
   { id: 'HC-3312', kind: 'homeVisit', userId: 'U-16511', service: tx('علاج طبيعي', 'Physiotherapy'), providerId: 'PR-0128', providerName: tx('مركز توازن للعلاج الطبيعي', 'Tawazun Physio Centre'), at: ht(R, 9, '17:00'), status: 'scheduled', amount: sr(320) },
-  { id: 'HC-3307', kind: 'homeVisit', userId: 'U-20417', service: tx('فحص منزلي', 'Home check-up'), providerId: 'PR-0009', providerName: tx('مستشفى طيبة · الرعاية المنزلية', 'Taiba Home care'), at: ht(R, 2, '10:00'), status: 'completed', amount: sr(4500), refundId: 'RF-0912' },
+  { id: 'HC-3307', kind: 'homeVisit', userId: 'U-20417', service: tx('فحص منزلي', 'Home check-up'), providerId: 'PR-0009', providerName: tx('مستشفى طيبة · الرعاية المنزلية', 'Taiba Home care'), at: ht(R, 2, '10:00'), status: 'completed', amount: sr(4500), refundId: 'RF-0912', forFamily: 'mother' },
   // ---- Pharmacy orders
   { id: 'OR-11846', kind: 'pharmacy', userId: 'U-20417', service: tx('أربعة أصناف', '4 items'), items: 4, providerId: 'PR-0040', providerName: RAYHAN, at: ht(R, 6, '14:10'), status: 'incomplete', amount: sr(186), ticketId: 'NB-T-2304', refundId: 'RF-0915' },
   { id: 'OR-11851', kind: 'pharmacy', userId: 'U-20951', service: tx('صنفين', '2 items'), items: 2, providerId: 'PR-0143', providerName: tx('صيدلية دار الدواء', 'Dar Al-Dawa Pharmacy'), at: ht(R, 6, '21:40'), status: 'late', amount: sr(92), ticketId: 'NB-T-2309' },
@@ -72,7 +72,7 @@ export const tickets = [
   t('NB-T-2318', tx('الدواء وصل بدون تبريد', 'Medicine arrived without cooling'), { userId: 'U-21118', ownerId: 'AD-02', category: 'shipping', opened: [R, 7, '23:50'] }),
   // ---- Extra, fictional: opened today (8 Rajab) — «8 منها جديدة اليوم»
   t('NB-T-2319', tx('الفاتورة فيها خدمة ما أخذتها', 'Invoice has a service I didn’t get'), { userId: 'U-20951', ownerId: 'AD-03', category: 'provider', opened: [R, 8, '07:45'] }),
-  t('NB-T-2320', tx('انخصم مني ومافيه حجز', 'Charged but no booking'), { userId: 'U-20417', ownerId: 'AD-04', category: 'payment', opened: [R, 8, '08:20'] }),
+  t('NB-T-2320', tx('انخصم مني ومافيه حجز', 'Charged but no booking'), { userId: 'U-19866', ownerId: 'AD-04', category: 'payment', opened: [R, 8, '08:20'] }),
   t('NB-T-2321', tx('المندوب ما رد على الجوال', 'The courier didn’t answer the phone'), { userId: 'U-18066', ownerId: 'AD-02', category: 'shipping', opened: [R, 8, '09:05'] }),
   t('NB-T-2322', tx('نوف ما فهمت اسم الدواء', 'Noof didn’t get the medicine name'), { userId: 'U-20338', ownerId: 'AD-07', category: 'noof', opened: [R, 8, '09:40'] }),
   t('NB-T-2323', tx('العيادة طلبت أدفع كاش', 'The clinic asked me to pay cash'), { userId: 'U-19530', ownerId: 'AD-03', category: 'provider', opened: [R, 8, '10:30'] }),
@@ -80,7 +80,7 @@ export const tickets = [
   t('NB-T-2325', tx('الطلب راح لمدينة ثانية', 'The order went to another city'), { userId: 'U-15207', ownerId: 'AD-02', category: 'shipping', opened: [R, 8, '13:15'] }),
   t('NB-T-2326', tx('الحجز ما ظهر عند المزود', 'The booking didn’t show at the provider'), { userId: 'U-21003', ownerId: 'AD-07', category: 'provider', opened: [R, 8, '14:40'] }),
   // ---- Extra, fictional: resolved
-  t('NB-T-2296', tx('ما وصلني رابط التتبع', 'Didn’t get the tracking link'), { userId: 'U-20417', ownerId: 'AD-02', category: 'shipping', status: 'resolved', resolvedAt: ht(R, 5, '12:40'), opened: [R, 4, '17:20'] }),
+  t('NB-T-2296', tx('ما وصلني رابط التتبع', 'Didn’t get the tracking link'), { userId: 'U-15207', ownerId: 'AD-02', category: 'shipping', status: 'resolved', resolvedAt: ht(R, 5, '12:40'), opened: [R, 4, '17:20'] }),
   // Wave 3: Noura's closed complaints (Complaints tab A 32:7467; WAVE3_MAP §2.6). NB-T-2231 ended with 200 points.
   t('NB-T-2231', tx('تأخر الموعد ساعة', 'Appointment an hour late'), { userId: 'U-20417', ownerId: 'AD-07', category: 'provider', status: 'resolved', resolvedAt: ht(M.jumada2, 22, '13:10'), resolution: tx('انحلّت بتعويض 200 نقطة', 'resolved with 200 points'), opened: [M.jumada2, 21, '19:30'] }),
   t('NB-T-1988', tx('استرداد حجز ملغي', 'Refund for a cancelled booking'), { userId: 'U-20417', ownerId: 'AD-04', category: 'payment', bookingId: 'BK-47512', status: 'resolved', resolvedAt: ht(M.jumada2, 9, '15:45'), resolution: tx('رجع المبلغ كامل خلال يومين', 'full refund within two days'), opened: [M.jumada2, 9, '11:20'] }),

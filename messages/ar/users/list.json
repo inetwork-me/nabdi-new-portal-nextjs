@@ -1,1 +1,59 @@
-{}
+{
+  "list": {
+    "title": "المستخدمون",
+    "tabsLabel": "حالة المستخدمين",
+    "tabs": { "all": "الكل", "active": "نشطون", "blocked": "محظورون" },
+    "search": "دوّر بالاسم أو الجوال أو رقم المستخدم",
+    "allCities": "كل المدن",
+    "allStatuses": "كل الأوضاع",
+    "cityLabel": "المدينة",
+    "statusLabel": "الوضع",
+    "count": {
+      "all": "{n, plural, one {مستخدم واحد} two {مستخدمين} few {{num} مستخدمين} other {{num} مستخدم}}",
+      "active": "{num} نشط هالشهر",
+      "blocked": "{n, plural, one {محظور واحد} two {محظورين} few {{num} محظورين} other {{num} محظور}}",
+      "filtered": "{n, plural, one {مستخدم واحد} two {مستخدمين} few {{num} مستخدمين} other {{num} مستخدم}}",
+      "none": "ما فيه نتائج للبحث"
+    },
+    "loading": "جاري التحميل…",
+    "stats": {
+      "label": "أرقام المستخدمين",
+      "all": "كل المستخدمين",
+      "activeMonth": "نشطون هالشهر",
+      "newWeek": "جدد هالأسبوع",
+      "blocked": "محظورون",
+      "blockedCaption": "آخرهم {date}",
+      "blockedNone": "ما فيه أحد محظور الحين"
+    },
+    "cols": {
+      "user": "المستخدم",
+      "bookings": "الحجوزات",
+      "lastActive": "آخر نشاط",
+      "blockedOn": "حُظر في",
+      "status": "الوضع",
+      "points": "النقاط",
+      "actions": "إجراءات"
+    },
+    "bookings": "{n, plural, zero {ما فيه حجوزات} one {حجز واحد} two {حجزين} few {# حجوزات} other {# حجز}}",
+    "bookingsCancelled": "{bookings} · {cancelled} ملغي",
+    "points": "{num} نقطة",
+    "today": "اليوم {time}",
+    "yesterday": "أمس {time}",
+    "card": { "lastActive": "آخر نشاط · {when}" },
+    "showMore": "اعرض {n, plural, one {مستخدم واحد زيادة} two {مستخدمين زيادة} few {# مستخدمين زيادة} other {# مستخدم زيادة}}",
+    "blockedInfo": "الحظر يوقف الحجز والطلبات بس، وتبقى بياناته وحجوزاته السابقة. كل حظر وفك حظر يتسجّل في سجل التدقيق.",
+    "noResults": {
+      "title": "ما لقينا مستخدم بهالبحث",
+      "body": "تأكد من رقم الجوال، أو دوّر بالاسم أو رقم المستخدم.",
+      "action": "امسح البحث"
+    },
+    "empty": {
+      "blocked": { "title": "ما فيه أحد محظور", "body": "لما تحظر مستخدم يطلع هنا، وتقدر ترفع الحظر عنه بأي وقت." }
+    },
+    "error": {
+      "title": "ما قدرنا نحمّل قائمة المستخدمين",
+      "body": "صار خلل في الاتصال. بياناتك سليمة، جرّب مرة ثانية بعد شوي.",
+      "action": "جرّب مرة ثانية"
+    }
+  }
+}

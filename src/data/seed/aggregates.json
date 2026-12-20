@@ -12,7 +12,8 @@
       { "key": "activeThisMonth", "value": 12486, "unit": "count", "caption": { "ar": "زاد 6% عن الشهر اللي فات", "en": "Up 6% vs last month" } },
       { "key": "newThisWeek", "value": 1042, "unit": "count", "caption": { "ar": "من التطبيق 81%", "en": "81% from the app" } }
     ],
-    "counts": { "all": 48210, "activeThisMonth": 12486 }
+    "counts": { "all": 48210, "activeThisMonth": 12486 },
+    "groupReach": 3214
   },
   "charities": {
     "stats": [

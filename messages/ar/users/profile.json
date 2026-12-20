@@ -1,1 +1,106 @@
-{}
+{
+  "profile": {
+    "tabsLabel": "أقسام ملف المستخدم",
+    "tabs": { "details": "البيانات", "orders": "الحجوزات والطلبات", "points": "النقاط", "complaints": "الشكاوى" },
+    "stats": {
+      "label": "أرقام المستخدم",
+      "bookings": "الحجوزات",
+      "pharmacy": "طلبات الصيدلية",
+      "points": "رصيد النقاط",
+      "complaints": "شكاوى مفتوحة",
+      "latestToday": "آخرها اليوم",
+      "latestOn": "آخرها {date}",
+      "none": "ما فيه للحين",
+      "worth": "تساوي {amount}",
+      "hoursLeft": "{n, plural, zero {باقي أقل من ساعة على الرد} one {باقي ساعة على الرد} two {باقي ساعتين على الرد} few {باقي # ساعات على الرد} other {باقي # ساعة على الرد}}",
+      "overdue": "{n, plural, one {الرد متأخر ساعة} two {الرد متأخر ساعتين} few {الرد متأخر # ساعات} other {الرد متأخر # ساعة}}",
+      "noOpen": "كل الشكاوى انحلّت"
+    },
+    "blockedAlert": "محظور من {date} · {reason}",
+    "details": {
+      "joined": "سجّلت {date}",
+      "joinedMale": "سجّل {date}",
+      "source": { "app": "من التطبيق", "web": "من الموقع" },
+      "mobile": "الجوال",
+      "email": "البريد",
+      "noEmail": "ما سجّل بريد",
+      "city": "المدينة",
+      "dob": "تاريخ الميلاد",
+      "sex": "الجنس",
+      "sexes": { "female": "أنثى", "male": "ذكر" },
+      "insurance": "التأمين",
+      "noInsurance": "بدون تأمين",
+      "family": "أفراد العائلة",
+      "noFamily": "ما فيه أفراد عائلة مضافين",
+      "relation": {
+        "son": "{sex, select, female {ابنها} other {ابنه}}",
+        "daughter": "{sex, select, female {بنتها} other {بنته}}",
+        "mother": "{sex, select, female {أمها} other {أمه}}",
+        "father": "{sex, select, female {أبوها} other {أبوه}}"
+      },
+      "account": "الحساب",
+      "signIn": "الدخول",
+      "signInWays": { "mobileCode": "الجوال + رمز" },
+      "language": "اللغة",
+      "languages": { "ar": "العربية", "en": "الإنجليزية" },
+      "lastSignIn": "آخر دخول",
+      "reach": "{sex, select, female {يوصلها عبر} other {يوصله عبر}}",
+      "activity": "آخر النشاط",
+      "noActivity": "ما فيه نشاط للحين",
+      "act": {
+        "booked": "{sex, select, female {حجزت} other {حجز}} {service} في {provider}",
+        "homeVisit": "{sex, select, female {طلبت} other {طلب}} زيارة منزلية من {provider}",
+        "ordered": "{sex, select, female {طلبت} other {طلب}} من {provider}",
+        "ticket": "{sex, select, female {فتحت} other {فتح}} شكوى"
+      }
+    },
+    "orders": {
+      "title": "الحجوزات والطلبات",
+      "cols": { "item": "الحجز أو الطلب", "provider": "المزود", "date": "التاريخ", "status": "الوضع", "amount": "المبلغ", "actions": "إجراءات" },
+      "visit": "كشف {service}",
+      "homeVisit": "زيارة منزلية · {service}",
+      "pharmacy": "طلب صيدلية · {n, plural, one {صنف واحد} two {صنفين} few {# أصناف} other {# صنف}}",
+      "meta": {
+        "booked": "حجز عبر نبضي",
+        "delivery": "توصيل للبيت",
+        "refunded": "انلغى وانرد المبلغ",
+        "forFamily": "{rel, select, son {{sex, select, female {لابنها} other {لابنه}}} daughter {{sex, select, female {لبنتها} other {لبنته}}} mother {{sex, select, female {لأمها} other {لأمه}}} father {{sex, select, female {لأبوها} other {لأبوه}}} other {لأحد أفراد العائلة}} {name}"
+      },
+      "status": {
+        "confirmed": "مؤكد",
+        "scheduled": "مجدول",
+        "attended": "حضر الموعد",
+        "completed": "مكتمل",
+        "onTheWay": "في الطريق",
+        "late": "متأخر",
+        "noShow": "ما حضر",
+        "providerCancelled": "ألغاه المزود",
+        "cancelled": "ملغي",
+        "shipping": "في الشحن",
+        "delivered": "وصل",
+        "incomplete": "وصل ناقص"
+      },
+      "view": "اعرض التفاصيل",
+      "options": "خيارات {id}",
+      "empty": "ما عنده حجوزات ولا طلبات للحين",
+      "info": "تفاصيل كل حجز وطلب والاسترداد تلقاها في «الحجوزات والطلبات»."
+    },
+    "points": {
+      "title": "حركة النقاط",
+      "adjust": "عدّل النقاط",
+      "cols": { "activity": "الحركة", "by": "بواسطة", "date": "التاريخ", "points": "النقاط" },
+      "automatic": "تلقائي",
+      "empty": "ما فيه حركة نقاط للحين",
+      "info": "كل نقطة تساوي 5 هللات. تعديل النقاط يدوي يحتاج سبب، ويتسجّل في سجل التدقيق."
+    },
+    "complaints": {
+      "title": "الشكاوى والتذاكر",
+      "opened": "{sex, select, female {فتحتها} other {فتحها}} {date}",
+      "with": "عند {team}",
+      "badge": { "open": "مفتوحة", "escalated": "مصعّدة", "resolved": "مغلقة" },
+      "resolvedNoNote": "انحلّت",
+      "empty": "ما عنده شكاوى ولا تذاكر",
+      "info": "الردّ والتصعيد من «الحجوزات والطلبات» › الشكاوى والتذاكر."
+    }
+  }
+}

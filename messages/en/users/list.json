@@ -1,1 +1,59 @@
-{}
+{
+  "list": {
+    "title": "Users",
+    "tabsLabel": "User status",
+    "tabs": { "all": "All", "active": "Active", "blocked": "Blocked" },
+    "search": "Search by name, mobile or user no.",
+    "allCities": "All cities",
+    "allStatuses": "All statuses",
+    "cityLabel": "City",
+    "statusLabel": "Status",
+    "count": {
+      "all": "{num} {n, plural, one {user} other {users}}",
+      "active": "{num} active this month",
+      "blocked": "{num} blocked",
+      "filtered": "{num} {n, plural, one {user} other {users}}",
+      "none": "No results for this search"
+    },
+    "loading": "Loading…",
+    "stats": {
+      "label": "User figures",
+      "all": "All users",
+      "activeMonth": "Active this month",
+      "newWeek": "New this week",
+      "blocked": "Blocked",
+      "blockedCaption": "Latest on {date}",
+      "blockedNone": "No one is blocked right now"
+    },
+    "cols": {
+      "user": "User",
+      "bookings": "Bookings",
+      "lastActive": "Last active",
+      "blockedOn": "Blocked on",
+      "status": "Status",
+      "points": "Points",
+      "actions": "Actions"
+    },
+    "bookings": "{n, plural, =0 {No bookings} one {# booking} other {# bookings}}",
+    "bookingsCancelled": "{bookings} · {cancelled} cancelled",
+    "points": "{num} pts",
+    "today": "Today {time}",
+    "yesterday": "Yesterday {time}",
+    "card": { "lastActive": "Last active · {when}" },
+    "showMore": "Show {n} more {n, plural, one {user} other {users}}",
+    "blockedInfo": "Blocking stops bookings and orders only; their data and past bookings stay. Every block and unblock is logged in the audit log.",
+    "noResults": {
+      "title": "No user matches this search",
+      "body": "Check the mobile number, or search by name or user no.",
+      "action": "Clear search"
+    },
+    "empty": {
+      "blocked": { "title": "No one is blocked", "body": "When you block a user they show here, and you can lift the block any time." }
+    },
+    "error": {
+      "title": "We couldn’t load the users list",
+      "body": "There was a connection problem. Your data is safe. Try again in a moment.",
+      "action": "Try again"
+    }
+  }
+}

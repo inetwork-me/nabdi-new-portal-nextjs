@@ -1,1 +1,91 @@
-{}
+{
+  "profile": {
+    "tabsLabel": "Charity profile sections",
+    "tabs": { "overview": "Overview", "cases": "Cases", "commission": "Commission & hold" },
+    "suspended": "Suspended since {date}: {reason}. Current cases continue; they can’t post new cases.",
+    "overview": {
+      "statsLabel": "Charity figures",
+      "active": "Active cases",
+      "activeCaption": "{n, plural, =0 {None in treatment} other {# in treatment}}",
+      "held": "Held in Nabdi",
+      "heldCaption": "{n, plural, =0 {No cases in treatment} one {For # case in treatment} other {For # cases in treatment}}",
+      "completed": "Completed cases",
+      "completedCaption": "Since {since}",
+      "paid": "Paid to providers",
+      "paidUp": "Up {n}% on last quarter",
+      "paidDown": "Down {n}% on last quarter",
+      "paidSame": "Same as last quarter",
+      "latest": "Latest cases",
+      "allCases": "All cases",
+      "noCases": "The charity hasn’t posted any cases yet.",
+      "contact": "Contact",
+      "contactName": "Contact person",
+      "mobile": "Mobile",
+      "email": "Email",
+      "city": "City"
+    },
+    "cases": {
+      "caption": "Charity cases",
+      "search": "Search by case no. or provider",
+      "beneficiary": "Beneficiary {n}",
+      "cols": { "case": "Case", "provider": "Provider", "date": "Date", "status": "Status", "amount": "Amount" },
+      "status": { "held": "Held in Nabdi", "inTreatment": "In treatment", "waitingOffers": "Waiting for offers", "completed": "Completed" },
+      "showMore": "Show {n, plural, one {# more case} other {# more cases}}",
+      "empty": { "title": "No cases", "body": "When the charity posts a case from the Charity Portal it shows here." },
+      "noResults": { "title": "No case matches your search", "body": "Try another case no. or provider, or clear the filters." }
+    },
+    "commission": {
+      "info": "Any change here applies to new cases only and is saved in the audit log.",
+      "log": {
+        "title": "Change log",
+        "audit": "Audit log",
+        "change": "Change",
+        "by": "By",
+        "from": "Applies from",
+        "limitUp": "Raised the case limit to {to}",
+        "limitDown": "Lowered the case limit to {to}",
+        "limitWas": "Was {from} · new cases only",
+        "holdOn": "Turned on hold in Nabdi",
+        "holdOff": "Turned off hold in Nabdi",
+        "commissionOn": "Turned on a charity-specific commission",
+        "commissionOff": "Commission comes off the provider again",
+        "newCases": "New cases only",
+        "scheduled": "Scheduled",
+        "empty": "No changes to this charity’s settings yet."
+      }
+    },
+    "edit": {
+      "title": "Edit charity settings",
+      "commission": "Charity-specific commission",
+      "commissionOffDesc": "Off: commission comes off the provider under their contract.",
+      "commissionOnDesc": "On: the charity pays its own commission instead of the provider.",
+      "holdOnDesc": "The amount stays held until the charity confirms treatment is done.",
+      "holdOffDesc": "Off: the charity pays the provider directly, with nothing held in Nabdi.",
+      "currentLimit": "Current limit",
+      "newLimit": "New limit",
+      "scope": "new cases only",
+      "drawnReason": "The charity covers heart surgery, and most cases are above SAR 50,000.",
+      "reasonPlaceholder": "Why are you changing the settings?",
+      "info": "Current cases keep their settings. The change is logged in the audit log under your name.",
+      "errors": {
+        "limit": "Enter a limit above zero",
+        "date": "Pick today or a later date",
+        "reason": "Enter the reason for the change",
+        "unchanged": "Nothing changed. Change at least one setting"
+      },
+      "confirmTitle": "Confirm settings change",
+      "confirmLimit": "From {date}, {to}’s case limit becomes {limit} instead of {from}. Applies to new cases only and is logged in the audit log.",
+      "confirmBody": "From {date}, {name}’s settings change: {changes}. Applies to new cases only and is logged in the audit log.",
+      "part": {
+        "limit": "case limit {limit} instead of {from}",
+        "holdOn": "hold in Nabdi turns on",
+        "holdOff": "hold in Nabdi turns off",
+        "commissionOn": "commission becomes charity-specific",
+        "commissionOff": "commission comes off the provider again"
+      },
+      "toast": "{name} settings saved",
+      "toastLimit": "{limit} limit from {date} · in the audit log",
+      "toastOther": "Applies from {date} · in the audit log"
+    }
+  }
+}

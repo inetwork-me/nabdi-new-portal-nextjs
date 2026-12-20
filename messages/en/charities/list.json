@@ -1,1 +1,58 @@
-{}
+{
+  "list": {
+    "title": "Charities",
+    "tabsLabel": "Charity status",
+    "tabs": { "new": "New requests", "approved": "Approved", "rejected": "Rejected & suspended" },
+    "search": "Search by charity name or no.",
+    "allCities": "All cities",
+    "allStatuses": "All statuses",
+    "cityLabel": "City",
+    "statusLabel": "Status",
+    "count": {
+      "new": "{n, plural, =0 {No requests} one {# request} other {# requests}}",
+      "approved": "{n, plural, =0 {No charities} one {# charity} other {# charities}}",
+      "rejected": "{n, plural, =0 {No charities} one {# charity} other {# charities}}"
+    },
+    "loading": "Loading…",
+    "stats": {
+      "label": "Charity figures",
+      "new": "New requests",
+      "newCaption": "Ready to approve",
+      "newSome": "{n} ready to approve",
+      "newNone": "Nothing waiting",
+      "approved": "Approved charities",
+      "activeCases": "Active cases",
+      "held": "Held in Nabdi"
+    },
+    "cols": {
+      "charity": "Charity",
+      "documents": "Documents",
+      "requested": "Requested",
+      "status": "Status",
+      "activeCases": "Active cases",
+      "approvedSince": "Approved since",
+      "held": "Held in Nabdi",
+      "reason": "Reason",
+      "date": "Date",
+      "actions": "Actions"
+    },
+    "docsOf": "{done} of {total}",
+    "card": {
+      "documents": "Documents: {done} of {total}",
+      "requested": "Requested {date}",
+      "held": "Held · {amount}",
+      "approvedSince": "Approved since {date}",
+      "rejectedOn": "Rejected {date}",
+      "suspendedOn": "Suspended {date}"
+    },
+    "newAlert": "Charities sign up from the Charity Portal. We check the NCNP licence before approval.",
+    "showMore": "Show {n, plural, one {# more charity} other {# more charities}}",
+    "empty": {
+      "new": { "title": "No new requests", "body": "Every request has been reviewed. New ones show here as soon as a charity signs up from the Charity Portal." },
+      "approved": { "title": "No approved charities", "body": "When you approve a charity’s request it shows here with its cases and held amounts." },
+      "rejected": { "title": "No rejected or suspended charities", "body": "When you reject a request or suspend a charity it shows here with the reason and date.", "action": "See approved" }
+    },
+    "noResults": { "title": "No charity matches your search", "body": "Try another name or number, or clear the filters.", "action": "Clear filters" },
+    "error": { "title": "We couldn’t load the charities list", "body": "There was a connection problem. Your data is safe. Try again in a moment.", "action": "Try again" }
+  }
+}

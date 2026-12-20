@@ -1,1 +1,129 @@
-{}
+{
+  "request": {
+    "actions": {
+      "approve": "Approve charity",
+      "message": "Message charity",
+      "reject": "Reject request",
+      "openProfile": "Open charity page"
+    },
+    "deny": {
+      "docs": "All four documents need to be verified first",
+      "settings": "Only operations and super admins change the request settings"
+    },
+    "alert": {
+      "ready": "All four documents are verified. Check the charity settings below, then approve.",
+      "docs": "{count, plural, one {1 document isn’t verified} other {{n} documents aren’t verified}}. Approval opens once all four are verified.",
+      "approved": "Approved on {date}. Its cases and settings are on its page.",
+      "suspended": "This charity is suspended. The details are on its page.",
+      "rejected": "Rejected on {date} · Reason: {reason}. The charity can apply again after fixing it."
+    },
+    "charity": {
+      "facts": {
+        "licenceNo": "Licence no.",
+        "field": "Field",
+        "serviceArea": "Service area",
+        "expectedCases": "Expected cases"
+      }
+    },
+    "docs": {
+      "title": "Documents · {done} of {total}",
+      "expired": "Expired",
+      "names": {
+        "licence": "NCNP licence",
+        "vat": "Tax certificate",
+        "authorisation": "Authorisation letter",
+        "id": "Authorised person’s ID"
+      }
+    },
+    "viewer": {
+      "uploaded": "{charity} · received {date} from the Charity Portal",
+      "close": "Close",
+      "fields": {
+        "licenceNo": "Licence no.",
+        "nameOnLicence": "Name on licence",
+        "validUntil": "Valid until",
+        "vatNo": "VAT no.",
+        "vatName": "Registered name",
+        "issuer": "Issued by",
+        "person": "Name",
+        "idExpiry": "Expires",
+        "check": "Check"
+      }
+    },
+    "settings": {
+      "title": "Charity settings",
+      "commission": "Charity-specific commission",
+      "commissionOff": "Off: the commission comes off the provider under their contract. The charity pays nothing.",
+      "commissionOn": "On: the charity pays a {pct} commission on each case instead of the provider.",
+      "hold": "Hold the amount in Nabdi",
+      "holdOn": "The amount stays held in Nabdi until the charity confirms the treatment is done.",
+      "holdOff": "Off: the amount goes straight to the provider with no hold.",
+      "caseLimit": "Limit per case",
+      "rows": {
+        "commission": "Commission",
+        "commissionOff": "Comes off the provider",
+        "commissionOn": "Paid by the charity · {pct}",
+        "hold": "Hold the amount in Nabdi",
+        "on": "On",
+        "off": "Off"
+      }
+    },
+    "applicant": {
+      "title": "Applicant",
+      "name": "Name",
+      "role": "Role",
+      "mobile": "Mobile",
+      "email": "Email"
+    },
+    "bank": {
+      "title": "Bank account",
+      "name": "Bank",
+      "iban": "IBAN",
+      "holder": "Account name"
+    },
+    "activity": {
+      "title": "Activity",
+      "received": "Request received",
+      "receivedVia": "{when} · from the Charity Portal",
+      "licenceChecked": "Licence checked",
+      "licenceExpired": "Licence expired",
+      "automatic": "{when} · automatic",
+      "docsReviewed": "Documents reviewed",
+      "approved": "Charity approved",
+      "rejected": "Request rejected",
+      "byWho": "{when} · {by}",
+      "waiting": "Waiting for approval",
+      "waitingDocs": "Waiting for the documents to be verified"
+    },
+    "approve": {
+      "title": "Approve {charity}?",
+      "lead": "They can post cases from today and receive provider offers.",
+      "offOn": "Commission comes off the provider, and amounts are held in Nabdi until treatment is done.",
+      "offOff": "Commission comes off the provider, and amounts go straight to the provider with no hold.",
+      "onOn": "The charity pays a {pct} commission on each case, and amounts are held in Nabdi until treatment is done.",
+      "onOff": "The charity pays a {pct} commission on each case, and amounts go straight to the provider with no hold.",
+      "back": "Back",
+      "confirm": "Approve charity"
+    },
+    "reject": {
+      "title": "Reject {charity}’s request?",
+      "description": "We send them the reason. They can apply again after fixing it.",
+      "reason": "Reason",
+      "reasonPlaceholder": "Choose a reason",
+      "note": "Note to the charity",
+      "notePlaceholder": "What does the charity need to fix?",
+      "hint": "We notify them by email and SMS, and the rejection is logged in the audit log.",
+      "back": "Back",
+      "submit": "Reject request",
+      "errorReason": "Choose a reason",
+      "errorNote": "Write a note to the charity",
+      "sampleNote": "Renew the licence on the NCNP platform and apply again."
+    },
+    "toast": {
+      "approved": "{charity} approved",
+      "approvedDesc": "We notified them by email and SMS",
+      "rejected": "{charity}’s request rejected",
+      "rejectedDesc": "We sent the reason by email and SMS"
+    }
+  }
+}

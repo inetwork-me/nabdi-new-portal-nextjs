@@ -1,1 +1,148 @@
-{}
+{
+  "common": {
+    "cases": "{count, plural, one {# case} other {# cases}}"
+  },
+  "actions": {
+    "invite": "Invite charity",
+    "export": "Export",
+    "message": "Message charity",
+    "suspend": "Suspend charity",
+    "reactivate": "Reactivate charity",
+    "editSettings": "Edit settings",
+    "viewProfile": "View profile",
+    "viewRequest": "View request",
+    "options": "Options for {name}"
+  },
+  "deny": {
+    "invite": "Only Operations and super admins invite charities",
+    "review": "Only Operations and super admins approve or reject charity requests",
+    "commission": "Only the finance manager and super admins change charity settings",
+    "suspend": "Only Operations and super admins suspend and reactivate charities",
+    "message": "Only Operations, Support and super admins message charities"
+  },
+  "channels": {
+    "portal": "Charity Portal",
+    "email": "Email",
+    "sms": "SMS",
+    "whatsapp": "WhatsApp"
+  },
+  "via": {
+    "portal": "in the Charity Portal",
+    "email": "email",
+    "sms": "SMS",
+    "whatsapp": "WhatsApp"
+  },
+  "settings": {
+    "title": "Commission & hold",
+    "commission": "Commission",
+    "commissionOff": "Comes off the provider",
+    "commissionOn": "Charity-specific",
+    "hold": "Hold the amount in Nabdi",
+    "holdOn": "On",
+    "holdOff": "Off",
+    "limit": "Limit per case",
+    "release": "Release to provider",
+    "releaseHold": "After the charity confirms",
+    "releaseDirect": "The charity pays the provider directly"
+  },
+  "invite": {
+    "title": "Invite charity",
+    "description": "We send them the sign-up link for the Charity Portal",
+    "name": "Charity name",
+    "contact": "Contact person",
+    "mobile": "Mobile",
+    "email": "Email",
+    "drawn": {
+      "name": "Rifq Health Charity",
+      "contact": "Munira Al-Dosari",
+      "mobile": "55 670 2914",
+      "email": "info@rifq.org.sa"
+    },
+    "channels": "Send the link by",
+    "hint": "The link works for 7 days.",
+    "cancel": "Cancel",
+    "send": "Send invite",
+    "errors": {
+      "name": "Enter the charity’s name",
+      "mobile": "Enter a valid Saudi mobile, like 5XXXXXXXX",
+      "email": "Enter a valid email",
+      "channels": "Choose at least one channel so the link reaches them"
+    },
+    "reason": {
+      "noMobile": "Enter the mobile first",
+      "noEmail": "Enter the email first"
+    },
+    "toast": "Invite sent to {to}"
+  },
+  "message": {
+    "title": "Message charity",
+    "subject": "Subject",
+    "body": "Message",
+    "subjectPlaceholder": "What is it about?",
+    "bodyPlaceholder": "Write your message to the charity",
+    "drawn": {
+      "subject": "Confirm treatment for case CH-0309",
+      "body": "Hi Abdullah, the hospital uploaded the surgery report. We need your confirmation to release the held amount."
+    },
+    "channels": "Send by",
+    "cancel": "Cancel",
+    "send": "Send message",
+    "errors": {
+      "subject": "Enter a subject",
+      "body": "Write the message",
+      "channels": "Choose at least one channel",
+      "external": "Add email or SMS too. We never send through the Charity Portal alone"
+    },
+    "reason": {
+      "noEmail": "We don’t have the charity’s email",
+      "noMobile": "We don’t have the charity’s mobile"
+    },
+    "toast": "Message sent to {to}"
+  },
+  "suspend": {
+    "title": "Suspend {name}?",
+    "description": "They can’t post new cases. Their {count, plural, one {# current case continues} other {# current cases continue}}, and held amounts are paid to providers on time.",
+    "reason": "Reason",
+    "reasonPlaceholder": "Choose a reason",
+    "reasons": {
+      "licenceExpired": "NCNP licence expired",
+      "charityRequest": "Asked to be suspended",
+      "caseTerms": "Broke the case posting terms",
+      "complaints": "Repeated complaints from providers",
+      "other": "Another reason"
+    },
+    "note": "Note to the charity",
+    "notePlaceholder": "What should the charity do to get their account back?",
+    "drawnNote": "Upload the renewed licence from the Charity Portal and we’ll restore your account within one working day.",
+    "hint": "We notify them by email and SMS, and the suspension is logged in the audit log.",
+    "errors": {
+      "reason": "Choose a reason",
+      "note": "Write a note to the charity explaining the reason"
+    },
+    "back": "Back",
+    "confirm": "Suspend charity",
+    "toast": "{name} suspended",
+    "toastBody": "We notified them by email and SMS"
+  },
+  "reactivate": {
+    "title": "Reactivate {name}?",
+    "description": "They can post new cases and receive provider offers again from today. We notify them by email and SMS, and it’s logged in the audit log.",
+    "back": "Back",
+    "confirm": "Reactivate charity",
+    "toast": "{name} reactivated",
+    "toastBody": "They can post cases now. We notified them by email and SMS"
+  },
+  "export": {
+    "toast": "Charities file ready",
+    "sheet": "Charities",
+    "cols": {
+      "id": "ID",
+      "name": "Charity",
+      "city": "City",
+      "status": "Status",
+      "cases": "Active cases",
+      "held": "Held in Nabdi",
+      "date": "Date"
+    }
+  }
+}
