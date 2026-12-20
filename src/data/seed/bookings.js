@@ -1,0 +1,80 @@
+// Bookings, home visits, pharmacy orders and tickets (WAVE1_MAP §6 Bookings; B 1003:54 … 1003:4640).
+// Rows keep the provider name each Bookings frame draws (providerName); providerId links the canonical record.
+// Moment (brief §6a): BK-48172 cancelled by the provider with auto refund RF-0908 · OR-11846 arrived incomplete with
+// ticket NB-T-2304 (open, 5 h left) · NB-T-2309 escalated, 40 min over.
+// Extra fictional rows so the [A] stats compute: 2 more late pharmacy orders (OR-11853, OR-11855; «متأخرة 3»), 1 more
+// incomplete order (OR-11839; «وصلت ناقصة 2»), and 19 more open tickets + 2 resolved («تذاكر مفتوحة 23», «8 منها جديدة
+// اليوم», «قربت تتأخر 3» = NB-T-2304 + NB-T-2301 + NB-T-2307, «متأخرة 1» = NB-T-2309). SLA = 48 h from opening.
+import { tx, ht, sr, M } from './h'
+
+const R = M.rajab
+const TAIBA_SPEC = tx('مستشفى طيبة التخصصي', 'Taiba Specialist Hospital')
+const TAIBA_HOME = tx('مستشفى طيبة · الرعاية المنزلية', 'Taiba Hospital · Home care')
+const RAYHAN = tx('صيدليات الريحان الطبية', 'Al Rayhan Pharmacies')
+
+export const bookings = [
+  // ---- Bookings
+  { id: 'BK-48211', kind: 'booking', userId: 'U-20417', service: tx('أسنان', 'Dentistry'), providerId: 'PR-0009', providerName: TAIBA_SPEC, at: ht(R, 10, '17:30'), status: 'confirmed', amount: sr(350) },
+  { id: 'BK-48207', kind: 'booking', userId: 'U-17320', service: tx('جلدية', 'Dermatology'), providerId: 'PR-0058', providerName: tx('مجمع عيادات الأندلس', 'Al-Andalus Clinics Complex'), at: ht(R, 9, '19:00'), status: 'confirmed', amount: sr(280) },
+  { id: 'BK-48190', kind: 'booking', userId: 'U-20951', service: tx('أطفال', 'Paediatrics'), providerId: 'PR-0009', providerName: TAIBA_SPEC, at: ht(R, 8, '16:15'), status: 'attended', amount: sr(220) },
+  { id: 'BK-48172', kind: 'booking', userId: 'U-19866', service: tx('عظام', 'Orthopaedics'), providerId: 'PR-0017', providerName: tx('مستشفى رواء التخصصي', 'Rawa Specialist Hospital'), at: ht(R, 7, '18:00'), status: 'providerCancelled', amount: sr(1350), refundId: 'RF-0908' },
+  { id: 'BK-48166', kind: 'booking', userId: 'U-21003', service: tx('سمعيات', 'Audiology'), providerId: 'PR-0063', providerName: tx('عيادات سمع الطبية', 'Samaa Medical Clinics'), at: ht(R, 7, '11:00'), status: 'noShow', amount: sr(180) },
+  // ---- Home visits
+  { id: 'HC-3318', kind: 'homeVisit', userId: 'U-21118', service: tx('تمريض منزلي', 'Home nursing'), providerId: 'PR-0009', providerName: TAIBA_HOME, at: ht(R, 8, '11:30'), status: 'onTheWay', amount: sr(450) },
+  { id: 'HC-3316', kind: 'homeVisit', userId: 'U-18742', service: tx('سحب عينات', 'Sample collection'), providerId: 'PR-0146', providerName: tx('مختبرات دقة الطبية', 'Diqqa Medical Labs'), at: ht(R, 8, '13:00'), status: 'late', lateMinutes: 20, amount: sr(180), ticketId: 'NB-T-2310' },
+  { id: 'HC-3312', kind: 'homeVisit', userId: 'U-16511', service: tx('علاج طبيعي', 'Physiotherapy'), providerId: 'PR-0128', providerName: tx('مركز توازن للعلاج الطبيعي', 'Tawazun Physio Centre'), at: ht(R, 9, '17:00'), status: 'scheduled', amount: sr(320) },
+  { id: 'HC-3307', kind: 'homeVisit', userId: 'U-20417', service: tx('فحص منزلي', 'Home check-up'), providerId: 'PR-0009', providerName: tx('مستشفى طيبة · الرعاية المنزلية', 'Taiba Home care'), at: ht(R, 2, '10:00'), status: 'completed', amount: sr(4500), refundId: 'RF-0912' },
+  // ---- Pharmacy orders
+  { id: 'OR-11846', kind: 'pharmacy', userId: 'U-20417', service: tx('أربعة أصناف', '4 items'), items: 4, providerId: 'PR-0040', providerName: RAYHAN, at: ht(R, 6, '14:10'), status: 'incomplete', amount: sr(186), ticketId: 'NB-T-2304', refundId: 'RF-0915' },
+  { id: 'OR-11851', kind: 'pharmacy', userId: 'U-20951', service: tx('صنفين', '2 items'), items: 2, providerId: 'PR-0143', providerName: tx('صيدلية دار الدواء', 'Dar Al-Dawa Pharmacy'), at: ht(R, 6, '21:40'), status: 'late', amount: sr(92), ticketId: 'NB-T-2309' },
+  { id: 'OR-11858', kind: 'pharmacy', userId: 'U-17320', service: tx('ثلاثة أصناف', '3 items'), items: 3, providerId: 'PR-0040', providerName: RAYHAN, at: ht(R, 8, '09:05'), status: 'shipping', amount: sr(240) },
+  { id: 'OR-11820', kind: 'pharmacy', userId: 'U-20417', service: tx('صنفين', '2 items'), items: 2, providerId: 'PR-0040', providerName: RAYHAN, at: ht(R, 5, '16:30'), status: 'delivered', amount: sr(118) },
+  // Extra, fictional
+  { id: 'OR-11853', kind: 'pharmacy', userId: 'U-15207', service: tx('ثلاثة أصناف', '3 items'), items: 3, providerId: 'PR-0040', providerName: RAYHAN, at: ht(R, 7, '10:20'), status: 'late', amount: sr(154) },
+  { id: 'OR-11855', kind: 'pharmacy', userId: 'U-18066', service: tx('صنفين', '2 items'), items: 2, providerId: 'PR-0079', providerName: tx('صيدلية ديم', 'Deem Pharmacy'), at: ht(R, 7, '19:45'), status: 'late', amount: sr(78) },
+  { id: 'OR-11839', kind: 'pharmacy', userId: 'U-19530', service: tx('خمسة أصناف', '5 items'), items: 5, providerId: 'PR-0035', providerName: tx('صيدليات نخيل', 'Nakheel Pharmacies'), at: ht(R, 5, '12:30'), status: 'incomplete', amount: sr(312), ticketId: 'NB-T-2301' },
+]
+
+/** One ticket. Opens at `opened`, SLA 48 h unless `due` is given. */
+function t(id, subject, p) {
+  const [om, od, ot] = p.opened
+  const openedAt = ht(om, od, ot)
+  const due = new Date(Date.parse(openedAt) + 48 * 3600000 + 3 * 3600000)
+  const dueAt = `${due.toISOString().slice(0, 16)}:00+03:00`
+  const { opened, ...rest } = p
+  void opened
+  return { id, subject, status: 'open', userId: null, providerId: null, bookingId: null, escalatedTo: null, createdAt: openedAt, dueAt, ...rest }
+}
+
+export const tickets = [
+  // ---- Drawn
+  t('NB-T-2309', tx('الشحنة متأخرة يومين', 'Order two days late'), { userId: 'U-20951', ownerId: 'AD-02', category: 'shipping', bookingId: 'OR-11851', status: 'escalated', escalatedTo: 'AD-03', escalatedAt: ht(R, 8, '15:50'), opened: [R, 6, '15:50'] }), // due 15:50 today = 40 min over
+  t('NB-T-2304', tx('طلب صيدلية وصل ناقص', 'Pharmacy order arrived incomplete'), { userId: 'U-20417', ownerId: 'AD-07', category: 'provider', bookingId: 'OR-11846', opened: [R, 6, '21:30'] }), // 5 h left
+  t('NB-T-2311', tx('الدفع انخصم مرتين', 'Charged twice'), { userId: 'U-17320', ownerId: 'AD-04', category: 'payment', opened: [R, 7, '01:30'] }), // 9 h left
+  t('NB-T-2306', tx('نوف ما فهمت طلبي', 'Noof didn’t understand me'), { userId: 'U-21003', ownerId: 'AD-07', category: 'noof', opened: [R, 7, '16:30'] }), // 1 day left
+  // ---- Extra, fictional: 2 more close to SLA (5 h 20 min and 5 h 40 min left)
+  t('NB-T-2301', tx('الطلب وصل ناقص صنفين', 'Order arrived two items short'), { userId: 'U-19530', ownerId: 'AD-07', category: 'provider', bookingId: 'OR-11839', opened: [R, 6, '21:50'] }),
+  t('NB-T-2307', tx('الموعد تأجّل بدون ما يبلغوني', 'Appointment moved without telling me'), { userId: 'U-15207', ownerId: 'AD-03', category: 'provider', opened: [R, 6, '22:10'] }),
+  // ---- Extra, fictional: opened 7 Rajab
+  t('NB-T-2302', tx('ما قدرت أغيّر موعدي من التطبيق', 'Couldn’t change my appointment in the app'), { userId: 'U-19866', ownerId: 'AD-07', category: 'noof', opened: [R, 7, '09:10'] }),
+  t('NB-T-2310', tx('اعتراض على خصم 180 ر.س في HC-3316', 'Disputes a SAR 180 deduction on HC-3316'), { providerId: 'PR-0146', ownerId: 'AD-04', category: 'payment', bookingId: 'HC-3316', opened: [R, 7, '10:00'] }),
+  t('NB-T-2305', tx('نوف كررت نفس الرد', 'Noof repeated the same reply'), { userId: 'U-20951', ownerId: 'AD-07', category: 'noof', opened: [R, 7, '11:25'] }),
+  t('NB-T-2312', tx('الطلب انشحن لعنوان قديم', 'Order shipped to an old address'), { userId: 'U-18066', ownerId: 'AD-02', category: 'shipping', opened: [R, 7, '13:20'] }),
+  t('NB-T-2314', tx('النقاط ما انضافت بعد الزيارة', 'Points not added after my visit'), { userId: 'U-19866', ownerId: 'AD-07', category: 'payment', opened: [R, 7, '15:05'] }),
+  t('NB-T-2315', tx('الدكتور تأخر ساعة عن الموعد', 'The doctor was an hour late'), { userId: 'U-17320', ownerId: 'AD-03', category: 'provider', opened: [R, 7, '18:40'] }),
+  t('NB-T-2316', tx('ما وصلني استرداد الإلغاء', 'My cancellation refund hasn’t arrived'), { userId: 'U-21003', ownerId: 'AD-04', category: 'payment', opened: [R, 7, '20:15'] }),
+  t('NB-T-2317', tx('نوف حجزت لي فرع غلط', 'Noof booked the wrong branch'), { userId: 'U-19530', ownerId: 'AD-07', category: 'noof', opened: [R, 7, '23:30'] }),
+  t('NB-T-2318', tx('الدواء وصل بدون تبريد', 'Medicine arrived without cooling'), { userId: 'U-21118', ownerId: 'AD-02', category: 'shipping', opened: [R, 7, '23:50'] }),
+  // ---- Extra, fictional: opened today (8 Rajab) — «8 منها جديدة اليوم»
+  t('NB-T-2319', tx('الفاتورة فيها خدمة ما أخذتها', 'Invoice has a service I didn’t get'), { userId: 'U-20951', ownerId: 'AD-03', category: 'provider', opened: [R, 8, '07:45'] }),
+  t('NB-T-2320', tx('انخصم مني ومافيه حجز', 'Charged but no booking'), { userId: 'U-20417', ownerId: 'AD-04', category: 'payment', opened: [R, 8, '08:20'] }),
+  t('NB-T-2321', tx('المندوب ما رد على الجوال', 'The courier didn’t answer the phone'), { userId: 'U-18066', ownerId: 'AD-02', category: 'shipping', opened: [R, 8, '09:05'] }),
+  t('NB-T-2322', tx('نوف ما فهمت اسم الدواء', 'Noof didn’t get the medicine name'), { userId: 'U-20338', ownerId: 'AD-07', category: 'noof', opened: [R, 8, '09:40'] }),
+  t('NB-T-2323', tx('العيادة طلبت أدفع كاش', 'The clinic asked me to pay cash'), { userId: 'U-19530', ownerId: 'AD-03', category: 'provider', opened: [R, 8, '10:30'] }),
+  t('NB-T-2324', tx('تمارا رفضت الدفعة', 'Tamara declined the payment'), { userId: 'U-17320', ownerId: 'AD-04', category: 'payment', opened: [R, 8, '11:50'] }),
+  t('NB-T-2325', tx('الطلب راح لمدينة ثانية', 'The order went to another city'), { userId: 'U-15207', ownerId: 'AD-02', category: 'shipping', opened: [R, 8, '13:15'] }),
+  t('NB-T-2326', tx('الحجز ما ظهر عند المزود', 'The booking didn’t show at the provider'), { userId: 'U-21003', ownerId: 'AD-07', category: 'provider', opened: [R, 8, '14:40'] }),
+  // ---- Extra, fictional: resolved
+  t('NB-T-2296', tx('ما وصلني رابط التتبع', 'Didn’t get the tracking link'), { userId: 'U-20417', ownerId: 'AD-02', category: 'shipping', status: 'resolved', resolvedAt: ht(R, 5, '12:40'), opened: [R, 4, '17:20'] }),
+  t('NB-T-2299', tx('سعر الكشف يختلف عن التطبيق', 'Visit price differs from the app'), { userId: 'U-20338', ownerId: 'AD-07', category: 'provider', status: 'resolved', resolvedAt: ht(R, 6, '10:05'), opened: [R, 5, '20:10'] }),
+]

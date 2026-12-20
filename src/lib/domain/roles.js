@@ -90,7 +90,8 @@ export const MODULE_AREAS = {
   finance: (r) => opens(r, 'settlements') || opens(r, 'commissions'),
   banners: (r) => opens(r, 'growth'),
   notifications: (r) => opens(r, 'growth'),
-  shipping: (r) => ['super', 'operations', 'auditor'].includes(r),
+  // Matrix «الشحن ونوف»: support only has handovers (Noof). The finance manager sets zone fees (flow 18) so opens Shipping too.
+  shipping: (r) => ['super', 'operations', 'financeManager', 'auditor'].includes(r),
   noof: (r) => opens(r, 'shipping'),
   supply: (r) => opens(r, 'supply'),
   reports: (r) => opens(r, 'reports'),
@@ -137,6 +138,7 @@ export const ACTIONS = {
   'banner.edit': ['super', 'marketing'],
   'template.edit': ['super', 'marketing'],
   'campaign.send': ['super', 'marketing'],
+  'notifications.matrix': ['super', 'marketing'],
   // 18–19 shipping, Noof
   'shipping.handle': ['super', 'operations'],
   'shipping.fees': ['super', 'financeManager'],
@@ -146,12 +148,16 @@ export const ACTIONS = {
   'supplier.review': ['super', 'supply'],
   'supply.dispute': ['super', 'supply'],
   'supply.commission': ['super', 'supply'],
+  'supply.catalogue': ['super', 'supply'],
+  'supply.noof': ['super', 'supply'],
   // 22–23 settings
   'admin.invite': ['super'],
   'admin.role': ['super'],
   'platform.edit': ['super'],
   // 24 reports
   'report.export': ['super', 'finance', 'financeManager', 'auditor'],
+  // Opening a module from another page's button (e.g. Dashboard «التقارير»).
+  'report.open': ROLES.filter((r) => canOpen(r, 'reports')),
 }
 
 export const can = (role, action) => Boolean(ACTIONS[action]?.includes(role))

@@ -1,1 +1,19 @@
-{}
+{
+  "expired": {
+    "title": "Your session has ended",
+    "body": "There was no activity for 30 minutes, so we signed you out to keep the data safe. Sign in again to come back to this page.",
+    "leave": "Leave",
+    "signInAgain": "Sign in again"
+  },
+  "viewAs": {
+    "menu": "View as…",
+    "description": "Pick a role to see the portal the way that admin sees it. You can switch back any time.",
+    "item": "{name} · {role}",
+    "badge": "Demo view · {role}",
+    "switched": "You're now viewing the portal as {role}",
+    "back": "Back to your own view · {name}",
+    "redirected": "{role} can't open this page, so we took you to the Dashboard.",
+    "blocked": "{role} can't open this page",
+    "blockedBody": "We took you to the Dashboard."
+  }
+}

@@ -77,7 +77,7 @@ export function AppShell({ shell = {}, onCollapsedChange, onLogout, children }) 
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <PortalHeader crumbs={pageCrumbs ?? undefined} unread={shell.unread ?? true} {...(shell.user ? { user: shell.user } : {})} onLogout={onLogout} />
+        <PortalHeader crumbs={pageCrumbs ?? undefined} hiddenModules={shell.hiddenModules ?? []} unread={shell.unread ?? true} {...(shell.user ? { user: shell.user } : {})} onLogout={onLogout} />
         <main id="main" data-slot="app-content" className="flex min-w-0 flex-1 flex-col gap-6 p-8 max-lg:p-6 max-md:gap-4 max-md:p-4">
           {children}
         </main>

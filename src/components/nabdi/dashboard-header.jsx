@@ -70,6 +70,7 @@ export function DashboardHeader({
   searchPlaceholder,
   searchResults,
   searchCopy,
+  hiddenModules = [],
 }) {
   const locale = useLocale()
   const t = (k) => searchCopy?.[k] ?? T[k][locale]
@@ -85,7 +86,8 @@ export function DashboardHeader({
     setOpen(false)
     router.push(href)
   }
-  const navItems = NAV_GROUPS.flatMap((g) => g.items)
+  // «روح إلى» lists only the pages this role can open (the sidebar hides the rest).
+  const navItems = NAV_GROUPS.flatMap((g) => g.items).filter((i) => !hiddenModules.includes(i.module))
   // Record search: our own matching (ids like CH-0318 must not fuzzy-match CH-0312); without it cmdk filters the pages.
   const custom = Boolean(searchResults)
   const needle = query.trim().toLowerCase()

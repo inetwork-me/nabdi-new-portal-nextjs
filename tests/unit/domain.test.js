@@ -85,9 +85,10 @@ describe('audit writer', () => {
     const e = addAudit(draft, { area: 'commissions', action: 'commission.change', before: '10%', after: '9%' })
     expect(draft.data.audit).toHaveLength(before + 1)
     expect(draft.data.audit[0]).toBe(e)
-    expect(e.by.id).toBe('AD-001')
+    expect(e.by.id).toBe('AD-01')
   })
   it('a role view logs the role admin', () => {
+    draft.data.admins = draft.data.admins.filter((a) => a.role !== 'financeManager')
     draft.data.admins.push({ id: 'AD-099', role: 'financeManager', status: 'active', name: { ar: 'س', en: 'S' } })
     draft.session.asRole = 'financeManager'
     expect(addAudit(draft, { area: 'commissions' }).by.id).toBe('AD-099')

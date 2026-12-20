@@ -1,1 +1,257 @@
-{}
+{
+  "wave": "Coming in Wave {n}",
+  "common": {
+    "export": "Export"
+  },
+  "notFound": {
+    "title": "We couldn’t find this record",
+    "body": "There’s no record with the number <ltr>{id}</ltr>. The number may be wrong, or the record was removed.",
+    "back": "Back to the list"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "verify": "Verification code",
+    "forgot": "Forgot password",
+    "enter": "Enter the demo"
+  },
+  "deny": {
+    "provider": {
+      "invite": "Only Operations and the super admin can invite providers"
+    },
+    "charity": {
+      "invite": "Only Operations and the super admin can invite charities"
+    },
+    "user": {
+      "message": "Only Support and the super admin can message users"
+    },
+    "ticket": {
+      "handle": "Only Support, Operations and the super admin can open tickets"
+    },
+    "settlement": {
+      "prepare": "Only Finance, the finance manager and the super admin can prepare the settlement"
+    },
+    "supplier": {
+      "review": "Only Supply admins and the super admin can invite suppliers"
+    },
+    "supply": {
+      "commission": "Only Supply admins and the super admin can change the commission",
+      "catalogue": "Only Supply admins and the super admin can add catalogue items",
+      "noof": "Only Supply admins and the super admin can change Noof for Supply settings"
+    },
+    "banner": {
+      "edit": "Only Marketing and the super admin can create banners"
+    },
+    "template": {
+      "edit": "Only Marketing and the super admin can edit templates"
+    },
+    "campaign": {
+      "send": "Only Marketing and the super admin can create campaigns"
+    },
+    "notifications": {
+      "matrix": "Only Marketing and the super admin can change the notification matrix"
+    },
+    "shipping": {
+      "fees": "Only the finance manager and the super admin can change zone fees",
+      "handle": "Only Operations and the super admin can change shipping settings"
+    },
+    "noof": {
+      "settings": "Only Operations and the super admin can change Noof settings"
+    },
+    "report": {
+      "export": "Only Finance, the finance manager, auditors and the super admin can export reports",
+      "open": "Only Finance, the finance manager, auditors and the super admin can open reports"
+    },
+    "admin": {
+      "invite": "Only the super admin can invite admins",
+      "role": "Only the super admin can change roles and permissions"
+    },
+    "platform": {
+      "edit": "Only the super admin can change platform settings"
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "greeting": {
+      "morning": "Good morning, {name}",
+      "evening": "Good evening, {name}"
+    },
+    "actions": {
+      "reports": "Reports",
+      "invite": "Invite a provider"
+    }
+  },
+  "providers": {
+    "title": "Providers",
+    "tabs": {
+      "new": "New requests",
+      "waiting": "Waiting for contract",
+      "active": "Activated",
+      "suspended": "Suspended"
+    },
+    "actions": {
+      "invite": "Invite provider"
+    }
+  },
+  "users": {
+    "title": "Users",
+    "tabs": {
+      "all": "All",
+      "active": "Active",
+      "blocked": "Blocked"
+    },
+    "actions": {
+      "messageGroup": "Message a group"
+    }
+  },
+  "charities": {
+    "title": "Charities",
+    "tabs": {
+      "new": "New requests",
+      "approved": "Approved",
+      "rejected": "Rejected & suspended"
+    },
+    "actions": {
+      "invite": "Invite charity"
+    }
+  },
+  "bookings": {
+    "title": "Bookings & orders",
+    "tabs": {
+      "bookings": "Bookings",
+      "home-visits": "Home visits",
+      "pharmacy": "Pharmacy orders",
+      "tickets": "Complaints & tickets"
+    },
+    "actions": {
+      "openTicket": "Open ticket"
+    }
+  },
+  "finance": {
+    "title": "Finance & settlements",
+    "tabs": {
+      "weekly": "Weekly settlement",
+      "history": "Settlement history",
+      "refunds": "Refunds",
+      "rules": "Points & commissions"
+    },
+    "actions": {
+      "run": "Run settlement",
+      "viewSettlement": "View settlement"
+    }
+  },
+  "supply": {
+    "title": "Nabdi Supply",
+    "sections": {
+      "overview": "Overview",
+      "facilities": "Facilities",
+      "suppliers": "Suppliers",
+      "orders": "Orders",
+      "disputes": "Disputes & returns",
+      "commissions": "Commissions",
+      "catalogue": "Unified catalogue",
+      "noof": "Noof for Supply"
+    },
+    "actions": {
+      "inviteSupplier": "Invite supplier",
+      "changeCommission": "Change commission",
+      "addItem": "Add catalogue item",
+      "save": "Save"
+    }
+  },
+  "banners": {
+    "title": "Banners & offers",
+    "tabs": {
+      "all": "All",
+      "active": "Active",
+      "scheduled": "Scheduled",
+      "ended": "Ended"
+    },
+    "actions": {
+      "new": "New banner"
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "tabs": {
+      "matrix": "Matrix",
+      "templates": "Templates",
+      "campaigns": "Campaigns",
+      "log": "Send log"
+    },
+    "actions": {
+      "newCampaign": "New campaign",
+      "saveChanges": "Save changes",
+      "newTemplate": "New template"
+    }
+  },
+  "shipping": {
+    "title": "Shipping & delivery",
+    "tabs": {
+      "shipments": "Shipments",
+      "late": "Late",
+      "zones": "Zones & fees",
+      "settings": "Settings"
+    },
+    "actions": {
+      "newZone": "New zone",
+      "saveSettings": "Save settings"
+    }
+  },
+  "noof": {
+    "title": "Noof",
+    "tabs": {
+      "conversations": "Conversations",
+      "handed-over": "Handed over",
+      "follow-ups": "Follow-ups",
+      "settings": "Settings"
+    },
+    "actions": {
+      "addKnowledge": "Add knowledge",
+      "saveSettings": "Save settings"
+    }
+  },
+  "reports": {
+    "title": "Reports",
+    "tabs": {
+      "1448": "1448 so far",
+      "1447": "1447",
+      "custom": "Custom period"
+    },
+    "actions": {
+      "export": "Export report"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "sections": {
+      "team": "Admin team",
+      "roles": "Roles & permissions",
+      "audit": "Audit log",
+      "cities": "Cities & specialties",
+      "vat": "VAT & invoices",
+      "integrations": "Integrations"
+    },
+    "actions": {
+      "inviteAdmin": "Invite an admin",
+      "saveChanges": "Save changes",
+      "addCity": "Add a city"
+    }
+  },
+  "alerts": {
+    "title": "My alerts",
+    "tabs": {
+      "all": "All",
+      "unread": "Unread",
+      "action": "Needs action"
+    },
+    "actions": {
+      "markAllRead": "Mark all as read"
+    }
+  },
+  "help": {
+    "title": "Help",
+    "actions": {
+      "contactSupport": "Contact support"
+    }
+  }
+}

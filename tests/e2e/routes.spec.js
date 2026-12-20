@@ -1,0 +1,133 @@
+// Wave 1 routes (brief §8 Wave 1): every sidebar item and every tab / section URL loads in AR and EN with its page
+// crumb; AR ↔ EN keeps the page (and the tab); a seeded detail id renders; an unknown id goes through 404.html to the
+// route's `_` placeholder, gets its real URL back and shows Not found. Runs against `serve:pages` (static export).
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { test, expect } from '@playwright/test'
+
+const MSG = {
+  ar: JSON.parse(readFileSync(join(process.cwd(), 'messages/ar/pages.json'), 'utf8')),
+  en: JSON.parse(readFileSync(join(process.cwd(), 'messages/en/pages.json'), 'utf8')),
+}
+
+// Mirrors src/components/modules/placeholder/routes.js (kept literal so a renamed tab fails here).
+const TABBED = {
+  providers: ['new', 'waiting', 'active', 'suspended'],
+  users: ['all', 'active', 'blocked'],
+  charities: ['new', 'approved', 'rejected'],
+  bookings: ['bookings', 'home-visits', 'pharmacy', 'tickets'],
+  finance: ['weekly', 'history', 'refunds', 'rules'],
+  banners: ['all', 'active', 'scheduled', 'ended'],
+  notifications: ['matrix', 'templates', 'campaigns', 'log'],
+  shipping: ['shipments', 'late', 'zones', 'settings'],
+  noof: ['conversations', 'handed-over', 'follow-ups', 'settings'],
+  reports: ['1448', '1447', 'custom'],
+  alerts: ['all', 'unread', 'action'],
+}
+const PARAM = { reports: 'period' }
+const SECTIONS = {
+  supply: ['overview', 'facilities', 'suppliers', 'orders', 'disputes', 'commissions', 'catalogue', 'noof'],
+  settings: ['team', 'roles', 'audit', 'cities', 'vat', 'integrations'],
+}
+// Sidebar (nav-config) + the two pages outside it (bell → My alerts, user menu → Help).
+const SIDEBAR = ['', 'users', 'providers', 'charities', 'bookings', 'finance', 'banners', 'notifications', 'shipping', 'noof', 'supply', 'reports', 'settings', 'alerts', 'help']
+
+const crumb = (page) => page.locator('[data-slot="breadcrumb-page"]').last()
+const lastCrumb = (locale, mod) => {
+  const m = MSG[locale]
+  if (mod === '') return m.dashboard.title
+  if (SECTIONS[mod]) return m[mod].sections[SECTIONS[mod][0]]
+  return m[mod].title
+}
+
+for (const locale of ['ar', 'en']) {
+  test.describe(`routes /${locale}`, () => {
+    test('every sidebar item loads with its crumb', async ({ page }) => {
+      for (const mod of SIDEBAR) {
+        await page.goto(`${locale}/${mod ? `${mod}/` : ''}`)
+        await expect(crumb(page)).toHaveText(lastCrumb(locale, mod))
+        await expect(page.locator('[data-slot="wave-placeholder"]')).toBeVisible()
+      }
+    })
+
+    test('every tab URL loads with the module crumb and the tab selected', async ({ page }) => {
+      for (const [mod, tabs] of Object.entries(TABBED)) {
+        for (const tab of tabs) {
+          await page.goto(`${locale}/${mod}/?${PARAM[mod] ?? 'tab'}=${tab}`)
+          await expect(crumb(page)).toHaveText(MSG[locale][mod].title)
+          await expect(page.locator('[role="tab"][data-state="active"]')).toHaveText(MSG[locale][mod].tabs[tab])
+        }
+      }
+    })
+
+    test('every section URL loads with its crumb', async ({ page }) => {
+      for (const [mod, keys] of Object.entries(SECTIONS)) {
+        for (const key of keys) {
+          await page.goto(`${locale}/${mod}/${key}/`)
+          await expect(crumb(page)).toHaveText(MSG[locale][mod].sections[key])
+        }
+      }
+    })
+  })
+}
+
+test('AR ↔ EN keeps the page and the tab', async ({ page }) => {
+  await page.goto('ar/shipping/?tab=late')
+  await expect(crumb(page)).toHaveText(MSG.ar.shipping.title)
+  await page.locator('[data-slot="language-switch"]').click()
+  await expect(page).toHaveURL(/\/en\/shipping\/?\?tab=late$/)
+  await expect(crumb(page)).toHaveText(MSG.en.shipping.title)
+  await expect(page.locator('[role="tab"][data-state="active"]')).toHaveText(MSG.en.shipping.tabs.late)
+  await page.locator('[data-slot="language-switch"]').click()
+  await expect(page).toHaveURL(/\/ar\/shipping\/?\?tab=late$/)
+  await expect(crumb(page)).toHaveText(MSG.ar.shipping.title)
+})
+
+test('AR ↔ EN keeps a section page', async ({ page }) => {
+  await page.goto('en/settings/audit/')
+  await page.locator('[data-slot="language-switch"]').click()
+  await expect(page).toHaveURL(/\/ar\/settings\/audit\/?$/)
+  await expect(crumb(page)).toHaveText(MSG.ar.settings.sections.audit)
+})
+
+test('a seeded detail id renders', async ({ page }) => {
+  // Sara Al-Anazi = AD-07 (WAVE1_SCHEMA admins, Figma 48:6936).
+  await page.goto('ar/settings/team/AD-07/')
+  await expect(page.locator('[data-slot="detail-page"]')).toBeVisible()
+  await expect(page.locator('[data-slot="wave-placeholder"]')).toBeVisible()
+  await expect(crumb(page)).toHaveText('سارة العنزي')
+  await expect(page.locator('[data-slot="record-not-found"]')).toHaveCount(0)
+})
+
+test('an unknown id lands on the placeholder and shows Not found', async ({ page }) => {
+  await page.goto('ar/providers/PR-9999/')
+  // 404.html → /ar/providers/_/ → <RestorePath> puts the real URL back.
+  await expect(page).toHaveURL(/\/ar\/providers\/PR-9999\/?$/)
+  await expect(page.locator('[data-slot="record-not-found"]')).toBeVisible()
+  await expect(page.getByText(MSG.ar.notFound.title)).toBeVisible()
+  await expect(crumb(page)).toHaveText('PR-9999')
+})
+
+test('an unknown statement pair shows Not found', async ({ page }) => {
+  await page.goto('en/finance/settlements/ST-0000/statements/PR-0000/')
+  await expect(page).toHaveURL(/\/en\/finance\/settlements\/ST-0000\/statements\/PR-0000\/?$/)
+  await expect(page.locator('[data-slot="record-not-found"]')).toBeVisible()
+})
+
+test('a fixed route renders: new banner', async ({ page }) => {
+  await page.goto('en/banners/new/')
+  await expect(crumb(page)).toHaveText(MSG.en.banners.actions.new)
+})
+
+test('role-only actions stay visible, disabled with the role tooltip', async ({ page }) => {
+  await page.goto('ar/settings/team/?as=auditor')
+  const blocked = page.locator(`[data-disabled-reason="${MSG.ar.deny.admin.invite}"]`).filter({ visible: true })
+  await expect(blocked).toBeVisible()
+})
+
+test('auth placeholder enters the demo and goes to ?next=', async ({ page }) => {
+  await page.goto('en/sign-in/?next=/en/help/')
+  await page.getByRole('button', { name: MSG.en.auth.enter }).click()
+  await expect(page).toHaveURL(/\/en\/help\/?$/)
+  await expect(crumb(page)).toHaveText(MSG.en.help.title)
+})

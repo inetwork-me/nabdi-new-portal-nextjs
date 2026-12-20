@@ -3,7 +3,8 @@
 // Portal Rail (file A Components · local 2:3678 · RTL 2:2493 / LTR 2:3676; brief §5a). w-16 (64) p-3 gap-4 bg-sidebar,
 // border-e. Header (stacked, py-2 gap-2): Nabdi tile 40×32 · admin identity tile 32 · Expand Icon Button ghost sm
 // (`sidebar-left`). Groups = DS Rail Items 40×40 (gap 0.5), a Separator between groups. Counts move into the tooltip +
-// aria-label («مزودو الخدمة · 4»). Footer: Avatar sm → User menu.
+// aria-label («مزودو الخدمة · 4»). Footer: Avatar sm → User menu; its tooltip + aria-label name the admin and, while the
+// portal is viewed as another role (brief §6i), the demo view «عرض تجريبي · الدعم» (+ a warning dot on the avatar).
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
@@ -16,6 +17,7 @@ import { Separator } from '@/components/ui/separator'
 import { SimpleTooltip } from '@/components/ui/tooltip'
 import { RailItem, useEndSide } from '@/components/nabdi/rail-item'
 import { UserMenu } from '@/components/portal/user-menu'
+import { useDemoLabel } from '@/components/portal/session/demo-badge'
 import { NabdiTile, IdentityTile } from '@/components/portal/portal-sidebar'
 import { IDENTITY, DEMO_USER, isActive, visibleGroups } from '@/components/portal/nav-config'
 
@@ -45,6 +47,8 @@ export function PortalRail({
   const railLabel = useRailLabel()
   const expand = expandLabel ?? t('expand')
   const identityLabel = `${pick(IDENTITY.name, locale)} · ${pick(IDENTITY.line, locale)}`
+  const demoLabel = useDemoLabel(user.viewAs)
+  const userLabel = [pick(user.name, locale), pick(user.role, locale), demoLabel].filter(Boolean).join(' · ')
 
   return (
     <aside
@@ -99,14 +103,17 @@ export function PortalRail({
             <button
               type="button"
               data-tour="user-menu"
-              aria-label={`${pick(user.name, locale)} · ${pick(user.role, locale)}`}
-              className="rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 max-md:p-1.5"
+              aria-label={userLabel}
+              className="relative rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 max-md:p-1.5"
             >
               <Avatar size="sm">
                 <AvatarFallback>{pick(user.initials, locale)}</AvatarFallback>
               </Avatar>
+              {demoLabel && <span aria-hidden="true" data-slot="demo-dot" className="absolute -top-0.5 -end-0.5 size-2.5 rounded-full bg-warning ring-2 ring-sidebar" />}
             </button>
           }
+          triggerTooltip={userLabel}
+          tooltipSide={endSide}
         />
       </div>
     </aside>

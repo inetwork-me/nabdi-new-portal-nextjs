@@ -1,0 +1,288 @@
+{
+  "_about": "Platform totals ([P] in docs/WAVE1_MAP.md §4–5), never rows. Money in halalas, percentages as fractions. Stat = { key, value, unit, caption {ar,en} }; labels live in messages. Counts of things to act on ([A]) are computed from the store, not kept here.",
+  "providers": {
+    "stats": [
+      { "key": "activated", "value": 186, "unit": "count", "caption": { "ar": "في 14 مدينة", "en": "In 14 cities" } }
+    ],
+    "activatedTotal": 186
+  },
+  "users": {
+    "stats": [
+      { "key": "all", "value": 48210, "unit": "count", "caption": { "ar": "في 33 مدينة", "en": "In 33 cities" } },
+      { "key": "activeThisMonth", "value": 12486, "unit": "count", "caption": { "ar": "زاد 6% عن الشهر اللي فات", "en": "Up 6% vs last month" } },
+      { "key": "newThisWeek", "value": 1042, "unit": "count", "caption": { "ar": "من التطبيق 81%", "en": "81% from the app" } }
+    ],
+    "counts": { "all": 48210, "activeThisMonth": 12486 }
+  },
+  "charities": {
+    "stats": [
+      { "key": "approved", "value": 23, "unit": "count", "caption": { "ar": "في 11 مدينة", "en": "In 11 cities" } },
+      { "key": "activeCases", "value": 41, "unit": "count", "caption": { "ar": "عند 17 جمعية", "en": "Across 17 charities" } },
+      { "key": "held", "value": 128450000, "unit": "money", "caption": { "ar": "لـ 26 حالة في التنفيذ", "en": "For 26 cases in progress" } }
+    ],
+    "counts": { "approved": 23, "rejectedAndSuspended": 2 }
+  },
+  "bookings": {
+    "_note": "EN captions here were not copied in WAVE1_MAP (frames 1014:*) and are written to match the AR; «زاد 5% …» is cut in the map and completed as «زاد 5% عن الخميس اللي فات».",
+    "bookings": [
+      { "key": "today", "value": 1284, "unit": "count", "caption": { "ar": "زاد 8% عن الخميس اللي فات", "en": "Up 8% on last Thursday" } },
+      { "key": "valueThisMonth", "value": 241680000, "unit": "money", "caption": { "ar": "من 1 رجب", "en": "Since 1 Rajab" } },
+      { "key": "cancelledThisWeek", "value": 46, "unit": "count", "caption": { "ar": "منها 12 من المزود", "en": "12 by the provider" } },
+      { "key": "attendance", "value": 0.94, "unit": "percent", "caption": { "ar": "آخر 30 يوم", "en": "Last 30 days" } }
+    ],
+    "homeVisits": [
+      { "key": "today", "value": 18, "unit": "count", "caption": { "ar": "4 منها الحين في الطريق", "en": "4 on the way now" } },
+      { "key": "thisWeek", "value": 86, "unit": "count", "caption": { "ar": "زاد 11% عن الأسبوع اللي فات", "en": "Up 11% on last week" } },
+      { "key": "avgArrival", "value": 34, "unit": "minutes", "caption": { "ar": "من تأكيد الطلب", "en": "From order confirmation" } }
+    ],
+    "pharmacy": [
+      { "key": "today", "value": 64, "unit": "count", "caption": { "ar": "زاد 5% عن الخميس اللي فات", "en": "Up 5% on last Thursday" } },
+      { "key": "shipping", "value": 27, "unit": "count", "caption": { "ar": "مع OTO", "en": "With OTO" } }
+    ],
+    "tickets": [
+      { "key": "avgResolution", "value": 5.2, "unit": "hours", "caption": { "ar": "آخر 30 يوم", "en": "Last 30 days" } }
+    ],
+    "counts": { "bookingsToday": 1284, "homeVisitsThisWeek": 86, "pharmacyThisWeek": 312 }
+  },
+  "finance": {
+    "_note": "EN captions written to match the AR (EN frames 1024:* not copied in the map). Points values are POINTS (1 point = 5 halalas, user decision): 386,240 points = SAR 19,312.",
+    "weekly": [
+      { "key": "payments", "value": 164238000, "unit": "money", "caption": { "ar": "26 مزود · من 4 رجب", "en": "26 providers · since 4 Rajab" } },
+      { "key": "commissionWithVat", "value": 17463900, "unit": "money", "caption": { "ar": "منها ضريبة 22,779", "en": "Incl. VAT 22,779" } },
+      { "key": "feesWithVat", "value": 4721843, "unit": "money", "caption": { "ar": "يتحمّلها المزود", "en": "Paid by the provider" } },
+      { "key": "netToProviders", "value": 141110257, "unit": "money", "display": "compact", "caption": { "ar": "بالضبط 1,411,102.57", "en": "Exactly 1,411,102.57" } }
+    ],
+    "history": [
+      { "key": "lastTransfer", "value": 129641580, "unit": "money", "display": "compact", "caption": { "ar": "بالضبط 1,296,415.80 ر.س · 4 رجب", "en": "Exactly SAR 1,296,415.80 · 4 Rajab" } },
+      { "key": "transferredThisYear", "value": 3240000000, "unit": "money", "display": "compact", "caption": { "ar": "27 تسوية", "en": "27 settlements" } },
+      { "key": "transferTime", "value": 1, "unit": "workingDays", "caption": { "ar": "من سجل البنك", "en": "From the bank log" } },
+      { "key": "wafeqPosted", "value": 27, "of": 27, "unit": "countOf", "caption": { "ar": "كلها مرحّلة", "en": "All posted" } }
+    ],
+    "refunds": [
+      { "key": "refundedThisWeek", "value": 942000, "unit": "money", "caption": { "ar": "14 استرداد", "en": "14 refunds" } },
+      { "key": "chargedToProviders", "value": 618000, "unit": "money", "caption": { "ar": "تنخصم من تسوياتهم", "en": "Taken from their settlements" } },
+      { "key": "automatic", "value": 0.41, "unit": "percent", "caption": { "ar": "المزود ألغى أو ما حضر", "en": "Provider cancelled or no-show" } }
+    ],
+    "rules": [
+      { "key": "pointsLiability", "value": 386240, "unit": "points", "caption": { "ar": "عند 41,280 مستخدم", "en": "Held by 41,280 users" } },
+      { "key": "pointsRedeemedThisMonth", "value": 52610, "unit": "points", "caption": { "ar": "من 1 رجب", "en": "Since 1 Rajab" } },
+      { "key": "commissionThisWeek", "value": 15186000, "unit": "money", "caption": { "ar": "قبل الضريبة", "en": "Before VAT" } }
+    ],
+    "counts": { "settlementsThisYear": 28, "refundsThisMonth": 38 }
+  },
+  "supply": {
+    "_note": "EN captions written to match the AR (EN frames 1036:* not copied in the map).",
+    "overview": [
+      { "key": "sales", "value": 186000000, "unit": "money", "display": "compact", "caption": { "ar": "زادت 14% عن جمادى الآخرة", "en": "Up 14% on Jumada II" } },
+      { "key": "ordersThisWeek", "value": 412, "unit": "count", "caption": { "ar": "38 منها في الشحن", "en": "38 being shipped" } },
+      { "key": "buyingFacilities", "value": 218, "unit": "count", "caption": { "ar": "نشطة آخر 30 يوم", "en": "Active in the last 30 days" } },
+      { "key": "approvedSuppliers", "value": 46, "unit": "count", "caption": { "ar": "وطلبين جديدة", "en": "Plus 2 new requests" } }
+    ],
+    "facilities": [
+      { "key": "registered", "value": 264, "unit": "count", "caption": { "ar": "218 نشطة", "en": "218 active" } },
+      { "key": "purchasesThisMonth", "value": 186000000, "unit": "money", "display": "compact", "caption": null },
+      { "key": "topFacility", "value": { "ar": "الريحان", "en": "Al Rayhan" }, "unit": "text", "facilityId": "FC-0112", "caption": { "ar": "186 طلب هالشهر", "en": "186 orders this month" } }
+    ],
+    "suppliers": [
+      { "key": "approved", "value": 46, "unit": "count", "caption": { "ar": "في 9 مدن", "en": "In 9 cities" } },
+      { "key": "avgRating", "value": 4.6, "unit": "rating", "caption": { "ar": "من 5 · آخر 90 يوم", "en": "Of 5 · last 90 days" } }
+    ],
+    "orders": [
+      { "key": "ordersThisWeek", "value": 412, "unit": "count", "caption": { "ar": "486,300", "en": "486,300" }, "amount": 48630000 },
+      { "key": "inShipping", "value": 38, "unit": "count", "caption": { "ar": "مع OTO", "en": "With OTO" } }
+    ],
+    "disputes": [
+      { "key": "returnsThisMonth", "value": 7, "unit": "count", "caption": { "ar": "5 منها انقفلت", "en": "5 closed" } },
+      { "key": "avgResolution", "value": 3, "unit": "days", "caption": { "ar": "آخر 90 يوم", "en": "Last 90 days" } }
+    ],
+    "commissions": [
+      { "key": "rate", "value": 0.04, "unit": "percent", "caption": { "ar": "من 1 محرم 1448", "en": "Since 1 Muharram 1448" } },
+      { "key": "commissionThisMonth", "value": 7440000, "unit": "money", "caption": { "ar": "من 1.86 مليون", "en": "Of 1.86 million" } },
+      { "key": "weekSettlement", "value": 46684800, "unit": "money", "caption": { "ar": "لـ 31 مزوّد · الأحد 11 رجب", "en": "To 31 suppliers · Sun 11 Rajab" } }
+    ],
+    "catalogue": [
+      { "key": "products", "value": 3412, "unit": "count", "caption": { "ar": "في 18 فئة", "en": "In 18 categories" } }
+    ]
+  },
+  "banners": {
+    "stats": [
+      { "key": "active", "value": 3, "unit": "count", "caption": { "ar": "واثنين مجدولة", "en": "2 scheduled" } },
+      { "key": "viewsThisWeek", "value": 1200000, "unit": "count", "display": "compact", "caption": { "ar": "زادت 9% عن اللي فات", "en": "Up 9% on last week" } },
+      { "key": "clicksThisWeek", "value": 41280, "unit": "count", "caption": { "ar": "من 4 لين 10 رجب", "en": "4–10 Rajab" } },
+      { "key": "avgCtr", "value": 0.034, "unit": "percent", "caption": { "ar": "المعدّل الطبيعي من 2 لين 4", "en": "Normal range 2 to 4" } }
+    ]
+  },
+  "notifications": {
+    "stats": [
+      { "key": "deliveryRate", "value": 0.989, "unit": "percent", "caption": { "ar": "آخر 30 يوم", "en": "Last 30 days" } },
+      { "key": "messagesThisWeek", "value": 284310, "unit": "count", "caption": { "ar": "منها 61% واتساب", "en": "61% by WhatsApp" } },
+      { "key": "failed", "value": 3127, "unit": "count", "caption": { "ar": "أغلبها أرقام بدون واتساب", "en": "Mostly numbers without WhatsApp" } },
+      { "key": "costThisMonth", "value": 1842000, "unit": "money", "caption": { "ar": "رسائل نصية وواتساب", "en": "SMS and WhatsApp" } }
+    ],
+    "campaigns": [
+      { "key": "thisMonth", "value": 6, "unit": "count", "caption": { "ar": "وحدة مجدولة", "en": "1 scheduled" } },
+      { "key": "reached", "value": 86420, "unit": "count", "caption": { "ar": "مستخدم", "en": "users" } },
+      { "key": "openRate", "value": 0.41, "unit": "percent", "caption": { "ar": "واتساب أعلى من النصية", "en": "WhatsApp beats SMS" } }
+    ],
+    "counts": { "messagesThisWeek": 284310 }
+  },
+  "shipping": {
+    "stats": [
+      { "key": "today", "value": 486, "unit": "count", "caption": { "ar": "عن طريق OTO", "en": "Through OTO" } },
+      { "key": "onTime", "value": 0.962, "unit": "percent", "caption": { "ar": "آخر 30 يوم", "en": "Last 30 days" } },
+      { "key": "avgDelivery", "value": 5.4, "unit": "hours", "caption": { "ar": "داخل الرياض", "en": "Within Riyadh" } }
+    ],
+    "counts": { "shipmentsToday": 486 }
+  },
+  "noof": {
+    "stats": [
+      { "key": "today", "value": 3412, "unit": "count", "caption": { "ar": "التطبيق وواتساب والموقع", "en": "App, WhatsApp and website" } },
+      { "key": "solvedByNoof", "value": 0.87, "unit": "percent", "caption": { "ar": "بدون موظف", "en": "Without staff" } },
+      { "key": "replyTime", "value": 4, "unit": "seconds", "caption": { "ar": "آخر 30 يوم", "en": "Last 30 days" } }
+    ],
+    "counts": { "conversationsToday": 3412 }
+  },
+  "alerts": {
+    "last7Days": { "alerts": 46, "neededAction": 11, "done": 9 }
+  },
+  "audit": {
+    "olderTotal": 208
+  },
+  "dashboard": {
+    "kpis": [
+      { "key": "bookingsToday", "value": 612, "unit": "count", "caption": { "ar": "لين الحين · 8% أكثر من الخميس الماضي", "en": "So far · 8% more than last Thursday" } },
+      { "key": "orderValueRajab", "value": 163890000, "unit": "money", "caption": { "ar": "من 1 إلى 8 رجب", "en": "1 to 8 Rajab" } },
+      { "key": "activeProviders", "value": 186, "unit": "count", "caption": { "ar": "في 14 مدينة", "en": "In 14 cities" } },
+      { "key": "satisfaction", "value": 4.7, "unit": "rating", "caption": { "ar": "من 38,120 تقييم", "en": "From 38,120 reviews" } }
+    ],
+    "trend": {
+      "from": "2026-12-06",
+      "to": "2026-12-17",
+      "days": [
+        { "date": "2026-12-06", "value": 548 },
+        { "date": "2026-12-07", "value": 571 },
+        { "date": "2026-12-08", "value": 592 },
+        { "date": "2026-12-09", "value": 603 },
+        { "date": "2026-12-10", "value": 566 },
+        { "date": "2026-12-11", "value": 412 },
+        { "date": "2026-12-12", "value": 489 },
+        { "date": "2026-12-13", "value": 584 },
+        { "date": "2026-12-14", "value": 597 },
+        { "date": "2026-12-15", "value": 618 },
+        { "date": "2026-12-16", "value": 629 },
+        { "date": "2026-12-17", "value": 612, "soFar": true }
+      ],
+      "foot": { "ar": "الجمعة أهدأ يوم، والذروة الأربعاء 7 رجب بـ 629 حجز.", "en": "Friday is the quietest day; the peak was Wednesday 7 Rajab with 629 bookings." }
+    },
+    "integrations": {
+      "myfatoorah": { "ar": "آخر دفعة قبل دقيقتين", "en": "Last payment 2 min ago" },
+      "tamara": { "ar": "المفتاح ينتهي بعد 12 يوم", "en": "Key expires in 12 days" },
+      "wafeq": { "ar": "آخر قيد الأحد 4 رجب", "en": "Last entry Sun 4 Rajab" },
+      "oto": { "ar": "آخر مزامنة 9:41 ص", "en": "Last sync 9:41 am" },
+      "whatsapp": { "ar": "آخر رسالة قبل دقيقة", "en": "Last message 1 min ago" },
+      "unifonic": { "ar": "الرصيد 48,200 رسالة", "en": "Balance 48,200 messages" }
+    }
+  },
+  "reports": {
+    "1448": {
+      "period": { "from": "2026-06-16", "to": "2026-12-17" },
+      "stats": [
+        { "key": "bookingsAndOrders", "value": 96480, "unit": "count", "caption": { "ar": "منها 21,350 طلب صيدلية", "en": "Incl. 21,350 pharmacy orders" } },
+        { "key": "orderValue", "value": 3864020000, "unit": "money", "caption": { "ar": "كل اللي دفعه المرضى عبر نبضي", "en": "Everything patients paid through Nabdi" } },
+        { "key": "revenue", "value": 351240000, "unit": "money", "caption": { "ar": "العمولات بعد الخصومات والمستردات", "en": "Commission after discounts and refunds" } },
+        { "key": "activeProviders", "value": 186, "unit": "count", "caption": { "ar": "في 14 مدينة", "en": "In 14 cities" } }
+      ],
+      "ordersByType": [
+        { "key": "clinicBookings", "value": 52310 },
+        { "key": "pharmacyOrders", "value": 21350 },
+        { "key": "homeVisits", "value": 11640 },
+        { "key": "imagingAndLab", "value": 11180 }
+      ],
+      "valueByMonth": [
+        { "month": 1, "value": 510000000 },
+        { "month": 2, "value": 560000000 },
+        { "month": 3, "value": 600000000 },
+        { "month": 4, "value": 640000000 },
+        { "month": 5, "value": 690000000 },
+        { "month": 6, "value": 700000000 },
+        { "month": 7, "value": 160000000, "soFar": true, "days": 8 }
+      ],
+      "quality": [
+        { "key": "avgRating", "value": 4.7, "unit": "rating" },
+        { "key": "reviews", "value": 38120, "unit": "count" },
+        { "key": "complaintsSolved48h", "value": 0.94, "unit": "percent" },
+        { "key": "refunded", "value": 0.012, "unit": "percentOfOrders" },
+        { "key": "noofSolved", "value": 0.81, "unit": "percent" },
+        { "key": "shipmentsOnTime", "value": 0.96, "unit": "percent" }
+      ],
+      "byCity": [
+        { "city": "riyadh", "value": 38900 },
+        { "city": "jeddah", "value": 21400 },
+        { "city": "dammam", "value": 11200 },
+        { "city": "makkah", "value": 8600 },
+        { "city": "madinah", "value": 6900 },
+        { "city": "other", "value": 9480 }
+      ],
+      "topProviders": [
+        { "providerId": "PR-0009", "name": { "ar": "مستشفى طيبة", "en": "Taiba Hospital" }, "unit": "bookings", "volume": 8940, "value": 321460000 },
+        { "providerId": "PR-0017", "name": { "ar": "مستشفى رواء التخصصي", "en": "Rawa Specialist Hospital" }, "unit": "bookings", "volume": 6120, "value": 248630000 },
+        { "providerId": "PR-0040", "name": { "ar": "صيدلية الريحان الطبية", "en": "Al Rayhan Medical Pharmacy" }, "unit": "orders", "volume": 7830, "value": 110240000 },
+        { "providerId": "PR-0024", "name": { "ar": "مركز الرؤية للعيون", "en": "Al-Ruya Eye Centre" }, "unit": "bookings", "volume": 2310, "value": 96820000 },
+        { "providerId": "PR-0031", "name": { "ar": "مركز ابتسامة نجد", "en": "Najd Smile Dental Centre" }, "unit": "bookings", "volume": 1980, "value": 74290000 }
+      ]
+    },
+    "1447": {
+      "_note": "Only the stats and period were read from Figma (B 1040:1911). The body values below are fictional and consistent with the stats (orders 142,300 incl. 29,600 pharmacy; SAR 51.92 million).",
+      "period": { "from": "2025-06-26", "to": "2026-06-15" },
+      "stats": [
+        { "key": "bookingsAndOrders", "value": 142300, "unit": "count", "caption": { "ar": "منها 29,600 طلب صيدلية", "en": "Incl. 29,600 pharmacy orders" } },
+        { "key": "orderValue", "value": 5192040000, "unit": "money", "caption": { "ar": "كل اللي دفعه المرضى عبر نبضي", "en": "Everything patients paid through Nabdi" } },
+        { "key": "revenue", "value": 471860000, "unit": "money", "caption": { "ar": "العمولات بعد الخصومات والمستردات", "en": "Commission after discounts and refunds" } },
+        { "key": "activeProviders", "value": 141, "unit": "count", "caption": { "ar": "في 11 مدينة", "en": "In 11 cities" } }
+      ],
+      "ordersByType": [
+        { "key": "clinicBookings", "value": 79400 },
+        { "key": "pharmacyOrders", "value": 29600 },
+        { "key": "homeVisits", "value": 16900 },
+        { "key": "imagingAndLab", "value": 16400 }
+      ],
+      "valueByMonth": [
+        { "month": 1, "value": 360000000 },
+        { "month": 2, "value": 380000000 },
+        { "month": 3, "value": 400000000 },
+        { "month": 4, "value": 410000000 },
+        { "month": 5, "value": 430000000 },
+        { "month": 6, "value": 440000000 },
+        { "month": 7, "value": 450000000 },
+        { "month": 8, "value": 460000000 },
+        { "month": 9, "value": 420000000 },
+        { "month": 10, "value": 460000000 },
+        { "month": 11, "value": 480000000 },
+        { "month": 12, "value": 500000000 }
+      ],
+      "quality": [
+        { "key": "avgRating", "value": 4.6, "unit": "rating" },
+        { "key": "reviews", "value": 52480, "unit": "count" },
+        { "key": "complaintsSolved48h", "value": 0.91, "unit": "percent" },
+        { "key": "refunded", "value": 0.014, "unit": "percentOfOrders" },
+        { "key": "noofSolved", "value": 0.76, "unit": "percent" },
+        { "key": "shipmentsOnTime", "value": 0.95, "unit": "percent" }
+      ],
+      "byCity": [
+        { "city": "riyadh", "value": 57800 },
+        { "city": "jeddah", "value": 31900 },
+        { "city": "dammam", "value": 16400 },
+        { "city": "makkah", "value": 12700 },
+        { "city": "madinah", "value": 10100 },
+        { "city": "other", "value": 13400 }
+      ],
+      "topProviders": [
+        { "providerId": "PR-0009", "name": { "ar": "مستشفى طيبة", "en": "Taiba Hospital" }, "unit": "bookings", "volume": 12860, "value": 451230000 },
+        { "providerId": "PR-0017", "name": { "ar": "مستشفى رواء التخصصي", "en": "Rawa Specialist Hospital" }, "unit": "bookings", "volume": 8940, "value": 340210000 },
+        { "providerId": "PR-0040", "name": { "ar": "صيدلية الريحان الطبية", "en": "Al Rayhan Medical Pharmacy" }, "unit": "orders", "volume": 10420, "value": 148690000 },
+        { "providerId": "PR-0024", "name": { "ar": "مركز الرؤية للعيون", "en": "Al-Ruya Eye Centre" }, "unit": "bookings", "volume": 3180, "value": 132260000 },
+        { "providerId": "PR-0031", "name": { "ar": "مركز ابتسامة نجد", "en": "Najd Smile Dental Centre" }, "unit": "bookings", "volume": 2760, "value": 101840000 }
+      ]
+    }
+  }
+}

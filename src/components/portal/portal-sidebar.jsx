@@ -6,7 +6,8 @@
 // Label sm + «لوحة الإدارة» Caption) → Collapse Icon Button ghost sm (`sidebar-left`). Dashboard alone on top (no group
 // label), then التشغيل · المال · النمو والتواصل · المنصة (label p-2 Label xs muted) + DS Sidebar Items; counts = Badge
 // primary, soft — SOLID on the active item. Spacer → user card (Avatar sm + name/role + `more`) that opens the User menu
-// (Logout lives there). Copied from the Charity Portal (f97c7a8) with the identity tile in place of the charity tile.
+// (Logout lives there). While the portal is viewed as another role (brief §6i) the DS Badge «عرض تجريبي · الدعم» sits
+// right above the user card. Copied from the Charity Portal (f97c7a8) with the identity tile in place of the charity tile.
 import * as React from 'react'
 import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
@@ -21,6 +22,7 @@ import { SimpleTooltip } from '@/components/ui/tooltip'
 import { sidebarItemClass } from '@/components/nabdi/sidebar-item'
 import { useEndSide } from '@/components/nabdi/rail-item'
 import { UserMenu } from '@/components/portal/user-menu'
+import { DemoBadge } from '@/components/portal/session/demo-badge'
 import { IDENTITY, DEMO_USER, isActive, visibleGroups } from '@/components/portal/nav-config'
 import { withBase } from '@/lib/demo'
 
@@ -130,6 +132,8 @@ export function PortalSidebar({
         ))}
       </nav>
 
+      <div className="flex flex-col gap-2">
+      <DemoBadge viewAs={user.viewAs} className="ms-1" />
       <UserMenu
         user={user}
         hideSettings={hiddenModules.includes('settings')}
@@ -153,6 +157,7 @@ export function PortalSidebar({
           </button>
         }
       />
+      </div>
     </aside>
   )
 }

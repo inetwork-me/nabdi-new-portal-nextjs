@@ -30,7 +30,10 @@
     "title": "Search",
     "description": "Search providers, users or any ID (BK- · OR- · NB-T- · RF- · ST- · PR-…), or jump to a page",
     "open": "Open search",
-    "empty": "Nothing matches your search",
-    "goTo": "Go to"
+    "empty": "Nothing matches that name or ID. Try the full ID, like PR-0142, or another name.",
+    "goTo": "Go to",
+    "groups": {
+      "admins": "Admin team"
+    }
   }
 }
