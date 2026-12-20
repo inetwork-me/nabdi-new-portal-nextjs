@@ -1,3 +1,126 @@
 {
-  "settings": {}
+  "settings": {
+    "deny": {
+      "auditor": "المدقق يشوف بس"
+    },
+    "followUps": {
+      "label": "رسائل المتابعة",
+      "alert": "نوف ترسل سؤال بعد كل زيارة أو طلب. لو قال المريض إنه دفع برا نبضي، يروح البلاغ للمالية تلقائي.",
+      "cols": {
+        "patient": "المريض ← المزود",
+        "question": "السؤال",
+        "reply": "الرد",
+        "result": "النتيجة",
+        "sent": "انرسلت",
+        "actions": "خيارات"
+      },
+      "pair": "{patient} ← {provider}",
+      "sent": {
+        "today": "اليوم {time}",
+        "yesterday": "أمس {time}",
+        "day": "{day} {time}"
+      },
+      "noReply": "—",
+      "menu": {
+        "options": "خيارات {name}",
+        "finance": "افتح البلاغ في المالية",
+        "shipment": "افتح الشحنة",
+        "user": "افتح ملف المستخدم"
+      },
+      "card": {
+        "question": "السؤال",
+        "reply": "الرد",
+        "sent": "انرسلت"
+      },
+      "empty": {
+        "title": "ما فيه رسائل متابعة",
+        "body": "أول ما ترسل نوف سؤال بعد زيارة أو طلب يظهر هنا."
+      }
+    },
+    "knowledge": {
+      "title": "الأجوبة والمعلومات",
+      "meta": "{category} · عُدّل {date}",
+      "footer": "{total} معلومة · {shown} تظهر هنا",
+      "edit": "عدّل",
+      "editLabel": "عدّل «{question}»",
+      "empty": "ما فيه معلومات للحين. أضف أول معلومة تستخدمها نوف في ردودها."
+    },
+    "rules": {
+      "title": "متى تحوّل نوف لموظف",
+      "descriptions": {
+        "askPerson": "تحوّل على طول",
+        "payment": "تحوّل وتفتح تذكرة دفع",
+        "failTwice": "تحوّل لموظف في نفس القناة",
+        "emergency": "ترد على طول: اتصل على 997، وتبلّغ الموظف"
+      }
+    },
+    "hours": {
+      "title": "أوقات الموظفين",
+      "groups": {
+        "sunThu": "الأحد إلى الخميس",
+        "friSat": "الجمعة والسبت"
+      },
+      "from": "من",
+      "to": "إلى",
+      "fromLabel": "{group}: من",
+      "toLabel": "{group}: إلى",
+      "caption": "برا الأوقات ترد نوف وتقول للمستخدم متى يرد عليه الموظف.",
+      "error": "وقت البداية لازم يكون قبل وقت النهاية"
+    },
+    "whatsapp": {
+      "title": "التحويل لواتساب",
+      "number": "رقم نبضي",
+      "status": "الحالة",
+      "connected": "متصل",
+      "disconnected": "مو متصل",
+      "staff": "الموظفين المتاحين الحين",
+      "staffValue": "{online} من {total}"
+    },
+    "lastChange": {
+      "title": "آخر تغيير",
+      "audit": "شوف سجل التدقيق",
+      "change": "التغيير",
+      "by": "بواسطة",
+      "from": "يطبّق من",
+      "none": "ما فيه تغيير للحين"
+    },
+    "dialog": {
+      "addTitle": "أضف معلومة لنوف",
+      "editTitle": "عدّل المعلومة",
+      "description": "نوف تستخدمها في ردودها من أول ما تحفظها",
+      "question": "السؤال",
+      "questionPlaceholder": "متى يرجع المبلغ المعلّق من البنك؟",
+      "category": "القسم",
+      "categoryPlaceholder": "اختر القسم",
+      "answerAr": "الجواب بالعربي",
+      "answerArPlaceholder": "المبلغ المعلّق مو خصم. يرجع لبطاقتك خلال 3 إلى 5 أيام عمل حسب البنك.",
+      "answerEn": "الجواب بالإنجليزي",
+      "answerEnPlaceholder": "A held amount is not a charge. It returns to your card in 3 to 5 working days, depending on the bank.",
+      "cancel": "إلغاء",
+      "save": "احفظ المعلومة",
+      "saveEdit": "احفظ التعديل",
+      "errors": {
+        "question": "اكتب السؤال",
+        "category": "اختر القسم",
+        "answerAr": "اكتب الجواب بالعربي",
+        "answerEn": "اكتب الجواب بالإنجليزي"
+      }
+    },
+    "save": {
+      "title": "تحفظ قواعد التحويل؟",
+      "body": "{change}. يطبّق على المحادثات الجديدة من الحين، وينحفظ في سجل التدقيق.",
+      "emergencyWarning": "بدون هالقاعدة نوف ما تبلّغ الموظف عن الأعراض الطارئة.",
+      "audit": "شوف سجل التدقيق",
+      "back": "رجوع",
+      "confirm": "احفظ"
+    },
+    "toast": {
+      "knowledgeTitle": "انضافت المعلومة",
+      "knowledgeEditTitle": "انحفظت المعلومة",
+      "knowledgeBody": "نوف تستخدمها الحين",
+      "rulesTitle": "انحفظت القواعد",
+      "rulesBody": "للمحادثات الجديدة",
+      "error": "ما قدرنا نحفظ. جرّب مرة ثانية."
+    }
+  }
 }

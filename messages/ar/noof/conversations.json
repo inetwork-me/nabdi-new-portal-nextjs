@@ -1,3 +1,149 @@
 {
-  "conversations": {}
+  "conversations": {
+    "stats": {
+      "label": "أرقام نوف",
+      "today": "محادثات اليوم",
+      "solvedByNoof": "حلّتها نوف",
+      "handedOver": "محوّلة",
+      "replyTime": "متوسط رد نوف",
+      "waitingForStaff": "تنتظر موظف",
+      "seconds": "{n, plural, one {ثانية} two {ثانيتين} few {# ثواني} other {# ثانية}}"
+    },
+    "list": {
+      "count": "{shown, plural, one {محادثة وحدة} two {محادثتين} few {{num} محادثات} other {{num} محادثة}} من {total}",
+      "search": "دوّر بالاسم أو الجوال",
+      "allChannels": "كل القنوات",
+      "allStatuses": "كل الأوضاع",
+      "channelLabel": "القناة",
+      "statusLabel": "الوضع",
+      "caption": "المحادثات",
+      "cols": {
+        "user": "المستخدم",
+        "topic": "الموضوع",
+        "last": "آخر رسالة",
+        "status": "الوضع",
+        "messages": "الرسائل",
+        "actions": "خيارات"
+      },
+      "menu": {
+        "open": "افتح المحادثة",
+        "takeOver": "خذ المحادثة"
+      },
+      "noResults": {
+        "title": "ما فيه محادثات بهالفلاتر",
+        "body": "غيّر الفلاتر أو امسحها وتطلع كل المحادثات.",
+        "action": "امسح الفلاتر"
+      },
+      "export": {
+        "id": "رقم المحادثة",
+        "channel": "القناة",
+        "status": "الوضع",
+        "time": "آخر رسالة",
+        "messages": "عدد الرسائل"
+      }
+    },
+    "handed": {
+      "alert": "{count, plural, one {محادثة وحدة تنتظر موظف} two {محادثتين تنتظر موظف} few {{num} محادثات تنتظر موظف} other {{num} محادثة تنتظر موظف}}. أقدمها من {oldest}، والهدف أقل من {target}.",
+      "alertAllWithStaff": "{count, plural, one {محادثة وحدة محوّلة} two {محادثتين محوّلة} few {{num} محادثات محوّلة} other {{num} محادثة محوّلة}}، وكلها مع موظفين الحين.",
+      "caption": "المحادثات المحوّلة",
+      "cols": {
+        "user": "المستخدم",
+        "why": "ليش تحوّلت",
+        "waiting": "تنتظر من",
+        "status": "الوضع",
+        "with": "مع مين",
+        "actions": "خيارات"
+      },
+      "waitingFor": "تنتظر من {time}",
+      "empty": {
+        "title": "ما فيه محادثات تنتظر",
+        "body": "نوف ماسكة كل المحادثات الحين. أول ما تحوّل وحدة تظهر هنا.",
+        "action": "شوف المحادثات"
+      }
+    },
+    "detail": {
+      "user": {
+        "title": "المستخدم",
+        "name": "الاسم",
+        "mobile": "الجوال",
+        "booking": "الحجز",
+        "channel": "القناة",
+        "ticket": "التذكرة"
+      },
+      "handover": {
+        "title": "التحويل",
+        "reason": "السبب",
+        "rule": "القاعدة",
+        "waiting": "تنتظر من",
+        "with": "مع مين",
+        "status": "الوضع",
+        "ticket": "التذكرة",
+        "openTicket": "افتح التذكرة",
+        "stepIn": "موظف دخل المحادثة"
+      },
+      "alert": {
+        "payment": "نوف حوّلت المحادثة لأن فيها شكوى دفع. تنتظر موظف من {time}.",
+        "askPerson": "نوف حوّلت المحادثة لأن {sex, select, female {المستخدمة طلبت} other {المستخدم طلب}} يكلم موظف. تنتظر موظف من {time}.",
+        "failTwice": "نوف حوّلت المحادثة لأنها ما عرفت ترد مرتين. تنتظر موظف من {time}.",
+        "other": "نوف حوّلت المحادثة لفريق نبضي. تنتظر موظف من {time}.",
+        "taken": "{sex, select, female {أنت ماسكة} other {أنت ماسك}} المحادثة الحين، ونوف واقفة. ردودك توصل ل{name} على واتساب.",
+        "heldByOther": "{admin} {sex, select, female {ماسكة} other {ماسك}} المحادثة الحين، ونوف واقفة.",
+        "backWithNoof": "المحادثة رجعت لنوف وهي ترد الحين.",
+        "emergency": "نوف ردّت بـ«اتصل على 997» وبلّغت الموظف."
+      },
+      "conversation": "المحادثة",
+      "noof": "نوف",
+      "composer": {
+        "label": "ردّك",
+        "placeholder": "{sex, select, female {اكتبي ردك هنا} other {اكتب ردك هنا}}",
+        "send": "أرسل",
+        "caption": "يوصل على واتساب · المستخدم يشوف اسمك الأول بس"
+      },
+      "deny": {
+        "heldByOther": "{name} {sex, select, female {ماسكة} other {ماسك}} المحادثة"
+      }
+    },
+    "dialogs": {
+      "takeOver": {
+        "title": "{sex, select, female {تمسكين المحادثة؟} other {تمسك المحادثة؟}}",
+        "body": "نوف بتوقف ويوصل ل{name}: «{intro}». {sex, select, female {تقدرين ترجّعينها} other {تقدر ترجّعها}} لنوف بعدين.",
+        "confirm": "امسكها"
+      },
+      "handBack": {
+        "title": "{sex, select, female {ترجّعين المحادثة لنوف؟} other {ترجّع المحادثة لنوف؟}}",
+        "body": "نوف ترجع ترد على {name}{count, plural, =0 {.} one {، والتذكرة {ids} تبقى مفتوحة.} other {، والتذاكر {ids} تبقى مفتوحة.}}",
+        "confirm": "رجّعها",
+        "and": " و "
+      },
+      "ticket": {
+        "title": "سوّ تذكرة",
+        "sub": "تنربط بالمحادثة {id} والحجز {booking}",
+        "subNoBooking": "تنربط بالمحادثة {id}",
+        "class": "النوع",
+        "owner": "المسؤول",
+        "note": "ملاحظة",
+        "hint": "المحادثة كاملة تنحفظ مع التذكرة",
+        "noteError": "اكتب ملاحظة للتذكرة",
+        "confirm": "سوّ التذكرة",
+        "noteDrawn": "{sex, select, female {المستخدمة تقول المبلغ انخصم مرتين} other {المستخدم يقول المبلغ انخصم مرتين}}. البنك يقول الثانية معلّقة. تابعوا لين ترجع."
+      }
+    },
+    "toasts": {
+      "taken": "{sex, select, female {مسكتي المحادثة} other {مسكت المحادثة}}",
+      "takenBody": "نوف واقفة · {id}",
+      "ticket": "انسوّت التذكرة",
+      "ticketBody": "{id} · {team}",
+      "handedBack": "رجعت المحادثة لنوف",
+      "handedBackBody": "{id}",
+      "reply": "انرسل ردك",
+      "replyBody": "على واتساب",
+      "error": "ما قدرنا نكمّل. جرّب مرة ثانية."
+    },
+    "error": {
+      "title": "ما قدرنا نجيب المحادثات",
+      "body": "صار خطأ وإحنا نجيبها. جرّب مرة ثانية.",
+      "action": "جرّب مرة ثانية"
+    },
+    "loading": "نجيب المحادثات…"
+  }
 }

@@ -48,5 +48,25 @@
   "export": {
     "toast": "File ready",
     "error": "We couldn’t prepare the file. Try again."
+  },
+  "deny": {
+    "auditor": "Auditors can only view",
+    "print": "Only Operations and the super admin can print waybills"
+  },
+  "cityShort": {
+    "riyadh": "Riyadh",
+    "jeddah": "Jeddah",
+    "makkah": "Makkah",
+    "madinah": "Madinah",
+    "dammam": "Dammam",
+    "khobar": "Khobar",
+    "abha": "Abha",
+    "taif": "Taif"
+  },
+  "before": {
+    "today": "today before {time}",
+    "yesterday": "yesterday before {time}",
+    "tomorrow": "tomorrow before {time}",
+    "day": "{day} before {time}"
   }
 }

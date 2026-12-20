@@ -1,3 +1,126 @@
 {
-  "settings": {}
+  "settings": {
+    "deny": {
+      "auditor": "Auditors can only view"
+    },
+    "followUps": {
+      "label": "Follow-ups",
+      "alert": "Noof asks a question after every visit or order. If the patient says they paid outside Nabdi, the report goes to Finance automatically.",
+      "cols": {
+        "patient": "Patient → provider",
+        "question": "Question",
+        "reply": "Reply",
+        "result": "Result",
+        "sent": "Sent",
+        "actions": "Options"
+      },
+      "pair": "{patient} → {provider}",
+      "sent": {
+        "today": "Today {time}",
+        "yesterday": "Yesterday {time}",
+        "day": "{day} {time}"
+      },
+      "noReply": "—",
+      "menu": {
+        "options": "Options for {name}",
+        "finance": "Open the report in Finance",
+        "shipment": "Open the shipment",
+        "user": "Open the user’s profile"
+      },
+      "card": {
+        "question": "Question",
+        "reply": "Reply",
+        "sent": "Sent"
+      },
+      "empty": {
+        "title": "No follow-ups yet",
+        "body": "As soon as Noof asks after a visit or order, it shows up here."
+      }
+    },
+    "knowledge": {
+      "title": "Answers and knowledge",
+      "meta": "{category} · edited {date}",
+      "footer": "{total} items · {shown} shown",
+      "edit": "Edit",
+      "editLabel": "Edit “{question}”",
+      "empty": "No knowledge yet. Add the first answer Noof uses in replies."
+    },
+    "rules": {
+      "title": "When Noof hands over",
+      "descriptions": {
+        "askPerson": "Hands over at once",
+        "payment": "Hands over and opens a payment ticket",
+        "failTwice": "Hands over in the same channel",
+        "emergency": "Replies at once: call 997, and alerts staff"
+      }
+    },
+    "hours": {
+      "title": "Staff hours",
+      "groups": {
+        "sunThu": "Sunday to Thursday",
+        "friSat": "Friday and Saturday"
+      },
+      "from": "From",
+      "to": "To",
+      "fromLabel": "{group}: from",
+      "toLabel": "{group}: to",
+      "caption": "Outside these hours Noof replies and tells the user when staff will answer.",
+      "error": "The start time must be before the end time"
+    },
+    "whatsapp": {
+      "title": "WhatsApp handover",
+      "number": "Nabdi number",
+      "status": "Status",
+      "connected": "Connected",
+      "disconnected": "Not connected",
+      "staff": "Staff online now",
+      "staffValue": "{online} of {total}"
+    },
+    "lastChange": {
+      "title": "Last change",
+      "audit": "View audit log",
+      "change": "Change",
+      "by": "By",
+      "from": "Applies from",
+      "none": "No changes yet"
+    },
+    "dialog": {
+      "addTitle": "Add knowledge for Noof",
+      "editTitle": "Edit knowledge",
+      "description": "Noof uses it in replies as soon as you save",
+      "question": "Question",
+      "questionPlaceholder": "When does a held bank amount come back?",
+      "category": "Category",
+      "categoryPlaceholder": "Pick a category",
+      "answerAr": "Arabic answer",
+      "answerArPlaceholder": "المبلغ المعلّق مو خصم. يرجع لبطاقتك خلال 3 إلى 5 أيام عمل حسب البنك.",
+      "answerEn": "English answer",
+      "answerEnPlaceholder": "A held amount is not a charge. It returns to your card in 3 to 5 working days, depending on the bank.",
+      "cancel": "Cancel",
+      "save": "Save knowledge",
+      "saveEdit": "Save changes",
+      "errors": {
+        "question": "Write the question",
+        "category": "Pick a category",
+        "answerAr": "Write the Arabic answer",
+        "answerEn": "Write the English answer"
+      }
+    },
+    "save": {
+      "title": "Save the handover rules?",
+      "body": "{change}. Applies to new conversations from now, and is saved in the audit log.",
+      "emergencyWarning": "Without this rule Noof won’t alert staff about emergency symptoms.",
+      "audit": "View audit log",
+      "back": "Back",
+      "confirm": "Save"
+    },
+    "toast": {
+      "knowledgeTitle": "Knowledge added",
+      "knowledgeEditTitle": "Knowledge saved",
+      "knowledgeBody": "Noof uses it now",
+      "rulesTitle": "Rules saved",
+      "rulesBody": "For new conversations",
+      "error": "We couldn’t save. Try again."
+    }
+  }
 }

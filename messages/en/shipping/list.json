@@ -1,3 +1,131 @@
 {
-  "list": {}
+  "list": {
+    "stats": {
+      "label": "Shipping numbers",
+      "today": "Shipments today",
+      "onTime": "On time",
+      "late": "Late",
+      "avgDelivery": "Average delivery",
+      "hours": "{value} hours",
+      "oldestYesterday": "Oldest from yesterday",
+      "oldestToday": "Oldest from today",
+      "oldestEarlier": "Oldest from before yesterday",
+      "noneLate": "All on time"
+    },
+    "filters": {
+      "count": "{shown, plural, =0 {No shipments} other {{num} of {total} shipments}}",
+      "search": "Search by order or waybill no.",
+      "zoneLabel": "Zone",
+      "allZones": "All zones",
+      "statusLabel": "Status",
+      "allStatuses": "All statuses",
+      "noResults": {
+        "title": "No shipments match this search",
+        "body": "Try another number or clear the filters.",
+        "action": "Clear filters"
+      }
+    },
+    "cols": {
+      "shipment": "Shipment",
+      "carrier": "Carrier",
+      "zone": "Zone",
+      "status": "Status",
+      "due": "Due",
+      "reason": "Reason from OTO",
+      "lateSince": "Late since",
+      "patient": "Patient",
+      "actions": "Actions",
+      "zoneName": "Zone",
+      "sameDay": "Same day",
+      "nextDay": "Next day",
+      "orders": "Orders this month"
+    },
+    "caption": {
+      "shipments": "Shipments",
+      "late": "Late shipments",
+      "zones": "Zones & fees"
+    },
+    "route": "{from} → {to}",
+    "notified": "Notified",
+    "notNotified": "Not notified",
+    "notifiedLine": "Patient notified",
+    "notNotifiedLine": "Patient not notified",
+    "ticketHint": "Open a ticket",
+    "menu": {
+      "view": "View shipment",
+      "notify": "Notify the patient",
+      "editFees": "Edit fees"
+    },
+    "late": {
+      "alert": "{count, plural, =1 {1 shipment is past its due time} other {{count} shipments are past their due time}}. Tell the patient by SMS or WhatsApp, and open a ticket if it is more than 2 days late.",
+      "empty": {
+        "title": "No late shipments",
+        "body": "Every shipment is on time. We alert you as soon as one runs late.",
+        "action": "View shipments"
+      }
+    },
+    "zones": {
+      "alert": "Fee changes apply to new orders only, from the date you pick, and are saved in the audit log.",
+      "cutoff": "order before {time}",
+      "nextDayOnly": "next day only",
+      "pending": "{fee} from {date}",
+      "noFee": "—",
+      "ordersLine": "{num} orders this month",
+      "feesLine": "Same day {sameDay} · Next day {nextDay}"
+    },
+    "settings": {
+      "cutoffCard": "Order cut-off",
+      "cutoff": "Same-day cut-off",
+      "cutoffHint": "After it, orders move to next day",
+      "days": "Delivery days",
+      "waybillCard": "Waybill",
+      "autoWaybill": "Create the waybill automatically",
+      "autoWaybillHint": "As soon as the pharmacy accepts the order, OTO creates the waybill",
+      "trackingLink": "Send the tracking link to the patient",
+      "trackingLinkHint": "By SMS and WhatsApp, with an app notification",
+      "carrierCard": "Choosing the carrier",
+      "cheapestHint": "OTO compares 25+ carriers",
+      "fastestHint": "Even if it costs more",
+      "fixedHint": "Set it under Zones & fees",
+      "otoCard": "OTO connection",
+      "status": "Status",
+      "connected": "Connected",
+      "disconnected": "Not connected",
+      "carriers": "Carriers",
+      "carriersValue": "{num} carriers",
+      "lastSync": "Last sync",
+      "account": "Account",
+      "lastChangeCard": "Last change",
+      "change": "Change",
+      "by": "By",
+      "appliesFrom": "Applies from",
+      "readOnly": "You can view these settings but not change them."
+    },
+    "save": {
+      "title": "Save the shipping settings?",
+      "body": "{change}. Applies to orders from tomorrow {date}, and is saved in the audit log.",
+      "back": "Back",
+      "confirm": "Save",
+      "toast": "Settings saved",
+      "toastBody": "Applies from tomorrow",
+      "error": "We couldn’t save the settings. Try again."
+    },
+    "loading": "Loading shipments…",
+    "error": {
+      "title": "We couldn’t load the shipments",
+      "body": "Something went wrong with the connection. Try again.",
+      "action": "Try again"
+    },
+    "export": {
+      "sheet": "Shipments",
+      "id": "Shipment",
+      "order": "Order no.",
+      "waybill": "Waybill no.",
+      "carrier": "Carrier",
+      "zone": "Zone",
+      "status": "Status",
+      "due": "Due",
+      "reason": "Reason from OTO"
+    }
+  }
 }

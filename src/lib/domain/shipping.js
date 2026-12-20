@@ -12,10 +12,15 @@
 //         (isDrawnFeeChange / DRAWN_FEE_CHANGE); any other change = DEMO_NOW + the next AU id (lead decision 7).
 // Ids     new zone = nextZoneId (ZN-05); new tickets = tickets.js nextTicketId (NB-T-2327…, lead decision 4).
 import { AGGREGATES } from '@/data/seed'
+import { write, logEvent } from '@/lib/store/store'
 import { DEMO_NOW } from '@/lib/clock'
-import { DEMO_TODAY } from '@/lib/dates'
-import { netFromGross, vatFromGross } from '@/lib/money'
-import { nextId } from './audit'
+import { DEMO_TODAY, addDays } from '@/lib/dates'
+import { formatAmount, formatMoney, netFromGross, vatFromGross } from '@/lib/money'
+import { addAudit, nextId } from './audit'
+import { currentUser } from './session'
+import { can } from './roles'
+import { applyNewTicket, teamOwnerId, TEAM_OF_CATEGORY } from './tickets'
+import { profileOf, userGender } from './users'
 
 export const SHIPPING_TABS = ['shipments', 'late', 'zones', 'settings']
 export const shippingTab = (v) => (SHIPPING_TABS.includes(v) ? v : 'shipments')
@@ -232,3 +237,482 @@ export const lastSettingsChange = (state) => (state.data.audit ?? []).find((a) =
 
 /** The OTO connection (Settings side card): integrations row `oto` (connected, last sync today 9:41 am). */
 export const otoIntegration = (state) => (state.data.integrations ?? []).find((i) => i.key === 'oto') ?? null
+
+/* ================================================================== actions (Wave 8 builder A)
+ * Every action has a draft form apply…(draft, args) (unit-tested) and a store form through the single write() (run()).
+ * Role guards (roles.js): shipping.notify · shipping.ticket · shipping.handle (print) · shipping.settings · zone.edit ·
+ * zone.new; export = every role that opens Shipping. Sensitive changes (zone fees, new zone, settings) write their audit
+ * entry inside the same write(); notify / ticket / print go to the demo log (and the Send log / the ticket).
+ */
+
+const ROLE_OPENS_SHIPPING = ['super', 'operations', 'financeManager', 'auditor']
+/** Every role that opens Shipping may export (the auditor exports only). */
+export const canExportShipping = (role) => ROLE_OPENS_SHIPPING.includes(role)
+
+const actor = (draft, action) => {
+  const who = currentUser(draft)
+  return who && can(who.role, action) ? who : null
+}
+const findShipment = (draft, id) => (draft.data.shipments ?? []).find((s) => s.id === id) ?? null
+const findZone = (draft, id) => (draft.data.zones ?? []).find((z) => z.id === id) ?? null
+const userOf = (state, id) => (state.data.users ?? []).find((u) => u.id === id) ?? null
+
+/* ------------------------------------------------------------------ clock / day words (domain copy) */
+
+/** '14:00' → { ar: '2:00 م', en: '2:00 pm' } (12:00 → «12:00 م»; '24:00' / '00:00' → «12:00 ص»). */
+export function clockLabel(hhmm) {
+  const [h, m] = String(hhmm ?? '').split(':').map(Number)
+  if (!Number.isFinite(h)) return { ar: '', en: '' }
+  const hh = h % 24
+  const pm = hh >= 12
+  const h12 = hh % 12 === 0 ? 12 : hh % 12
+  const t = `${h12}:${String(m || 0).padStart(2, '0')}`
+  return { ar: `${t} ${pm ? 'م' : 'ص'}`, en: `${t} ${pm ? 'pm' : 'am'}` }
+}
+
+/** The Riyadh clock of an ISO time → '14:00'. */
+export const riyadhClock = (iso) => new Date(Date.parse(iso) + 3 * 3600000).toISOString().slice(11, 16)
+
+/* ------------------------------------------------------------------ channels (Send-to-user order) */
+
+export const NOTIFY_ORDER = ['sms', 'whatsapp', 'email', 'app']
+const CHANNEL_WORD = {
+  sms: { ar: 'نصية', en: 'SMS' },
+  whatsapp: { ar: 'واتساب', en: 'WhatsApp' },
+  email: { ar: 'الإيميل', en: 'email' },
+  app: { ar: 'إشعار التطبيق', en: 'app notification' },
+}
+/** «نصية وواتساب وإشعار التطبيق» / "SMS, WhatsApp and app notification" (the Notified toast, the «آخر رسالة» row). */
+export function channelList(keys = []) {
+  const list = NOTIFY_ORDER.filter((k) => keys.includes(k)).map((k) => CHANNEL_WORD[k])
+  const ar = list.map((w, i) => (i === 0 ? w.ar : `و${w.ar}`)).join(' ')
+  const en = list.length <= 1 ? (list[0]?.en ?? '') : `${list.slice(0, -1).map((w) => w.en).join(', ')} and ${list.at(-1).en}`
+  return { ar, en: en ? en.charAt(0).toUpperCase() + en.slice(1) : '' }
+}
+
+/* ------------------------------------------------------------------ notify the patient (C 1019:3027 → toast 1019:3917) */
+
+/**
+ * Late reasons as sentence parts (keyed by the seeded reason's English label): what OTO says, and whether the patient
+ * can fix it with a link (address). Unknown reasons fall back to the label itself.
+ */
+export const LATE_REASONS = {
+  'Address incomplete · building no.': { ar: 'العنوان ناقص رقم المبنى', en: 'the address is missing the building number', fix: 'building' },
+  'Carrier backlog': { ar: 'فيه ضغط عند شركة الشحن', en: 'the carrier has a backlog' },
+  'No one to receive it': { ar: 'ما كان فيه أحد يستلمها', en: 'no one was there to receive it' },
+}
+export function lateReason(s) {
+  const r = s?.late?.reason
+  if (!r) return null
+  const known = LATE_REASONS[r.en]
+  if (known) return known
+  return { ar: r.ar, en: String(r.en ?? '').toLowerCase() }
+}
+
+/** The patient's address-fix link (the drawn one for SH-90377, a short fictional code for the others). */
+export const addressLink = (s) => (s?.id === 'SH-90377' ? 'nabdi.sa/a/9F2' : `nabdi.sa/a/${String(s?.id ?? '').slice(-3)}`)
+
+const firstName = (name) => String(name ?? '').trim().split(/\s+/)[0] ?? ''
+
+/**
+ * The default message (C 1019:3027, word for word for SH-90377 with the seed's pharmacy name): «هلا ريما، طلبك من
+ * صيدلية دار الدواء تأخر يوم لأن العنوان ناقص رقم المبنى. أرسلي رقم المبنى هنا: nabdi.sa/a/9F2». Arabic follows the
+ * patient's stored gender (أرسلي / أرسل; unknown → «أرسلوا»). Reasons without an address fix end with «بنبلّغك أول ما
+ * يطلع مع المندوب.» → { ar, en }.
+ */
+export function notifyText(state, s, now = DEMO_NOW) {
+  if (!s) return { ar: '', en: '' }
+  const u = userOf(state, s.userId)
+  const g = userGender(u)
+  const days = lateDays(s, now) ?? 0
+  const reason = lateReason(s) ?? { ar: '', en: '' }
+  const lateAr = days === 0 ? 'تأخر' : days === 1 ? 'تأخر يوم' : days === 2 ? 'تأخر يومين' : `تأخر ${days} ${days <= 10 ? 'أيام' : 'يوم'}`
+  const lateEn = days === 0 ? 'is late' : days === 1 ? 'is a day late' : `is ${days} days late`
+  const send = g === 'f' ? 'أرسلي' : g === 'm' ? 'أرسل' : 'أرسلوا'
+  const tailAr = reason.fix ? `${send} رقم المبنى هنا: ${addressLink(s)}` : 'بنبلّغك أول ما يطلع مع المندوب.'
+  const tailEn = reason.fix ? `Send it here: ${addressLink(s)}` : 'We’ll tell you as soon as it’s out for delivery.'
+  const because = (txt) => (txt ? ` لأن ${txt}` : '')
+  return {
+    ar: `هلا ${firstName(u?.name?.ar)}، طلبك من ${s.from?.ar ?? ''} ${lateAr}${because(reason.ar)}. ${tailAr}`,
+    en: `Hi ${firstName(u?.name?.en)}, your ${s.from?.en ?? ''} order ${lateEn}${reason.en ? ` because ${reason.en}` : ''}. ${tailEn}`,
+  }
+}
+
+/** Validation → null | 'text' | 'channels' (never app-only: SMS or WhatsApp always on). */
+export function notifyError({ text, channels = [] }) {
+  if (!String(text ?? '').trim()) return 'text'
+  if (!channels.some((c) => c === 'sms' || c === 'whatsapp')) return 'channels'
+  return null
+}
+
+/** Send-log ids for these sends: after the drawn resend id MS-7731955, which stays free for Notifications' resend. */
+const NOTIFY_FIRST_MSG = 7731956
+const nextMsgId = (draft) => nextId('MS', draft.data.messages ?? [], { start: NOTIFY_FIRST_MSG })
+
+/**
+ * Notify the patient (role shipping.notify): one Send-log row per channel (status sending, linked to the shipment),
+ * `late.patientNotified` and `lastMessage` updated (re-notify allowed, WAVE8_MAP §14.19). No audit (not in §6b).
+ * args = { shipmentId, channels, text ({ar,en} or the edited string) }. → { shipmentId, userId, channels, ids } | null.
+ */
+export function applyNotifyPatient(draft, { shipmentId, channels = [], text } = {}) {
+  const who = actor(draft, 'shipping.notify')
+  const s = findShipment(draft, shipmentId)
+  if (!who || !s) return null
+  const body = typeof text === 'string' ? { ar: text.trim(), en: text.trim() } : text
+  const sendBy = NOTIFY_ORDER.filter((c) => channels.includes(c))
+  if (notifyError({ text: body?.ar || body?.en, channels: sendBy })) return null
+  const u = userOf(draft, s.userId)
+  const p = u ? profileOf(u) : null
+  draft.data.messages ??= []
+  const ids = []
+  for (const channel of sendBy) {
+    const id = nextMsgId(draft)
+    ids.push(id)
+    draft.data.messages.unshift({
+      id,
+      recipient: u?.name ?? { ar: '', en: '' },
+      userId: s.userId,
+      contact: channel === 'email' ? (p?.email ?? '') : channel === 'app' ? '' : (u?.mobile ?? ''),
+      templateId: null,
+      message: { ar: 'تأخر الشحنة', en: 'Shipment delayed' },
+      at: DEMO_NOW,
+      status: 'sending',
+      channel,
+      by: who.id,
+      shipmentId: s.id,
+      appLanguage: p?.language ?? 'ar',
+      text: body,
+    })
+  }
+  if (s.late) s.late.patientNotified = true
+  s.lastMessage = { at: DEMO_NOW, channels: sendBy, kind: 'late', messageIds: ids }
+  logEvent(draft, { type: 'shipmentNotify', shipmentId: s.id, userId: s.userId, channels: sendBy, ids })
+  return { shipmentId: s.id, userId: s.userId, channels: sendBy, ids }
+}
+
+/* ------------------------------------------------------------------ open a ticket (C 1019:3211 → toast 1019:3939) */
+
+/** The drawn note (C 1019:3211) for SH-90377; other shipments start from a short line built from their state. */
+export function ticketNote(state, s, now = DEMO_NOW) {
+  if (!s) return { ar: '', en: '' }
+  if (s.id === 'SH-90377') return { ar: 'تأخر يوم والمريضة ردّت على الرسالة. تابعوا مع أرامكس.', en: 'A day late and the patient replied. Follow up with Aramex.' }
+  const carrier = CARRIER_NAME[s.carrier] ?? { ar: s.carrier, en: s.carrier }
+  const days = lateDays(s, now)
+  if (days == null) return { ar: `نتابع الشحنة ${s.id} مع ${carrier.ar}.`, en: `Follow up shipment ${s.id} with ${carrier.en}.` }
+  const lateAr = days === 0 ? 'متأخرة اليوم' : days === 1 ? 'متأخرة يوم' : days === 2 ? 'متأخرة يومين' : `متأخرة ${days} أيام`
+  const lateEn = days === 0 ? 'Late today' : days === 1 ? 'A day late' : `${days} days late`
+  return { ar: `${lateAr}. تابعوا مع ${carrier.ar}.`, en: `${lateEn}. Follow up with ${carrier.en}.` }
+}
+export const CARRIER_NAME = {
+  smsa: { ar: 'سمسا', en: 'SMSA' },
+  redbox: { ar: 'ريدبوكس', en: 'Redbox' },
+  aramex: { ar: 'أرامكس', en: 'Aramex' },
+  jnt: { ar: 'جي آند تي', en: 'J&T' },
+  spl: { ar: 'سبل', en: 'SPL' },
+}
+
+/**
+ * Open a ticket for a shipment (role shipping.ticket; tickets.js applyNewTicket also needs ticket.handle): class
+ * (default shipping), the owner team's admin (teamOwnerId), the note as the description, linked { shipmentId, source:
+ * 'shipping' }. The shipment keeps its ticket ids. → { id, team, ownerId } | null.
+ */
+export function applyShipmentTicket(draft, { shipmentId, category = 'shipping', team, note } = {}) {
+  if (!actor(draft, 'shipping.ticket')) return null
+  const s = findShipment(draft, shipmentId)
+  if (!s || !String(note ?? '').trim()) return null
+  const owningTeam = team ?? TEAM_OF_CATEGORY[category] ?? 'operations'
+  const ownerId = teamOwnerId(draft, owningTeam)
+  if (!ownerId) return null
+  const res = applyNewTicket(draft, { userId: s.userId, category, ownerId, description: note, links: { shipmentId: s.id, orderRef: s.orderRef, source: 'shipping' } })
+  if (!res) return null
+  s.ticketIds = [...(s.ticketIds ?? []), res.id]
+  return { id: res.id, team: owningTeam, ownerId }
+}
+
+/* ------------------------------------------------------------------ print the waybill (toast 1019:4027) */
+
+/** Print (role shipping.handle): no file, a demo-log entry only (as drawn). → { shipmentId, waybill } | null. */
+export function applyPrintWaybill(draft, { shipmentId } = {}) {
+  if (!actor(draft, 'shipping.handle')) return null
+  const s = findShipment(draft, shipmentId)
+  if (!s?.waybill) return null
+  logEvent(draft, { type: 'waybillPrint', shipmentId: s.id, waybill: s.waybill })
+  return { shipmentId: s.id, waybill: s.waybill }
+}
+
+/* ------------------------------------------------------------------ zone fees (C 1019:3328 → 1019:3747 → toast 1019:3961) */
+
+const FEE_WORD = { sameDay: { ar: 'نفس اليوم', en: 'Same day' }, nextDay: { ar: 'اليوم الثاني', en: 'Next day' } }
+const feeText = (h, locale) => (h == null ? '—' : formatMoney(h, locale, { decimals: 'auto' }))
+
+/** Earliest «يطبّق من» / «يبدأ من»: tomorrow (fee changes and new zones never touch today's orders). */
+export const minFeeDate = () => addDays(DEMO_TODAY, 1)
+
+/**
+ * The confirm sentence from the diff (C 1019:3747): «نفس اليوم من 25 إلى 22 ر.س» / "Same day from SAR 25 to SAR 22";
+ * both fees joined «، واليوم الثاني من 20 إلى 18 ر.س» / "; next day from SAR 20 to SAR 18". → { ar, en }.
+ */
+export function feeChangeSentence(diff = []) {
+  const part = (d, locale, i) => {
+    const w = FEE_WORD[d.key][locale]
+    if (locale === 'ar') {
+      const word = i === 0 ? w : `و${w}`
+      if (d.from == null) return `${word} صار ${feeText(d.to, 'ar')}`
+      if (d.to == null) return `${word} وقفناه (كان ${feeText(d.from, 'ar')})`
+      return `${word} من ${formatAmount(d.from, { decimals: 'auto' })} إلى ${feeText(d.to, 'ar')}`
+    }
+    const word = i === 0 ? w : w.toLowerCase()
+    if (d.from == null) return `${word} is now ${feeText(d.to, 'en')}`
+    if (d.to == null) return `${word} stopped (was ${feeText(d.from, 'en')})`
+    return `${word} from ${feeText(d.from, 'en')} to ${feeText(d.to, 'en')}`
+  }
+  return { ar: diff.map((d, i) => part(d, 'ar', i)).join('، '), en: diff.map((d, i) => part(d, 'en', i)).join('; ') }
+}
+
+/** Edit zone validation → { sameDay?, nextDay?, appliesFrom?, unchanged? } (fees in halalas; NaN = invalid). */
+export function zoneFeeErrors(zone, { sameDay, nextDay, appliesFrom } = {}) {
+  const e = {}
+  if (Number.isNaN(sameDay)) e.sameDay = 'fee'
+  if (Number.isNaN(nextDay) || nextDay == null) e.nextDay = 'fee'
+  if (!appliesFrom || appliesFrom < minFeeDate()) e.appliesFrom = 'date'
+  if (!e.sameDay && !e.nextDay && !zoneFeeDiff(zone, { sameDay, nextDay }).length) e.unchanged = true
+  return e
+}
+
+/**
+ * Schedule a zone's new fees (role zone.edit): `pendingFees { …changed, from, auditId }` (the stored fees stay until
+ * that date, zoneFeesOn), audit area shipping / zone.fee with before / after per fee — AU-20931 at today 9:12 am only
+ * for exactly the drawn change (isDrawnFeeChange), else the next AU id now. → { zoneId, auditId, appliesFrom, diff } | null.
+ */
+export function applyZoneFees(draft, { zoneId, sameDay, nextDay, appliesFrom } = {}) {
+  if (!actor(draft, 'zone.edit')) return null
+  const z = findZone(draft, zoneId)
+  if (!z) return null
+  const next = { sameDay: sameDay ?? null, nextDay }
+  if (Object.keys(zoneFeeErrors(z, { ...next, appliesFrom })).length) return null
+  const diff = zoneFeeDiff(z, next)
+  const drawn = isDrawnFeeChange(z, next, appliesFrom)
+  const sentence = feeChangeSentence(diff)
+  const pick = (key) => Object.fromEntries(diff.map((d) => [d.key, key === 'from' ? d.from : d.to]))
+  const fmt = (vals, locale) => diff.map((d) => `${FEE_WORD[d.key][locale]} ${feeText(vals[d.key], locale)}`).join(' · ')
+  const entry = addAudit(draft, {
+    ...(drawn ? { id: DRAWN_FEE_CHANGE.auditId, at: DRAWN_FEE_CHANGE.at } : {}),
+    area: 'shipping',
+    section: 'shipping',
+    kind: 'rule',
+    action: 'zone.fee',
+    change: { ar: `رسوم ${z.name.ar}: ${sentence.ar}`, en: `${z.name.en} fees: ${sentence.en}` },
+    target: { type: 'zone', id: z.id, name: z.name },
+    before: { ar: fmt(pick('from'), 'ar'), en: fmt(pick('from'), 'en') },
+    after: { ar: fmt(pick('to'), 'ar'), en: fmt(pick('to'), 'en') },
+    changes: diff,
+    appliesFrom,
+    appliesTo: { ar: 'الطلبات الجديدة بس', en: 'New orders only' },
+    reason: null,
+    href: '/shipping?tab=zones',
+  })
+  z.pendingFees = { ...pick('to'), from: appliesFrom, auditId: entry.id }
+  logEvent(draft, { type: 'zoneFees', zoneId: z.id, appliesFrom, auditId: entry.id })
+  return { zoneId: z.id, auditId: entry.id, appliesFrom, diff }
+}
+
+/* ------------------------------------------------------------------ new zone (C 1019:3586 → toast 1019:3983) */
+
+/** New zone validation → { name?, cities?, sameDay?, nextDay?, startsAt? }. */
+export function newZoneErrors(state, { name, cities = [], sameDay, nextDay, startsAt } = {}) {
+  const e = {}
+  if (!String(name ?? '').trim()) e.name = 'required'
+  const open = zoneCityOptions(state)
+  if (!cities.length || cities.some((c) => !open.includes(c))) e.cities = 'required'
+  if (Number.isNaN(sameDay)) e.sameDay = 'fee'
+  if (Number.isNaN(nextDay) || nextDay == null) e.nextDay = 'fee'
+  if (!startsAt || startsAt < minFeeDate()) e.startsAt = 'date'
+  return e
+}
+
+/**
+ * Add a zone (role zone.new): next id (ZN-05), cities taken off the open list, fees VAT-inclusive (same day null =
+ * «اليوم الثاني بس»), status scheduled until startsAt («تبدأ 15 رجب»), 0 orders. Audit shipping / zone.add.
+ * → { id, name, startsAt, auditId } | null.
+ */
+export function applyNewZone(draft, { name, cities = [], sameDay = null, nextDay, startsAt } = {}) {
+  if (!actor(draft, 'zone.new')) return null
+  if (Object.keys(newZoneErrors(draft, { name, cities, sameDay, nextDay, startsAt })).length) return null
+  const id = nextZoneId(draft)
+  const label = String(name).trim()
+  const nextDayOnly = sameDay == null
+  const cutoff = nextDayOnly ? null : (draft.data.shippingSettings?.sameDayCutoff ?? '14:00')
+  const zone = {
+    id,
+    name: { ar: label, en: label },
+    cities: [...cities],
+    cutoff,
+    nextDayOnly,
+    fees: { sameDay: nextDayOnly ? null : sameDay, nextDay },
+    status: startsAt > DEMO_TODAY ? 'scheduled' : 'active',
+    startsAt,
+    ordersThisMonth: 0,
+    pendingFees: null,
+  }
+  draft.data.zones.push(zone)
+  const fees = (locale) =>
+    [!nextDayOnly && `${FEE_WORD.sameDay[locale]} ${feeText(sameDay, locale)}`, `${FEE_WORD.nextDay[locale]} ${feeText(nextDay, locale)}`].filter(Boolean).join(' · ')
+  const entry = addAudit(draft, {
+    area: 'shipping',
+    section: 'shipping',
+    kind: 'rule',
+    action: 'zone.add',
+    change: { ar: `أضفنا منطقة ${label}`, en: `Added the ${label} zone` },
+    target: { type: 'zone', id, name: zone.name },
+    before: null,
+    after: { ar: fees('ar'), en: fees('en') },
+    appliesFrom: startsAt,
+    appliesTo: { ar: 'الطلبات الجديدة بس', en: 'New orders only' },
+    reason: null,
+    href: '/shipping?tab=zones',
+  })
+  logEvent(draft, { type: 'zoneAdd', zoneId: id, auditId: entry.id })
+  return { id, name: zone.name, startsAt, auditId: entry.id }
+}
+
+/** A zone's status for the Badge: { key: 'active' | 'scheduled', from? }. */
+export const zoneStatus = (z) => (z?.status === 'scheduled' && z.startsAt > DEMO_TODAY ? { key: 'scheduled', from: z.startsAt } : { key: 'active' })
+
+/* ------------------------------------------------------------------ settings (C 1019:3805 → toast 1019:4005) */
+
+const DAYS_TEXT = {
+  satThu: { ar: 'السبت إلى الخميس', en: 'Saturday to Thursday' },
+  everyDay: { ar: 'كل أيام الأسبوع', en: 'every day' },
+  sunThu: { ar: 'الأحد إلى الخميس', en: 'Sunday to Thursday' },
+}
+const RULE_TEXT = {
+  cheapest: { ar: 'الأرخص اللي يوصل في الوقت', en: 'Cheapest that arrives on time' },
+  fastest: { ar: 'الأسرع دايم', en: 'Always the fastest' },
+  fixed: { ar: 'شركة ثابتة لكل منطقة', en: 'A fixed carrier per zone' },
+}
+const SWITCH_TEXT = {
+  autoWaybill: { ar: 'تطلع البوليصة تلقائي', en: 'Create the waybill automatically' },
+  trackingLink: { ar: 'أرسل رابط التتبع للمريض', en: 'Send the tracking link to the patient' },
+}
+
+/** One settings change as words → { ar, en } («آخر وقت لنفس اليوم يصير 2:00 م», «طفّيت «تطلع البوليصة تلقائي»»…). */
+function settingWords({ key, to }) {
+  if (key === 'sameDayCutoff') {
+    const c = clockLabel(to)
+    return { ar: `آخر وقت لنفس اليوم يصير ${c.ar}`, en: `same-day cut-off becomes ${c.en}` }
+  }
+  if (key === 'deliveryDays') return { ar: `أيام التوصيل تصير ${DAYS_TEXT[to]?.ar ?? to}`, en: `delivery days become ${DAYS_TEXT[to]?.en ?? to}` }
+  if (key === 'carrierRule') return { ar: `اختيار شركة الشحن يصير «${RULE_TEXT[to]?.ar ?? to}»`, en: `carrier choice becomes “${RULE_TEXT[to]?.en ?? to}”` }
+  const s = SWITCH_TEXT[key]
+  return to ? { ar: `شغّلت «${s.ar}»`, en: `you turned on “${s.en}”` } : { ar: `طفّيت «${s.ar}»`, en: `you turned off “${s.en}”` }
+}
+
+/** The Save settings sentence from the diff → { ar, en } (C 1019:3805 «آخر وقت لنفس اليوم يصير 2:00 م»). */
+export function settingsSentence(diff = []) {
+  const parts = diff.map(settingWords)
+  const en = parts.map((p) => p.en).join('; ')
+  return { ar: parts.map((p) => p.ar).join('، و'), en: en ? en.charAt(0).toUpperCase() + en.slice(1) : '' }
+}
+
+/** Settings changes apply to orders from tomorrow (9 Rajab). */
+export const settingsAppliesFrom = () => addDays(DEMO_TODAY, 1)
+
+const settingValue = (key, v) => {
+  if (key === 'sameDayCutoff') return clockLabel(v)
+  if (key === 'deliveryDays') return DAYS_TEXT[v] ?? { ar: v, en: v }
+  if (key === 'carrierRule') return RULE_TEXT[v] ?? { ar: v, en: v }
+  return v ? { ar: 'شغّال', en: 'On' } : { ar: 'طافي', en: 'Off' }
+}
+
+/**
+ * Save the shipping settings (role shipping.settings): only a real change (Save disabled while the diff is empty),
+ * audit shipping / shipping.settings (applies from tomorrow, new orders only); settings.lastChangeId → the entry
+ * (the «آخر تغيير» card). next: the edited SETTINGS_KEYS. → { auditId, appliesFrom, diff } | null.
+ */
+export function applyShippingSettings(draft, { next } = {}) {
+  if (!actor(draft, 'shipping.settings')) return null
+  const st = draft.data.shippingSettings
+  if (!st) return null
+  const clean = Object.fromEntries(SETTINGS_KEYS.filter((k) => next && k in next).map((k) => [k, next[k]]))
+  if (clean.sameDayCutoff && !CUTOFF_OPTIONS.includes(clean.sameDayCutoff)) return null
+  if (clean.deliveryDays && !DELIVERY_DAYS.includes(clean.deliveryDays)) return null
+  if (clean.carrierRule && !CARRIER_RULES.includes(clean.carrierRule)) return null
+  const diff = settingsDiff(st, clean)
+  if (!diff.length) return null
+  const sentence = settingsSentence(diff)
+  const joinVals = (side, locale) => diff.map((d) => settingValue(d.key, d[side])[locale]).join(' · ')
+  const appliesFrom = settingsAppliesFrom()
+  const entry = addAudit(draft, {
+    area: 'shipping',
+    section: 'shipping',
+    kind: 'rule',
+    action: 'shipping.settings',
+    change: sentence,
+    target: { type: 'settings', id: 'shipping-settings', name: { ar: 'إعدادات الشحن', en: 'Shipping settings' } },
+    before: { ar: joinVals('from', 'ar'), en: joinVals('from', 'en') },
+    after: { ar: joinVals('to', 'ar'), en: joinVals('to', 'en') },
+    changes: diff,
+    appliesFrom,
+    appliesTo: { ar: 'الطلبات الجديدة بس', en: 'New orders only' },
+    reason: null,
+    href: '/shipping?tab=settings',
+  })
+  for (const d of diff) st[d.key] = d.to
+  st.lastChangeId = entry.id
+  logEvent(draft, { type: 'shippingSettings', keys: diff.map((d) => d.key), auditId: entry.id })
+  return { auditId: entry.id, appliesFrom, diff }
+}
+
+/* ------------------------------------------------------------------ export (Shipments / Late) */
+
+/** «shipments-1448-07-08.xlsx» / «shipments-late-1448-07-08.xlsx». */
+export function shippingExportFileName(tab, hijri) {
+  const p = (n) => String(n).padStart(2, '0')
+  return `shipments${tab === 'late' ? '-late' : ''}-${hijri.year}-${p(hijri.month)}-${p(hijri.day)}.xlsx`
+}
+
+/**
+ * Export rows (privacy, WAVE8_MAP §15): id · order · waybill · carrier · zone · speed · status · due · late reason —
+ * never the patient's name, mobile or address.
+ */
+export const shippingExportRows = (rows = []) =>
+  rows.map((s) => ({ id: s.id, order: s.orderRef, waybill: s.waybill ?? '', carrier: s.carrier, zoneId: s.zoneId, city: s.city, speed: s.speed, status: s.status, dueAt: s.dueAt, reason: s.late?.reason ?? null }))
+
+/** Log the export (audit area shipping, action shipments.export). → audit entry | null. */
+export function applyShippingExport(draft, { file, tab = 'shipments', rows = 0 } = {}) {
+  const who = currentUser(draft)
+  if (!who || !canExportShipping(who.role)) return null
+  const n = Number(rows ?? 0)
+  logEvent(draft, { type: 'shipmentsExport', file, tab, rows: n })
+  return addAudit(draft, {
+    area: 'shipping',
+    section: 'shipping',
+    kind: 'export',
+    action: 'shipments.export',
+    change: { ar: 'صدّر ملف الشحنات', en: 'Exported the shipments file' },
+    target: { type: 'file', id: file, name: { ar: file, en: file } },
+    before: null,
+    after: { ar: `${file} · ${n.toLocaleString('en-US')} صف`, en: `${file} · ${n.toLocaleString('en-US')} ${n === 1 ? 'row' : 'rows'}` },
+    appliesTo: null,
+    file,
+    rows: n,
+    href: `/shipping?tab=${tab}`,
+  })
+}
+
+/* ------------------------------------------------------------------ store forms */
+
+const run = (fn) => (args) => {
+  let out = null
+  write((d) => {
+    out = fn(d, args)
+  })
+  return out
+}
+export const notifyPatient = run(applyNotifyPatient)
+export const openShipmentTicket = run(applyShipmentTicket)
+export const printWaybill = run(applyPrintWaybill)
+export const changeZoneFees = run(applyZoneFees)
+export const addZone = run(applyNewZone)
+export const saveShippingSettings = run(applyShippingSettings)
+export const logShippingExport = run(applyShippingExport)

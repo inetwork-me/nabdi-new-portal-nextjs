@@ -1,6 +1,6 @@
 import { setRequestLocale } from 'next-intl/server'
 import { staticIds } from '@/data/static-ids'
-import { DetailPage } from '@/components/modules/placeholder/detail-page'
+import { ConversationPage } from '@/components/modules/noof/conversation'
 
 export const dynamicParams = false
 export const generateStaticParams = () => staticIds('conversations')
@@ -8,5 +8,5 @@ export const generateStaticParams = () => staticIds('conversations')
 export default async function Page({ params }) {
   const { locale } = await params
   setRequestLocale(locale)
-  return <DetailPage kind="conversation" />
+  return <ConversationPage />
 }

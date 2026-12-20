@@ -38,7 +38,7 @@ const SECTIONS = {
 // Sidebar (nav-config) + the two pages outside it (bell → My alerts, user menu → Help).
 const SIDEBAR = ['', 'users', 'providers', 'charities', 'bookings', 'finance', 'banners', 'notifications', 'shipping', 'noof', 'supply', 'reports', 'settings', 'alerts', 'help']
 
-const BUILT = ['providers', 'users', 'charities', 'bookings', 'finance', 'supply', 'banners', 'notifications']
+const BUILT = ['providers', 'users', 'charities', 'bookings', 'finance', 'supply', 'banners', 'notifications', 'shipping', 'noof']
 const crumb = (page) => page.locator('[data-slot="breadcrumb-page"]').last()
 const lastCrumb = (locale, mod) => {
   const m = MSG[locale]
@@ -85,7 +85,7 @@ test('AR ↔ EN keeps the page and the tab', async ({ page }) => {
   await page.locator('[data-slot="language-switch"]').click()
   await expect(page).toHaveURL(/\/en\/shipping\/?\?tab=late$/)
   await expect(crumb(page)).toHaveText(MSG.en.shipping.title)
-  await expect(page.locator('[role="tab"][data-state="active"]')).toHaveText(MSG.en.shipping.tabs.late)
+  await expect(page.locator('[role="tab"][data-state="active"]')).toContainText(MSG.en.shipping.tabs.late)
   await page.locator('[data-slot="language-switch"]').click()
   await expect(page).toHaveURL(/\/ar\/shipping\/?\?tab=late$/)
   await expect(crumb(page)).toHaveText(MSG.ar.shipping.title)

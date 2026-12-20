@@ -1,3 +1,149 @@
 {
-  "conversations": {}
+  "conversations": {
+    "stats": {
+      "label": "Noof figures",
+      "today": "Conversations today",
+      "solvedByNoof": "Solved by Noof",
+      "handedOver": "Handed over",
+      "replyTime": "Noof reply time",
+      "waitingForStaff": "Waiting for staff",
+      "seconds": "{n, plural, one {# second} other {# seconds}}"
+    },
+    "list": {
+      "count": "{num} of {total} {shown, plural, one {conversation} other {conversations}}",
+      "search": "Search by name or mobile",
+      "allChannels": "All channels",
+      "allStatuses": "All statuses",
+      "channelLabel": "Channel",
+      "statusLabel": "Status",
+      "caption": "Conversations",
+      "cols": {
+        "user": "User",
+        "topic": "Topic",
+        "last": "Last message",
+        "status": "Status",
+        "messages": "Messages",
+        "actions": "Options"
+      },
+      "menu": {
+        "open": "Open conversation",
+        "takeOver": "Take over"
+      },
+      "noResults": {
+        "title": "No conversations match these filters",
+        "body": "Change or clear the filters to see every conversation.",
+        "action": "Clear filters"
+      },
+      "export": {
+        "id": "Conversation",
+        "channel": "Channel",
+        "status": "Status",
+        "time": "Last message",
+        "messages": "Messages"
+      }
+    },
+    "handed": {
+      "alert": "{count, plural, one {1 conversation is} other {{num} conversations are}} waiting for staff. The oldest has waited {oldest}; the target is under {target}.",
+      "alertAllWithStaff": "{count, plural, one {1 conversation is} other {{num} conversations are}} handed over, all with staff now.",
+      "caption": "Handed-over conversations",
+      "cols": {
+        "user": "User",
+        "why": "Why it was handed over",
+        "waiting": "Waiting",
+        "status": "Status",
+        "with": "With",
+        "actions": "Options"
+      },
+      "waitingFor": "Waiting {time}",
+      "empty": {
+        "title": "No conversations waiting",
+        "body": "Noof is handling every conversation now. Handovers show up here.",
+        "action": "View conversations"
+      }
+    },
+    "detail": {
+      "user": {
+        "title": "User",
+        "name": "Name",
+        "mobile": "Mobile",
+        "booking": "Booking",
+        "channel": "Channel",
+        "ticket": "Ticket"
+      },
+      "handover": {
+        "title": "Handover",
+        "reason": "Reason",
+        "rule": "Rule",
+        "waiting": "Waiting",
+        "with": "With",
+        "status": "Status",
+        "ticket": "Ticket",
+        "openTicket": "Open ticket",
+        "stepIn": "Staff stepped in"
+      },
+      "alert": {
+        "payment": "Noof handed this over because it is a payment complaint. Waiting for staff for {time}.",
+        "askPerson": "Noof handed this over because the user asked for a person. Waiting for staff for {time}.",
+        "failTwice": "Noof handed this over because it could not answer twice. Waiting for staff for {time}.",
+        "other": "Noof handed this over to the Nabdi team. Waiting for staff for {time}.",
+        "taken": "You have this conversation now and Noof is paused. Your replies reach {name} on WhatsApp.",
+        "heldByOther": "{admin} has this conversation now and Noof is paused.",
+        "backWithNoof": "This conversation is back with Noof, and Noof is replying.",
+        "emergency": "Noof replied “call 997” and alerted staff."
+      },
+      "conversation": "Conversation",
+      "noof": "Noof",
+      "composer": {
+        "label": "Your reply",
+        "placeholder": "Write your reply here",
+        "send": "Send",
+        "caption": "Goes by WhatsApp · the user sees your first name only"
+      },
+      "deny": {
+        "heldByOther": "{name} has this conversation"
+      }
+    },
+    "dialogs": {
+      "takeOver": {
+        "title": "Take over the conversation?",
+        "body": "Noof pauses and {name} gets: “{intro}” You can hand it back to Noof later.",
+        "confirm": "Take over"
+      },
+      "handBack": {
+        "title": "Hand the conversation back to Noof?",
+        "body": "Noof replies to {name} again{count, plural, =0 {.} one {, and ticket {ids} stays open.} other {, and tickets {ids} stay open.}}",
+        "confirm": "Hand back",
+        "and": " and "
+      },
+      "ticket": {
+        "title": "Create a ticket",
+        "sub": "Linked to conversation {id} and booking {booking}",
+        "subNoBooking": "Linked to conversation {id}",
+        "class": "Class",
+        "owner": "Owner",
+        "note": "Note",
+        "hint": "The full conversation is saved with the ticket",
+        "noteError": "Write a note for the ticket",
+        "confirm": "Create ticket",
+        "noteDrawn": "The user says {sex, select, female {she was} male {he was} other {they were}} charged twice. The bank says the second is on hold. Follow up until it is returned."
+      }
+    },
+    "toasts": {
+      "taken": "You have the conversation",
+      "takenBody": "Noof paused · {id}",
+      "ticket": "Ticket created",
+      "ticketBody": "{id} · {team}",
+      "handedBack": "Back with Noof",
+      "handedBackBody": "{id}",
+      "reply": "Reply sent",
+      "replyBody": "On WhatsApp",
+      "error": "We couldn’t finish that. Try again."
+    },
+    "error": {
+      "title": "We couldn’t load the conversations",
+      "body": "Something went wrong while loading them. Try again.",
+      "action": "Try again"
+    },
+    "loading": "Loading conversations…"
+  }
 }

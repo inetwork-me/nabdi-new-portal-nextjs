@@ -48,5 +48,25 @@
   "export": {
     "toast": "جهّزنا الملف",
     "error": "ما قدرنا نجهّز الملف. جرّب مرة ثانية."
+  },
+  "deny": {
+    "auditor": "المدقق يشوف بس",
+    "print": "التشغيل والمشرف العام بس يطبعون البوليصة"
+  },
+  "cityShort": {
+    "riyadh": "الرياض",
+    "jeddah": "جدة",
+    "makkah": "مكة",
+    "madinah": "المدينة",
+    "dammam": "الدمام",
+    "khobar": "الخبر",
+    "abha": "أبها",
+    "taif": "الطائف"
+  },
+  "before": {
+    "today": "اليوم قبل {time}",
+    "yesterday": "أمس قبل {time}",
+    "tomorrow": "بكرة قبل {time}",
+    "day": "{day} قبل {time}"
   }
 }
