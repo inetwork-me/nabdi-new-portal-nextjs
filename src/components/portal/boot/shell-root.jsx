@@ -7,6 +7,7 @@ import { useRouter } from '@/i18n/navigation'
 import { useStore, useHydrated, shallowEqual } from '@/lib/store/use-store'
 import { setSidebarCollapsed, signOut } from '@/lib/store/actions'
 import { currentUser } from '@/lib/domain/session'
+import { hiddenModulesFor } from '@/lib/domain/roles'
 import { navCounts, hasUnread } from '@/lib/domain/counts'
 import { ROLE_LABELS } from '@/lib/domain/roles'
 import { CrumbsProvider } from '@/components/portal/app-shell/page-crumbs'
@@ -22,7 +23,9 @@ function useShell() {
   return React.useMemo(
     () => ({
       // The admin's own title as drawn («مشرفة عامة»), else the role label.
-      user: user && { name: user.name, initials: user.initials, role: user.title ?? ROLE_LABELS[user.role] },
+      user: user && { id: user.id, name: user.name, initials: user.initials, role: user.title ?? ROLE_LABELS[user.role], viewAs: user.viewAs ?? null },
+      // Pages this role can't open are hidden from its sidebar (brief §6i); their counts go with them.
+      hiddenModules: hiddenModulesFor(user?.role ?? 'super'),
       counts,
       unread,
       sidebarCollapsed,

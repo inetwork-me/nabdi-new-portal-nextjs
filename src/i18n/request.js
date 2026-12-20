@@ -6,7 +6,7 @@ import { routing } from './routing'
  * Messages = messages/<locale>.json (app, ds) + one file per namespace in messages/<locale>/<ns>.json,
  * so each module's builder owns its own file. Every namespace file must exist (even as {}).
  */
-export const NAMESPACES = ['common', 'shell', 'portal']
+export const NAMESPACES = ['common', 'shell', 'portal', 'pages', 'session', 'data']
 
 /**
  * Part files deep-merged into a namespace, so parallel builders never edit the same JSON:

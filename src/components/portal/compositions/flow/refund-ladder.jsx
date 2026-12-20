@@ -11,15 +11,9 @@ import { useTranslations } from 'next-intl'
 import { InfoRows } from './info-rows'
 import { StepsCard } from './request-stepper'
 
-export const REFUND_LEVELS = ['auto', 'support', 'finance', 'financeManager']
-
-/** Ladder level (0-based) for an amount in halalas: ≤ 500 SAR support, ≤ 2,000 SAR finance, above that finance manager. */
-export function refundLevel(halalas, { automatic = false } = {}) {
-  if (automatic) return 0
-  if (halalas <= 50000) return 1
-  if (halalas <= 200000) return 2
-  return 3
-}
+// The ladder rule lives in the domain (one source for pages, tests and the store).
+import { REFUND_LEVELS, refundLevel } from '@/lib/domain/refunds'
+export { REFUND_LEVELS, refundLevel }
 
 /**
  * RefundLadderCard. level: 0-based current level (or a key of REFUND_LEVELS). rows: [{ key, label, value }] — the four

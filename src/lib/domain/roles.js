@@ -69,3 +69,89 @@ export const ADMIN_ROLE_CELLS = Object.fromEntries(
 export function roleOverride(as) {
   return ROLES.includes(as) ? { role: as } : null
 }
+
+/* ------------------------------------------------------------------ access (one source: matrix + 26-flow table) */
+
+/** Cell of the matrix for a role and area: 'full' | 'view' | 'none' | { ar, en } (a limited right, e.g. «لين 500»). */
+export const accessLevel = (role, area) => ADMIN_ROLE_CELLS[area]?.[role] ?? 'none'
+const opens = (role, area) => accessLevel(role, area) !== 'none'
+
+/**
+ * Sidebar modules a role can open (brief §6i: hidden from its sidebar otherwise). Derived from the matrix areas, with the
+ * 26-flow table where a module spans areas: Noof handovers belong to support too (flow 19), Finance follows
+ * settlements/commissions (support's ≤ 500 refunds happen on the booking's refund page). Dashboard is always on.
+ */
+export const MODULE_AREAS = {
+  dashboard: () => true,
+  users: (r) => opens(r, 'users'),
+  providers: (r) => opens(r, 'providers'),
+  charities: (r) => opens(r, 'providers'),
+  bookings: (r) => opens(r, 'bookings'),
+  finance: (r) => opens(r, 'settlements') || opens(r, 'commissions'),
+  banners: (r) => opens(r, 'growth'),
+  notifications: (r) => opens(r, 'growth'),
+  shipping: (r) => ['super', 'operations', 'auditor'].includes(r),
+  noof: (r) => opens(r, 'shipping'),
+  supply: (r) => opens(r, 'supply'),
+  reports: (r) => opens(r, 'reports'),
+  settings: (r) => opens(r, 'team'),
+  // Not in the sidebar: every admin has their own alerts, help and profile.
+  alerts: () => true,
+  help: () => true,
+}
+
+export const canOpen = (role, module) => Boolean(MODULE_AREAS[module]?.(role))
+export const hiddenModulesFor = (role) => Object.keys(MODULE_AREAS).filter((m) => !canOpen(role, m))
+
+/**
+ * Actions from the 26-flow table (DESIGN_LOG "Roles"). Roles that may DO the action; everyone who can open the page
+ * sees it, disabled with the role tooltip (§6b). The auditor never acts. Waves add their actions here.
+ */
+export const ACTIONS = {
+  // 2–5 providers
+  'provider.invite': ['super', 'operations'],
+  'provider.review': ['super', 'operations'],
+  'provider.contract': ['super', 'operations'],
+  'provider.commission': ['super', 'financeManager'],
+  'provider.message': ['super', 'operations', 'support'],
+  'provider.suspend': ['super', 'operations'],
+  // 6 charities
+  'charity.invite': ['super', 'operations'],
+  'charity.review': ['super', 'operations'],
+  'charity.commission': ['super', 'financeManager'],
+  'charity.suspend': ['super', 'operations'],
+  // 7–8 users
+  'user.block': ['super', 'support'],
+  'user.points': ['super', 'support'],
+  'user.message': ['super', 'support'],
+  // 9–11 bookings, tickets, refunds (refund approval by amount: see refundApprovers in refunds.js)
+  'booking.message': ['super', 'operations', 'support'],
+  'ticket.handle': ['super', 'support', 'operations'],
+  'refund.request': ['super', 'support', 'operations', 'finance', 'financeManager'],
+  // 12–14 finance
+  'settlement.prepare': ['super', 'finance', 'financeManager'],
+  'settlement.approve': ['financeManager'],
+  'rules.edit': ['super', 'financeManager'],
+  'offNabdi.decide': ['super', 'finance', 'financeManager'],
+  // 15–17 growth
+  'banner.edit': ['super', 'marketing'],
+  'template.edit': ['super', 'marketing'],
+  'campaign.send': ['super', 'marketing'],
+  // 18–19 shipping, Noof
+  'shipping.handle': ['super', 'operations'],
+  'shipping.fees': ['super', 'financeManager'],
+  'noof.handle': ['super', 'operations', 'support'],
+  'noof.settings': ['super', 'operations'],
+  // 20–21 Supply
+  'supplier.review': ['super', 'supply'],
+  'supply.dispute': ['super', 'supply'],
+  'supply.commission': ['super', 'supply'],
+  // 22–23 settings
+  'admin.invite': ['super'],
+  'admin.role': ['super'],
+  'platform.edit': ['super'],
+  // 24 reports
+  'report.export': ['super', 'finance', 'financeManager', 'auditor'],
+}
+
+export const can = (role, action) => Boolean(ACTIONS[action]?.includes(role))
