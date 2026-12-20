@@ -17,8 +17,11 @@ export function nextId(prefix, list = [], { start = 1, width } = {}) {
   return `${prefix}-${String(max + 1).padStart(digits, '0')}`
 }
 
+/** Ids from here up are made by the demo flows (Figma draws AU-20871…AU-20931); older ones are seeded. */
+export const FIRST_FLOW_ID = 20932
+
 /** The demo device and masked IP every entry made in this browser carries (mocked, brief §9). */
-export const DEMO_DEVICE = { device: { ar: 'Chrome · Windows', en: 'Chrome · Windows' }, ip: '2.88.•••.41' }
+export const DEMO_DEVICE = { device: { ar: 'Chrome على Windows · الرياض', en: 'Chrome on Windows · Riyadh' }, ip: '10.0.•••.24' } // AU-20917 (A 48:6525)
 
 /**
  * Add an audit entry. entry: {
@@ -31,13 +34,17 @@ export const DEMO_DEVICE = { device: { ar: 'Chrome · Windows', en: 'Chrome · W
 export function addAudit(draft, entry) {
   draft.data.audit ??= []
   const who = currentUser(draft)
+  // A demo flow that Figma draws passes its drawn id and time (e.g. Taiba 10% → 9% = AU-20917, 7 Rajab 2:14 pm), so the
+  // Audit log after the flows matches A 46:5700. Otherwise the next free id after the drawn ones.
+  const taken = (id) => draft.data.audit.some((x) => x.id === id)
+  const id = entry.id && !taken(entry.id) ? entry.id : nextId('AU', draft.data.audit, { start: FIRST_FLOW_ID })
   const item = {
-    id: nextId('AU', draft.data.audit),
     at: DEMO_NOW,
     appliesFrom: entry.appliesFrom ?? DEMO_TODAY,
     by: who ? { id: who.id, name: who.name, role: who.role } : null,
     ...DEMO_DEVICE,
     ...entry,
+    id,
   }
   draft.data.audit.unshift(item)
   return item

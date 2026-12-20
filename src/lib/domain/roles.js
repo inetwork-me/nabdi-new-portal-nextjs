@@ -128,7 +128,7 @@ export const ACTIONS = {
   // 9–11 bookings, tickets, refunds (refund approval by amount: see refundApprovers in refunds.js)
   'booking.message': ['super', 'operations', 'support'],
   'ticket.handle': ['super', 'support', 'operations'],
-  'refund.request': ['super', 'support', 'operations', 'finance', 'financeManager'],
+  'refund.request': ['super', 'support', 'finance', 'financeManager'], // matrix: operations has no refunds
   // 12–14 finance
   'settlement.prepare': ['super', 'finance', 'financeManager'],
   'settlement.approve': ['financeManager'],

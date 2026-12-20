@@ -33,7 +33,8 @@
     "empty": "Nothing matches that name or ID. Try the full ID, like PR-0142, or another name.",
     "goTo": "Go to",
     "groups": {
-      "admins": "Admin team"
+      "admins": "Admin team",
+      "audit": "Audit log"
     }
   }
 }

@@ -13,9 +13,9 @@ import { useCurrentRole } from '@/lib/domain/session'
 import { canOpen } from '@/lib/domain/roles'
 import { NAV_GROUPS } from '@/components/portal/nav-config'
 import { pick } from '@/lib/format'
+import { recordHref } from '@/lib/domain/record-href'
 
 const MAX = 5
-const enc = encodeURIComponent
 
 /** Arabic-insensitive, case-insensitive text for matching (alef forms, taa marbuta, alef maqsura, harakat, tatweel). */
 export function norm(s) {
@@ -39,7 +39,7 @@ function texts(v) {
   return []
 }
 
-const OWN_KEYS = ['name', 'title', 'subject', 'patient', 'patientName', 'facility', 'facilityName', 'supplier', 'supplierName', 'week']
+const OWN_KEYS = ['name', 'title', 'subject', 'change', 'recipient', 'issue', 'product', 'patient', 'patientName', 'facility', 'facilityName', 'supplier', 'supplierName', 'week']
 const LINKS = { userId: 'users', providerId: 'providers', facilityId: 'facilities', supplierId: 'suppliers', charityId: 'charities' }
 
 /**
@@ -47,31 +47,25 @@ const LINKS = { userId: 'users', providerId: 'providers', facilityId: 'facilitie
  * Order = group order in the dialog (sidebar order).
  */
 export const SEARCH_SOURCES = [
-  { collection: 'users', module: 'users', href: (r) => `/users/${enc(r.id)}` },
-  {
-    collection: 'providers',
-    module: 'providers',
-    href: (r) => (['new', 'contract'].includes(r.stage) ? `/providers/requests/${enc(r.id)}` : `/providers/${enc(r.id)}`),
-  },
-  { collection: 'charities', module: 'charities', href: (r) => (r.stage === 'new' ? `/charities/requests/${enc(r.id)}` : `/charities/${enc(r.id)}`) },
-  {
-    collection: 'bookings',
-    module: 'bookings',
-    href: (r) => (r.kind === 'pharmacy' || /^OR-/.test(r.id) ? `/bookings/orders/${enc(r.id)}` : `/bookings/${enc(r.id)}`),
-  },
-  { collection: 'tickets', module: 'bookings', icon: 'ticket', href: (r) => `/bookings/tickets/${enc(r.id)}` },
-  { collection: 'refunds', module: 'bookings', icon: 'money-recive', href: (r) => `/bookings/refunds/${enc(r.id)}` },
-  { collection: 'settlements', module: 'finance', href: (r) => `/finance/settlements/${enc(r.id)}` },
-  { collection: 'banners', module: 'banners', href: (r) => `/banners/${enc(r.id)}/edit` },
-  { collection: 'shipments', module: 'shipping', href: (r) => `/shipping/${enc(r.id)}` },
-  { collection: 'conversations', module: 'noof', href: (r) => `/noof/${enc(r.id)}` },
-  {
-    collection: 'suppliers',
-    module: 'supply',
-    href: (r) => (r.stage === 'new' ? `/supply/suppliers/requests/${enc(r.id)}` : `/supply/suppliers/${enc(r.id)}`),
-  },
-  { collection: 'admins', module: 'settings', icon: 'security-user', heading: 'admins', href: (r) => `/settings/team/${enc(r.id)}` },
-]
+  { collection: 'users', module: 'users' },
+  { collection: 'providers', module: 'providers' },
+  { collection: 'charities', module: 'charities' },
+  { collection: 'bookings', module: 'bookings' },
+  { collection: 'tickets', module: 'bookings', icon: 'ticket' },
+  { collection: 'refunds', module: 'bookings', icon: 'money-recive' },
+  { collection: 'settlements', module: 'finance' },
+  { collection: 'banners', module: 'banners' },
+  { collection: 'templates', module: 'notifications', icon: 'document-text' },
+  { collection: 'messages', module: 'notifications', icon: 'sms' },
+  { collection: 'shipments', module: 'shipping' },
+  { collection: 'conversations', module: 'noof' },
+  { collection: 'suppliers', module: 'supply' },
+  { collection: 'facilities', module: 'supply', icon: 'hospital' },
+  { collection: 'supplyOrders', module: 'supply', icon: 'receipt-2' },
+  { collection: 'disputes', module: 'supply', icon: 'danger' },
+  { collection: 'admins', module: 'settings', icon: 'security-user', heading: 'admins' },
+  { collection: 'audit', module: 'settings', icon: 'document-text', heading: 'audit' },
+].map((s) => ({ ...s, href: (r) => recordHref(s.collection, r) }))
 
 const NAV = Object.fromEntries(NAV_GROUPS.flatMap((g) => g.items).map((i) => [i.module, i]))
 
@@ -142,5 +136,5 @@ export function usePortalSearch() {
   const role = useCurrentRole()
   const locale = useLocale()
   const t = useTranslations('shell.search.groups')
-  return React.useCallback((query) => searchRecords(data, query, role, locale, { admins: t('admins') }), [data, role, locale, t])
+  return React.useCallback((query) => searchRecords(data, query, role, locale, { admins: t('admins'), audit: t('audit') }), [data, role, locale, t])
 }

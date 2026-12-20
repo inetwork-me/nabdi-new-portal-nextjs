@@ -22,7 +22,6 @@ import { SimpleTooltip } from '@/components/ui/tooltip'
 import { sidebarItemClass } from '@/components/nabdi/sidebar-item'
 import { useEndSide } from '@/components/nabdi/rail-item'
 import { UserMenu } from '@/components/portal/user-menu'
-import { DemoBadge } from '@/components/portal/session/demo-badge'
 import { IDENTITY, DEMO_USER, isActive, visibleGroups } from '@/components/portal/nav-config'
 import { withBase } from '@/lib/demo'
 
@@ -133,7 +132,6 @@ export function PortalSidebar({
       </nav>
 
       <div className="flex flex-col gap-2">
-      <DemoBadge viewAs={user.viewAs} className="ms-1" />
       <UserMenu
         user={user}
         hideSettings={hiddenModules.includes('settings')}

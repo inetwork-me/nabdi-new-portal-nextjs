@@ -94,3 +94,31 @@ describe('audit writer', () => {
     expect(addAudit(draft, { area: 'commissions' }).by.id).toBe('AD-099')
   })
 })
+
+describe('actions fit module access', () => {
+  const ACTION_MODULE = { provider: 'providers', charity: 'charities', user: 'users', booking: 'bookings', ticket: 'bookings', refund: 'bookings', settlement: 'finance', rules: 'finance', offNabdi: 'finance', banner: 'banners', template: 'notifications', campaign: 'notifications', notifications: 'notifications', shipping: 'shipping', noof: 'noof', supplier: 'supply', supply: 'supply', admin: 'settings', platform: 'settings', report: 'reports' }
+  it('every role allowed an action can open its module', async () => {
+    const { ACTIONS, canOpen: open } = await import('@/lib/domain/roles')
+    for (const [action, roles] of Object.entries(ACTIONS)) {
+      const mod = ACTION_MODULE[action.split('.')[0]]
+      expect(mod, action).toBeTruthy()
+      for (const r of roles) expect(open(r, mod), `${r} → ${action}`).toBe(true)
+    }
+  })
+  it('operations never touches refunds (matrix)', () => expect(can('operations', 'refund.request')).toBe(false))
+})
+
+describe('record links are pre-rendered', () => {
+  it('every seeded record opens a pre-rendered detail route', async () => {
+    const { recordHref } = await import('@/lib/domain/record-href')
+    const { ROUTE_IDS } = await import('@/data/static-ids')
+    const { SEED } = await import('@/data/seed')
+    const rendered = new Set(Object.values(ROUTE_IDS).flatMap((f) => f()))
+    for (const coll of ['providers', 'charities', 'suppliers', 'users', 'bookings', 'tickets', 'audit', 'supplyOrders']) {
+      for (const rec of SEED.data[coll]) {
+        expect(recordHref(coll, rec), rec.id).toBeTruthy()
+        expect(rendered.has(rec.id), `${coll} ${rec.id}`).toBe(true)
+      }
+    }
+  })
+})

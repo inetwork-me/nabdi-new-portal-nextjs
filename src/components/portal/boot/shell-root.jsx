@@ -18,6 +18,7 @@ import { CrumbsProvider } from '@/components/portal/app-shell/page-crumbs'
 import { AppShell } from '@/components/portal/app-shell/app-shell'
 import { SessionTimeout } from '@/components/portal/session/session-timeout'
 import { canOpenPath, guardIsQuiet } from '@/components/portal/session/access'
+import { BASE_PATH } from '@/lib/demo'
 import { RestorePath } from './restore-path'
 import { useFlushToasts } from '@/lib/pending-toast'
 
@@ -73,8 +74,14 @@ export function ShellRoot({ children }) {
   const leaving = React.useRef(false)
   useFlushToasts(hydrated && signedIn)
   const allowed = useRoleGuard(hydrated && signedIn)
+  // A signed-out deep link goes to Sign in with ?next= so the admin comes back to it (brief §5d).
   React.useEffect(() => {
-    if (hydrated && !signedIn && !leaving.current) router.replace('/sign-in')
+    if (!hydrated || signedIn || leaving.current) return
+    const loc = window.location
+    const base = BASE_PATH
+    const path = loc.pathname.slice(loc.pathname.startsWith(base) ? base.length : 0).replace(/^\/(ar|en)(?=\/|$)/, '') || '/'
+    const next = path + loc.search
+    router.replace(next === '/' ? '/sign-in' : `/sign-in?next=${encodeURIComponent(next)}`)
   }, [hydrated, signedIn, router])
 
   /** Sign out, then go to `href` (logout, session expired: «ادخل من جديد» carries ?next=). */

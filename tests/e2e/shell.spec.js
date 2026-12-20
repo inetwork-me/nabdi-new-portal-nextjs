@@ -74,3 +74,39 @@ test('?reset=1 reseeds the demo (a stored change disappears)', async ({ page }) 
   const after = await page.evaluate((key) => JSON.parse(localStorage.getItem(key))?.log?.some((e) => e.type === 'e2e-probe') ?? false, STORAGE_KEY)
   expect(after).toBe(false)
 })
+
+// Wave 1 review additions (Done-when: sidebar routes, reload keeps changes, signed-out deep link).
+test('every sidebar item routes in the static build', async ({ page }) => {
+  test.setTimeout(90000)
+  await page.goto('ar/', { waitUntil: 'networkidle' })
+  const modules = await page.locator('[data-shell-nav] [data-module]').evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute('data-module')))])
+  expect(modules.length).toBeGreaterThan(10)
+  for (const m of modules) {
+    const item = page.locator(`[data-shell-nav] [data-module="${m}"]:visible`).first()
+    await item.click()
+    await expect(page.locator(`[data-shell-nav] [data-module="${m}"]:visible`).first()).toHaveAttribute('aria-current', 'page')
+  }
+})
+
+test('a role chosen in the user menu survives a reload', async ({ page }) => {
+  await page.goto('ar/', { waitUntil: 'networkidle' })
+  await page.locator('header [data-tour="user-menu"]').click()
+  await page.locator('[data-tour="user-menu-view-as"]').click()
+  await page.locator('[data-slot="role-switch-menu"] [data-role="auditor"]').click()
+  await expect(page.locator('[data-slot="demo-badge"]:visible').first()).toContainText('مدقق')
+  await page.reload({ waitUntil: 'networkidle' })
+  await expect(page.locator('[data-slot="demo-badge"]:visible').first()).toContainText('مدقق')
+})
+
+test('a signed-out deep link goes to Sign in and comes back after it', async ({ page }) => {
+  await page.goto('ar/', { waitUntil: 'networkidle' })
+  await page.evaluate((key) => {
+    const doc = JSON.parse(localStorage.getItem(key))
+    doc.session.signedIn = false
+    localStorage.setItem(key, JSON.stringify(doc))
+  }, STORAGE_KEY)
+  await page.goto('ar/bookings/?tab=tickets', { waitUntil: 'networkidle' })
+  await expect(page).toHaveURL(/\/ar\/sign-in\/?\?next=%2Fbookings/)
+  await page.getByRole('button', { name: 'ادخل للتجربة' }).click()
+  await expect(page).toHaveURL(/\/ar\/bookings\/?\?tab=tickets$/)
+})
