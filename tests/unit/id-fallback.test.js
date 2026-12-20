@@ -10,6 +10,8 @@ describe('404 id fallback', () => {
     expect(placeholderFor('/ar/bookings/BK-49000/')).toBe('/ar/bookings/_/')
     expect(placeholderFor('/ar/finance/settlements/ST-1448-29/statements/PV-9/')).toBe('/ar/finance/settlements/_/statements/_/')
     expect(placeholderFor('/ar/banners/BN-0099/edit/')).toBe('/ar/banners/_/edit/')
+    expect(placeholderFor('/ar/notifications/campaigns/CP-0091/')).toBe('/ar/notifications/campaigns/_/')
+    expect(placeholderFor('/en/notifications/templates/TP-041/')).toBe('/en/notifications/templates/_/')
     expect(placeholderFor('/en/settings/audit/AU-30000/')).toBe('/en/settings/audit/_/')
   })
   it('keeps the base path', () => {

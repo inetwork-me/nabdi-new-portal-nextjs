@@ -39,13 +39,21 @@
       "noof": "Only Supply admins and the super admin can change Noof for Supply settings"
     },
     "banner": {
-      "edit": "Only Marketing and the super admin can create banners"
+      "edit": "Only Marketing and the super admin can create banners",
+      "publish": "Only Marketing and the super admin can publish banners",
+      "pause": "Only Marketing and the super admin can pause banners",
+      "end": "Only Marketing and the super admin can end banners",
+      "duplicate": "Only Marketing and the super admin can duplicate banners",
+      "reorder": "Only Marketing and the super admin can reorder banners"
     },
     "template": {
-      "edit": "Only Marketing and the super admin can edit templates"
+      "edit": "Only Marketing and the super admin can edit templates",
+      "test": "Only Marketing and the super admin can send a test"
     },
     "campaign": {
-      "send": "Only Marketing and the super admin can create campaigns"
+      "send": "Only Marketing and the super admin can create campaigns",
+      "schedule": "Only Marketing and the super admin can schedule campaigns",
+      "cancel": "Only Marketing and the super admin can cancel campaigns"
     },
     "notifications": {
       "matrix": "Only Marketing and the super admin can change the notification matrix"
@@ -67,6 +75,9 @@
     },
     "platform": {
       "edit": "Only the super admin can change platform settings"
+    },
+    "message": {
+      "resend": "Only Marketing, Support and the super admin can resend messages"
     }
   },
   "dashboard": {

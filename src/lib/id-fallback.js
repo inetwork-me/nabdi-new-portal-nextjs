@@ -27,6 +27,7 @@ export const DETAIL_ROUTES = [
   ['^/banners/[^/]+/edit$', '/banners/_/edit'],
   ['^/notifications/templates/[^/]+$', '/notifications/templates/_'],
   ['^/notifications/messages/[^/]+$', '/notifications/messages/_'],
+  ['^/notifications/campaigns/[^/]+$', '/notifications/campaigns/_'],
   ['^/shipping/[^/]+$', '/shipping/_'],
   ['^/noof/[^/]+$', '/noof/_'],
   ['^/settings/audit/[^/]+$', '/settings/audit/_'],

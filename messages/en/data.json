@@ -107,7 +107,8 @@
       "active": "Active",
       "scheduled": "Scheduled",
       "ended": "Ended",
-      "paused": "Paused"
+      "paused": "Paused",
+      "draft": "Draft"
     },
     "templates": {
       "approved": "Approved",
@@ -117,7 +118,8 @@
     "campaigns": {
       "draft": "Draft",
       "scheduled": "Scheduled",
-      "sent": "Sent"
+      "sent": "Sent",
+      "cancelled": "Cancelled"
     },
     "messages": {
       "failed": "Failed",
@@ -235,13 +237,18 @@
     "store": "Store",
     "appAndStore": "App and store",
     "website": "Website",
-    "app": "App"
+    "app": "App",
+    "storeAndWeb": "Store and website",
+    "everywhere": "App, store and website"
   },
   "bannerKind": {
     "offer": "Offer",
     "service": "Service",
     "provider": "Provider",
-    "internal": "Internal page"
+    "page": "Internal page",
+    "section": "Section",
+    "product": "Product",
+    "link": "External link"
   },
   "followUpKind": {
     "afterVisit": "after visit",

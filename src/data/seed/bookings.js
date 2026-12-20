@@ -35,8 +35,9 @@ export const bookings = [
   // Wave 3 (Noura's Bookings tab A 31:6926; WAVE3_MAP §2.4): her son's visit and a cancelled + refunded cleaning.
   { id: 'BK-47930', kind: 'booking', userId: 'U-20417', service: tx('كشف أطفال', 'Paediatrics visit'), forFamily: 'son', providerId: 'PR-0017', providerName: tx('مستشفى رواء التخصصي', 'Rawa Specialist Hospital'), at: ht(M.jumada2, 20, '17:00'), status: 'completed', amount: sr(300) },
   { id: 'BK-47512', kind: 'booking', userId: 'U-20417', service: tx('تنظيف أسنان', 'Dental cleaning'), providerId: 'PR-0031', providerName: tx('عيادات نجد سمايل', 'Najd Smile Clinics'), at: ht(M.jumada2, 9, '18:30'), status: 'cancelled', refunded: true, amount: sr(300), ticketId: 'NB-T-1988' },
-  // Wave 3: Khalid's second upcoming booking (Block dialog A 39:12238 «2 حجوزات جاية»), fictional.
-  { id: 'BK-48219', kind: 'booking', userId: 'U-17320', service: tx('باطنية', 'Internal medicine'), providerId: 'PR-0017', providerName: tx('مستشفى رواء التخصصي', 'Rawa Specialist Hospital'), at: ht(R, 12, '18:30'), status: 'confirmed', amount: sr(320) },
+  // Wave 3: Khalid's second upcoming booking (Block dialog A 39:12238 «2 حجوزات جاية»), fictional. Wave 7: it is the dental
+  // cleaning MS-7731902 / MS-7731888 remind him of (C 1008:2477 «الحجز BK-48213»; was BK-48219, internal medicine).
+  { id: 'BK-48213', kind: 'booking', userId: 'U-17320', service: tx('تنظيف أسنان', 'Dental cleaning'), providerId: 'PR-0031', providerName: tx('عيادات نجد سمايل', 'Najd Smile Clinics'), at: ht(R, 11, '10:00'), status: 'confirmed', amount: sr(300) },
   { id: 'OR-11839', kind: 'pharmacy', userId: 'U-19530', service: tx('خمسة أصناف', '5 items'), items: 5, providerId: 'PR-0035', providerName: tx('صيدليات نخيل', 'Nakheel Pharmacies'), at: ht(R, 5, '12:30'), status: 'incomplete', amount: sr(312), ticketId: 'NB-T-2301' },
 ]
 

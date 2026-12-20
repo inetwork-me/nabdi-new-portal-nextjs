@@ -1,0 +1,13 @@
+{
+  "actions": {
+    "saveOrder": "Save order",
+    "cancel": "Cancel",
+    "publish": "Save & publish",
+    "saveDraft": "Save draft",
+    "saveChanges": "Save changes"
+  },
+  "count": "{count, plural, =0 {No banners} one {1 banner} other {# banners}}",
+  "deny": {
+    "role": "Marketing and super admin only"
+  }
+}

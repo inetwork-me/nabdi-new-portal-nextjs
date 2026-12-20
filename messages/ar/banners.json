@@ -1,0 +1,13 @@
+{
+  "actions": {
+    "saveOrder": "احفظ الترتيب",
+    "cancel": "إلغاء",
+    "publish": "احفظ وانشر",
+    "saveDraft": "احفظ كمسودة",
+    "saveChanges": "احفظ التعديلات"
+  },
+  "count": "{count, plural, =0 {ولا بانر} one {بانر واحد} two {بانرين} few {# بانرات} many {# بانر} other {# بانر}}",
+  "deny": {
+    "role": "التسويق والمشرف العام بس"
+  }
+}

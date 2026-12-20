@@ -142,6 +142,19 @@ export const ACTIONS = {
   'template.edit': ['super', 'marketing'],
   'campaign.send': ['super', 'marketing'],
   'notifications.matrix': ['super', 'marketing'],
+  // Wave 7 (flows 15–17, WAVE7_MAP §13, §17). Banner actions (publish / schedule, pause / resume, end, duplicate, Home
+  // order) and template / campaign steps = marketing + super; the auditor (growth: view) sees them disabled.
+  'banner.publish': ['super', 'marketing'],
+  'banner.pause': ['super', 'marketing'],
+  'banner.end': ['super', 'marketing'],
+  'banner.duplicate': ['super', 'marketing'],
+  'banner.reorder': ['super', 'marketing'],
+  'template.test': ['super', 'marketing'],
+  'campaign.schedule': ['super', 'marketing'],
+  'campaign.cancel': ['super', 'marketing'],
+  // Resend / send by another channel (§17.11): support handles patients too. Support has no Notifications access
+  // (matrix growth: —), so its right applies where a message is reachable from a module it opens (Users).
+  'message.resend': ['super', 'marketing', 'support'],
   // 18–19 shipping, Noof
   'shipping.handle': ['super', 'operations'],
   'shipping.fees': ['super', 'financeManager'],

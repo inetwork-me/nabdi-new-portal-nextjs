@@ -98,7 +98,7 @@ describe('seed counts (Figma 4 · 1 · 3 · 1 · 3 · 12 · 3)', () => {
     // Wave 6: three document records with their own state (2 verified, the warehouse licence uploaded, waiting).
     expect(byId(d.suppliers, 'SP-0318').documents.map((x) => x.state)).toEqual(['verified', 'verified', 'uploaded'])
     expect(byId(d.disputes, 'DR-0142').status).toBe('open')
-    expect(byId(d.templates, 'TP-021').whatsapp).toBe('pending')
+    expect(byId(d.templates, 'TP-021').whatsapp.status).toBe('pending')
     expect(byId(d.messages, 'MS-7731902').status).toBe('failed')
     expect(count(d.campaigns, (c) => c.status === 'draft')).toBeGreaterThan(0)
     expect(byId(d.shipments, 'SH-90377').status).toBe('late')
@@ -157,7 +157,7 @@ describe('status labels (messages/*/data.json)', () => {
     }
     for (const [c, g] of Object.entries(groups)) for (const r of d[c]) need(g, r.status, r.id ?? r.key)
     for (const s of d.settlements) for (const l of s.lines) need('settlementLines', l.status, `${s.id} ${l.providerId}`)
-    for (const t of d.templates) need('templates', t.whatsapp, t.id)
+    for (const t of d.templates) need('templates', t.whatsapp.status, t.id)
     for (const f of d.followUps) need('followUps', f.result, f.id)
     for (const c of d.conversations) if (c.handover) need('handovers', c.handover.state, c.id)
     expect(missing).toEqual([])

@@ -87,7 +87,8 @@ export const MODULES = {
     href: '/banners',
     icon: 'gallery',
     tabs: ['all', 'active', 'scheduled', 'ended'],
-    // Export only on All (WAVE1_MAP §4.8); Active's reorder mode (Cancel / Save order) arrives with Wave 7.
+    // Export only on All (WAVE1_MAP §4.8). Active's reorder mode (Cancel / Save order) is the Banners page's own
+    // `after` / primary slot (Wave 7, WAVE7_MAP §2.2).
     actions: (tab) => {
       const create = { label: 'banners.actions.new', icon: 'add', action: 'banner.edit', href: '/banners/new' }
       return tab === 'all' ? { export: EXPORT, primary: create } : { primary: create }
@@ -98,16 +99,18 @@ export const MODULES = {
     href: '/notifications',
     icon: 'notification',
     tabs: ['matrix', 'templates', 'campaigns', 'log'],
+    // WAVE7_MAP §4, §14.14–14.15: «حملة جديدة» is the Primary everywhere with `send-2`; on Matrix «احفظ التغييرات»
+    // (tick-circle) is the Outline next to it (the Matrix tab disables it until something changed).
     actions: (tab) => {
-      const campaign = { label: 'notifications.actions.newCampaign', icon: 'add', action: 'campaign.send', href: '/notifications/campaigns/new' }
+      const campaign = { label: 'notifications.actions.newCampaign', icon: 'send-2', action: 'campaign.send', href: '/notifications/campaigns/new' }
       switch (tab) {
         case 'matrix':
           return {
-            secondary: campaign,
-            primary: { label: 'notifications.actions.saveChanges', compactIcon: 'tick-circle', action: 'notifications.matrix' },
+            secondary: { label: 'notifications.actions.saveChanges', icon: 'tick-circle', action: 'notifications.matrix' },
+            primary: campaign,
           }
         case 'templates':
-          return { primary: { label: 'notifications.actions.newTemplate', icon: 'add', action: 'template.edit' } }
+          return { primary: { label: 'notifications.actions.newTemplate', icon: 'add', action: 'template.edit', href: '/notifications/templates/new' } }
         case 'campaigns':
           return { primary: campaign }
         default:
@@ -197,7 +200,7 @@ export const MODULES = {
 export const sectionKeys = (module) => MODULES[module].sections.map((s) => s.key)
 
 /**
- * Detail routes (src/lib/id-fallback.js DETAIL_ROUTES + /banners/new + /notifications/campaigns/new).
+ * Detail routes (src/lib/id-fallback.js DETAIL_ROUTES + /banners/new + /notifications/templates/new + /notifications/campaigns/new).
  * pattern: matched against the locale-less pathname; its groups are the ids. collection: state.data key of the record.
  * section: the side-nav section the record sits under (Supply / Settings). parent: the list the module crumb opens.
  * named: the last crumb is the record's name (else its id).
@@ -223,7 +226,9 @@ export const DETAILS = {
   bannerEdit: { module: 'banners', pattern: /^\/banners\/([^/]+)\/edit\/?$/, collection: 'banners' },
   template: { module: 'notifications', pattern: /^\/notifications\/templates\/([^/]+)\/?$/, collection: 'templates', parent: '/notifications?tab=templates' },
   message: { module: 'notifications', pattern: /^\/notifications\/messages\/([^/]+)\/?$/, collection: 'messages', parent: '/notifications?tab=log' },
+  templateNew: { module: 'notifications', pattern: /^\/notifications\/templates\/new\/?$/, title: 'notifications.actions.newTemplate', parent: '/notifications?tab=templates' },
   campaignNew: { module: 'notifications', pattern: /^\/notifications\/campaigns\/new\/?$/, title: 'notifications.actions.newCampaign', parent: '/notifications?tab=campaigns' },
+  campaign: { module: 'notifications', pattern: /^\/notifications\/campaigns\/([^/]+)\/?$/, collection: 'campaigns', parent: '/notifications?tab=campaigns' },
   shipment: { module: 'shipping', pattern: /^\/shipping\/([^/]+)\/?$/, collection: 'shipments' },
   conversation: { module: 'noof', pattern: /^\/noof\/([^/]+)\/?$/, collection: 'conversations' },
   audit: { module: 'settings', section: 'audit', pattern: /^\/settings\/audit\/([^/]+)\/?$/, collection: 'audit' },

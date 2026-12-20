@@ -104,20 +104,20 @@ describe('list', () => {
 
 describe('block / unblock', () => {
   it('Khalid has 2 upcoming bookings (the drawn template)', () => {
-    expect(U.upcomingBookings(getState(), 'U-17320').map((b) => b.id).sort()).toEqual(['BK-48207', 'BK-48219'])
+    expect(U.upcomingBookings(getState(), 'U-17320').map((b) => b.id).sort()).toEqual(['BK-48207', 'BK-48213'])
   })
 
   it('block: status, blocked tab, audit, upcoming bookings cancelled with an automatic full refund', () => {
     const refundsBefore = getState().data.refunds.length
     const res = U.blockUser({ userId: 'U-17320', reason: 'abuse', note: 'n', channels: ['sms', 'email'] })
-    expect(res.cancelled.sort()).toEqual(['BK-48207', 'BK-48219'])
+    expect(res.cancelled.sort()).toEqual(['BK-48207', 'BK-48213'])
     const k = user('U-17320')
     expect(k.status).toBe('blocked')
     expect(k.blockReason).toBe('abuse')
     expect(k.blockedOn).toBe('2026-12-17')
     expect(U.tabRows(getState(), 'blocked')[0].id).toBe('U-17320')
     expect(U.userStats(getState()).blocked).toBe(8)
-    for (const id of ['BK-48207', 'BK-48219']) {
+    for (const id of ['BK-48207', 'BK-48213']) {
       const b = booking(id)
       expect(b.status).toBe('cancelled')
       expect(b.refunded).toBe(true)

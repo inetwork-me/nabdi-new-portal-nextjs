@@ -26,6 +26,7 @@ export function recordHref(collection, rec) {
     case 'banners': return `/banners/${id}/edit`
     case 'templates': return `/notifications/templates/${id}`
     case 'messages': return `/notifications/messages/${id}`
+    case 'campaigns': return rec.status === 'draft' ? `/notifications/campaigns/new?draft=${id}` : `/notifications/campaigns/${id}`
     case 'shipments': return `/shipping/${id}`
     case 'conversations': return `/noof/${id}`
     case 'audit': return `/settings/audit/${id}`

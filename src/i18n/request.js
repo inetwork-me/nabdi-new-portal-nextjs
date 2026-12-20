@@ -6,13 +6,13 @@ import { routing } from './routing'
  * Messages = messages/<locale>.json (app, ds) + one file per namespace in messages/<locale>/<ns>.json,
  * so each module's builder owns its own file. Every namespace file must exist (even as {}).
  */
-export const NAMESPACES = ['common', 'shell', 'portal', 'pages', 'session', 'data', 'auth', 'providers', 'users', 'charities', 'bookings', 'finance', 'supply']
+export const NAMESPACES = ['common', 'shell', 'portal', 'pages', 'session', 'data', 'auth', 'providers', 'users', 'charities', 'bookings', 'finance', 'supply', 'banners', 'notifications']
 
 /**
  * Part files deep-merged into a namespace, so parallel builders never edit the same JSON:
  * messages/<locale>/<ns>/<part>.json (every listed part must exist in both locales, even as {}).
  */
-export const PARTS = { portal: ['flow', 'ops', 'growth'], providers: ['list', 'profile', 'request'], users: ['list', 'profile'], charities: ['list', 'profile', 'request'], bookings: ['list', 'detail', 'tickets', 'refunds'], finance: ['tabs', 'run', 'statement', 'rules'], supply: ['sections', 'suppliers', 'orders', 'catalogue'] }
+export const PARTS = { portal: ['flow', 'ops', 'growth'], providers: ['list', 'profile', 'request'], users: ['list', 'profile'], charities: ['list', 'profile', 'request'], bookings: ['list', 'detail', 'tickets', 'refunds'], finance: ['tabs', 'run', 'statement', 'rules'], supply: ['sections', 'suppliers', 'orders', 'catalogue'], banners: ['list', 'form'], notifications: ['tabs', 'detail', 'campaign'] }
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v)
 function deepMerge(a, b) {

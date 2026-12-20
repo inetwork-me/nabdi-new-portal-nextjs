@@ -107,7 +107,8 @@
       "active": "نشط",
       "scheduled": "مجدول",
       "ended": "منتهي",
-      "paused": "أوقفناه"
+      "paused": "أوقفناه",
+      "draft": "مسودة"
     },
     "templates": {
       "approved": "معتمد",
@@ -117,7 +118,8 @@
     "campaigns": {
       "draft": "مسودة",
       "scheduled": "مجدولة",
-      "sent": "انرسلت"
+      "sent": "انرسلت",
+      "cancelled": "انلغت"
     },
     "messages": {
       "failed": "ما وصلت",
@@ -235,13 +237,18 @@
     "store": "المتجر",
     "appAndStore": "التطبيق والمتجر",
     "website": "الموقع",
-    "app": "التطبيق"
+    "app": "التطبيق",
+    "storeAndWeb": "المتجر والموقع",
+    "everywhere": "التطبيق والمتجر والموقع"
   },
   "bannerKind": {
     "offer": "عرض",
     "service": "خدمة",
     "provider": "مزود",
-    "internal": "صفحة داخلية"
+    "page": "صفحة داخلية",
+    "section": "قسم",
+    "product": "منتج",
+    "link": "رابط خارجي"
   },
   "followUpKind": {
     "afterVisit": "بعد الزيارة",

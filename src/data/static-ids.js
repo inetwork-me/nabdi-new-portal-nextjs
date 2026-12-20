@@ -29,6 +29,8 @@ export const ROUTE_IDS = {
   banners: () => ids(d.banners),
   templates: () => ids(d.templates),
   messages: () => ids(d.messages),
+  // Wave 7: /notifications/campaigns/[id] (CP-0091 and later are made in the browser → the `_` page).
+  campaigns: () => ids(d.campaigns),
   shipments: () => ids(d.shipments),
   conversations: () => ids(d.conversations),
   audit: () => ids(d.audit),

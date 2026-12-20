@@ -1,0 +1,22 @@
+{
+  "tabsShort": {
+    "matrix": "Matrix",
+    "templates": "Templates",
+    "campaigns": "Campaigns",
+    "log": "Send log"
+  },
+  "actions": {
+    "saveTemplate": "Save template",
+    "sendTest": "Send a test",
+    "resend": "Resend",
+    "otherChannel": "Send by another channel",
+    "scheduleCampaign": "Schedule campaign",
+    "cancelCampaign": "Cancel campaign",
+    "next": "Next",
+    "previous": "Previous",
+    "cancel": "Cancel"
+  },
+  "deny": {
+    "role": "Marketing and super admin only"
+  }
+}

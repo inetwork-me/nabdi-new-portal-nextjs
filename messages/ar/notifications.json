@@ -1,0 +1,22 @@
+{
+  "tabsShort": {
+    "matrix": "المصفوفة",
+    "templates": "القوالب",
+    "campaigns": "الحملات",
+    "log": "السجل"
+  },
+  "actions": {
+    "saveTemplate": "احفظ القالب",
+    "sendTest": "أرسل تجربة",
+    "resend": "أعد الإرسال",
+    "otherChannel": "أرسل بقناة ثانية",
+    "scheduleCampaign": "جدول الحملة",
+    "cancelCampaign": "ألغِ الحملة",
+    "next": "التالي",
+    "previous": "السابق",
+    "cancel": "إلغاء"
+  },
+  "deny": {
+    "role": "التسويق والمشرف العام بس"
+  }
+}

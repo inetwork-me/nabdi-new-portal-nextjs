@@ -10,7 +10,7 @@ import { charities } from './charities'
 import { bookings, tickets } from './bookings'
 import { refunds, settlements, rules } from './finance'
 import { suppliers, facilities, supplyOrders, disputes, catalogue, supplySettlements, supplyNoof } from './supply'
-import { banners, templates, campaigns, messages } from './growth'
+import { banners, templates, notificationMatrix, campaigns, messages } from './growth'
 import { shipments, zones } from './shipping'
 import { conversations, followUps } from './noof'
 import { audit, alerts, integrations } from './platform'
@@ -53,6 +53,8 @@ export const SEED = {
     supplyNoof,
     banners,
     templates,
+    // Wave 7: the notification matrix (8 events × App / SMS / WhatsApp / Email; WAVE7_MAP §12.5).
+    notificationMatrix,
     campaigns,
     messages,
     shipments,
