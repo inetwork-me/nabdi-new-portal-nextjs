@@ -35,6 +35,18 @@ const ltr = (s) => <bdi dir="ltr">{s}</bdi>
 /* ---------- 1. Request stepper + supplier documents ---------- */
 function RequestStepperDemo() {
   const L = useL()
+  const locale = useLocale()
+  const supplierActions = {
+    reject: { key: 'reject', label: L({ ar: 'ارفض', en: 'Reject' }), icon: 'close-circle', variant: 'destructive' },
+    return: { key: 'return', label: L({ ar: 'رجّعه للتعديل', en: 'Return for changes' }), icon: 'refresh-2', variant: 'outline' },
+    approve: {
+      key: 'approve',
+      label: L({ ar: 'اعتمد المزوّد', en: 'Approve supplier' }),
+      icon: 'tick-circle',
+      disabledReason: L({ ar: 'تأكّد من رخصة المستودع أول', en: 'Check the warehouse licence first' }),
+      tooltipOpen: true,
+    },
+  }
   const supplierDocs = [
     {
       key: 'cr',
@@ -100,17 +112,12 @@ function RequestStepperDemo() {
                   })}
                 </AlertDescription>
               </Alert>
+              {/* Figma order differs per language (not a mirror): AR 1028:3494 left → right Reject · Return · Approve;
+                  EN 1036:14126 left → right Return for changes · Reject · Approve supplier. Primary last in both. */}
               <ActionGroup
                 actions={[
-                  { key: 'reject', label: L({ ar: 'ارفض', en: 'Reject' }), icon: 'close-circle', variant: 'destructive' },
-                  { key: 'return', label: L({ ar: 'رجّعه للتعديل', en: 'Return for changes' }), icon: 'refresh-2', variant: 'outline' },
-                  {
-                    key: 'approve',
-                    label: L({ ar: 'اعتمد المزوّد', en: 'Approve' }),
-                    icon: 'tick-circle',
-                    disabledReason: L({ ar: 'تأكّد من رخصة المستودع أول', en: 'Check the warehouse licence first' }),
-                    tooltipOpen: true,
-                  },
+                  ...(locale === 'ar' ? [supplierActions.reject, supplierActions.return] : [supplierActions.return, supplierActions.reject]),
+                  supplierActions.approve,
                 ]}
               />
             </div>

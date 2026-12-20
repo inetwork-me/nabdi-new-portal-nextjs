@@ -6,6 +6,8 @@
 // 39:12530 / 42:29795; C 1007:55 / 1015:9449, 1022:1877 / 1025:12103, 1022:2271 / 1025:12763; B 1025:55 / 1036:6768).
 // Demo labels (state captions) are showcase text, not product copy.
 import * as React from 'react'
+import { useLocale, useTranslations } from 'next-intl'
+import { primaryRightmost } from '@/lib/reading-order'
 import { Section, Demo, useL } from '@/components/ds-showcase/kit'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -15,6 +17,7 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Icon } from '@/components/icons'
 import { ResponsiveSelect } from '@/components/nabdi/responsive-select'
+import { IconTile } from '@/components/portal/icon-tile'
 import { SectionNav } from '@/components/portal/section-nav'
 import {
   ActivityTimelineCard,
@@ -134,9 +137,12 @@ function TicketHeader({ data, status }) {
   return (
     <Card className="gap-1 md:p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex min-w-0 flex-col">
-          <span className="type-title text-foreground">{L(data.title)}</span>
-          <span className="type-body-sm text-muted-foreground">{L(data.sub)}</span>
+        <div className="flex min-w-0 items-center gap-3">
+          <IconTile icon="message-question" />
+          <div className="flex min-w-0 flex-col">
+            <span className="type-title text-foreground">{L(data.title)}</span>
+            <span className="type-body-sm text-muted-foreground">{L(data.sub)}</span>
+          </div>
         </div>
         <TicketStatusBadges status={status} classLabel={L(data.classLabel)} />
       </div>
@@ -160,6 +166,8 @@ function ChannelsDemo({ contacts, label }) {
 
 export function ShowcaseI() {
   const L = useL()
+  const locale = useLocale()
+  const tSend = useTranslations('portal.ops.send')
   const [nav1, setNav1] = React.useState('overview')
   const [nav2, setNav2] = React.useState('roles')
   const [sent, setSent] = React.useState(null)
@@ -276,70 +284,79 @@ export function ShowcaseI() {
         <ChannelsDemo contacts={NO_EMAIL} label={L({ ar: 'ما عنده بريد: القناة تبان معطّلة مع السبب', en: 'No email: the row stays, disabled with its reason' })} />
         <ChannelsDemo contacts={NO_WHATSAPP} label={L({ ar: 'ما عنده واتساب ولا تطبيق: الرسالة النصية مقفولة', en: 'No WhatsApp, no app: SMS is locked on' })} />
         <Demo label={L({ ar: 'الحوار: راسل المستخدم · حلّ التذكرة', en: 'Dialogs: Message user · Resolve ticket' })}>
-          <SendToUserDialog
-            title={L({ ar: 'راسل المستخدم', en: 'Message user' })}
-            description={
-              <>
-                {L({ ar: 'نورة العتيبي', en: 'Noura Al-Otaibi' })} · {B('U-20417')}
-              </>
-            }
-            contacts={NOURA}
-            onSend={({ channels }) => setSent(channels)}
-            trigger={
-              <Button variant="outline">
-                <Icon name="message-text" />
-                {L({ ar: 'راسل المستخدم', en: 'Message user' })}
-              </Button>
-            }
-          >
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="ops-send-subject">{L({ ar: 'الموضوع', en: 'Subject' })}</Label>
-              <Input id="ops-send-subject" defaultValue={L({ ar: 'بخصوص شكواك على موعد الأسنان', en: 'About your dental appointment complaint' })} />
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="ops-send-message">{L({ ar: 'الرسالة', en: 'Message' })}</Label>
-              <Textarea
-                id="ops-send-message"
-                defaultValue={L({ ar: 'هلا نورة، تواصلنا مع العيادة وبنرجّع لك 150 ر.س خلال 3 أيام عمل. شكرًا على صبرك.', en: 'Hi Noura, we contacted the clinic and will refund SAR 150 within 3 working days. Thanks for your patience.' })}
-              />
-            </div>
-          </SendToUserDialog>
-          <SendToUserDialog
-            title={L({ ar: 'حلّ التذكرة', en: 'Resolve ticket' })}
-            description={
-              <>
-                {B('NB-T-2304')} · {L({ ar: 'نورة العتيبي', en: 'Noura Al-Otaibi' })}
-              </>
-            }
-            contacts={NOURA}
-            sendLabel={L({ ar: 'حلّ وأبلغها', en: 'Resolve and tell her' })}
-            caption={L({ ar: 'نسألها بعدها عن رضاها عن الحل.', en: 'We then ask her how happy she is with the fix.' })}
-            onSend={({ channels }) => setSent(channels)}
-            trigger={
-              <Button>
-                <Icon name="tick-circle" />
-                {L({ ar: 'حلّ التذكرة', en: 'Resolve ticket' })}
-              </Button>
-            }
-          >
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="ops-resolve-how">{L({ ar: 'الحل', en: 'Resolution' })}</Label>
-              <ResponsiveSelect
-                id="ops-resolve-how"
-                defaultValue="refunded"
-                title={L({ ar: 'الحل', en: 'Resolution' })}
-                options={[{ value: 'refunded', label: L({ ar: 'رجّعنا قيمة الصنف', en: 'Item value refunded' }) }]}
-                className="w-full"
-              />
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="ops-resolve-msg">{L({ ar: 'رسالة للمستخدمة', en: 'Message to the user' })}</Label>
-              <Textarea
-                id="ops-resolve-msg"
-                defaultValue={L({ ar: 'هلا نورة، رجّعنا لك 62 ر.س قيمة الكريم، توصلك خلال 3 لين 5 أيام عمل. نعتذر عن الإزعاج.', en: 'Hi Noura, we refunded SAR 62 for the cream. It reaches you in 3 to 5 working days. Sorry for the trouble.' })}
-              />
-            </div>
-          </SendToUserDialog>
+          {/* Triggers in ActionGroup order (reading order [Outline, Primary]; primary rightmost in AR, last in EN). */}
+          <div className="flex flex-wrap items-center gap-2">
+            {primaryRightmost([
+              <SendToUserDialog
+                key="message"
+                title={L({ ar: 'راسل المستخدم', en: 'Message user' })}
+                description={
+                  <>
+                    {L({ ar: 'نورة العتيبي', en: 'Noura Al-Otaibi' })} · {B('U-20417')}
+                  </>
+                }
+                contacts={NOURA}
+                onSend={({ channels }) => setSent(channels)}
+                trigger={
+                  <Button variant="outline">
+                    <Icon name="message-text" />
+                    {L({ ar: 'راسل المستخدم', en: 'Message user' })}
+                  </Button>
+                }
+              >
+                <div className="flex flex-col gap-1.5">
+                  <Label htmlFor="ops-send-subject">{L({ ar: 'الموضوع', en: 'Subject' })}</Label>
+                  <Input id="ops-send-subject" defaultValue={L({ ar: 'بخصوص شكواك على موعد الأسنان', en: 'About your dental appointment complaint' })} />
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <Label htmlFor="ops-send-message">{L({ ar: 'الرسالة', en: 'Message' })}</Label>
+                  <Textarea
+                    id="ops-send-message"
+                    defaultValue={L({ ar: 'هلا نورة، تواصلنا مع العيادة وبنرجّع لك 150 ر.س خلال 3 أيام عمل. شكرًا على صبرك.', en: 'Hi Noura, we contacted the clinic and will refund SAR 150 within 3 working days. Thanks for your patience.' })}
+                  />
+                </div>
+              </SendToUserDialog>,
+              <SendToUserDialog
+                key="resolve"
+                title={L({ ar: 'حلّ التذكرة', en: 'Resolve ticket' })}
+                description={
+                  <>
+                    {B('NB-T-2304')} · {L({ ar: 'نورة العتيبي', en: 'Noura Al-Otaibi' })}
+                  </>
+                }
+                contacts={NOURA}
+                required={['sms', 'whatsapp', 'app']}
+                requiredReason={tSend('requiredResolve')}
+                sendLabel={L({ ar: 'حلّ وأبلغها', en: 'Resolve and tell her' })}
+                caption={L({ ar: 'نسألها بعدها عن رضاها عن الحل.', en: 'We then ask her how happy she is with the fix.' })}
+                onSend={({ channels }) => setSent(channels)}
+                trigger={
+                  <Button>
+                    <Icon name="tick-circle" />
+                    {L({ ar: 'حلّ التذكرة', en: 'Resolve ticket' })}
+                  </Button>
+                }
+              >
+                <div className="flex flex-col gap-1.5">
+                  <Label htmlFor="ops-resolve-how">{L({ ar: 'الحل', en: 'Resolution' })}</Label>
+                  <ResponsiveSelect
+                    id="ops-resolve-how"
+                    defaultValue="refunded"
+                    title={L({ ar: 'الحل', en: 'Resolution' })}
+                    options={[{ value: 'refunded', label: L({ ar: 'رجّعنا قيمة الصنف', en: 'Item value refunded' }) }]}
+                    className="w-full"
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <Label htmlFor="ops-resolve-msg">{L({ ar: 'رسالة للمستخدمة', en: 'Message to the user' })}</Label>
+                  <Textarea
+                    id="ops-resolve-msg"
+                    defaultValue={L({ ar: 'هلا نورة، رجّعنا لك 62 ر.س قيمة الكريم، توصلك خلال 3 لين 5 أيام عمل. نعتذر عن الإزعاج.', en: 'Hi Noura, we refunded SAR 62 for the cream. It reaches you in 3 to 5 working days. Sorry for the trouble.' })}
+                  />
+                </div>
+              </SendToUserDialog>,
+            ], locale)}
+          </div>
           {sent && (
             <span className="type-caption text-muted-foreground" role="status">
               {L({ ar: 'آخر إرسال (تجريبي):', en: 'Last send (demo):' })} <bdi dir="ltr">{sent.join(' · ')}</bdi>

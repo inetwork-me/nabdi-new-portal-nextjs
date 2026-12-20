@@ -4,5 +4,5 @@ export { SlaBadge, slaStatus, useSlaText, SLA_WARN_BELOW_MIN } from './sla-badge
 export { ActivityTimeline, ActivityTimelineCard } from './activity-timeline'
 export { TicketThread, TicketMessage, ReplyComposer, TicketStatusBadges, EscalationAlert } from './ticket-thread'
 export { NoofConversation, NoofTranscript, NoofBubble, HandoverAlert, TakeOverComposer } from './noof-conversation'
-export { ChannelChoices, SendToUserDialog, useUserChannels, defaultUserChannels } from './send-to-user'
+export { ChannelChoices, SendToUserDialog, useUserChannels, defaultUserChannels, withRequired } from './send-to-user'
 export { USER_CHANNELS, TEXT_CHANNELS, maskMobile, maskEmail, lockedTextChannel, hasTextChannel } from './channels'

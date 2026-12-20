@@ -28,7 +28,7 @@ const TARGETS = { profile: '/settings/team', settings: '/settings', help: '/help
 const profileHref = (id) => (id ? `/settings/team/${encodeURIComponent(id)}` : TARGETS.profile)
 const OTHER = { ar: { locale: 'en', label: 'English' }, en: { locale: 'ar', label: 'العربية' } }
 
-export function UserMenu({ trigger, user = DEMO_USER, onLogout, onSelect, extraItems = [], align = 'end', side }) {
+export function UserMenu({ trigger, user = DEMO_USER, onLogout, onSelect, extraItems = [], align = 'end', side, hideSettings = false }) {
   const t = useTranslations('shell.user')
   const locale = useLocale()
   const router = useRouter()
@@ -43,7 +43,8 @@ export function UserMenu({ trigger, user = DEMO_USER, onLogout, onSelect, extraI
   }
   const items = [
     { key: 'profile', icon: 'user', label: t('profile'), onSelect: go('profile') },
-    { key: 'settings', icon: 'setting-2', label: t('settings'), onSelect: go('settings') },
+    // My profile stays open to every role (own row only); Settings hides when the role can't open it (review S12).
+    ...(hideSettings ? [] : [{ key: 'settings', icon: 'setting-2', label: t('settings'), onSelect: go('settings') }]),
     { key: 'help', icon: 'message-question', label: t('help'), onSelect: go('help') },
     ...extraItems,
     { key: 'language', icon: 'translate', label: <span lang={other.locale}>{other.label}</span>, onSelect: switchLanguage },

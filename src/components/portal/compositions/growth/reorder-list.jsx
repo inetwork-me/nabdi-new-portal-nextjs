@@ -50,7 +50,18 @@ export function ReorderList({ items, onChange, className }) {
   const total = items.length
   const indexOf = (id) => items.findIndex((x) => x.id === id)
 
-  const focusHandle = (id) => requestAnimationFrame(() => handles.current[id]?.focus())
+  const moving = React.useRef(false) // a keyboard move re-renders the row and can blur the handle: not a real blur
+  const focusHandle = (id) =>
+    requestAnimationFrame(() => {
+      handles.current[id]?.focus()
+      moving.current = false
+    })
+  // Tabbing / clicking away while picked up drops the item where it is (it never stays grabbed off-focus).
+  const onBlur = (item) => {
+    if (moving.current || grab?.id !== item.id) return
+    setGrab(null)
+    setMessage(t('dropped', { name: item.title, position: indexOf(item.id) + 1, total }))
+  }
 
   const onKeyDown = (e, item) => {
     const i = indexOf(item.id)
@@ -68,6 +79,7 @@ export function ReorderList({ items, onChange, className }) {
     if (grab?.id !== item.id) return
     if (e.key === 'Escape') {
       e.preventDefault()
+      moving.current = true
       onChange?.(moveItem(items, i, grab.from))
       setGrab(null)
       setMessage(t('cancelled', { name: item.title, position: grab.from + 1, total }))
@@ -79,6 +91,7 @@ export function ReorderList({ items, onChange, className }) {
     e.preventDefault()
     const to = Math.max(0, Math.min(total - 1, i + dir))
     if (to === i) return
+    moving.current = true
     onChange?.(moveItem(items, i, to))
     setMessage(t('moved', { name: item.title, position: to + 1, total }))
     focusHandle(item.id)
@@ -136,6 +149,7 @@ export function ReorderList({ items, onChange, className }) {
                     aria-describedby={hintId}
                     aria-pressed={grab?.id === item.id}
                     onKeyDown={(e) => onKeyDown(e, item)}
+                    onBlur={() => onBlur(item)}
                     onPointerDown={(e) => onPointerDown(e, item)}
                     onPointerMove={(e) => onPointerMove(e, item)}
                     onPointerUp={(e) => onPointerUp(e, item)}

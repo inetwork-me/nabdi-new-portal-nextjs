@@ -18,6 +18,7 @@ export function slaStatus(minutesLeft, { warnBelowMin = SLA_WARN_BELOW_MIN } = {
   const over = minutesLeft < 0
   const m = Math.abs(Math.round(minutesLeft))
   const unit = m < 60 ? 'minutes' : m < 24 * 60 ? 'hours' : 'days'
+  // Rounding rule: whole units, always floored (never promise more time than is left), minimum 1 minute.
   const n = unit === 'minutes' ? Math.max(1, m) : unit === 'hours' ? Math.floor(m / 60) : Math.floor(m / (24 * 60))
   const tone = over ? 'over' : minutesLeft <= warnBelowMin ? 'warning' : 'ok'
   return { tone, unit, n }

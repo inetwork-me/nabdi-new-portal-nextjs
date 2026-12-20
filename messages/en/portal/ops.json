@@ -24,7 +24,9 @@
         "placeholder": "Write your reply to the user…",
         "channels": "Reply channels",
         "note": "Internal note",
-        "send": "Send reply"
+        "send": "Send reply",
+        "emptyReply": "Write your reply first",
+        "emptyNote": "Write the note first"
       }
     },
     "channel": {
@@ -45,7 +47,10 @@
         "noApp": "Hasn't installed the Nabdi app"
       },
       "keepOne": "SMS or WhatsApp has to stay on. We never send by the app alone.",
-      "appDetail": "In-app notification"
+      "appDetail": "In-app notification",
+      "required": "This channel has to stay on here.",
+      "requiredResolve": "When we resolve a ticket we always tell the user by SMS, WhatsApp and the app.",
+      "noTextChannel": "We can't send this without SMS or WhatsApp."
     },
     "roles": {
       "area": "Section",

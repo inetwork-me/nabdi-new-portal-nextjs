@@ -13,6 +13,7 @@
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { formatGregorian } from '@/lib/dates'
+import { cn } from '@/lib/utils'
 import { Link } from '@/i18n/navigation'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import {
@@ -26,9 +27,10 @@ import {
 } from '@/components/ui/alert-dialog'
 import { Button } from '@/components/ui/button'
 import { Field, FieldLabel } from '@/components/ui/field'
-import { InputGroup, InputGroupInput, InputGroupText } from '@/components/ui/input-group'
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
+import { CurrencyInput } from '@/components/nabdi/currency-input'
 import { DateField } from '@/components/nabdi/date-field'
 import {
   ResponsiveDialog,
@@ -40,23 +42,51 @@ import {
   ResponsiveDialogTitle,
 } from '@/components/nabdi/responsive-dialog'
 
-/** Value box: Input Group with the unit inside («%», «ر.س») — the DS Percent / Currency input look. */
+/** Digits and one decimal dot only ("1.2.3" → "1.23"). */
+function cleanDecimal(raw) {
+  const d = String(raw ?? '').replace(/[^\d.]/g, '')
+  const i = d.indexOf('.')
+  return i < 0 ? d : d.slice(0, i + 1) + d.slice(i + 1).replace(/\./g, '')
+}
+
+/**
+ * Value box. unit '%' → DS Input Group · Percent (A 25:11532 / EN 28:25993): «9%» with the % right after the number,
+ * at the start side (right in AR, left in EN). The row is an LTR island so the % always follows the digits; the input
+ * is sized to its value and a click anywhere in the box focuses it. unit 'ر.س' / 'SAR' → DS Currency input.
+ * Any other unit → plain Input Group with the unit as an end addon.
+ */
 function ValueInput({ id, value, onChange, unit, disabled, invalid, label }) {
+  const locale = useLocale()
+  const inputProps = {
+    id,
+    inputMode: 'decimal',
+    autoComplete: 'off',
+    value: value ?? '',
+    onChange: (e) => onChange?.(cleanDecimal(e.target.value)),
+    disabled,
+    'aria-invalid': invalid || undefined,
+    'aria-label': label,
+  }
+  if (unit === '%') {
+    const width = `${Math.max(1, String(value ?? '').length)}ch` // the group owns the padding; the input is exactly its digits wide
+    return (
+      <InputGroup
+        dir="ltr"
+        className={cn('cursor-text gap-0', locale === 'ar' ? 'justify-end' : 'justify-start')}
+        onClick={(e) => e.currentTarget.querySelector('input')?.focus()}
+      >
+        <InputGroupInput {...inputProps} style={{ width }} className="flex-none tabular-nums" />
+        <InputGroupAddon align="inline-end" className="ps-0 text-foreground">
+          %
+        </InputGroupAddon>
+      </InputGroup>
+    )
+  }
+  if (unit === 'ر.س' || unit === 'SAR') return <CurrencyInput {...inputProps} />
   return (
     <InputGroup>
-      <InputGroupInput
-        id={id}
-        dir="ltr"
-        inputMode="decimal"
-        autoComplete="off"
-        value={value ?? ''}
-        onChange={(e) => onChange?.(e.target.value.replace(/[^\d.]/g, ''))}
-        disabled={disabled}
-        aria-invalid={invalid || undefined}
-        aria-label={label}
-        className="text-start tabular-nums"
-      />
-      {unit && <InputGroupText dir="ltr">{unit}</InputGroupText>}
+      <InputGroupInput {...inputProps} className="tabular-nums" />
+      {unit && <InputGroupAddon align="inline-end">{unit}</InputGroupAddon>}
     </InputGroup>
   )
 }

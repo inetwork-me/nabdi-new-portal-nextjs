@@ -21,6 +21,7 @@ import { Avatar } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardTitle } from '@/components/ui/card'
+import { FieldError } from '@/components/ui/field'
 import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
 import { Textarea } from '@/components/ui/textarea'
@@ -82,11 +83,13 @@ export function TicketMessage({ kind = 'user', name, meta, initials, body, class
 
 /**
  * Reply composer. value / onChange (text). channels / onChannelsChange (string[]; default SMS, WhatsApp, Nabdi app).
- * onSend({ text, channels }) · onNote({ text }). Send stays disabled until there is text and SMS or WhatsApp is on;
- * the internal note needs text only (it never reaches the user).
+ * onSend({ text, channels }) · onNote({ text }). Both buttons stay enabled (Figma B 1007:3656 / 1007:4890) and validate
+ * on click: no text → field error under the Textarea; Send with no SMS / WhatsApp → error under the channels.
+ * The internal note needs text only (it never reaches the user).
  */
 export function ReplyComposer({ value, onChange, channels, onChannelsChange, onSend, onNote, className }) {
   const t = useTranslations('portal.ops.ticket.reply')
+  const tSend = useTranslations('portal.ops.send')
   const locale = useLocale()
   const id = React.useId()
   const [innerText, setInnerText] = React.useState('')
@@ -102,9 +105,11 @@ export function ReplyComposer({ value, onChange, channels, onChannelsChange, onS
     onChannelsChange?.(v)
   }
   const hasText = text.trim().length > 0
+  const [error, setError] = React.useState(null) // null | 'emptyReply' | 'emptyNote' | 'channel'
   const clear = () => {
     if (value === undefined) setInnerText('')
   }
+  const textError = error === 'emptyReply' || error === 'emptyNote'
 
   return (
     <div data-slot="reply-composer" className={cn('flex flex-col gap-4', className)}>
@@ -112,17 +117,38 @@ export function ReplyComposer({ value, onChange, channels, onChannelsChange, onS
         <Label htmlFor={`${id}-text`} className="type-label-sm text-foreground">
           {t('label')}
         </Label>
-        <Textarea id={`${id}-text`} value={text} placeholder={t('placeholder')} onChange={(e) => setText(e.target.value)} />
+        <Textarea
+          id={`${id}-text`}
+          value={text}
+          placeholder={t('placeholder')}
+          aria-invalid={textError || undefined}
+          aria-describedby={textError ? `${id}-err` : undefined}
+          onChange={(e) => {
+            setText(e.target.value)
+            if (textError) setError(null)
+          }}
+        />
+        {textError && <FieldError id={`${id}-err`}>{t(error)}</FieldError>}
       </div>
-      <ChannelChoices value={ch} onChange={setCh} legend={null} caption={null} />
+      <ChannelChoices
+        value={ch}
+        onChange={(v) => {
+          setCh(v)
+          if (error === 'channel') setError(null)
+        }}
+        legend={null}
+        caption={null}
+        error={error === 'channel' ? tSend('noTextChannel') : null}
+      />
       <div className="flex flex-wrap items-center justify-end gap-2">
         {primaryRightmost(
           [
             <Button
               key="note"
               variant="outline"
-              disabled={!hasText}
               onClick={() => {
+                if (!hasText) return setError('emptyNote')
+                setError(null)
                 onNote?.({ text })
                 clear()
               }}
@@ -132,8 +158,10 @@ export function ReplyComposer({ value, onChange, channels, onChannelsChange, onS
             </Button>,
             <Button
               key="send"
-              disabled={!hasText || !hasTextChannel(ch)}
               onClick={() => {
+                if (!hasText) return setError('emptyReply')
+                if (!hasTextChannel(ch)) return setError('channel')
+                setError(null)
                 onSend?.({ text, channels: ch })
                 clear()
               }}

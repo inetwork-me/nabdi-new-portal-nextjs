@@ -3,8 +3,8 @@
 // Role-only actions inside cards (WAVE0_MAP §24, DS gap 13; brief §6b, §7.11): never hidden, disabled with a DS Tooltip
 // naming who can do it («يعتمدها المدير المالي», «توافق عليه المالية: المبلغ فوق 500 ر.س», «تأكّد من رخصة المستودع أول»).
 // Same pattern as page-top's `disabledReason` (a disabled button gets no pointer or focus events, so a focusable wrapper
-// carries the tooltip and is the one control screen readers meet). `tooltipOpen` draws the tooltip open on first render
-// like the Figma frames (B 1019:4059, 1008:5045, 1028:3494); it closes on the first pointer leave / blur.
+// carries the tooltip and is the one control screen readers meet). `tooltipOpen` (showcase only) pins the tooltip open
+// like the Figma frames (B 1019:4059, 1008:5045, 1028:3494) until the first pointer leave / blur / Escape.
 // ActionGroup: buttons in reading order [⋯/tertiary…, secondary, primary]; primaryRightmost puts the primary visually
 // RIGHTMOST in both languages (Arabic: primary, secondary, ⋯ from the right; English: primary last).
 import * as React from 'react'
@@ -16,10 +16,21 @@ import { primaryRightmost } from '@/lib/reading-order'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 
-/** Wraps a disabled control with the role tooltip. reason: who can do it. label: the action's label. */
+/**
+ * Wraps a disabled control with the role tooltip. reason: who can do it. label: the action's label.
+ * tooltipOpen: controlled and pinned open (Radix closes uncontrolled tooltips when another one opens, so defaultOpen
+ * never showed on /ds); it unpins on the first pointer leave, blur, Escape or outside press, then works on hover/focus.
+ */
 export function RoleBlocked({ reason, label, tooltipOpen = false, side = 'top', tour, children }) {
+  const [open, setOpen] = React.useState(tooltipOpen)
+  const [pinned, setPinned] = React.useState(tooltipOpen)
+  const unpin = () => {
+    if (!pinned) return
+    setPinned(false)
+    setOpen(false)
+  }
   return (
-    <Tooltip defaultOpen={tooltipOpen}>
+    <Tooltip open={open} onOpenChange={(v) => (pinned && !v ? undefined : setOpen(v))}>
       <TooltipTrigger asChild>
         <span
           tabIndex={0}
@@ -28,12 +39,16 @@ export function RoleBlocked({ reason, label, tooltipOpen = false, side = 'top', 
           aria-label={`${label}. ${reason}`}
           data-disabled-reason={reason}
           data-tour={tour}
+          onPointerLeave={unpin}
+          onBlur={unpin}
           className="inline-flex rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
           {children}
         </span>
       </TooltipTrigger>
-      <TooltipContent side={side}>{reason}</TooltipContent>
+      <TooltipContent side={side} onEscapeKeyDown={unpin} onPointerDownOutside={unpin}>
+        {reason}
+      </TooltipContent>
     </Tooltip>
   )
 }

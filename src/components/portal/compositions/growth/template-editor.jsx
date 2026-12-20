@@ -17,7 +17,8 @@ import { Textarea } from '@/components/ui/textarea'
 import { ChoiceRow } from '@/components/nabdi/choice-row'
 import { GroupCard } from '@/components/portal/compositions/shared/form-group'
 import { ActionPair, ChannelSwitch, ChatPreview, InfoRows, LabeledField, SelectField } from './parts'
-import { TEMPLATE_VARIABLES, canTurnOff, fillTemplate, insertAtCaret, smsLength } from './rules'
+import { lockedTextChannel } from '@/components/portal/compositions/ops/channels'
+import { TEMPLATE_VARIABLES, fillTemplate, insertAtCaret, smsLength } from './rules'
 
 const PREVIEW_CHANNELS = ['whatsapp', 'sms', 'app']
 
@@ -103,13 +104,16 @@ export function VariableButtons({ variables = TEMPLATE_VARIABLES, onInsert, disa
   )
 }
 
-/** SMS counter line: «102 حرف من 134 · رسالتين نصية» / "102 of 134 characters · 2 SMS". text = the message as sent. */
+/**
+ * SMS counter line: «102 حرف من 134 · رسالتين نصيّتين» / "102 of 134 characters · 2 SMS". text = the message as sent.
+ * Arabic count via ICU plural: 1 رسالة نصيّة · 2 رسالتين نصيّتين · 3–10 {n} رسائل نصيّة · 11+ {n} رسالة نصيّة ({count} = Latin digits).
+ */
 export function SmsCounter({ text, id, className }) {
   const t = useTranslations('portal.growth.template')
   const len = smsLength(text)
   return (
     <p id={id} aria-live="polite" data-encoding={len.encoding} className={cn('type-caption text-muted-foreground', className)}>
-      {t('counter', { chars: len.units, limit: len.limit, segments: len.segments })}
+      {t('counter', { chars: len.units, limit: len.limit, segments: len.segments, count: String(len.segments) })}
     </p>
   )
 }
@@ -182,7 +186,7 @@ export function TemplateChannelsCard({ channels, onChange, recipient = 'patient'
     <GroupCard title={t('title')} className={className}>
       <div className="flex flex-col gap-2">
         {CHANNEL_KEYS.map((k) => {
-          const locked = channels[k] && !canTurnOff(k, channels, recipient)
+          const locked = recipient === 'patient' && k === lockedTextChannel(channels)
           return (
             <ChoiceRow
               key={k}

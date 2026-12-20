@@ -62,7 +62,7 @@ export function formatAmount(halalas, { decimals = true } = {}) {
 /**
  * "SAR 1,234.50" / «ر.س 1,234.50» (shown as "1,234.50 ر.س"). opts: { decimals, sign: 'auto'|'always'|'never', currency: true,
  * compact, inline }
- * Main Portal: same rule as the Charity Portal (copied). CHARITY PORTAL (WAVE0_MAP, offer cards B 2015:2106, invoice B 2021:2347, held C 2012:1185): every Arabic amount is drawn
+ * Same rule as the Charity Portal this code was copied from (its frames: offer cards B 2015:2106, invoice B 2021:2347, held C 2012:1185): every Arabic amount is drawn
  * in reading order, number first and ر.س after it (visually ر.س on the LEFT: «8,900 ر.س»), standalone or inline. So
  * Arabic always uses the inline form here. `standalone: true` keeps the Provider Portal form below if a frame ever needs it.
  * Provider Portal (Figma, Wave 5 Q1): a standalone amount is drawn with the number on the LEFT and ر.س on its RIGHT

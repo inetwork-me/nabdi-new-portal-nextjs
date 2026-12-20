@@ -149,7 +149,7 @@ export function DashboardHeader({
         />
       </div>
       <SimpleTooltip label={t('open')}>
-        <Button variant="ghost" size="icon" className="size-11 lg:hidden" aria-label={t('open')} aria-haspopup="dialog" onClick={openCommand} data-slot="header-search-button">
+        <Button variant="ghost" size="icon" className="size-11 md:hidden" aria-label={t('open')} aria-haspopup="dialog" onClick={openCommand} data-slot="header-search-button">
           <Icon name="search-normal-1" size={16} />
         </Button>
       </SimpleTooltip>

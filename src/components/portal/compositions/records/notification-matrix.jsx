@@ -57,7 +57,7 @@ export function NotificationMatrix({ events = NOTIFICATION_EVENTS, value, onChan
   }
 
   return (
-    <Card data-slot="notification-matrix" className={cn('gap-0 overflow-x-auto md:p-6', className)}>
+    <Card data-slot="notification-matrix" className={cn('relative gap-0 overflow-x-auto md:p-6', className)}>
       <div role="table" aria-label={t('event')} className="min-w-max">
         <div role="row" className={cn(GRID, 'rounded-md bg-muted px-4 py-3.5 type-label-sm text-muted-foreground')}>
           <span role="columnheader">{t('event')}</span>

@@ -84,7 +84,7 @@ export function RolesMatrix({
           <AlertDescription>{noteText}</AlertDescription>
         </Alert>
       )}
-      <div className="overflow-x-auto rounded-xl border border-border bg-card">
+      <div className="relative overflow-x-auto rounded-xl border border-border bg-card">
         <table className="w-full min-w-max border-collapse">
           <caption className="sr-only">{legendText}</caption>
           <thead>

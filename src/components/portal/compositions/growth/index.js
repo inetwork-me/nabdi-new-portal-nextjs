@@ -4,7 +4,6 @@ export {
   TEMPLATE_VARIABLES,
   fillTemplate,
   insertAtCaret,
-  canTurnOff,
   MESSAGE_RATES,
   campaignCost,
   BANNER_IMAGE_SPECS,

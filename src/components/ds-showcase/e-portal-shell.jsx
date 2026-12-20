@@ -52,6 +52,9 @@ const D = {
  * Desktop: the sidebar's collapse button swaps to the rail, the rail's expand button swaps back.
  * Tablet: rail by default; expand opens the sidebar as an overlay over the scrim (scrim / Esc / collapse closes it).
  */
+// Seeded support admin (brief §6i) for the Support-role demo.
+const SUPPORT_USER = { id: 'AD-003', name: { ar: 'سارة العنزي', en: 'Sara Al-Anazi' }, role: { ar: 'الدعم', en: 'Support' }, initials: { ar: 'سع', en: 'SA' } }
+
 function ShellDemo({ tablet = false, crumbs }) {
   const L = useL()
   const [collapsed, setCollapsed] = React.useState(false)
@@ -115,7 +118,7 @@ export function ShowcaseE() {
             <PortalSidebar counts={DEMO_COUNTS} activeHref="/providers" onCollapse={noop} />
           </Frame>
           <Frame label={L({ ar: 'لوحة التحكم نشطة · دور الدعم (يخفي الوحدات اللي ما يفتحها)', en: 'Dashboard active · Support role (modules it can’t open are hidden)' })} className="h-[760px]">
-            <PortalSidebar counts={{ bookings: 3, noof: 12 }} activeHref="/" hiddenModules={['charities', 'finance', 'banners', 'notifications', 'shipping', 'supply', 'reports', 'settings']} onCollapse={noop} />
+            <PortalSidebar counts={{ bookings: 3, noof: 12 }} activeHref="/" user={SUPPORT_USER} hiddenModules={['charities', 'finance', 'banners', 'notifications', 'shipping', 'supply', 'reports', 'settings']} onCollapse={noop} />
           </Frame>
         </div>
       </Section>

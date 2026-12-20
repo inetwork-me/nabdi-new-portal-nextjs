@@ -132,6 +132,7 @@ export function PortalSidebar({
 
       <UserMenu
         user={user}
+        hideSettings={hiddenModules.includes('settings')}
         onLogout={onLogout}
         align="start"
         side="top"

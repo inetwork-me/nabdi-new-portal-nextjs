@@ -194,7 +194,7 @@ export function ProvidersFilterBar({ query, onQueryChange, city, onCityChange, c
       className={className}
       mode={mode}
       breakpoint="lg"
-      search={{ value: query, onChange: (e) => onQueryChange?.(e?.target ? e.target.value : e), placeholder: t('search'), shortcut: true }}
+      search={{ value: query, onChange: (e) => onQueryChange?.(e?.target ? e.target.value : e), placeholder: t('search'), shortcut: 'hint' }}
       controls={[
         <FilterSelect key="city" label={t('allCities')} value={city} onValueChange={onCityChange} options={cities} />,
         <FilterSelect key="type" label={t('allTypes')} value={type} onValueChange={onTypeChange} options={types} />,

@@ -91,6 +91,7 @@ export function PortalRail({
       <div className="py-2">
         <UserMenu
           user={user}
+          hideSettings={hiddenModules.includes('settings')}
           onLogout={onLogout}
           align="end"
           side={endSide}

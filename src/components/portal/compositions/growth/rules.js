@@ -57,16 +57,7 @@ export function insertAtCaret(text = '', token = '', start = text.length, end = 
   return { text: text.slice(0, s) + token + text.slice(e), caret: s + token.length }
 }
 
-/**
- * Patient messages never go by the app alone (§6g): at least one of SMS / WhatsApp stays on.
- * Returns true when `channel` may be switched off given the current `channels` ({ app, sms, whatsapp, email }).
- */
-export function canTurnOff(channel, channels, recipient = 'patient') {
-  if (recipient !== 'patient') return true
-  if (channel === 'sms') return !!channels.whatsapp
-  if (channel === 'whatsapp') return !!channels.sms
-  return true
-}
+// The "never app-only" channel rule (§6g) lives in one place: ops/channels.js (lockedTextChannel / hasTextChannel).
 
 /* ------------------------------------------------------------------ campaign cost */
 

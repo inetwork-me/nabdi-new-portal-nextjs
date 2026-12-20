@@ -6,6 +6,9 @@
 // - A channel without a matching contact is DISABLED with its reason under the label, never hidden.
 // - Contacts are masked (maskMobile / maskEmail) and kept LTR.
 // - When exactly one of SMS / WhatsApp is on, it is locked (can't be unticked) with a tooltip saying why.
+// - `required` channels (Resolve ticket: SMS + WhatsApp + app, brief §6e) are always ticked and locked the same way.
+// - Lock tooltips sit on a wrapper span, never on the Checkbox (TooltipTrigger asChild overwrites its data-state).
+// - 4 in a row only when the block is wide enough for the masked contacts on one line (container ≥ xl), else 2×2.
 // ChannelChoices is the bare row set (also used by the ticket reply composer); SendToUserDialog wraps it in the DS
 // Dialog (Bottom Sheet below md) with Outline «إلغاء» + Primary «أرسل الرسالة» (primary rightmost in AR).
 import * as React from 'react'
@@ -13,6 +16,7 @@ import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
+import { FieldError } from '@/components/ui/field'
 import { SimpleTooltip } from '@/components/ui/tooltip'
 import {
   ResponsiveDialog,
@@ -52,36 +56,47 @@ export function useUserChannels(contacts, { showContacts = true } = {}) {
   }, [contacts, showContacts, t])
 }
 
+/** The ticked channels with the required ones added (only those available). */
+export function withRequired(channels, value = [], required = []) {
+  const rows = channels ?? USER_CHANNELS.map((key) => ({ key }))
+  const available = (k) => rows.some((r) => r.key === k && !r.disabledReason)
+  return [...new Set([...value, ...required])].filter(available)
+}
+
 /**
  * The 4 channel rows. channels: from useUserChannels (or [{ key }] when no contacts are known).
  * value: string[] of ticked keys. onChange(next). neverAppOnly (default true): lock the last SMS / WhatsApp.
+ * required: keys that are always ticked and can't be unticked (e.g. ['sms', 'whatsapp', 'app'] for Resolve);
+ * requiredReason: their tooltip (default «لازم تبقى هذي القناة هنا.»). error: message shown under the rows.
  * legend: text above (default «أرسلها عبر»; pass null to hide, e.g. inside the reply composer). caption: text under
  * (default «ما نرسل للمستخدم عبر التطبيق بس، دايم معه قناة ثانية.»; null hides it).
  */
-export function ChannelChoices({ channels, value = [], onChange, neverAppOnly = true, legend, caption, className }) {
+export function ChannelChoices({ channels, value = [], onChange, neverAppOnly = true, required = [], requiredReason, error, legend, caption, className }) {
   const t = useTranslations('portal.ops')
   const id = React.useId()
   const rows = channels ?? USER_CHANNELS.map((key) => ({ key }))
-  const available = (k) => !rows.find((r) => r.key === k)?.disabledReason
-  const ticked = value.filter(available)
+  const ticked = withRequired(rows, value, required)
   const locked = neverAppOnly ? lockedTextChannel(ticked) : null
+  const lockReason = (key) => (required.includes(key) ? (requiredReason ?? t('send.required')) : key === locked ? t('send.keepOne') : null)
   const toggle = (key, on) => {
-    if (!on && key === locked) return
+    if (!on && lockReason(key)) return
     onChange?.(on ? [...new Set([...ticked, key])] : ticked.filter((k) => k !== key))
   }
   const legendText = legend === undefined ? t('send.legend') : legend
   const captionText = caption === undefined ? t('send.neverAppOnly') : caption
 
   return (
-    <fieldset data-slot="channel-choices" className={cn('flex flex-col gap-3', className)}>
+    <fieldset data-slot="channel-choices" className={cn('@container flex flex-col gap-3', className)}>
       {legendText ? <legend className="mb-3 type-label-sm text-foreground">{legendText}</legend> : <legend className="sr-only">{t('ticket.reply.channels')}</legend>}
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 @xl:grid-cols-4">
         {rows.map((c) => {
           const cid = `${id}-${c.key}`
           const off = !!c.disabledReason
-          const isLocked = c.key === locked
+          const reason = off ? null : lockReason(c.key)
+          const isLocked = !!reason
           const checked = !off && ticked.includes(c.key)
           const desc = off ? c.disabledReason : c.detail
+          const isContact = !off && !!c.detail && c.key !== 'app'
           const box = (
             <Checkbox
               id={cid}
@@ -95,7 +110,7 @@ export function ChannelChoices({ channels, value = [], onChange, neverAppOnly = 
           )
           return (
             <div key={c.key} data-slot="channel-choice" data-disabled={off || undefined} data-locked={isLocked || undefined} className="flex min-h-11 items-start gap-3 md:min-h-0">
-              <span className="flex h-(--lh-label-sm) items-center">{isLocked ? <SimpleTooltip label={t('send.keepOne')}>
+              <span className="flex h-(--lh-label-sm) items-center">{isLocked ? <SimpleTooltip label={reason}>
                   {/* Tooltip on a wrapper: TooltipTrigger asChild would overwrite the checkbox's data-state. */}
                   <span className="inline-flex">{box}</span>
                 </SimpleTooltip> : box}</span>
@@ -105,8 +120,14 @@ export function ChannelChoices({ channels, value = [], onChange, neverAppOnly = 
                 </label>
                 {(desc || isLocked) && (
                   <span id={`${cid}-d`} className="type-caption text-muted-foreground">
-                    {desc}
-                    {isLocked && <span className="sr-only"> {t('send.keepOne')}</span>}
+                    {isContact ? (
+                      <bdi dir="ltr" className="whitespace-nowrap">
+                        {desc}
+                      </bdi>
+                    ) : (
+                      desc
+                    )}
+                    {isLocked && <span className="sr-only"> {reason}</span>}
                   </span>
                 )}
               </span>
@@ -115,6 +136,7 @@ export function ChannelChoices({ channels, value = [], onChange, neverAppOnly = 
         })}
       </div>
       {captionText && <p className="type-caption text-muted-foreground">{captionText}</p>}
+      {error && <FieldError>{error}</FieldError>}
     </fieldset>
   )
 }
@@ -130,19 +152,33 @@ export function defaultUserChannels(channels) {
  * onSend({ channels }) → the page mocks the send (store + send log) and shows the toast.
  * open / onOpenChange (controlled) or trigger (uncontrolled). sendLabel / cancelLabel override the footer copy
  * (Resolve ticket: «حلّ وأبلغها»). caption: override the line under the channels («نسألها بعدها عن رضاها عن الحل.»).
+ * required / requiredReason: as ChannelChoices (Resolve: required={['sms', 'whatsapp', 'app']}).
+ * Send is never disabled: with no SMS / WhatsApp it shows why under the channels and doesn't send.
  */
-export function SendToUserDialog({ title, description, contacts, children, onSend, open, onOpenChange, trigger, sendLabel, cancelLabel, caption, mode = 'auto' }) {
+export function SendToUserDialog({ title, description, contacts, children, onSend, open, onOpenChange, trigger, sendLabel, cancelLabel, caption, required = [], requiredReason, mode = 'auto' }) {
   const t = useTranslations('portal.ops.send')
   const channels = useUserChannels(contacts)
   const [inner, setInner] = React.useState(false)
   const [picked, setPicked] = React.useState(() => defaultUserChannels(channels))
+  const [tried, setTried] = React.useState(false)
+  // Another user (new contacts) → start again from that user's default channels.
+  const [prevContacts, setPrevContacts] = React.useState(contacts)
+  if (contacts !== prevContacts) {
+    setPrevContacts(contacts)
+    setPicked(defaultUserChannels(channels))
+    setTried(false)
+  }
   const isOpen = open ?? inner
   const setOpen = (v) => {
     if (open === undefined) setInner(v)
     onOpenChange?.(v)
-    if (!v) setPicked(defaultUserChannels(channels))
+    if (!v) {
+      setPicked(defaultUserChannels(channels))
+      setTried(false)
+    }
   }
-  const canSend = hasTextChannel(picked)
+  const sendTo = withRequired(channels, picked, required)
+  const canSend = hasTextChannel(sendTo)
   return (
     <ResponsiveDialog mode={mode} open={isOpen} onOpenChange={setOpen}>
       {trigger && <ResponsiveDialogTrigger asChild>{trigger}</ResponsiveDialogTrigger>}
@@ -153,16 +189,25 @@ export function SendToUserDialog({ title, description, contacts, children, onSen
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="flex flex-col gap-4">
           {children}
-          <ChannelChoices channels={channels} value={picked} onChange={setPicked} caption={caption} />
+          <ChannelChoices
+            channels={channels}
+            value={picked}
+            onChange={setPicked}
+            required={required}
+            requiredReason={requiredReason}
+            caption={caption}
+            error={tried && !canSend ? t('noTextChannel') : null}
+          />
         </ResponsiveDialogBody>
         <ResponsiveDialogFooter>
           <ResponsiveDialogClose asChild>
             <Button variant="outline">{cancelLabel ?? t('cancel')}</Button>
           </ResponsiveDialogClose>
           <Button
-            disabled={!canSend}
             onClick={() => {
-              onSend?.({ channels: picked })
+              setTried(true)
+              if (!canSend) return
+              onSend?.({ channels: sendTo })
               setOpen(false)
             }}
           >
