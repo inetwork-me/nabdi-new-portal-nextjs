@@ -1,1 +1,69 @@
-{}
+{
+  "flow": {
+    "requestSteps": {
+      "label": "خطوات الطلب",
+      "request": "الطلب",
+      "documents": "المستندات",
+      "contract": "العقد",
+      "signature": "التوقيع والختم",
+      "activation": "التفعيل",
+      "approval": "الاعتماد"
+    },
+    "docs": {
+      "title": "المستندات",
+      "count": "المستندات · {done} من {total}",
+      "verified": "مطابق",
+      "missing": "ناقص",
+      "returned": "رجّعناه",
+      "confirmed": "متأكَّد منه",
+      "view": "شوف",
+      "request": "اطلبه",
+      "markVerified": "تأكّدت منه"
+    },
+    "viewer": {
+      "preview": "معاينة الملف · صفحة {page} من {pages}",
+      "returnWithNote": "ارجعه بملاحظة",
+      "verified": "مطابق"
+    },
+    "settlement": {
+      "stepsTitle": "خطوات التسوية",
+      "steps": {
+        "exceptions": "الاستثناءات",
+        "wafeq": "قيود وافق",
+        "bankFile": "ملف البنك",
+        "statements": "الكشوف",
+        "approve": "اعتماد وتحويل"
+      },
+      "status": {
+        "running": "قيد التشغيل",
+        "waiting": "بانتظار الاعتماد",
+        "transferred": "حوّلناها"
+      },
+      "done": "خلصت"
+    },
+    "refund": {
+      "title": "سلّم الموافقات",
+      "steps": {
+        "auto": "تلقائي",
+        "support": "الدعم",
+        "finance": "المالية",
+        "financeManager": "المدير المالي"
+      }
+    },
+    "change": {
+      "appliesFrom": "يطبّق من",
+      "reason": "السبب",
+      "cancel": "إلغاء",
+      "review": "راجع التغيير",
+      "back": "رجوع",
+      "confirm": "أكّد التغيير",
+      "auditLink": "شوف سجل التدقيق"
+    },
+    "history": {
+      "change": "التغيير",
+      "by": "بواسطة",
+      "from": "من تاريخ",
+      "audit": "سجل التدقيق"
+    }
+  }
+}

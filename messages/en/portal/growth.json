@@ -1,1 +1,296 @@
-{}
+{
+  "growth": {
+    "template": {
+      "crumb": "TP-021",
+      "sendTest": "Send a test",
+      "save": "Save template",
+      "preview": {
+        "title": "Preview",
+        "switchLabel": "Preview channel",
+        "whatsapp": "WhatsApp",
+        "sms": "SMS",
+        "app": "App",
+        "note": "Preview uses sample data",
+        "meta": "Nabdi · {time}"
+      },
+      "status": {
+        "title": "WhatsApp status",
+        "status": "Status",
+        "submitted": "Submitted",
+        "usual": "Usual time",
+        "segment": "Segment",
+        "pending": "Pending approval",
+        "approved": "Approved",
+        "usualValue": "1 to 2 days",
+        "utility": "Service · Utility"
+      },
+      "pendingAlert": "WhatsApp is still reviewing this template. Until it is approved, the message goes by SMS instead.",
+      "details": {
+        "title": "Template details",
+        "name": "Template name",
+        "event": "Event",
+        "recipient": "Recipient"
+      },
+      "arabic": {
+        "title": "Arabic text",
+        "hint": "Tap a variable to add it to the text",
+        "insert": "Add {variable} to the text"
+      },
+      "counter": "{chars} of {limit} characters · {segments, plural, =1 {one SMS} other {# SMS}}",
+      "english": {
+        "title": "English text",
+        "hint": "Sent in English to users whose app language is English"
+      },
+      "channels": {
+        "title": "Channels",
+        "app": "App",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp",
+        "email": "Email",
+        "never": "Patient messages never go by the app alone. Keep SMS or WhatsApp on."
+      }
+    },
+    "campaign": {
+      "crumb": "New campaign",
+      "stepsLabel": "Campaign steps",
+      "steps": {
+        "audience": "Audience",
+        "message": "Message",
+        "schedule": "Schedule",
+        "review": "Review"
+      },
+      "cancel": "Cancel",
+      "next": "Next",
+      "previous": "Previous",
+      "schedule": "Schedule campaign",
+      "edit": "Edit",
+      "editLabel": "Edit {section}",
+      "name": {
+        "title": "Campaign name",
+        "label": "Name (team only)"
+      },
+      "who": {
+        "title": "Who gets it",
+        "segment": "Segment",
+        "city": "City",
+        "age": "Children age",
+        "active": "Last active",
+        "consent": "Only users who agreed to offers and awareness messages",
+        "skipRecent": "Skip users who got a campaign in the last 7 days"
+      },
+      "reach": {
+        "title": "Audience size",
+        "caption": "users match",
+        "whatsapp": "Have WhatsApp",
+        "sms": "SMS only",
+        "skipped": "Skipped"
+      },
+      "neverAlert": "Campaigns never go by the app alone. Every user gets SMS or WhatsApp.",
+      "review": {
+        "segment": "Segment",
+        "age": "Children age",
+        "reaches": "Reaches",
+        "reachesValue": "{n} users",
+        "template": "Template",
+        "channels": "Channels",
+        "channelsValue": "WhatsApp · SMS when no WhatsApp",
+        "leadsTo": "Leads to",
+        "sendDay": "Send day",
+        "time": "Time",
+        "pace": "Pace"
+      },
+      "cost": {
+        "title": "Expected cost",
+        "whatsapp": "WhatsApp",
+        "sms": "SMS",
+        "total": "Total"
+      },
+      "preview": "Preview"
+    },
+    "banner": {
+      "crumb": "New banner",
+      "saveDraft": "Save draft",
+      "publish": "Save & publish",
+      "arabic": {
+        "title": "Arabic content",
+        "headline": "Title",
+        "headlineHint": "Up to 40 characters",
+        "subtitle": "Subtitle",
+        "button": "Button text"
+      },
+      "english": {
+        "title": "English version",
+        "headline": "English title",
+        "subtitle": "English subtitle",
+        "button": "English button text"
+      },
+      "target": {
+        "title": "Where the banner leads",
+        "type": "Target type",
+        "typeHint": "Section · provider · service · product · offer · internal page · external link",
+        "offer": "Offer",
+        "types": {
+          "section": "Section",
+          "provider": "Provider",
+          "service": "Service",
+          "product": "Product",
+          "offer": "Offer",
+          "page": "Internal page",
+          "link": "External link"
+        }
+      },
+      "placement": {
+        "title": "Placement and audience",
+        "showsOn": "Shows on",
+        "app": "App · Home",
+        "store": "Store",
+        "website": "Website",
+        "city": "City",
+        "audience": "Audience"
+      },
+      "schedule": {
+        "title": "Schedule",
+        "starts": "Starts",
+        "ends": "Ends",
+        "endsHint": "Ends at 11:59 pm"
+      },
+      "images": {
+        "title": "Images",
+        "replace": "Replace",
+        "uploadAgain": "Upload again",
+        "app": "App image · 1080×480 · under 300 KB",
+        "web": "Website image · 2400×660 · under 500 KB",
+        "appName": "App image",
+        "webName": "Website image",
+        "appTooBig": "Over the limit · needs 1080×480 under 300 KB",
+        "webTooBig": "Over the limit · needs 2400×660 under 500 KB",
+        "appAlert": "The app image is over the limit. Upload one under 300 KB before publishing.",
+        "webAlert": "The website image is over the limit. Upload one under 500 KB before publishing.",
+        "wrongType": "The image must be a JPG or PNG"
+      },
+      "preview": {
+        "title": "Preview",
+        "switchLabel": "Preview placement",
+        "app": "App",
+        "store": "Store",
+        "website": "Website",
+        "greeting": "Hi Noura 👋",
+        "appNote": "Image 1080×480 · shows second on Home",
+        "webNote": "Image 2400×660 · shows at the top of the website home page"
+      }
+    },
+    "reorder": {
+      "tabs": {
+        "all": "All",
+        "active": "Active",
+        "scheduled": "Scheduled",
+        "ended": "Ended"
+      },
+      "tabsLabel": "Banner status",
+      "cancel": "Cancel",
+      "save": "Save order",
+      "info": "Drag a banner by its handle. This order is the order it shows on Home.",
+      "ctr": "CTR {value}",
+      "listLabel": "Banner order on Home",
+      "handle": "Reorder {name}, position {position} of {total}",
+      "keyboardHint": "Press Space to pick it up, the arrow keys to move it and Space again to drop it. Esc puts it back.",
+      "grabbed": "Picked up {name}. Position {position} of {total}.",
+      "moved": "{name} moved to position {position} of {total}.",
+      "dropped": "Dropped {name} at position {position} of {total}.",
+      "cancelled": "{name} went back to position {position} of {total}."
+    },
+    "providers": {
+      "tabsLabel": "Provider status",
+      "tabs": {
+        "new": "New requests",
+        "waiting": "Waiting for contract",
+        "active": "Activated",
+        "suspended": "Suspended"
+      },
+      "export": "Export",
+      "invite": "Invite provider",
+      "search": "Search by name or request no.",
+      "allCities": "All cities",
+      "allTypes": "All types",
+      "results": "{n} requests",
+      "stats": {
+        "new": "New requests",
+        "newCaption": "{n} missing documents",
+        "waiting": "Waiting for contract",
+        "waitingCaption": "Oldest sent 28 Jumada II",
+        "active": "Activated",
+        "activeCaption": "In 14 cities",
+        "suspended": "Suspended",
+        "suspendedCaption": "Nobody is suspended now"
+      },
+      "cols": {
+        "provider": "Provider",
+        "documents": "Documents",
+        "requested": "Requested",
+        "status": "Status",
+        "commission": "Suggested commission",
+        "actions": "Actions"
+      },
+      "docsOf": "{done} of {total}",
+      "card": {
+        "documents": "Documents: {done} of {total}",
+        "requested": "Requested {date}",
+        "commission": "Suggested commission"
+      },
+      "status": {
+        "missing": "Missing docs",
+        "missingLong": "Missing documents",
+        "ready": "Ready for contract",
+        "review": "In review"
+      },
+      "menu": {
+        "label": "Options for {name}",
+        "view": "View request",
+        "missing": "Ask for missing documents",
+        "ready": "Prepare contract",
+        "review": "Review documents"
+      },
+      "showMore": "Show {n} more providers"
+    },
+    "charts": {
+      "trend": {
+        "title": "Bookings in the last 12 days",
+        "desc": "26 Jumada II to 8 Rajab 1448 · today so far",
+        "foot": "Friday is the quietest day; the peak was Wednesday 7 Rajab with 629 bookings.",
+        "day": "Day",
+        "value": "Bookings"
+      },
+      "monthly": {
+        "title": "Order value by month",
+        "desc": "In millions of SAR",
+        "foot": "Rajab so far (8 days) · highest month Jumada II, SAR 7.0 million",
+        "month": "Month",
+        "value": "SAR million"
+      },
+      "type": {
+        "title": "Orders by type",
+        "total": "orders",
+        "foot": "Clinic bookings are more than half of all orders.",
+        "clinic": "Clinic bookings",
+        "pharmacy": "Pharmacy orders",
+        "home": "Home visits",
+        "imaging": "Imaging and lab",
+        "kind": "Type",
+        "value": "Orders"
+      },
+      "city": {
+        "title": "Orders by city",
+        "desc": "Number of bookings and orders",
+        "foot": "Riyadh has 40% of all orders.",
+        "riyadh": "Riyadh",
+        "jeddah": "Jeddah",
+        "dammam": "Dammam",
+        "makkah": "Makkah",
+        "madinah": "Madinah",
+        "other": "Other cities",
+        "city": "City",
+        "value": "Orders"
+      }
+    }
+  }
+}

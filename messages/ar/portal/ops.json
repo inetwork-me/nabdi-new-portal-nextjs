@@ -1,1 +1,87 @@
-{}
+{
+  "ops": {
+    "sla": {
+      "over": {
+        "minutes": "تأخرت {n, plural, one {دقيقة} two {دقيقتين} few {{count} دقائق} other {{count} دقيقة}}",
+        "hours": "تأخرت {n, plural, one {ساعة} two {ساعتين} few {{count} ساعات} other {{count} ساعة}}",
+        "days": "تأخرت {n, plural, one {يوم} two {يومين} few {{count} أيام} other {{count} يوم}}"
+      },
+      "left": {
+        "minutes": "باقي {n, plural, one {دقيقة} two {دقيقتين} few {{count} دقائق} other {{count} دقيقة}}",
+        "hours": "باقي {n, plural, one {ساعة} two {ساعتين} few {{count} ساعات} other {{count} ساعة}}",
+        "days": "باقي {n, plural, one {يوم} two {يومين} few {{count} أيام} other {{count} يوم}}"
+      }
+    },
+    "ticket": {
+      "status": {
+        "open": "مفتوحة",
+        "escalated": "متصعّدة"
+      },
+      "conversation": "المحادثة",
+      "internalNote": "ملاحظة داخلية",
+      "reply": {
+        "label": "ردّك",
+        "placeholder": "اكتب ردّك للمستخدم…",
+        "channels": "قنوات الرد",
+        "note": "ملاحظة داخلية",
+        "send": "أرسل الرد"
+      }
+    },
+    "channel": {
+      "sms": "رسالة نصية",
+      "whatsapp": "واتساب",
+      "email": "البريد",
+      "app": "تطبيق نبضي"
+    },
+    "send": {
+      "legend": "أرسلها عبر",
+      "neverAppOnly": "ما نرسل للمستخدم عبر التطبيق بس، دايم معه قناة ثانية.",
+      "cancel": "إلغاء",
+      "send": "أرسل الرسالة",
+      "reason": {
+        "noMobile": "ما عنده جوال مسجّل",
+        "noWhatsapp": "رقمه ما عليه واتساب",
+        "noEmail": "ما عندنا بريده",
+        "noApp": "ما نزّل تطبيق نبضي"
+      },
+      "keepOne": "لازم تبقى رسالة نصية أو واتساب، ما نرسل عبر التطبيق بس.",
+      "appDetail": "إشعار في التطبيق"
+    },
+    "roles": {
+      "area": "القسم",
+      "full": "كامل",
+      "view": "عرض",
+      "none": "—",
+      "note": "التعديل يطبّق من لحظة الحفظ على كل مشرف في الدور، وينحفظ في سجل التدقيق. المشرف العام عنده كل شي وما ينقفل.",
+      "legend": "كامل = يشوف ويعدّل · عرض = يشوف بس · — = ما يظهر له. اضغط أي خانة عشان تغيّرها.",
+      "locked": "المشرف العام عنده كل شي وما ينقفل.",
+      "cell": "{area} · {role}: {value}",
+      "noAccess": "ما يظهر له"
+    },
+    "notifications": {
+      "event": "الحدث",
+      "recipient": "المستلم",
+      "app": "التطبيق",
+      "sms": "رسالة نصية",
+      "whatsapp": "واتساب",
+      "email": "الإيميل",
+      "patientRule": "رسائل المريض ما تطلع بالتطبيق لحاله: لازم معها رسالة نصية أو واتساب.",
+      "keepOne": "لازم تبقى رسالة نصية أو واتساب لرسائل المريض.",
+      "cell": "{event} · {channel}"
+    },
+    "noof": {
+      "conversation": "المحادثة",
+      "waiting": "نوف حوّلت المحادثة لأن فيها {reason}. تنتظر موظف من {n, plural, one {دقيقة} two {دقيقتين} few {{count} دقائق} other {{count} دقيقة}}.",
+      "taken": "أنت ماسكة المحادثة الحين، ونوف واقفة. ردودك توصل ل{name} على واتساب.",
+      "composer": {
+        "label": "ردّك",
+        "placeholder": "اكتبي ردك هنا",
+        "send": "أرسل",
+        "caption": "يوصل على واتساب · المستخدم يشوف اسمك الأول بس"
+      }
+    },
+    "sectionNav": {
+      "section": "القسم"
+    }
+  }
+}

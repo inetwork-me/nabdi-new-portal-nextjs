@@ -1,1 +1,87 @@
-{}
+{
+  "ops": {
+    "sla": {
+      "over": {
+        "minutes": "{count} min over",
+        "hours": "{count} h over",
+        "days": "{n, plural, one {1 day} other {{count} days}} over"
+      },
+      "left": {
+        "minutes": "{count} min left",
+        "hours": "{count} h left",
+        "days": "{n, plural, one {1 day} other {{count} days}} left"
+      }
+    },
+    "ticket": {
+      "status": {
+        "open": "Open",
+        "escalated": "Escalated"
+      },
+      "conversation": "Conversation",
+      "internalNote": "Internal note",
+      "reply": {
+        "label": "Your reply",
+        "placeholder": "Write your reply to the user…",
+        "channels": "Reply channels",
+        "note": "Internal note",
+        "send": "Send reply"
+      }
+    },
+    "channel": {
+      "sms": "SMS",
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "app": "Nabdi app"
+    },
+    "send": {
+      "legend": "Send by",
+      "neverAppOnly": "We never message a user by the app alone. There is always a second channel.",
+      "cancel": "Cancel",
+      "send": "Send message",
+      "reason": {
+        "noMobile": "No mobile on file",
+        "noWhatsapp": "No WhatsApp on this number",
+        "noEmail": "No email on file",
+        "noApp": "Hasn't installed the Nabdi app"
+      },
+      "keepOne": "SMS or WhatsApp has to stay on. We never send by the app alone.",
+      "appDetail": "In-app notification"
+    },
+    "roles": {
+      "area": "Section",
+      "full": "Full",
+      "view": "View",
+      "none": "—",
+      "note": "Changes apply to everyone in the role as soon as you save, and are saved in the audit log. The super admin has everything and cannot be limited.",
+      "legend": "Full = view and edit · View = view only · — = hidden. Select any cell to change it.",
+      "locked": "The super admin has everything and cannot be limited.",
+      "cell": "{area} · {role}: {value}",
+      "noAccess": "Hidden"
+    },
+    "notifications": {
+      "event": "Event",
+      "recipient": "Recipient",
+      "app": "App",
+      "sms": "SMS",
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "patientRule": "Patient messages never go by the app alone: SMS or WhatsApp always goes with them.",
+      "keepOne": "Patient messages need SMS or WhatsApp to stay on.",
+      "cell": "{event} · {channel}"
+    },
+    "noof": {
+      "conversation": "Conversation",
+      "waiting": "Noof handed this over because it is {reason}. Waiting for staff for {n, plural, one {1 minute} other {{count} minutes}}.",
+      "taken": "You have this conversation now and Noof is paused. Your replies reach {name} on WhatsApp.",
+      "composer": {
+        "label": "Your reply",
+        "placeholder": "Write your reply here",
+        "send": "Send",
+        "caption": "Goes by WhatsApp · the user sees your first name only"
+      }
+    },
+    "sectionNav": {
+      "section": "Section"
+    }
+  }
+}

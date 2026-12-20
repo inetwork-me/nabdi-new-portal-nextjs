@@ -39,6 +39,8 @@ function DialogOverlay({ className, ...props }) {
 
 const DIALOG_SIZES = {
   sm: 'max-w-[min(400px,calc(100%-2rem))]',
+  // Main Portal confirm alerts (A 25:11656, B 1022:7100, C 1011:4004 / 1019:3747): 440.
+  confirm: 'max-w-[min(440px,calc(100%-2rem))]',
   // Bookings frames: Check in 424 (31:11085), the booking alerts 464 (Cancel / No-show / Remove service).
   xs: 'max-w-[min(424px,calc(100%-2rem))]',
   md: 'max-w-[min(464px,calc(100%-2rem))]',

@@ -1,1 +1,69 @@
-{}
+{
+  "flow": {
+    "requestSteps": {
+      "label": "Request steps",
+      "request": "Request",
+      "documents": "Documents",
+      "contract": "Contract",
+      "signature": "Signature & stamp",
+      "activation": "Activation",
+      "approval": "Approval"
+    },
+    "docs": {
+      "title": "Documents",
+      "count": "Documents · {done} of {total}",
+      "verified": "Verified",
+      "missing": "Missing",
+      "returned": "Returned",
+      "confirmed": "Verified",
+      "view": "View",
+      "request": "Request it",
+      "markVerified": "Mark verified"
+    },
+    "viewer": {
+      "preview": "File preview · page {page} of {pages}",
+      "returnWithNote": "Return with a note",
+      "verified": "Verified"
+    },
+    "settlement": {
+      "stepsTitle": "Settlement steps",
+      "steps": {
+        "exceptions": "Exceptions",
+        "wafeq": "Wafeq entries",
+        "bankFile": "Bank file",
+        "statements": "Statements",
+        "approve": "Approve & transfer"
+      },
+      "status": {
+        "running": "Running",
+        "waiting": "Waiting for approval",
+        "transferred": "Transferred"
+      },
+      "done": "Done"
+    },
+    "refund": {
+      "title": "Approval ladder",
+      "steps": {
+        "auto": "Automatic",
+        "support": "Support",
+        "finance": "Finance",
+        "financeManager": "Finance manager"
+      }
+    },
+    "change": {
+      "appliesFrom": "Applies from",
+      "reason": "Reason",
+      "cancel": "Cancel",
+      "review": "Review change",
+      "back": "Back",
+      "confirm": "Confirm change",
+      "auditLink": "See the audit log"
+    },
+    "history": {
+      "change": "Change",
+      "by": "By",
+      "from": "From",
+      "audit": "Audit log"
+    }
+  }
+}

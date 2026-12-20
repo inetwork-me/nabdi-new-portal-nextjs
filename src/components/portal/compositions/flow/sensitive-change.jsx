@@ -1,0 +1,247 @@
+'use client'
+
+// Sensitive-change dialog pair (brief §6b; WAVE0_MAP §14, DS gap 14). One component for commission, points, refund
+// ceilings, charity terms, Supply commission, zone fees, invoice prefix, the matrices, Noof rules and roles.
+// 1. Edit dialog (A 25:11532 / EN 28:25993, width 512): title + description; optional item Select («البند»); row
+//    current (disabled) | new; «يطبّق من» Date Field (shared Hijri Date Picker) with the Gregorian date + scope caption
+//    under it («9 يناير 2027 · على المدفوعات الجديدة بس»); optional reason Select; reason / note Textarea («السبب»);
+//    Info alert; footer Outline «إلغاء» + Primary «راجع التغيير» (primary rightmost).
+// 2. Confirm Alert Dialog (A 25:11656 / EN 28:26080, width 440): title, description (old → new, «يطبّق على … الجديدة
+//    بس»), Button Link sm «شوف سجل التدقيق» ALWAYS under the description (file C 1011:4004 / 1019:3747; A and B
+//    confirms lack it, the brief requires it), footer Outline «رجوع» (back to the edit dialog) + Primary «أكّد التغيير».
+// The caller shows the toast and writes the audit entry in onConfirm (brief §6b steps 3–4).
+import * as React from 'react'
+import { useLocale, useTranslations } from 'next-intl'
+import { formatGregorian } from '@/lib/dates'
+import { Link } from '@/i18n/navigation'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
+import { Button } from '@/components/ui/button'
+import { Field, FieldLabel } from '@/components/ui/field'
+import { InputGroup, InputGroupInput, InputGroupText } from '@/components/ui/input-group'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Textarea } from '@/components/ui/textarea'
+import { DateField } from '@/components/nabdi/date-field'
+import {
+  ResponsiveDialog,
+  ResponsiveDialogBody,
+  ResponsiveDialogContent,
+  ResponsiveDialogDescription,
+  ResponsiveDialogFooter,
+  ResponsiveDialogHeader,
+  ResponsiveDialogTitle,
+} from '@/components/nabdi/responsive-dialog'
+
+/** Value box: Input Group with the unit inside («%», «ر.س») — the DS Percent / Currency input look. */
+function ValueInput({ id, value, onChange, unit, disabled, invalid, label }) {
+  return (
+    <InputGroup>
+      <InputGroupInput
+        id={id}
+        dir="ltr"
+        inputMode="decimal"
+        autoComplete="off"
+        value={value ?? ''}
+        onChange={(e) => onChange?.(e.target.value.replace(/[^\d.]/g, ''))}
+        disabled={disabled}
+        aria-invalid={invalid || undefined}
+        aria-label={label}
+        className="text-start tabular-nums"
+      />
+      {unit && <InputGroupText dir="ltr">{unit}</InputGroupText>}
+    </InputGroup>
+  )
+}
+
+/**
+ * SensitiveChange.
+ * open / onOpenChange: the flow (edit → confirm). onConfirm({ item, value, appliesFrom, reason, note }) after «أكّد التغيير».
+ * edit: { title, description, info (Info alert text), scopeCaption («على المدفوعات الجديدة بس» / "new payments only") }.
+ * item: optional { label («البند»), options: [{ value, label }], value } — the Select above the values.
+ * values: { currentLabel, newLabel, current, initial, unit ('%' | 'ر.س' | 'SAR' | null) }.
+ * appliesFrom: initial ISO date (default: none). minDate: earliest ISO date allowed.
+ * reason: { label (default «السبب»), placeholder, initial (text), options?, initialOption } — options adds a reason Select above the note.
+ * note: { label, placeholder } — only used with reason.options (the Textarea then carries the note).
+ * confirm: { title, description(state) → string | string } — the description gets { value, appliesFrom } to say old → new.
+ * auditHref: target of «شوف سجل التدقيق» (always shown).
+ */
+export function SensitiveChange({
+  open,
+  onOpenChange,
+  onConfirm,
+  edit = {},
+  item,
+  values = {},
+  appliesFrom: initialDate,
+  minDate,
+  reason = {},
+  note = {},
+  confirm = {},
+  auditHref = '/settings/audit',
+  mode,
+}) {
+  const t = useTranslations('portal.flow.change')
+  const locale = useLocale()
+  const uid = React.useId()
+  const [step, setStep] = React.useState('edit')
+  const [itemValue, setItemValue] = React.useState(item?.value ?? '')
+  const [value, setValue] = React.useState(values.initial ?? '')
+  const [date, setDate] = React.useState(initialDate ?? '')
+  const [reasonValue, setReasonValue] = React.useState(reason.initialOption ?? '')
+  const [text, setText] = React.useState(reason.initial ?? '')
+  const [tried, setTried] = React.useState(false)
+
+  // Reset to the first step (and the initial values) whenever the flow opens.
+  const [wasOpen, setWasOpen] = React.useState(open)
+  if (open !== wasOpen) {
+    setWasOpen(open)
+    if (open) {
+      setStep('edit')
+      setItemValue(item?.value ?? '')
+      setValue(values.initial ?? '')
+      setDate(initialDate ?? '')
+      setReasonValue(reason.initialOption ?? '')
+      setText(reason.initial ?? '')
+      setTried(false)
+    }
+  }
+
+  const hasReasonSelect = Array.isArray(reason.options) && reason.options.length > 0
+  const missing = {
+    value: value === '' || String(value) === String(values.current),
+    date: !date,
+    reason: hasReasonSelect ? !reasonValue : !text.trim(),
+  }
+  const invalid = Object.values(missing).some(Boolean)
+  const state = { item: itemValue, value, appliesFrom: date, reason: hasReasonSelect ? reasonValue : text, note: hasReasonSelect ? text : '' }
+  const description = typeof confirm.description === 'function' ? confirm.description(state) : confirm.description
+
+  const review = () => {
+    setTried(true)
+    if (!invalid) setStep('confirm')
+  }
+  const close = () => onOpenChange?.(false)
+
+  return (
+    <>
+      <ResponsiveDialog open={open && step === 'edit'} onOpenChange={(o) => !o && close()} mode={mode}>
+        <ResponsiveDialogContent size="default">
+          <ResponsiveDialogHeader>
+            <ResponsiveDialogTitle>{edit.title}</ResponsiveDialogTitle>
+            {edit.description && <ResponsiveDialogDescription>{edit.description}</ResponsiveDialogDescription>}
+          </ResponsiveDialogHeader>
+          <ResponsiveDialogBody>
+            {item && (
+              <Field>
+                <FieldLabel htmlFor={`${uid}-item`}>{item.label}</FieldLabel>
+                <Select value={itemValue} onValueChange={setItemValue}>
+                  <SelectTrigger id={`${uid}-item`} className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {item.options.map((o) => (
+                      <SelectItem key={o.value} value={o.value}>
+                        {o.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
+            )}
+            <div className="grid grid-cols-2 gap-4">
+              <Field>
+                <FieldLabel htmlFor={`${uid}-current`}>{values.currentLabel}</FieldLabel>
+                <ValueInput id={`${uid}-current`} value={values.current} unit={values.unit} disabled />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor={`${uid}-new`}>{values.newLabel}</FieldLabel>
+                <ValueInput id={`${uid}-new`} value={value} onChange={setValue} unit={values.unit} invalid={tried && missing.value} />
+              </Field>
+            </div>
+            <Field>
+              <FieldLabel htmlFor={`${uid}-date`}>{t('appliesFrom')}</FieldLabel>
+              <DateField id={`${uid}-date`} value={date} onChange={setDate} calendar="hijri" minDate={minDate} invalid={tried && missing.date} className="w-full" />
+              {date && (
+                <p className="type-caption text-muted-foreground">
+                  {[formatGregorian(date, locale), edit.scopeCaption].filter(Boolean).join(' · ')}
+                </p>
+              )}
+            </Field>
+            {hasReasonSelect && (
+              <Field>
+                <FieldLabel htmlFor={`${uid}-reason`}>{reason.label ?? t('reason')}</FieldLabel>
+                <Select value={reasonValue} onValueChange={setReasonValue}>
+                  <SelectTrigger id={`${uid}-reason`} className="w-full" aria-invalid={(tried && missing.reason) || undefined}>
+                    <SelectValue placeholder={reason.placeholder} />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {reason.options.map((o) => (
+                      <SelectItem key={o.value} value={o.value}>
+                        {o.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
+            )}
+            <Field>
+              <FieldLabel htmlFor={`${uid}-text`}>{hasReasonSelect ? note.label : (reason.label ?? t('reason'))}</FieldLabel>
+              <Textarea
+                id={`${uid}-text`}
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                placeholder={hasReasonSelect ? note.placeholder : reason.placeholder}
+                aria-invalid={(!hasReasonSelect && tried && missing.reason) || undefined}
+                className="min-h-24"
+              />
+            </Field>
+            {edit.info && (
+              <Alert variant="info">
+                <AlertDescription className="type-label-sm">{edit.info}</AlertDescription>
+              </Alert>
+            )}
+          </ResponsiveDialogBody>
+          <ResponsiveDialogFooter>
+            <Button variant="outline" onClick={close}>
+              {t('cancel')}
+            </Button>
+            <Button onClick={review}>{t('review')}</Button>
+          </ResponsiveDialogFooter>
+        </ResponsiveDialogContent>
+      </ResponsiveDialog>
+
+      <AlertDialog open={open && step === 'confirm'} onOpenChange={(o) => !o && close()}>
+        <AlertDialogContent size="confirm">
+          <AlertDialogHeader>
+            <AlertDialogTitle>{confirm.title}</AlertDialogTitle>
+            {description && <AlertDialogDescription>{description}</AlertDialogDescription>}
+            <Button variant="link" size="sm" asChild className="self-start px-0">
+              <Link href={auditHref}>{t('auditLink')}</Link>
+            </Button>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <Button variant="outline" onClick={() => setStep('edit')}>
+              {t('back')}
+            </Button>
+            <AlertDialogAction
+              onClick={() => {
+                onConfirm?.(state)
+                close()
+              }}
+            >
+              {t('confirm')}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
+  )
+}

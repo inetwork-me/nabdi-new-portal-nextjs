@@ -1,5 +1,4 @@
-// Records, people & charts compositions (Wave 0, WAVE0_MAP §4.14–4.16).
-export { CHARITY_ROLES, CHARITY_PERMISSION_GROUPS, charityCan } from './charity-permissions'
-export { PermissionMatrix, RoleCard, RoleCards } from './permission-matrix'
-export { RecordsChartCard, VerticalBars, HorizontalBars, Donut } from './charts'
-export { SendToBeneficiary, SendToBeneficiaryPanel, buildBeneficiaryChannels, maskMobile, maskEmail, SEND_CHANNEL_KEYS } from './send-to-beneficiary'
+// Records compositions (Wave 0): matrices (WAVE0_MAP §16) + charts (§21, Builder C owns charts.jsx).
+export * from './charts'
+export { RolesMatrix, ADMIN_ROLES, ADMIN_AREAS, ADMIN_ROLE_CELLS } from './roles-matrix'
+export { NotificationMatrix, NOTIFICATION_EVENTS, NOTIFY_CHANNELS } from './notification-matrix'

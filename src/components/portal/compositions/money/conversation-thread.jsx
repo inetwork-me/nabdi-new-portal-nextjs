@@ -1,49 +1,27 @@
 'use client'
 
-// Conversation thread (WAVE0_MAP §4.12, B 2021:3366 in dispute 2021:2940 / EN 2023:7675). Card gap 8, Title
-// «المحادثة». Message py 12 gap 8, Separators between. Top row: Avatar 40 initials + name (Label 16) over org (Caption
-// muted) at the start, time (Caption muted) at the end. Bubble full width px 12 py 10 radius lg Body sm:
-// muted for charity and provider, primary-soft for Nabdi staff. No composer inside the card (page action "Add a reply").
+// Kept for money/index.js (dispute conversation, WAVE0_MAP §4.12): a read-only thread built on the ops ticket thread
+// (ops/ticket-thread.jsx). side: 'charity' | 'provider' → muted bubble · 'nabdi' → Noof/staff primary-soft bubble.
+// org + time are joined into the meta line («المزود · 7 رجب 11:30 ص»).
 import * as React from 'react'
-import { useTranslations } from 'next-intl'
-import { cn } from '@/lib/utils'
-import { Avatar } from '@/components/ui/avatar'
-import { Card, CardTitle } from '@/components/ui/card'
-import { SeparatedRows } from './pay-row'
-import { MONEY_CARD } from './stage-card'
+import { TicketMessage, TicketThread } from '../ops/ticket-thread'
 
-/** One message. side: 'charity' | 'provider' | 'nabdi' (Nabdi staff gets the primary-soft bubble). */
-export function ThreadMessage({ name, org, initials, time, body, side = 'charity', className }) {
-  return (
-    <article data-slot="thread-message" data-side={side} className={cn('flex flex-col gap-2 py-3', className)}>
-      <header className="flex items-center gap-2">
-        <div className="flex min-w-0 flex-1 items-center gap-3">
-          <Avatar initials={initials} />
-          <div className="flex min-w-0 flex-col">
-            <span className="truncate type-label text-foreground">{name}</span>
-            {org && <span className="truncate type-caption text-muted-foreground">{org}</span>}
-          </div>
-        </div>
-        {time && <span className="shrink-0 type-caption text-muted-foreground">{time}</span>}
-      </header>
-      <p className={cn('rounded-lg px-3 py-2.5 type-body-sm text-foreground', side === 'nabdi' ? 'bg-primary-soft' : 'bg-muted')}>{body}</p>
-    </article>
-  )
+const KIND = { charity: 'user', provider: 'provider', nabdi: 'noof' }
+const toMessage = ({ name, org, initials, time, body, side = 'charity', id }) => ({
+  id,
+  kind: KIND[side] ?? 'user',
+  name,
+  initials,
+  body,
+  meta: [org, time].filter(Boolean).join(' · '),
+})
+
+/** One message. side: 'charity' | 'provider' | 'nabdi'. */
+export function ThreadMessage(props) {
+  return <TicketMessage {...toMessage(props)} className={props.className} />
 }
 
-/** ConversationThread. messages: [{ id, name, org, initials, time, body, side }]. title defaults to «المحادثة». */
+/** messages: [{ id, name, org, initials, time, body, side }]. title defaults to «المحادثة». No composer. */
 export function ConversationThread({ title, messages = [], className }) {
-  const t = useTranslations('portal.money.thread')
-  return (
-    <Card data-slot="conversation-thread" className={cn(MONEY_CARD, 'h-full gap-2', className)}>
-      <CardTitle as="h3">{title ?? t('title')}</CardTitle>
-      <div className="flex flex-col">
-        <SeparatedRows>
-          {messages.map((m, i) => (
-            <ThreadMessage key={m.id ?? i} {...m} />
-          ))}
-        </SeparatedRows>
-      </div>
-    </Card>
-  )
+  return <TicketThread title={title} messages={messages.map(toMessage)} composer={false} className={className} />
 }
