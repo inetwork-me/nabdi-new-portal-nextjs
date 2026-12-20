@@ -26,19 +26,19 @@ export function Money({ halalas, decimals = 'auto', className }) {
 
 /**
  * InfoRow. label: string. value: node, or pass `amount` (halalas) for money. ltr: the value is an id / number and
- * stays LTR inside Arabic (<bdi dir="ltr">).
+ * stays LTR inside Arabic (<bdi dir="ltr">). strong: the total row (bold value, e.g. «الصافي للمزود», A 21:8576).
  */
-export function InfoRow({ label, value, amount, ltr = false, className }) {
+export function InfoRow({ label, value, amount, ltr = false, strong = false, className }) {
   const v = amount != null ? <Money halalas={amount} /> : ltr ? <bdi dir="ltr">{value}</bdi> : value
   return (
     <div data-slot="info-row" className={cn('flex items-center justify-between gap-2 py-2.5', className)}>
       <span className="min-w-0 type-body-sm text-muted-foreground">{label}</span>
-      <span className="min-w-0 text-end type-label-sm text-foreground">{v}</span>
+      <span className={cn('min-w-0 text-end text-foreground', strong ? 'type-label font-bold' : 'type-label-sm')}>{v}</span>
     </div>
   )
 }
 
-/** rows: [{ key, label, value, amount, ltr }]. */
+/** rows: [{ key, label, value, amount, ltr, strong }]. */
 export function InfoRows({ rows = [], className }) {
   return (
     <div data-slot="info-rows" className={cn('flex flex-col', className)}>

@@ -94,9 +94,11 @@ function ValueInput({ id, value, onChange, unit, disabled, invalid, label }) {
 /**
  * SensitiveChange.
  * open / onOpenChange: the flow (edit → confirm). onConfirm({ item, value, appliesFrom, reason, note }) after «أكّد التغيير».
- * edit: { title, description, info (Info alert text), scopeCaption («على المدفوعات الجديدة بس» / "new payments only") }.
+ * edit: { title, description, info (Info alert text, or (state) → text so it follows the item / date),
+ *   scopeCaption («على المدفوعات الجديدة بس» / "new payments only") }.
  * item: optional { label («البند»), options: [{ value, label }], value } — the Select above the values.
- * values: { currentLabel, newLabel, current, initial, unit ('%' | 'ر.س' | 'SAR' | null) }.
+ * values: { currentLabel, newLabel, current (value, or (state) → value for the chosen item), initial,
+ *   unit ('%' | 'ر.س' | 'SAR' | null), valid?: (value) → boolean (range check, e.g. 0 < % ≤ 100) }.
  * appliesFrom: initial ISO date (default: none). minDate: earliest ISO date allowed.
  * reason: { label (default «السبب»), placeholder, initial (text), options?, initialOption } — options adds a reason Select above the note.
  * note: { label, placeholder } — only used with reason.options (the Textarea then carries the note).
@@ -145,13 +147,15 @@ export function SensitiveChange({
   }
 
   const hasReasonSelect = Array.isArray(reason.options) && reason.options.length > 0
+  const state = { item: itemValue, value, appliesFrom: date, reason: hasReasonSelect ? reasonValue : text, note: hasReasonSelect ? text : '' }
+  const current = typeof values.current === 'function' ? values.current(state) : values.current
+  const info = typeof edit.info === 'function' ? edit.info(state) : edit.info
   const missing = {
-    value: value === '' || String(value) === String(values.current),
+    value: value === '' || String(value) === String(current) || (values.valid ? !values.valid(value) : false),
     date: !date,
     reason: hasReasonSelect ? !reasonValue : !text.trim(),
   }
   const invalid = Object.values(missing).some(Boolean)
-  const state = { item: itemValue, value, appliesFrom: date, reason: hasReasonSelect ? reasonValue : text, note: hasReasonSelect ? text : '' }
   const description = typeof confirm.description === 'function' ? confirm.description(state) : confirm.description
 
   const review = () => {
@@ -189,7 +193,7 @@ export function SensitiveChange({
             <div className="grid grid-cols-2 gap-4">
               <Field>
                 <FieldLabel htmlFor={`${uid}-current`}>{values.currentLabel}</FieldLabel>
-                <ValueInput id={`${uid}-current`} value={values.current} unit={values.unit} disabled />
+                <ValueInput id={`${uid}-current`} value={current} unit={values.unit} disabled />
               </Field>
               <Field>
                 <FieldLabel htmlFor={`${uid}-new`}>{values.newLabel}</FieldLabel>
@@ -233,9 +237,9 @@ export function SensitiveChange({
                 className="min-h-24"
               />
             </Field>
-            {edit.info && (
+            {info && (
               <Alert variant="info">
-                <AlertDescription className="type-label-sm">{edit.info}</AlertDescription>
+                <AlertDescription className="type-label-sm">{info}</AlertDescription>
               </Alert>
             )}
           </ResponsiveDialogBody>

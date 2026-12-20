@@ -278,6 +278,7 @@ export function MessageProviderDialog({ provider, open, onOpenChange }) {
 
 export function SuspendProviderDialog({ provider, open, onOpenChange, onDone }) {
   const t = useTranslations('providers')
+  const tErr = useTranslations('common.errors')
   const x = useProviderText()
   const uid = React.useId()
   const isDrawn = provider?.id === 'PR-0009'
@@ -309,8 +310,9 @@ export function SuspendProviderDialog({ provider, open, onOpenChange, onDone }) 
       reasonLabel: { ar: tReason(t, form.reason, 'ar'), en: tReason(t, form.reason, 'en') },
       note: form.note.trim(),
     })
-    notify.warning(t('suspend.toast', { name }), { description: t('suspend.toastBody') })
     onOpenChange(false)
+    if (!res) return notify.error(tErr('server'))
+    notify.warning(t('suspend.toast', { name }), { description: t('suspend.toastBody') })
     onDone?.(res)
   }
   return (
@@ -361,6 +363,7 @@ export const suspendReasonText = (key) => REASON_TEXT[key] ?? null
 
 export function ReactivateProviderDialog({ provider, open, onOpenChange, onDone }) {
   const t = useTranslations('providers')
+  const tErr = useTranslations('common.errors')
   const x = useProviderText()
   if (!provider) return null
   const name = x.name(provider)
@@ -376,6 +379,7 @@ export function ReactivateProviderDialog({ provider, open, onOpenChange, onDone 
           <AlertDialogAction
             onClick={() => {
               const res = reactivateProvider({ providerId: provider.id })
+              if (!res) return notify.error(tErr('server'))
               notify.success(t('reactivate.toast', { name }), { description: t('reactivate.toastBody') })
               onDone?.(res)
             }}

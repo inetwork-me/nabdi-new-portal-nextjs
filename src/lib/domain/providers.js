@@ -137,8 +137,12 @@ export function profileOf(p) {
 /** The rate in force on `day` for an item: the last history entry for it that applies by then, else the item's rate. */
 export function commissionRate(p, item, day = DEMO_TODAY) {
   const c = profileOf(p).commission
-  const due = c.history.filter((h) => h.item === item && h.appliesFrom <= day).sort((a, b) => a.appliesFrom.localeCompare(b.appliesFrom))
-  return due.length ? due.at(-1).to : (c.items[item] ?? null)
+  // History is newest-first (unshift): on equal dates the newer entry (lower index) must win, so it sorts last.
+  const due = c.history
+    .map((h, i) => ({ h, i }))
+    .filter(({ h }) => h.item === item && h.appliesFrom <= day)
+    .sort((a, b) => a.h.appliesFrom.localeCompare(b.h.appliesFrom) || b.i - a.i)
+  return due.length ? due.at(-1).h.to : (c.items[item] ?? null)
 }
 
 /** The list's commission column: the main item's rate today (falls back to the row's rate). */
@@ -149,9 +153,10 @@ export function mainRate(p, day = DEMO_TODAY) {
 
 /** History rows, newest first, each with `scheduled` (applies after `day`). */
 export function commissionHistory(p, day = DEMO_TODAY) {
-  return [...profileOf(p).commission.history]
-    .sort((a, b) => b.appliesFrom.localeCompare(a.appliesFrom) || String(b.at ?? '').localeCompare(String(a.at ?? '')))
-    .map((h) => ({ ...h, scheduled: h.appliesFrom > day }))
+  return profileOf(p)
+    .commission.history.map((h, i) => ({ h, i }))
+    .sort((a, b) => b.h.appliesFrom.localeCompare(a.h.appliesFrom) || a.i - b.i)
+    .map(({ h }) => ({ ...h, scheduled: h.appliesFrom > day }))
 }
 
 /** "10%" / "2.5%" (Latin digits, no trailing zeros). */
@@ -189,7 +194,8 @@ export function joinChannels(keys, words, locale, { prefixAr = 'ب', prefixEn = 
 /* ------------------------------------------------------------------ actions (draft form) */
 
 /** The drawn demo change (Audit log A 46:5700, My alerts A 50:8139): Taiba 10% → 9% = AU-20917 at 7 Rajab 2:14 pm. */
-const DRAWN_CHANGE = { providerId: 'PR-0009', item: 'bookings', auditId: 'AU-20917', alertId: 'AL-113', at: '2026-12-16T14:14:00+03:00' }
+// Only the drawn values (9% from 1 Shaaban 1448) reuse the drawn id and time; any other change gets DEMO_NOW + nextId.
+const DRAWN_CHANGE = { providerId: 'PR-0009', item: 'bookings', to: 0.09, appliesFrom: '2027-01-09', auditId: 'AU-20917', alertId: 'AL-113', at: '2026-12-16T14:14:00+03:00' }
 
 /**
  * Edit commission → Confirm (A 25:11532 → 25:11656): schedules `to` for `item` from `appliesFrom` (new payments only),
@@ -198,11 +204,17 @@ const DRAWN_CHANGE = { providerId: 'PR-0009', item: 'bookings', auditId: 'AU-209
  */
 export function applyCommissionChange(draft, { providerId, item, to, appliesFrom, reason }) {
   const p = draft.data.providers.find((x) => x.id === providerId)
-  if (!p) return null
+  if (!p || !(to > 0 && to <= 1) || !appliesFrom) return null
   if (!p.profile) p.profile = profileOf(p)
   const who = currentUser(draft)
-  const from = commissionRate(p, item, DEMO_TODAY)
-  const drawn = providerId === DRAWN_CHANGE.providerId && item === DRAWN_CHANGE.item && !draft.data.audit?.some((a) => a.id === DRAWN_CHANGE.auditId)
+  // The rate the change replaces: what applies on its own date (a change already scheduled for that day counts).
+  const from = commissionRate(p, item, appliesFrom > DEMO_TODAY ? appliesFrom : DEMO_TODAY)
+  const drawn =
+    providerId === DRAWN_CHANGE.providerId &&
+    item === DRAWN_CHANGE.item &&
+    Math.abs(to - DRAWN_CHANGE.to) < 1e-9 &&
+    appliesFrom === DRAWN_CHANGE.appliesFrom &&
+    !draft.data.audit?.some((a) => a.id === DRAWN_CHANGE.auditId)
   const at = drawn ? DRAWN_CHANGE.at : DEMO_NOW
   const label = itemLabel(item)
   const name = p.name

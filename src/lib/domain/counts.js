@@ -13,10 +13,18 @@ export function ticketsCloseToSla(state, now = DEMO_NOW) {
   return len(state.data.tickets, (x) => x.status !== 'resolved' && x.dueAt && new Date(x.dueAt).getTime() - t > 0 && new Date(x.dueAt).getTime() - t < 6 * HOUR)
 }
 
+/**
+ * Providers badge = join requests still in the admin's review: stage new, plus a request whose contract the admin issued
+ * here and has not activated yet (contract.issuedInDemo — the seeded «بانتظار العقد» rows were sent before the demo and are the
+ * provider's move). So PR-0143 keeps 4 through Issue → Approve (Figma 20:6972 / 20:7602 / 20:8275) and drops to 3 on
+ * activation (brief §6a); Reject drops it at once.
+ */
+export const inProviderReview = (p) => p.stage === 'new' || (p.stage === 'contract' && Boolean(p.contract?.issuedInDemo))
+
 export function navCounts(state) {
   const d = state.data
   return {
-    providers: len(d.providers, (p) => p.stage === 'new'),
+    providers: len(d.providers, inProviderReview),
     charities: len(d.charities, (c) => c.stage === 'new'),
     bookings: ticketsCloseToSla(state),
     finance: len(d.settlements, (s) => s.status === 'open'),

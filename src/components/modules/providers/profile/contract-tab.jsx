@@ -169,13 +169,14 @@ function RenewalCard({ provider }) {
 function EditCommission({ provider, open, onOpenChange }) {
   const t = useTranslations('providers.profile.edit')
   const tp = useTranslations('providers')
+  const tc = useTranslations('common')
   const x = useProviderText()
   const c = profileOf(provider).commission
   const contract = profileOf(provider).contract
   const items = COMMISSION_ITEMS.filter((k) => c.items[k] != null)
   const main = c.main
   const drawn = provider.id === DRAWN.providerId
-  const current = commissionRate(provider, main)
+  const rateOf = (s) => commissionRate(provider, s.item || main)
   const name = x.name(provider)
   const label = (k) => tp(`items.${k}`)
   const initialDate = drawn ? DRAWN.appliesFrom : ''
@@ -186,13 +187,17 @@ function EditCommission({ provider, open, onOpenChange }) {
       edit={{
         title: t('title'),
         description: contract?.no ? t('description', { name, no: contract.no }) : name,
-        info: initialDate
-          ? t('info', { item: main === 'bookings' ? t('infoBookings') : label(main), date: x.hijri(initialDate, { year: false }), rate: percent(current) })
-          : tp('profile.contract.commissionInfo'),
+        // Follows the chosen item and date («… قبل 1 شعبان تبقى على 10%»); no date yet → the general line.
+        info: (s) => {
+          const item = s.item || main
+          return s.appliesFrom
+            ? t('info', { item: item === 'bookings' ? t('infoBookings') : label(item), date: x.hijri(s.appliesFrom, { year: false }), rate: percent(rateOf(s)) })
+            : tp('profile.contract.commissionInfo')
+        },
         scopeCaption: t('scope'),
       }}
       item={{ label: t('item'), value: main, options: items.map((k) => ({ value: k, label: label(k) })) }}
-      values={{ currentLabel: t('current'), newLabel: t('new'), current: num(current), initial: drawn ? DRAWN.value : '', unit: '%' }}
+      values={{ currentLabel: t('current'), newLabel: t('new'), current: (s) => num(rateOf(s)), initial: drawn ? DRAWN.value : '', unit: '%', valid: (v) => Number(v) > 0 && Number(v) <= 100 }}
       appliesFrom={initialDate}
       minDate={DEMO_TODAY}
       reason={{ initial: drawn ? t('drawnReason') : '', placeholder: t('reasonPlaceholder') }}
@@ -212,7 +217,8 @@ function EditCommission({ provider, open, onOpenChange }) {
       auditHref={`/settings/audit?q=${encodeURIComponent(provider.id)}`}
       onConfirm={(s) => {
         const to = Number(s.value) / 100
-        changeCommission({ providerId: provider.id, item: s.item || main, to, appliesFrom: s.appliesFrom, reason: String(s.reason ?? '').trim() })
+        const done = changeCommission({ providerId: provider.id, item: s.item || main, to, appliesFrom: s.appliesFrom, reason: String(s.reason ?? '').trim() })
+        if (!done) return notify.error(tc('errors.server'))
         notify.success(t('toast'), { description: t('toastBody', { rate: `${s.value}%`, date: x.hijri(s.appliesFrom) }) })
       }}
     />

@@ -14,7 +14,7 @@ import { useSearchParams } from 'next/navigation'
 import { Link, useRouter } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 import { DEMO_TODAY, toHijri } from '@/lib/dates'
-import { csvDocument } from '@/lib/csv'
+import { xlsxDocument, XLSX_TYPE } from '@/lib/xlsx'
 import { downloadBlob } from '@/lib/pdf'
 import { useHydrated, useStore, shallowEqual } from '@/lib/store/use-store'
 import {
@@ -42,6 +42,7 @@ import { Empty } from '@/components/ui/empty'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
 import { Skeleton } from '@/components/ui/skeleton'
+import { FlowAction } from '@/components/portal/compositions/flow'
 import { IconTile } from '@/components/portal/icon-tile'
 import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
 import { TabsRow } from '@/components/portal/page-top'
@@ -91,6 +92,7 @@ function FromQuery() {
 function ListBody({ tab, forced, inviteParam = false }) {
   const t = useTranslations('providers.list')
   const tp = useTranslations('providers')
+  const tPages = useTranslations('pages')
   const router = useRouter()
   const x = useProviderText()
   const access = useProviderAccess()
@@ -121,13 +123,16 @@ function ListBody({ tab, forced, inviteParam = false }) {
   const close = () => setDialog(null)
   const doExport = () => {
     const h = toHijri(DEMO_TODAY)
-    const file = `providers-${h.year}-${String(h.month).padStart(2, '0')}-${String(h.day).padStart(2, '0')}.csv`
+    const file = `providers-${h.year}-${String(h.month).padStart(2, '0')}-${String(h.day).padStart(2, '0')}.xlsx`
     const c = (k) => tp(`export.cols.${k}`)
-    const csv = csvDocument([
-      [c('id'), c('name'), c('type'), c('city'), c('status'), c('commission')],
-      ...filtered.map((p) => [p.id, x.name(p), x.type(p), x.city(p), x.status(p.status), x.pct(mainRate(p))]),
-    ])
-    downloadBlob(file, new Blob([csv], { type: 'text/csv;charset=utf-8' }))
+    const bytes = xlsxDocument(
+      [
+        [c('id'), c('name'), c('type'), c('city'), c('status'), c('commission')],
+        ...filtered.map((p) => [p.id, x.name(p), x.type(p), x.city(p), x.status(p.status), x.pct(mainRate(p))]),
+      ],
+      { sheet: tPages('providers.title'), rtl: x.locale === 'ar' },
+    )
+    downloadBlob(file, new Blob([bytes], { type: XLSX_TYPE }))
     logExport({ file, tab, rows: filtered.length })
     notify.success(tp('export.toast'), { description: file })
   }
@@ -154,7 +159,7 @@ function ListBody({ tab, forced, inviteParam = false }) {
       ) : loading ? (
         <TableSkeleton label={t('loading')} />
       ) : !rows.length ? (
-        <TabEmpty tab={tab} onInvite={access.allowed('invite') ? () => setDialog({ kind: 'invite' }) : null} />
+        <TabEmpty tab={tab} onInvite={() => setDialog({ kind: 'invite' })} inviteDeny={access.reason('invite') ?? undefined} />
       ) : !filtered.length ? (
         <NoResults onClear={() => setFilters(NO_FILTERS)} />
       ) : (
@@ -216,9 +221,8 @@ function Filters({ filters, onChange, results }) {
       ]}
       slotClassNames={['w-45', 'w-40']}
       onReset={() => onChange(NO_FILTERS)}
-      resetDisabled={changed === 0}
       activeCount={changed}
-      results={<span data-testid="providers-count">{results}</span>}
+      results={<span data-testid="providers-count" className="max-lg:hidden">{results}</span>}
     />
   )
 }
@@ -473,7 +477,7 @@ function NoResults({ onClear }) {
   )
 }
 
-function TabEmpty({ tab, onInvite }) {
+function TabEmpty({ tab, onInvite, inviteDeny }) {
   const t = useTranslations('providers.list.empty')
   const tp = useTranslations('providers.actions')
   let action = null
@@ -483,13 +487,9 @@ function TabEmpty({ tab, onInvite }) {
         <Link href="/providers?tab=active">{t('suspended.action')}</Link>
       </Button>
     )
-  else if (tab === 'new' && onInvite)
-    action = (
-      <Button variant="outline" onClick={onInvite} className="max-lg:h-11">
-        <Icon name="user-add" size={16} />
-        {tp('invite')}
-      </Button>
-    )
+  else if (tab === 'new')
+    // Role-only: shown disabled with the role tooltip, never hidden (brief §6b).
+    action = <FlowAction action={{ label: tp('invite'), icon: 'user-add', variant: 'outline', onClick: onInvite, disabledReason: inviteDeny }} className="max-lg:h-11" />
   return (
     <Card data-slot="providers-empty" data-tab={tab} className="items-center justify-center py-12 shadow-none">
       <Empty icon={tab === 'suspended' ? 'shield-tick' : 'hospital'} title={t(`${tab}.title`)} description={t(`${tab}.body`)} action={action} />

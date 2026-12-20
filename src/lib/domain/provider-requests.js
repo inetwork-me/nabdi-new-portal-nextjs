@@ -213,6 +213,7 @@ export function applyIssueContract(draft, id, terms) {
     sentOn: DEMO_TODAY,
     sentAt: DEMO_NOW,
     sentBy: actor(draft)?.name ?? null,
+    issuedInDemo: true, // keeps the request in the Providers badge until activation (counts.js inProviderReview)
   }
   p.stage = 'contract'
   addEvent(draft, p, 'contractIssued')

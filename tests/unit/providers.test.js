@@ -62,6 +62,29 @@ describe('commission change', () => {
     expect(res.alertId).not.toBe('AL-113')
     expect(P.commissionHistory(provider('PR-0009')).filter((h) => h.scheduled)).toHaveLength(2)
   })
+
+  it('home care reads its own rate (12%), not the main item', () => {
+    const p = provider('PR-0009')
+    expect(P.commissionRate(p, 'homeCare')).toBe(0.12)
+    P.changeCommission({ providerId: 'PR-0009', item: 'homeCare', to: 0.11, appliesFrom: SHAABAN_1, reason: 'x' })
+    const h = P.commissionHistory(provider('PR-0009'))[0]
+    expect(h).toMatchObject({ item: 'homeCare', from: 0.12, to: 0.11 })
+  })
+
+  it('two changes on the same date: the newer one wins, and records the scheduled rate as "from"', () => {
+    P.changeCommission({ providerId: 'PR-0009', item: 'bookings', to: 0.09, appliesFrom: SHAABAN_1, reason: 'a' })
+    P.changeCommission({ providerId: 'PR-0009', item: 'bookings', to: 0.08, appliesFrom: SHAABAN_1, reason: 'b' })
+    const p = provider('PR-0009')
+    expect(P.commissionRate(p, 'bookings', SHAABAN_1)).toBe(0.08)
+    expect(P.commissionHistory(p)[0]).toMatchObject({ to: 0.08, from: 0.09 })
+  })
+
+  it('only the drawn values reuse AU-20917; out-of-range rates are refused', () => {
+    const other = P.changeCommission({ providerId: 'PR-0009', item: 'bookings', to: 0.085, appliesFrom: SHAABAN_1, reason: 'a' })
+    expect(other.auditId).not.toBe('AU-20917')
+    expect(P.changeCommission({ providerId: 'PR-0009', item: 'bookings', to: 0, appliesFrom: SHAABAN_1, reason: 'a' })).toBeNull()
+    expect(P.changeCommission({ providerId: 'PR-0009', item: 'bookings', to: 1.5, appliesFrom: SHAABAN_1, reason: 'a' })).toBeNull()
+  })
 })
 
 describe('suspend / reactivate', () => {

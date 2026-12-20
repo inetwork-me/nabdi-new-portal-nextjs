@@ -14,7 +14,7 @@ import { primaryRightmost } from '@/lib/reading-order'
 import { authNow, mmss, CODE_LENGTH } from '@/lib/domain/auth'
 
 /** Fake network time for the spinners (Signing in, Verifying, Send code, Save). */
-export const FAKE_DELAY = 1000
+export const FAKE_DELAY = 1500 // Figma Signing in → Verify: AFTER_TIMEOUT 1.5 s
 
 /** Title (Heading 2) + subtitle (Body, muted). The page's h1. */
 export function AuthTitle({ title, sub, children }) {

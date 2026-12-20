@@ -21,7 +21,7 @@ Copy is word for word. Prototype targets marked (log) come from DESIGN_LOG; mark
 ### 1.0 Shared auth layout (all 5 screens)
 
 **1440 (900 high):** two columns, no shell.
-- **Brand panel** (`9:4510` AR / `11:7274` EN): 520 wide, fill `--primary` #5B3A8E, padding 56, content top + footer at the bottom (space-between). It sits on the **logical start side**: right in AR, left in EN. There are no images or illustrations, only the vector Nabdi logo (`Nabdi Logo` component 2:276, the On-dark variant, 120 × 49) and three Iconsax icons.
+- **Brand panel** (`9:4510` AR / `11:7274` EN): 520 wide, fill `--primary` #5B3A8E, padding 56, content top + footer at the bottom (space-between). It sits on the **logical end side**: left in AR, right in EN (corrected in review, Figma 9:4375 / 11:7273). There are no images or illustrations, only the vector Nabdi logo (`Nabdi Logo` component 2:276, the On-dark variant, 120 × 49) and three Iconsax icons.
 - **Form side** (`9:4376` / `11:7290`): fills the rest (920), padding 64 / 40. Top bar = Language Switch (on the start edge: right in AR, left in EN, per its placement x=0 in the RTL frame). The **Body** column is 480 wide, centred vertically, gap 24.
 
 **768 (1024 high)** (`9:5402`, `9:7227`): **the brand panel is dropped.** The Form side is full width, padding 40. The top bar holds the Language Switch + the Nabdi logo (104 × 42, on the end side opposite the switch). Body is **600** wide. Same content and order as 1440 (checked on Sign in and Forgot 3). The other 768 frames (`9:5600`, `9:6834`, `9:7020`; EN `11:7712`, `11:7907`, `11:8748`, `11:8929`, `11:9126`) were not opened; same pattern assumed.

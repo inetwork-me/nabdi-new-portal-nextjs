@@ -123,3 +123,20 @@ for (const locale of ['ar', 'en']) {
     await expect(page.locator('[data-slot="providers-list"] a[href*="/providers/PR-0009"]:visible').first()).toBeVisible()
   })
 }
+
+test('en: Edit commission follows the chosen item (Home care 12%) and refuses 150%', async ({ page }) => {
+  await page.goto('en/providers/PR-0009/?tab=contract', { waitUntil: 'networkidle' })
+  await editCommission(page).click()
+  const dialog = page.getByRole('dialog')
+  await dialog.getByRole('combobox', { name: 'Item' }).click()
+  await page.getByRole('option', { name: 'Home care' }).click()
+  await expect(dialog.getByLabel('Current commission')).toHaveValue('12')
+  await expect(dialog.locator('[data-slot="alert"]').filter({ hasText: 'Home care' })).toBeVisible()
+  const next = dialog.getByLabel('New commission')
+  await next.fill('150')
+  await dialog.getByRole('button', { name: 'Review change' }).click()
+  await expect(next).toHaveAttribute('aria-invalid', 'true')
+  await next.fill('11')
+  await dialog.getByRole('button', { name: 'Review change' }).click()
+  await expect(page.getByRole('alertdialog')).toContainText('11%')
+})

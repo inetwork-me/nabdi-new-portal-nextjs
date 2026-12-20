@@ -125,7 +125,7 @@ function LatestSettlementCard({ provider }) {
     { key: 'fees', label: t('feesRow', { rate: x.pct(prof.commission.gatewayFee) }), amount: s.fees },
     s.vat ? { key: 'vat', label: t('vatRow'), amount: s.vat } : null,
     s.refunds ? { key: 'refunds', label: t('refundsRow'), amount: s.refunds } : null,
-    { key: 'net', label: t('netRow'), amount: s.net },
+    { key: 'net', label: t('netRow'), amount: s.net, strong: true },
   ].filter(Boolean)
   return <InfoCard title={t('latest')} action={badge} rows={rows} data-slot="latest-settlement" />
 }

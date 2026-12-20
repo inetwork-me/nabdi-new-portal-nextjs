@@ -103,9 +103,11 @@ describe('contract gate and the flow to activation', () => {
     expect(p.status).toBe('awaitingSignature')
     expect(p.contract).toMatchObject({ no: 'NB-CT-1448-0412', commission: 0.05, term: '2y', starts: 'activation', nafath: true, stamped: true, sentOn: '2026-12-17' })
     expect(R.stepOf(p)).toBe(3)
+    expect(navCounts(getState()).providers).toBe(4) // still in review (Figma 20:6972)
     expect(R.activateProvider('PR-0143')).toBe(false) // not signed yet
 
     expect(R.approveSignature('PR-0143')).toBe(true)
+    expect(navCounts(getState()).providers).toBe(4) // Figma 20:8275
     p = provider('PR-0143')
     expect(R.requestPhase(p)).toBe('signed')
     expect(p.status).toBe('readyToActivate')

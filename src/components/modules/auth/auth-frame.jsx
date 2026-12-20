@@ -1,7 +1,7 @@
 'use client'
 
 // Auth layout (Figma A 2:2, WAVE2_MAP §1.0), no shell.
-//   ≥1024: Brand panel 520 on the logical start side (right in AR, left in EN): bg-primary, padding 56, the Nabdi logo
+//   ≥1024: Brand panel 520 on the logical end side (left in AR 9:4375, right in EN 11:7273): bg-primary, padding 56, the Nabdi logo
 //          (on dark, 120×49), title, text, 3 points with Iconsax icons, footer at the bottom. Form side: padding 64/40,
 //          top bar = Language Switch at the end edge (as drawn: left in AR), Body 480 centred.
 //   768:   no Brand panel; the top bar holds the Nabdi logo (on light, 104×42) at the start and the switch at the end;
@@ -49,7 +49,6 @@ export function AuthFrame({ children }) {
   const t = useTranslations('auth.brand')
   return (
     <div data-slot="auth-frame" className="flex min-h-svh bg-background">
-      <BrandPanel />
       <div className="flex min-w-0 flex-1 flex-col gap-6 p-4 md:p-10 lg:px-16">
         <div className="flex items-center justify-between gap-4">
           <Image
@@ -66,6 +65,7 @@ export function AuthFrame({ children }) {
           <div className="flex w-full max-w-[600px] flex-col gap-6 lg:max-w-[480px]">{children}</div>
         </main>
       </div>
+      <BrandPanel />
     </div>
   )
 }

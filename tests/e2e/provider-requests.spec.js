@@ -100,6 +100,7 @@ for (const locale of ['ar', 'en']) {
     await expect(toast(page, c.sentToast)).toBeVisible()
     await expect(page.locator('[data-slot="request-contract"]')).toContainText(c.contractNo)
     await expect(page.locator('[data-slot="provider-request"]')).toHaveAttribute('data-phase', 'contract')
+    if (desktop) await expect(navBadge(page)).toContainText('4') // still in review until activation (Figma 20:6972)
 
     await primary(page).click()
     await page.locator('[data-slot="request-approve-alert"]').getByRole('button', { name: c.approveConfirm, exact: true }).click()

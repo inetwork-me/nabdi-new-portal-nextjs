@@ -86,8 +86,12 @@ export function write(mutator) {
 
 /** Drop every change and reseed (?reset=1, Settings › demo). */
 export function reset() {
-  const tours = getState()?.tours ?? {} // tour progress survives «restore demo data»
-  state = { ...seedState(), tours }
+  const prev = getState()
+  const tours = prev?.tours ?? {} // tour progress survives «restore demo data»
+  const seed = seedState()
+  // «خلّ الإيميل محفوظ على هالجهاز» is a device choice, not demo data: it survives the reset too.
+  const rememberedEmail = prev?.prefs?.rememberedEmail
+  state = { ...seed, tours, ...(rememberedEmail ? { prefs: { ...seed.prefs, rememberedEmail } } : {}) }
   if (isBrowser()) {
     try {
       window.localStorage.removeItem(STORAGE_KEY)
