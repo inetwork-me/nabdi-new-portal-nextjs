@@ -9,9 +9,22 @@
 import { SectionPage } from '@/components/modules/placeholder/module-page'
 import { sectionKeys } from '@/components/modules/placeholder/routes'
 import { useAccess } from '@/lib/domain/session'
+import { TeamSection } from '@/components/modules/settings/team'
+import { RolesSection } from '@/components/modules/settings/roles'
+import { AuditSection } from '@/components/modules/settings/audit'
+import { CitiesSection } from '@/components/modules/settings/cities'
+import { VatSection } from '@/components/modules/settings/vat'
+import { IntegrationsSection } from '@/components/modules/settings/integrations'
 
 /** section key → its page body component ({ section }) — filled by the builders. */
-const BODY = {}
+const BODY = {
+  team: TeamSection,
+  roles: RolesSection,
+  audit: AuditSection,
+  cities: CitiesSection,
+  vat: VatSection,
+  integrations: IntegrationsSection,
+}
 
 export function SettingsPage({ section }) {
   const access = useAccess()

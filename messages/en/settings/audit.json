@@ -1,3 +1,78 @@
 {
-  "audit": {}
+  "audit": {
+    "_about": "Settings › Audit log + entry (A 53:11325 / 53:14493 / 53:17541, WAVE9_MAP §2.3, §3.1, §8.3, §15). Builder B.",
+    "actions": {
+      "export": "Export"
+    },
+    "time": {
+      "today": "Today {time}",
+      "day": "{day} {time}",
+      "stamp": "{weekday} {day} · {time}",
+      "twin": "{hijri} · {gregorian}",
+      "step": "{day} · {time}"
+    },
+    "filters": {
+      "search": "Search by change ID or name",
+      "section": "Area",
+      "allSections": "All areas",
+      "period": "Period"
+    },
+    "count": "{count} of {total} changes",
+    "cols": {
+      "change": "Change",
+      "by": "By",
+      "appliesFrom": "Applies from",
+      "type": "Type",
+      "actions": "Options"
+    },
+    "caption": "Audit log",
+    "menu": {
+      "options": "Options for {id}",
+      "open": "Open change"
+    },
+    "noResults": {
+      "title": "No change with that ID",
+      "body": "Try another ID or a wider period. The log keeps every change from day one.",
+      "action": "Clear filters"
+    },
+    "error": {
+      "title": "We couldn’t load the log",
+      "body": "Something went wrong while loading the changes. Try again in a moment.",
+      "action": "Try again"
+    },
+    "export": {
+      "toast": "File ready",
+      "error": "We couldn’t prepare the file. Try again",
+      "cols": {
+        "id": "Change ID",
+        "time": "Time",
+        "section": "Area",
+        "change": "Change",
+        "by": "By",
+        "appliesFrom": "Applies from",
+        "type": "Type"
+      }
+    },
+    "entry": {
+      "alert": "The change applies to {appliesTo} from {date}.",
+      "alertNow": "The change applies to {appliesTo}.",
+      "earlier": "{what} stay at {before}.",
+      "change": "Change",
+      "item": "Item",
+      "before": "Before",
+      "after": "After",
+      "appliesFrom": "Applies from",
+      "appliesTo": "Applies to",
+      "reason": "Reason",
+      "note": "Note",
+      "who": "Who and when",
+      "by": "By",
+      "byRole": "{name} · {role}",
+      "time": "Time",
+      "device": "Device",
+      "ip": "IP address",
+      "activity": "Activity",
+      "deny": "Your role can’t open {module}"
+    }
+  }
 }

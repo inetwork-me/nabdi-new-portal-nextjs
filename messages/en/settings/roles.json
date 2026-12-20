@@ -1,3 +1,19 @@
 {
-  "roles": {}
+  "roles": {
+    "legendReadOnly": "Full = view and edit · View = view only · — = hidden.",
+    "discard": "Discard",
+    "dirty": "{n, plural, one {# cell changed, not saved yet} other {# cells changed, not saved yet}}",
+    "readOnly": "You can view the permissions only. Only the super admin can change them.",
+    "save": {
+      "title": "Save the permissions?",
+      "body": "{change}. It applies now to {names}, and is saved in the audit log.",
+      "bodyNobody": "{change}. No admins hold this role yet; it is saved in the audit log.",
+      "audit": "View audit log",
+      "back": "Back",
+      "confirm": "Save"
+    },
+    "toast": "Permissions saved",
+    "toastBody": "Applied now",
+    "error": "We couldn’t save the permissions. Try again."
+  }
 }

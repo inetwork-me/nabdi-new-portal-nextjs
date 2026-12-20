@@ -3,7 +3,11 @@
 // monthly figures (1 Ramadan 1446 → 8 Rajab 1448; partial months pro-rated by days), the empty rule (before launch),
 // and the export names. Builder C adds applyReportExport (audit area reports / report.export, every export logged).
 import { AGGREGATES } from '@/data/seed'
-import { DEMO_TODAY, addDays, fromHijri, hijriMonthLength, toHijri } from '@/lib/dates'
+import { DEMO_TODAY, addDays, formatGregorian, formatHijri, fromHijri, hijriMonthLength, toHijri } from '@/lib/dates'
+import { write, logEvent } from '@/lib/store/store'
+import { can } from './roles'
+import { currentUser } from './session'
+import { addAudit } from './audit'
 import { daysBetween } from '@/lib/format'
 
 const tx = (ar, en) => ({ ar, en })
@@ -183,4 +187,110 @@ export function reportFileName(reportKey, period, format = 'pdf', today = DEMO_T
     return `${d.year}-${String(d.month).padStart(2, '0')}-${String(d.day).padStart(2, '0')}`
   }
   return `nabdi-${reportKey}-${h(period.from)}_${h(period.to)}.${ext}`
+}
+
+/* ================================================================== period text + export (Wave 9 builder C) */
+
+/**
+ * The period line's two halves, as the frames write them. Same year → the year once at the end («1 محرم إلى 8 رجب
+ * 1448», «16 يونيو إلى 17 ديسمبر 2026»); else both years («26 يونيو 2025 إلى 15 يونيو 2026»). sep: «إلى» / "to"
+ * (the audit text uses « – »). → { hijri, gregorian }.
+ */
+export function periodRange(period, locale = 'ar', { sep } = {}) {
+  if (!period?.from || !period?.to) return { hijri: '', gregorian: '' }
+  const s = sep ?? (locale === 'ar' ? ' إلى ' : ' to ')
+  const sameH = toHijri(period.from).year === toHijri(period.to).year
+  const sameG = period.from.slice(0, 4) === period.to.slice(0, 4)
+  return {
+    hijri: `${formatHijri(period.from, locale, { year: !sameH })}${s}${formatHijri(period.to, locale)}`,
+    gregorian: `${formatGregorian(period.from, locale, { year: !sameG, month: 'long' })}${s}${formatGregorian(period.to, locale, { month: 'long' })}`,
+  }
+}
+
+export const readyReport = (key) => READY_REPORTS.find((r) => r.key === key) ?? null
+const FORMAT_LABEL = { pdf: 'PDF', excel: 'Excel' }
+
+/**
+ * The rows a report file holds — platform counts and totals only, never a patient (privacy note, brief §6). Sections
+ * [{ key, rows: [{ key, value, unit: count | money | percent | rating | month }] }]; the page's labels name them.
+ *   revenue      order value · revenue · revenue share, value by month
+ *   orders       bookings and orders by type and by city
+ *   settlements  value and revenue by month (what the weekly settlements paid out from)
+ *   refunds      refunded share and the orders it stands for, complaints solved in 48 h
+ *   providers    active providers, top 5 (volume · value), average rating · reviews
+ *   tickets      complaints solved in 48 h, Noof solved without staff, shipments on time
+ */
+export function reportSections(reportKey, report) {
+  if (!report || report.empty) return []
+  const st = report.stats
+  const q = (k) => report.quality?.find((x) => x.key === k)?.value ?? 0
+  const months = { key: 'byMonth', rows: report.valueByMonth.map((m, i) => ({ key: `m${i}`, month: m.month, year: m.year, value: m.value, unit: 'money' })) }
+  const summary = (keys) => ({ key: 'summary', rows: keys.map(([key, value, unit]) => ({ key, value, unit })) })
+  switch (reportKey) {
+    case 'revenue':
+      return [summary([['orderValue', st.orderValue, 'money'], ['revenue', st.revenue, 'money'], ['revenueShare', st.orderValue ? st.revenue / st.orderValue : 0, 'percent']]), months]
+    case 'orders':
+      return [
+        summary([['bookingsAndOrders', st.bookingsAndOrders, 'count']]),
+        { key: 'byType', rows: report.ordersByType.map((r) => ({ key: r.key, value: r.value, unit: 'count' })) },
+        { key: 'byCity', rows: report.byCity.map((r) => ({ key: r.city, value: r.value, unit: 'count' })) },
+      ]
+    case 'settlements':
+      return [summary([['orderValue', st.orderValue, 'money'], ['revenue', st.revenue, 'money']]), months]
+    case 'refunds':
+      return [summary([['refunded', q('refunded'), 'percent'], ['refundedOrders', Math.round(q('refunded') * st.bookingsAndOrders), 'count'], ['complaintsSolved48h', q('complaintsSolved48h'), 'percent']])]
+    case 'providers':
+      return [
+        summary([['activeProviders', st.activeProviders, 'count'], ['avgRating', q('avgRating'), 'rating'], ['reviews', q('reviews'), 'count']]),
+        { key: 'topProviders', rows: report.topProviders.map((p) => ({ key: p.providerId, name: p.name, volume: p.volume, volumeUnit: p.unit, value: p.value, unit: 'money' })) },
+      ]
+    case 'tickets':
+      return [summary([['complaintsSolved48h', q('complaintsSolved48h'), 'percent'], ['noofSolved', q('noofSolved'), 'percent'], ['shipmentsOnTime', q('shipmentsOnTime'), 'percent']])]
+    default:
+      return []
+  }
+}
+
+/** Who may export reports (report.export: super, finance, finance manager, auditor — the matrix in force). */
+export const canExportReports = (role, matrix) => can(role, 'report.export', matrix)
+
+/**
+ * Log a report export (every export is audited, lead decision 6: the Export dialog and the in-card PDF / Excel alike).
+ * args: { reportKey, period, format: pdf | excel, emailCopy, file, origin: dialog | card }. → audit entry | null.
+ * change «صدّر تقرير الإيرادات والعمولات (1 محرم – 8 رجب 1448) · PDF».
+ */
+export function applyReportExport(draft, { reportKey, period, format = 'pdf', emailCopy = false, file, origin = 'dialog' } = {}) {
+  const who = currentUser(draft)
+  if (!who || !canExportReports(who.role)) return null
+  const rep = readyReport(reportKey)
+  if (!rep || !period?.from || !period?.to || !REPORT_FORMATS.includes(format)) return null
+  const name = file ?? reportFileName(reportKey, period, format)
+  const ar = periodRange(period, 'ar', { sep: ' – ' }).hijri
+  const en = periodRange(period, 'en', { sep: ' – ' }).hijri
+  const fmt = FORMAT_LABEL[format]
+  logEvent(draft, { type: 'reportExport', file: name, report: reportKey, format, emailCopy: Boolean(emailCopy), origin })
+  return addAudit(draft, {
+    area: 'reports',
+    section: 'reports',
+    kind: 'export',
+    action: 'report.export',
+    change: { ar: `صدّر تقرير ${rep.title.ar} (${ar}) · ${fmt}`, en: `Exported the ${rep.title.en.toLowerCase()} report (${en}) · ${fmt}` },
+    target: { type: 'file', id: name, name: { ar: name, en: name } },
+    before: null,
+    after: emailCopy ? { ar: `${name} · نسخة على الإيميل`, en: `${name} · copy by email` } : { ar: name, en: name },
+    appliesTo: null,
+    file: name,
+    report: reportKey,
+    format,
+    period: { from: period.from, to: period.to },
+    href: `/reports?period=${period.key ?? 'custom'}${period.key === 'custom' || !period.key ? `&from=${period.from}&to=${period.to}` : ''}`,
+  })
+}
+
+export const logReportExport = (args) => {
+  let out = null
+  write((d) => {
+    out = applyReportExport(d, args)
+  })
+  return out
 }

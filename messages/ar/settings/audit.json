@@ -1,3 +1,78 @@
 {
-  "audit": {}
+  "audit": {
+    "_about": "Settings › Audit log + entry (A 46:5700 / 48:6525 / 48:8267, WAVE9_MAP §2.3, §3.1, §8.3, §15). Builder B.",
+    "actions": {
+      "export": "صدّر"
+    },
+    "time": {
+      "today": "اليوم {time}",
+      "day": "{day} {time}",
+      "stamp": "{weekday} {day} · {time}",
+      "twin": "{hijri} · {gregorian}",
+      "step": "{day} · {time}"
+    },
+    "filters": {
+      "search": "دوّر برقم التغيير أو الاسم",
+      "section": "القسم",
+      "allSections": "كل الأقسام",
+      "period": "الفترة"
+    },
+    "count": "{count, plural, one {تغيير واحد} two {تغييرين} few {# تغييرات} other {# تغيير}} من {total}",
+    "cols": {
+      "change": "التغيير",
+      "by": "بواسطة",
+      "appliesFrom": "يطبّق من",
+      "type": "النوع",
+      "actions": "خيارات"
+    },
+    "caption": "سجل التدقيق",
+    "menu": {
+      "options": "خيارات {id}",
+      "open": "افتح التغيير"
+    },
+    "noResults": {
+      "title": "ما لقينا تغيير بهالرقم",
+      "body": "جرّب رقم ثاني أو وسّع الفترة. السجل يحفظ كل تغيير من أول يوم.",
+      "action": "امسح الفلاتر"
+    },
+    "error": {
+      "title": "ما قدرنا نحمّل السجل",
+      "body": "صار خطأ وإحنا نجيب التغييرات. جرّب مرة ثانية بعد شوي.",
+      "action": "جرّب مرة ثانية"
+    },
+    "export": {
+      "toast": "جهّزنا الملف",
+      "error": "ما قدرنا نجهّز الملف، جرّب مرة ثانية",
+      "cols": {
+        "id": "رقم التغيير",
+        "time": "الوقت",
+        "section": "القسم",
+        "change": "التغيير",
+        "by": "بواسطة",
+        "appliesFrom": "يطبّق من",
+        "type": "النوع"
+      }
+    },
+    "entry": {
+      "alert": "التغيير ينطبق على {appliesTo} من {date}.",
+      "alertNow": "التغيير ينطبق على {appliesTo}.",
+      "earlier": "{what} اللي قبلها تبقى على {before}.",
+      "change": "التغيير",
+      "item": "البند",
+      "before": "قبل",
+      "after": "بعد",
+      "appliesFrom": "يطبّق من",
+      "appliesTo": "ينطبق على",
+      "reason": "السبب",
+      "note": "ملاحظة",
+      "who": "مين ومتى",
+      "by": "بواسطة",
+      "byRole": "{name} · {role}",
+      "time": "الوقت",
+      "device": "الجهاز",
+      "ip": "عنوان IP",
+      "activity": "السجل",
+      "deny": "دورك ما يفتح {module}"
+    }
+  }
 }

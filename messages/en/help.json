@@ -1,1 +1,68 @@
-{}
+{
+  "search": {
+    "title": "What do you need help with?",
+    "placeholder": "Search articles, e.g. change a commission",
+    "label": "Search articles",
+    "results": "Results for “{q}”",
+    "empty": {
+      "title": "No article matches that",
+      "body": "Try another word or contact support.",
+      "cta": "Contact support"
+    },
+    "clear": "Clear search"
+  },
+  "topics": {
+    "label": "Topics",
+    "count": "{count} articles",
+    "countShort": "{count, plural, one {# article} other {# articles}}",
+    "listTitle": "{topic} · {count} articles",
+    "back": "Back to most read"
+  },
+  "mostRead": {
+    "title": "Most read",
+    "meta": "{topic} · {minutes}",
+    "read": "Read",
+    "readLabel": "Read “{title}”",
+    "soon": "Coming soon"
+  },
+  "minutes": "{count} min",
+  "support": {
+    "title": "Nabdi technical support",
+    "phone": "Phone",
+    "email": "Email",
+    "whatsapp": "WhatsApp",
+    "hours": "Hours",
+    "note": "For urgent outages after hours, call the number and the on-call engineer answers."
+  },
+  "tour": {
+    "title": "Quick tour",
+    "body": "Get to know the admin portal in two minutes: the screens, the roles and where everything is.",
+    "cta": "Start the tour"
+  },
+  "article": {
+    "meta": "{topic} · {minutes} read · updated {date}",
+    "close": "Close",
+    "helpful": "Was this helpful?",
+    "yes": "Yes",
+    "no": "No",
+    "steps": "Steps"
+  },
+  "contact": {
+    "title": "Contact technical support",
+    "sub": "We reply within an hour during working hours",
+    "subject": "Subject",
+    "subjectPlaceholder": "Choose a subject",
+    "subjectError": "Choose a subject",
+    "text": "Describe the problem",
+    "textError": "Describe the problem",
+    "replyTo": "Where should we reply",
+    "replyError": "Pick where we reply",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "cancel": "Cancel",
+    "send": "Send",
+    "toast": "Message received",
+    "toastBody": "{id} · reply within an hour",
+    "error": "We couldn’t send your message"
+  }
+}

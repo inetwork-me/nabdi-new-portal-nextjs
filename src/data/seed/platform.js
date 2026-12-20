@@ -153,9 +153,9 @@ export const audit = [
 
 export const alerts = [
   { id: 'AL-118', source: 'shipping', text: tx('3 شحنات متأخرة، وحدة منها يوم كامل', '3 shipments are late, one by a full day'), at: ht(R, 8, '09:30'), read: false, needsAction: true, action: tx('شوف المتأخرة', 'View late'), href: '/shipping?tab=late' },
-  { id: 'AL-117', source: 'noof', text: tx('12 محادثة تنتظر موظف في نوف', '12 Noof chats are waiting for staff'), at: ht(R, 8, '09:20'), read: false, needsAction: true, action: tx('افتح المحوّلة', 'Open handovers'), href: '/noof?tab=handed-over' },
+  { id: 'AL-117', source: 'noof', text: tx('12 محادثة تنتظر موظف في نوف', '12 conversations are waiting for staff in Noof'), at: ht(R, 8, '09:20'), read: false, needsAction: true, action: tx('افتح المحوّلة', 'Open handovers'), href: '/noof?tab=handed-over' },
   { id: 'AL-116', source: 'providers', text: tx('طلب PR-0142 ناقصه مستندين', 'Request PR-0142 is missing 2 documents'), at: ht(R, 8, '08:55'), read: false, needsAction: true, action: tx('افتح الطلب', 'Open request'), providerId: 'PR-0142' },
-  { id: 'AL-115', source: 'finance', text: tx('تسوية ST-1448-28 تقفل السبت، وفيه استثناءين', 'Settlement ST-1448-28 closes Saturday with 2 exceptions'), at: ht(R, 8, '08:00'), read: true, needsAction: true, action: tx('افتح التسوية', 'Open settlement'), settlementId: 'ST-1448-28' },
+  { id: 'AL-115', source: 'finance', text: tx('تسوية ST-1448-28 تقفل السبت، وفيه استثناءين', 'Settlement ST-1448-28 closes Saturday, with 2 exceptions'), at: ht(R, 8, '08:00'), read: true, needsAction: true, action: tx('افتح التسوية', 'Open settlement'), settlementId: 'ST-1448-28' },
   { id: 'AL-114', source: 'integrations', text: tx('مفتاح تمارا ينتهي بعد 12 يوم', 'Tamara key expires in 12 days'), at: ht(R, 7, '18:00'), read: false, needsAction: true, action: tx('جدّد المفتاح', 'Renew key'), integration: 'tamara' },
   { id: 'AL-112', source: 'team', text: tx('تركي العتيبي ما قبل الدعوة للحين', 'Turki Al-Otaibi hasn’t accepted the invite yet'), at: ht(R, 7, '11:00'), read: true, needsAction: true, action: tx('أرسلها مرة ثانية', 'Resend'), adminId: 'AD-09' },
 ]

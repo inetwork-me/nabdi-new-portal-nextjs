@@ -1,1 +1,168 @@
-{}
+{
+  "tabsLabel": "Report period",
+  "period": "{hijri} · {gregorian}",
+  "stats": {
+    "bookingsAndOrders": "Bookings and orders",
+    "orderValue": "Order value",
+    "revenue": "Nabdi revenue",
+    "activeProviders": "Active providers",
+    "pharmacyCaption": "Incl. {count} pharmacy orders",
+    "orderValueCaption": "Everything patients paid through Nabdi",
+    "revenueCaption": "Commission after discounts and refunds",
+    "citiesCaption": "In {count} cities"
+  },
+  "type": {
+    "title": "Orders by type",
+    "unit": "orders",
+    "clinicBookings": "Clinic bookings",
+    "pharmacyOrders": "Pharmacy orders",
+    "homeVisits": "Home visits",
+    "imagingAndLab": "Imaging and lab",
+    "footHalf": "Clinic bookings are more than half of all orders.",
+    "footShare": "Clinic bookings are {pct} of all orders.",
+    "colType": "Type",
+    "colValue": "Orders"
+  },
+  "month": {
+    "title": "Order value by month",
+    "unit": "In millions of SAR",
+    "footSoFar": "{month} so far ({days} days) · highest month {best}, SAR {value} million",
+    "footBest": "Highest month {best}, SAR {value} million",
+    "footPartial": "Part months are counted by days · highest month {best}, SAR {value} million",
+    "colMonth": "Month",
+    "colValue": "Value in millions of SAR",
+    "short": {
+      "1": "Muh",
+      "2": "Saf",
+      "3": "Rab I",
+      "4": "Rab II",
+      "5": "Jum I",
+      "6": "Jum II",
+      "7": "Raj",
+      "8": "Sha",
+      "9": "Ram",
+      "10": "Shw",
+      "11": "Dhq",
+      "12": "Dhh"
+    }
+  },
+  "quality": {
+    "title": "Service quality",
+    "avgRating": "Average rating",
+    "reviews": "Reviews",
+    "complaintsSolved48h": "Complaints solved within 48 h",
+    "refunded": "Refunded",
+    "noofSolved": "Noof solved without staff",
+    "shipmentsOnTime": "Shipments on time",
+    "ratingOf": "{value} of 5",
+    "ofOrders": "{value} of orders",
+    "byYear": "For {year}"
+  },
+  "city": {
+    "title": "Orders by city",
+    "sub": "Number of bookings and orders",
+    "riyadh": "Riyadh",
+    "jeddah": "Jeddah",
+    "dammam": "Dammam",
+    "makkah": "Makkah",
+    "madinah": "Madinah",
+    "other": "Other cities",
+    "foot": "Riyadh has {pct} of all orders.",
+    "colCity": "City",
+    "colValue": "Orders"
+  },
+  "top": {
+    "title": "Top providers",
+    "sub": "By order value",
+    "bookings": "{count} bookings",
+    "orders": "{count} orders",
+    "line": "{volume} · {value}",
+    "all": "All providers"
+  },
+  "ready": {
+    "title": "Ready-made reports",
+    "sub": "Each report covers the period you picked above.",
+    "pdfLabel": "Download {title} as PDF",
+    "excelLabel": "Download {title} as Excel"
+  },
+  "privacy": "Reports never hold patients’ personal details, only counts and totals.",
+  "empty": {
+    "title": "No data for this period",
+    "body": "Nabdi started taking bookings on 1 Ramadan 1446. Try a period after that.",
+    "cta": "Change the period"
+  },
+  "error": {
+    "title": "We couldn’t load the report",
+    "body": "Something went wrong while we prepared the numbers.",
+    "cta": "Try again"
+  },
+  "loading": "Preparing the report",
+  "choose": {
+    "title": "Choose a period",
+    "sub": "Hijri date first, Gregorian below it.",
+    "from": "From",
+    "to": "To",
+    "cancel": "Cancel",
+    "show": "Show report",
+    "errors": {
+      "required": "Pick both dates",
+      "order": "The end date is before the start",
+      "max": "Pick a date up to today"
+    }
+  },
+  "export": {
+    "title": "Export a report",
+    "sub": "We prepare the file and the download starts right away.",
+    "report": "Report",
+    "from": "From",
+    "to": "To",
+    "format": "Format",
+    "pdf": "PDF for printing and sharing",
+    "excel": "Excel for analysis",
+    "emailCopy": "Email me a copy",
+    "note": "Exports are saved in the audit log under your name.",
+    "cancel": "Cancel",
+    "confirm": "Export",
+    "beforeLaunch": "Nabdi started on 1 Ramadan 1446. Pick a period after that.",
+    "toast": "Report ready",
+    "copy": ", and a copy is in your email",
+    "downloadToast": "Download started",
+    "downloadBody": "The file arrives in a few seconds.",
+    "error": "We couldn’t prepare the file",
+    "toastBodyYear": "The {year} {report} report is downloading{copy}.",
+    "toastBodyRange": "The {report} report for {from} to {to} is downloading{copy}."
+  },
+  "file": {
+    "title": "Nabdi · {report} report",
+    "period": "Period: {hijri} · {gregorian}",
+    "footer": "No patient details · counts and totals only",
+    "sheet": "Report",
+    "colItem": "Item",
+    "colValue": "Value",
+    "colVolume": "Count",
+    "sections": {
+      "summary": "Summary",
+      "byMonth": "Order value by month",
+      "byType": "Orders by type",
+      "byCity": "Orders by city",
+      "topProviders": "Top providers"
+    },
+    "rows": {
+      "orderValue": "Order value",
+      "revenue": "Nabdi revenue",
+      "revenueShare": "Nabdi revenue as a share of order value",
+      "bookingsAndOrders": "Bookings and orders",
+      "refunded": "Refunded, share of orders",
+      "refundedOrders": "Orders with a refund",
+      "complaintsSolved48h": "Complaints solved within 48 h",
+      "activeProviders": "Active providers",
+      "avgRating": "Average rating",
+      "reviews": "Reviews",
+      "noofSolved": "Noof solved without staff",
+      "shipmentsOnTime": "Shipments on time"
+    }
+  },
+  "deny": {
+    "export": "Only Finance, the finance manager, auditors and the super admin can export reports"
+  }
+}

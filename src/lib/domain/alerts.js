@@ -6,7 +6,9 @@
 //   tabs      all · unread (!read) · action (needsAction && !resolved).
 //   roles     each admin sees alerts addressed to them (`to`) or, without `to`, from a module they can open.
 import { DEMO_TODAY, addDays } from '@/lib/dates'
-import { canOpen, canOpenSettingsSection } from './roles'
+import { write, logEvent } from '@/lib/store/store'
+import { can, canOpen, canOpenSettingsSection } from './roles'
+import { currentUser } from './session'
 import { docSummary } from './provider-requests'
 import { isOpenHandover } from './noof'
 import { keyExpiringSoon } from './settings-platform'
@@ -27,7 +29,7 @@ export const ALERT_GROUPS = [
 export const ALERT_SOURCES = {
   shipping: { icon: 'danger', label: tx('الشحن والتوصيل', 'Shipping & delivery'), module: 'shipping' },
   noof: { icon: 'profile-2-user', label: tx('نوف', 'Noof'), module: 'noof' },
-  providers: { icon: 'hospital', label: tx('المزودين', 'Providers'), module: 'providers' },
+  providers: { icon: 'hospital', label: tx('مزودو الخدمة', 'Providers'), module: 'providers' },
   finance: { icon: 'wallet-money', label: tx('المالية والتسويات', 'Finance & settlements'), module: 'finance' },
   integrations: { icon: 'key', label: tx('الربط', 'Integrations'), module: 'settings', section: 'integrations' },
   audit: { icon: 'shield-tick', label: tx('سجل التدقيق', 'Audit log'), module: 'settings', section: 'audit' },
@@ -126,3 +128,61 @@ export const unreadIds = (state, opts = {}) => alertsForTab(state, 'unread', opt
 /** The «وش يوصلني» switches of an admin (all on by default). */
 export const ALERT_PREF_KEYS = ['bell', 'dailyEmail', 'urgentSms']
 export const alertPrefsOf = (state, adminId = state.session?.userId) => ({ bell: true, dailyEmail: true, urgentSms: true, ...(state.data.alertPrefs?.[adminId] ?? {}) })
+
+/* ================================================================== actions (Wave 9 builder C)
+ * Draft forms apply…(draft, args) (unit-tested) + store forms through the single write() (run()). Guards: alerts.read
+ * (mark read / all read) and alerts.prefs (the «وش يوصلني» switches) — everyone, on their own alerts only. No audit:
+ * reading an alert or a delivery switch is a personal setting (WAVE9_MAP §15, lead decision 6).
+ */
+
+const actor = (draft, action) => {
+  const who = currentUser(draft)
+  return who && can(who.role, action) ? who : null
+}
+/** The view options of the admin acting (role view under «شوف البوابة كـ…» = that role's stand-in admin). */
+export const viewerOf = (state) => {
+  const who = currentUser(state)
+  return { role: who?.role ?? 'super', selfId: who?.id ?? state.session?.userId }
+}
+
+/** Mark one alert read (clicking its action does this too). → the alert | null (not visible to the admin / no right). */
+export function applyMarkRead(draft, { id } = {}) {
+  const who = actor(draft, 'alerts.read')
+  if (!who) return null
+  const alert = visibleAlerts(draft, viewerOf(draft)).find((a) => a.id === id)
+  if (!alert) return null
+  const row = draft.data.alerts.find((a) => a.id === id)
+  if (!row.read) row.read = true
+  return row
+}
+
+/** «علّم الكل مقروء»: every unread alert the admin sees → { count, ids } (count = how many it actually marked). */
+export function applyMarkAllRead(draft) {
+  const who = actor(draft, 'alerts.read')
+  if (!who) return null
+  const ids = unreadIds(draft, viewerOf(draft))
+  for (const a of draft.data.alerts) if (ids.includes(a.id)) a.read = true
+  if (ids.length) logEvent(draft, { type: 'alertsRead', ids })
+  return { count: ids.length, ids }
+}
+
+/** One «وش يوصلني» switch: { key: bell | dailyEmail | urgentSms, on } → the admin's prefs | null. */
+export function applyAlertPref(draft, { key, on } = {}) {
+  const who = actor(draft, 'alerts.prefs')
+  if (!who || !ALERT_PREF_KEYS.includes(key)) return null
+  draft.data.alertPrefs ??= {}
+  const next = { ...alertPrefsOf(draft, who.id), [key]: Boolean(on) }
+  draft.data.alertPrefs[who.id] = next
+  return next
+}
+
+const run = (fn) => (args) => {
+  let out = null
+  write((d) => {
+    out = fn(d, args)
+  })
+  return out
+}
+export const markAlertRead = run(applyMarkRead)
+export const markAllAlertsRead = run(applyMarkAllRead)
+export const saveAlertPref = run(applyAlertPref)

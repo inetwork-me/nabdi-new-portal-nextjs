@@ -6,6 +6,10 @@
 //   labels    every section / kind / action / target type earlier waves write (grep addAudit), AR + EN.
 import { AGGREGATES } from '@/data/seed'
 import { DEMO_TODAY, addDays, fromHijri, toHijri } from '@/lib/dates'
+import { write, logEvent } from '@/lib/store/store'
+import { addAudit } from './audit'
+import { currentUser } from './session'
+import { can } from './roles'
 
 const tx = (ar, en) => ({ ar, en })
 const idNum = (id) => Number(/^AU-(\d+)$/.exec(String(id ?? ''))?.[1] ?? NaN)
@@ -289,3 +293,64 @@ export function auditFileName(today = DEMO_TODAY) {
   const h = toHijri(today)
   return `audit-${h.year}-${String(h.month).padStart(2, '0')}-${String(h.day).padStart(2, '0')}.csv`
 }
+
+/* ------------------------------------------------------------------ entry «البند» (builder B) */
+
+/**
+ * The entry page's «البند» / "Item": the change text before « من … إلى … » / " from … to …" (AU-20917 «عمولة مستشفى
+ * طيبة من 10% إلى 9%» → «عمولة مستشفى طيبة»), else the target's name. → { ar, en } | null.
+ */
+export function auditItem(entry) {
+  if (!entry) return null
+  const ch = entry.change ?? {}
+  const ar = /^(.+?) من .+ إلى .+$/.exec(String(ch.ar ?? ''))?.[1]
+  const en = /^(.+?) from .+ to .+$/i.exec(String(ch.en ?? ''))?.[1]
+  if (ar && en) return { ar, en }
+  const name = entry.target?.name
+  if (name && entry.target?.type !== 'file') return typeof name === 'string' ? { ar: name, en: name } : name
+  return auditActionLabel(entry.action)
+}
+
+/* ------------------------------------------------------------------ export (builder B; lead decision 1: audit.export) */
+
+/**
+ * CSV rows of the filtered list (WAVE9_MAP §15): id · time · section · change · by · applies from · type. Never the
+ * device or the IP (and no patient details: entries hold none). → [{ id, at, section, change, by, appliesFrom, kind }].
+ */
+export const auditExportRows = (rows = []) =>
+  rows.map((e) => ({ id: e.id, at: e.at, section: auditSection(e), change: e.change ?? null, by: e.by?.name ?? null, appliesFrom: e.appliesFrom ?? null, kind: auditKind(e) }))
+
+/**
+ * Log the audit export (role audit.export: super, finance manager, auditor — a View cell is enough). The export is
+ * itself an entry: section `audit`, kind `export` (it joins the list and the «من 214» total). → entry | null.
+ */
+export function applyAuditExport(draft, { file, rows = 0 } = {}) {
+  const who = currentUser(draft)
+  if (!who || !can(who.role, 'audit.export') || !file) return null
+  const n = Number(rows ?? 0)
+  logEvent(draft, { type: 'auditExport', file, rows: n })
+  return addAudit(draft, {
+    area: 'audit',
+    section: 'audit',
+    kind: 'export',
+    action: 'audit.export',
+    change: { ar: 'صدّر سجل التدقيق', en: 'Exported the audit log' },
+    target: { type: 'file', id: file, name: { ar: file, en: file } },
+    before: null,
+    after: { ar: `${file} · ${n.toLocaleString('en-US')} صف`, en: `${file} · ${n.toLocaleString('en-US')} ${n === 1 ? 'row' : 'rows'}` },
+    appliesTo: null,
+    reason: null,
+    file,
+    rows: n,
+    href: '/settings/audit',
+  })
+}
+
+const run = (fn) => (args) => {
+  let out = null
+  write((d) => {
+    out = fn(d, args)
+  })
+  return out
+}
+export const logAuditExport = run(applyAuditExport)

@@ -2,6 +2,10 @@
 // Saudi AR + EN; the commission one word for word from the sheet 51:10319, the other 4 written in the same shape),
 // article search and the Contact support form rules. Builder C adds applyContactSupport (NB-S-, first NB-S-0412).
 // Guided tours («جولة سريعة») join Help in Wave 10 (brief §6j): not here.
+import { write, logEvent } from '@/lib/store/store'
+import { DEMO_NOW } from '@/lib/clock'
+import { can } from './roles'
+import { currentUser } from './session'
 import { nextId } from './audit'
 
 const tx = (ar, en) => ({ ar, en })
@@ -166,4 +170,110 @@ export function supportErrors({ subject, text, channels = [] } = {}) {
   if (!String(text ?? '').trim()) e.text = 'required'
   if (!channels.some((c) => SUPPORT_CHANNELS.includes(c))) e.channels = 'required'
   return e
+}
+
+/* ================================================================== actions (Wave 9 builder C) */
+
+/**
+ * Contact support «أرسل» → a request NB-S-0412, NB-S-0413, … (help.contact: everyone; no audit — a message to Nabdi's
+ * own support, not a platform change). Replies go by WhatsApp / email only (an admin, not a patient). → request | null.
+ */
+export function applyContactSupport(draft, { subject, text, channels = [] } = {}) {
+  const who = currentUser(draft)
+  if (!who || !can(who.role, 'help.contact')) return null
+  if (Object.keys(supportErrors({ subject, text, channels })).length) return null
+  draft.data.supportRequests ??= []
+  const item = {
+    id: nextSupportId(draft),
+    subject,
+    text: String(text).trim(),
+    channels: SUPPORT_CHANNELS.filter((c) => channels.includes(c)),
+    by: who.id,
+    at: DEMO_NOW,
+    status: 'open',
+  }
+  draft.data.supportRequests.unshift(item)
+  logEvent(draft, { type: 'supportRequest', id: item.id, channels: item.channels })
+  return item
+}
+
+export const contactSupport = (args) => {
+  let out = null
+  write((d) => {
+    out = applyContactSupport(d, args)
+  })
+  return out
+}
+
+/* ------------------------------------------------------------------ topic lists (Wave 9 builder C, lead: titles only) */
+
+/**
+ * The rest of each topic's articles (41 − the 5 written): titles only, shown with «قريب» / "Coming soon" in the topic
+ * list and found by the search. Counts per topic tie to HELP_TOPICS (unit-tested).
+ */
+export const HELP_MORE_TITLES = {
+  start: [
+    tx('جولة في لوحة الإدارة: وين تلقى كل شي', 'A tour of the admin portal: where everything is'),
+    tx('الأدوار الثمانية ووش يقدر يسوي كل دور', 'The eight roles and what each one can do'),
+    tx('أول يوم: الأشياء اللي تسويها قبل كل شي', 'Your first day: what to do first'),
+    tx('التاريخ الهجري والميلادي في الشاشات', 'Hijri and Gregorian dates on the screens'),
+    tx('الجرس وتنبيهاتي: وش يوصلك ومتى', 'The bell and My alerts: what reaches you and when'),
+    tx('التحقق بخطوتين وتغيير كلمة المرور', 'Two-step verification and changing your password'),
+  ],
+  providers: [
+    tx('المستندات المطلوبة من كل نوع مزود', 'The documents each provider type needs'),
+    tx('قوالب العقود ومتى تستخدم كل قالب', 'Contract templates and when to use each one'),
+    tx('طلب مستند ناقص من المزود', 'Asking a provider for a missing document'),
+    tx('إيقاف مزود مؤقتًا وإرجاعه', 'Pausing a provider and bringing it back'),
+    tx('الفروع والتخصصات في ملف المزود', 'Branches and specialties in the provider profile'),
+    tx('التوقيع عبر نفاذ: وش يصير لو تأخر', 'Signing with Nafath: what happens when it is late'),
+    tx('كشف المزود الأسبوعي ووش فيه', 'The weekly provider statement and what it holds'),
+    tx('تقييمات المزود والرد على الشكاوى', 'Provider ratings and handling complaints'),
+  ],
+  finance: [
+    tx('الاستثناءات في التسوية وكيف تحلها', 'Settlement exceptions and how to clear them'),
+    tx('ربط وافق: القيود اللي تترحّل', 'The Wafeq link: the entries that post'),
+    tx('ملف البنك ومتى يطلع', 'The bank file and when it is produced'),
+    tx('الضريبة على العمولة ورسوم الدفع', 'VAT on commission and payment fees'),
+    tx('النقاط والخصومات: مين يتحمّلها', 'Points and discounts: who bears them'),
+    tx('تمارا وتابي: متى يوصل المبلغ', 'Tamara and Tabby: when the money arrives'),
+  ],
+  tickets: [
+    tx('مهلة التذاكر ومتى تتصعّد', 'Ticket deadlines and when they escalate'),
+    tx('تحويل تذكرة لفريق ثاني', 'Moving a ticket to another team'),
+    tx('مراسلة المريض من التذكرة', 'Messaging the patient from a ticket'),
+    tx('الاسترداد الجزئي والكامل', 'Partial and full refunds'),
+    tx('إغلاق التذكرة وسبب الإغلاق', 'Closing a ticket and the closing reason'),
+  ],
+  growth: [
+    tx('تصميم بانر يناسب التطبيق والموقع', 'Designing a banner for the app and the website'),
+    tx('جدولة البانر وإيقافه', 'Scheduling and pausing a banner'),
+    tx('قوالب الإشعارات والمتغيرات', 'Notification templates and placeholders'),
+    tx('حملة إشعارات خطوة بخطوة', 'A notification campaign, step by step'),
+    tx('موافقة واتساب على القوالب', 'WhatsApp template approval'),
+  ],
+  security: [
+    tx('تعديل الصلاحيات ومتى تطبّق', 'Editing permissions and when they apply'),
+    tx('دعوة مشرف جديد', 'Inviting a new admin'),
+    tx('إيقاف حساب مشرف وإرجاعه', 'Pausing an admin account and restoring it'),
+    tx('سجل التدقيق: وش ينحفظ فيه', 'The audit log: what it keeps'),
+    tx('تصدير سجل التدقيق', 'Exporting the audit log'),
+    tx('الجلسات المفتوحة والخروج من كل الأجهزة', 'Open sessions and signing out everywhere'),
+  ],
+}
+
+/** A topic's list: the written articles, then the titles still to come ({ id, title, soon: true }). */
+export function topicList(topic) {
+  const written = topicArticles(topic)
+  const more = (HELP_MORE_TITLES[topic] ?? []).map((title, i) => ({ id: `${topic}-${i + 1}`, topic, title, soon: true }))
+  return [...written, ...more]
+}
+
+/** Search over every article title (written + to come) and the topics → { topics, articles: [article | soon row] }. */
+export function searchAllHelp(query) {
+  const base = searchHelp(query)
+  const q = fold(query)
+  if (!q) return base
+  const more = HELP_TOPICS.flatMap((t) => topicList(t.key).filter((a) => a.soon && words(a.title).some((s) => fold(s).includes(q))))
+  return { topics: base.topics, articles: [...base.articles, ...more] }
 }

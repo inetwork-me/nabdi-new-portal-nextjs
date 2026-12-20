@@ -1,1 +1,66 @@
-{}
+{
+  "tabsLabel": "My alerts",
+  "new": "New",
+  "done": "Done",
+  "sources": {
+    "shipping": "Shipping & delivery",
+    "noof": "Noof",
+    "providers": "Providers",
+    "finance": "Finance & settlements",
+    "integrations": "Integrations",
+    "audit": "Audit log",
+    "team": "Admin team"
+  },
+  "meta": "{source} · {time}",
+  "groups": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "earlier": "Earlier"
+  },
+  "prefs": {
+    "title": "What reaches me",
+    "bell": "Here in the bell",
+    "bellSub": "All alerts",
+    "dailyEmail": "Daily email summary",
+    "dailyEmailSub": "Every day at 8:00 am",
+    "urgentSms": "SMS for urgent items",
+    "urgentSmsSub": "Late settlement, integration down, Noof emergency",
+    "saved": "Saved",
+    "error": "We couldn’t save the change"
+  },
+  "last7": {
+    "title": "Last 7 days",
+    "alerts": "Alerts",
+    "neededAction": "Needed action",
+    "done": "Done"
+  },
+  "markAll": {
+    "toast": "All marked as read",
+    "count": "{count, plural, =0 {No alerts} one {# alert} other {# alerts}}",
+    "none": "Every alert is already read",
+    "error": "We couldn’t mark them as read"
+  },
+  "empty": {
+    "action": {
+      "title": "Nothing needs you right now",
+      "body": "As soon as something needs your decision it shows here and in the bell.",
+      "cta": "View all alerts"
+    },
+    "unread": {
+      "title": "You’ve read every alert",
+      "body": "New alerts show here and in the bell.",
+      "cta": "View all alerts"
+    },
+    "all": {
+      "title": "No alerts yet",
+      "body": "New alerts show here and in the bell."
+    }
+  },
+  "resend": {
+    "toast": "Invite sent",
+    "error": "We couldn’t send the invite"
+  },
+  "deny": {
+    "resend": "Only the super admin can send invites"
+  }
+}

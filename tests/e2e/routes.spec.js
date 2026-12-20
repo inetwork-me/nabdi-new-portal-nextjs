@@ -38,7 +38,7 @@ const SECTIONS = {
 // Sidebar (nav-config) + the two pages outside it (bell → My alerts, user menu → Help).
 const SIDEBAR = ['', 'users', 'providers', 'charities', 'bookings', 'finance', 'banners', 'notifications', 'shipping', 'noof', 'supply', 'reports', 'settings', 'alerts', 'help']
 
-const BUILT = ['providers', 'users', 'charities', 'bookings', 'finance', 'supply', 'banners', 'notifications', 'shipping', 'noof']
+const BUILT = ['providers', 'users', 'charities', 'bookings', 'finance', 'supply', 'banners', 'notifications', 'shipping', 'noof', 'settings', 'alerts', 'help', 'reports']
 const crumb = (page) => page.locator('[data-slot="breadcrumb-page"]').last()
 const lastCrumb = (locale, mod) => {
   const m = MSG[locale]
@@ -100,9 +100,9 @@ test('AR ↔ EN keeps a section page', async ({ page }) => {
 
 test('a seeded detail id renders', async ({ page }) => {
   // Sara Al-Anazi = AD-07 (WAVE1_SCHEMA admins, Figma 48:6936).
+  // Wave 9: the admin page is real now (no more placeholder detail page).
   await page.goto('ar/settings/team/AD-07/')
-  await expect(page.locator('[data-slot="detail-page"]')).toBeVisible()
-  await expect(page.locator('[data-slot="wave-placeholder"]')).toBeVisible()
+  await expect(page.locator('[data-slot="admin-card"]:visible')).toBeVisible()
   await expect(crumb(page)).toHaveText('سارة العنزي')
   await expect(page.locator('[data-slot="record-not-found"]')).toHaveCount(0)
 })

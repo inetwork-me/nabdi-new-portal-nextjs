@@ -1,3 +1,189 @@
 {
-  "team": {}
+  "team": {
+    "label": "Admin team",
+    "myProfile": "My profile",
+    "stats": {
+      "label": "Team figures",
+      "admins": "Admins",
+      "adminsCaption": "{n, plural, one {Across # role} other {Across # roles}}",
+      "online": "Online now",
+      "onlineCaption": "Last sign-in {when}",
+      "onlineNone": "Nobody has signed in yet",
+      "pending": "Pending invites",
+      "pendingCaption": "{n, plural, =0 {Expires today} one {Expires in # day} other {Expires in # days}}",
+      "pendingNone": "No pending invites",
+      "paused": "Paused",
+      "pausedCaption": "Cannot sign in"
+    },
+    "alert": "Two-step verification is required for every admin. Any role change is saved in the audit log.",
+    "cols": {
+      "admin": "Admin",
+      "role": "Role",
+      "lastActive": "Last active",
+      "status": "Status",
+      "actions": "Options"
+    },
+    "ago": "{n, plural, =0 {Now} =1 {a minute ago} other {# min ago}}",
+    "hours": "{n, plural, one {an hour ago} other {# hours ago}}",
+    "today": "Today {time}",
+    "yesterday": "Yesterday {time}",
+    "never": "Not signed in yet",
+    "card": {
+      "lastActive": "Last sign-in {when}",
+      "invite": "{n, plural, =0 {Invite expires today} one {Invite expires in # day} other {Invite expires in # days}}",
+      "paused": "Paused since {date}",
+      "foot": "{shown} of {total} admins",
+      "showAll": "Show all"
+    },
+    "menu": {
+      "options": "{name} options",
+      "open": "Open profile",
+      "role": "Change role",
+      "password": "Send password link",
+      "pause": "Pause account",
+      "resume": "Restore account",
+      "resend": "Resend invite",
+      "cancelInvite": "Cancel invite"
+    },
+    "invite": {
+      "title": "Invite an admin",
+      "sub": "They get a link by email and SMS; it expires in 7 days",
+      "name": "Name",
+      "email": "Email",
+      "mobile": "Mobile",
+      "role": "Role",
+      "rolePlaceholder": "Choose the role",
+      "twoStep": "Two-step verification is required from the first sign-in.",
+      "cancel": "Cancel",
+      "send": "Send invite",
+      "errors": {
+        "name": "Enter the name",
+        "emailFormat": "Enter a valid email",
+        "emailDuplicate": "An admin already has this email",
+        "mobile": "Enter a Saudi mobile number starting with 5",
+        "role": "Choose the role"
+      },
+      "toast": "Invite sent",
+      "toastBody": "{name} · {role}",
+      "error": "We couldn’t send the invite. Try again."
+    },
+    "cancelInvite": {
+      "title": "Cancel {name}’s invite?",
+      "body": "{she, select, true {The link stops working at once, and you can invite her again later. It is saved in the audit log.} other {The link stops working at once, and you can invite him again later. It is saved in the audit log.}}",
+      "back": "Back",
+      "confirm": "Cancel invite",
+      "toast": "Invite cancelled",
+      "error": "We couldn’t cancel the invite. Try again."
+    },
+    "resume": {
+      "title": "Restore {name}’s account?",
+      "body": "{she, select, true {She can sign in again with the same role, with two-step verification.} other {He can sign in again with the same role, with two-step verification.}}",
+      "back": "Back",
+      "confirm": "Restore account",
+      "toast": "Account restored",
+      "error": "We couldn’t restore the account. Try again."
+    },
+    "role": {
+      "title": "Change {name}’s role",
+      "sub": "{id} · applies as soon as you confirm",
+      "current": "Current role",
+      "next": "New role",
+      "reason": "Reason",
+      "reasonPlaceholder": "Why change the role?",
+      "caption": "{she, select, true {She will be signed out and sign in again with the new permissions.} other {He will be signed out and sign in again with the new permissions.}}",
+      "cancel": "Cancel",
+      "continue": "Continue",
+      "errors": {
+        "same": "Choose a role other than the current one",
+        "role": "Choose the role",
+        "reason": "Enter the reason"
+      },
+      "confirmTitle": "Change {name}’s role?",
+      "confirmBody": "{she, select, true {From {from} to {to}. It applies now, she is signed out, and it is saved in the audit log.} other {From {from} to {to}. It applies now, he is signed out, and it is saved in the audit log.}}",
+      "audit": "View audit log",
+      "back": "Back",
+      "confirm": "Change role",
+      "toast": "Role changed",
+      "toastBody": "{name} · {role}",
+      "error": "We couldn’t change the role. Try again."
+    },
+    "pause": {
+      "title": "Pause {name}’s account?",
+      "sub": "{she, select, true {She is signed out everywhere at once, and her tickets go back to the team lead} other {He is signed out everywhere at once, and his tickets go back to the team lead}}",
+      "subToYou": "{she, select, true {She is signed out everywhere at once, and her tickets come to you} other {He is signed out everywhere at once, and his tickets come to you}}",
+      "reason": "Reason",
+      "reasonPlaceholder": "Choose a reason",
+      "note": "Note for the team",
+      "notePlaceholder": "Add a note for the team (optional)",
+      "cancel": "Cancel",
+      "confirm": "Pause account",
+      "errors": {
+        "reason": "Choose a reason"
+      },
+      "toast": "Account paused",
+      "toastBody": "{name} is signed out everywhere",
+      "error": "We couldn’t pause the account. Try again."
+    },
+    "password": {
+      "toast": "Password link sent",
+      "toastBody": "To {name}’s email",
+      "error": "We couldn’t send the link. Try again."
+    },
+    "sessions": {
+      "title": "Sessions",
+      "signOut": "Sign out everywhere",
+      "now": "Now",
+      "none": "No open sessions",
+      "noneSelf": "You have no other open sessions",
+      "selfDisabled": "This is your own session; sign out from the menu",
+      "noneDisabled": "No open sessions",
+      "toast": "Signed out everywhere",
+      "toastBody": "{name} · {n, plural, one {# device} other {# devices}}",
+      "error": "We couldn’t sign them out. Try again."
+    },
+    "page": {
+      "role": "Role",
+      "mobile": "Mobile",
+      "twoStep": "Two-step verification",
+      "twoStepApp": "On · authenticator app",
+      "twoStepSms": "On · text message",
+      "twoStepOff": "Set up on first sign-in",
+      "joined": "Joined",
+      "notJoined": "Not signed in yet",
+      "can": "{she, select, true {What she can do} other {What he can do}}",
+      "canSelf": "What you can do",
+      "viewRoles": "View roles",
+      "full": "Full",
+      "viewOnly": "Can view every section, and changes nothing.",
+      "nothing": "No editing rights",
+      "sar": "SAR",
+      "invite": "Invite",
+      "invitedAt": "Sent",
+      "expires": "Expires",
+      "expiresLine": "{date} · {left}",
+      "invitedBy": "Invited by",
+      "invitedByLabel": "Invited by",
+      "resentAt": "Last sent",
+      "pausedAlert": "Paused since {date} · {reason}",
+      "pauseTitle": "Pause account",
+      "pauseBody": "{she, select, true {Pausing signs her out of every device at once and blocks sign-in. Her open tickets go back to the team lead.} other {Pausing signs him out of every device at once and blocks sign-in. His open tickets go back to the team lead.}}",
+      "pauseButton": "Pause account",
+      "resumeButton": "Restore account",
+      "resendButton": "Resend invite",
+      "cancelButton": "Cancel invite",
+      "changeRole": "Change role",
+      "sendPassword": "Send password link",
+      "pausedPassword": "The account is paused",
+      "invitedPassword": "They set a password from the invite link"
+    },
+    "empty": {
+      "title": "No admins",
+      "body": "Invite the first admin to get started."
+    },
+    "error": {
+      "title": "We couldn’t load the team",
+      "body": "Try again in a moment.",
+      "action": "Try again"
+    }
+  }
 }
