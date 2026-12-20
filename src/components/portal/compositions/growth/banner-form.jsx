@@ -251,10 +251,10 @@ export function BannerForm({ banner, options = {}, position = 1, total = 3, toda
           <GroupCard title={t('schedule.title')}>
             <div className="grid gap-4 sm:grid-cols-2">
               <LabeledField label={t('schedule.starts')} htmlFor={`${id}-start`}>
-                <DateField id={`${id}-start`} value={b.starts} onChange={set('starts')} today={today} maxDate={b.ends} />
+                <DateField id={`${id}-start`} display="month" value={b.starts} onChange={set('starts')} today={today} maxDate={b.ends} />
               </LabeledField>
               <LabeledField label={t('schedule.ends')} htmlFor={`${id}-end`} hint={t('schedule.endsHint')} hintId={`${id}-end-hint`}>
-                <DateField id={`${id}-end`} aria-describedby={`${id}-end-hint`} value={b.ends} onChange={set('ends')} today={today} minDate={b.starts} />
+                <DateField id={`${id}-end`} aria-describedby={`${id}-end-hint`} display="month" value={b.ends} onChange={set('ends')} today={today} minDate={b.starts} />
               </LabeledField>
             </div>
           </GroupCard>

@@ -95,7 +95,10 @@ export function ChannelChoices({ channels, value = [], onChange, neverAppOnly = 
           )
           return (
             <div key={c.key} data-slot="channel-choice" data-disabled={off || undefined} data-locked={isLocked || undefined} className="flex min-h-11 items-start gap-3 md:min-h-0">
-              <span className="flex h-(--lh-label-sm) items-center">{isLocked ? <SimpleTooltip label={t('send.keepOne')}>{box}</SimpleTooltip> : box}</span>
+              <span className="flex h-(--lh-label-sm) items-center">{isLocked ? <SimpleTooltip label={t('send.keepOne')}>
+                  {/* Tooltip on a wrapper: TooltipTrigger asChild would overwrite the checkbox's data-state. */}
+                  <span className="inline-flex">{box}</span>
+                </SimpleTooltip> : box}</span>
               <span className={cn('flex min-w-0 flex-1 flex-col gap-0.5', off && 'opacity-50')}>
                 <label htmlFor={cid} className={cn('type-label-sm text-foreground', off || isLocked ? 'cursor-not-allowed' : 'cursor-pointer')}>
                   {t(`channel.${c.key}`)}

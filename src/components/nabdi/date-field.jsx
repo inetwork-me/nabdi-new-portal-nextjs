@@ -34,13 +34,22 @@ export function formatDateFieldLong(iso, calendar, locale) {
 }
 
 /**
+ * Display=Month (Main Portal frames A 25:11532, C 1005:1856): day + month name + year, no weekday, no suffix.
+ * «1 شعبان 1448» · "1 Shaaban 1448" · «9 يناير 2027» · "9 January 2027"
+ */
+export function formatDateFieldMonth(iso, calendar, locale) {
+  return calendar === 'gregorian' ? formatGregorian(iso, locale, { month: 'long' }) : formatHijri(iso, locale)
+}
+
+/**
  * Date Field (Figma 10:174): looks like Input — value dd/mm/yyyy (Hijri by default, Gregorian if the user picked it
  * in the switch) + calendar-1 16 muted at the end. Opens the shared Date Picker (Popover ≥ 768, Bottom Sheet below).
  * Never <input type="date">.
  * Props: { value (ISO 'YYYY-MM-DD'), onChange(iso), placeholder, disabled, invalid, id, size, 'aria-label',
  *          calendar (force 'hijri' | 'gregorian'), display ('short' default — 'numeric' is an alias — | 'long' →
  *          «الأربعاء 15 جمادى الآخرة 1448 هـ» / "Wednesday 15 Jumada II 1448 AH"; min width 280, xl 320, the value never
- *          truncates the year: the field grows instead), today, minDate, maxDate, isDateDisabled(iso), className }
+ *          truncates the year: the field grows instead | 'month' → «1 شعبان 1448» / "1 Shaaban 1448", as the Main Portal
+ *          frames draw it), today, minDate, maxDate, isDateDisabled(iso), className }
  */
 export function DateField({
   value,
@@ -66,7 +75,14 @@ export function DateField({
   const calendar = calendarProp ?? pref
   const [open, setOpen] = useState(false)
   const long = display === 'long'
-  const shown = !value ? null : long ? { num: formatDateFieldLong(value, calendar, locale), suffix: '', long: true } : formatDateFieldValue(value, calendar, locale)
+  const month = display === 'month'
+  const shown = !value
+    ? null
+    : long
+      ? { num: formatDateFieldLong(value, calendar, locale), suffix: '', long: true }
+      : month
+        ? { num: formatDateFieldMonth(value, calendar, locale), suffix: '', long: true }
+        : formatDateFieldValue(value, calendar, locale)
 
   return (
     <DatePicker
@@ -91,7 +107,7 @@ export function DateField({
         aria-expanded={open}
         aria-label={ariaLabel ? `${ariaLabel}${value ? `: ${formatReadout(value, locale)}` : ''}` : undefined}
         data-slot="date-field"
-        data-display={long ? 'long' : 'short'}
+        data-display={long ? 'long' : month ? 'month' : 'short'}
         data-state={open ? 'open' : 'closed'}
         className={cn(
           controlVariants({ size }),

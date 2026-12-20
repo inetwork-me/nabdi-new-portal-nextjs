@@ -15,6 +15,7 @@ import { cn } from '@/lib/utils'
 import { Icon } from '@/components/icons'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { SimpleTooltip } from '@/components/ui/tooltip'
+import { ADMIN_ROLES, ADMIN_AREAS, ADMIN_ROLE_CELLS } from '@/lib/domain/roles'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -27,54 +28,7 @@ const pick = (v, locale) => (v && typeof v === 'object' && !React.isValidElement
 const LEVELS = ['full', 'view', 'none']
 const isLevel = (v) => LEVELS.includes(v)
 
-/** Settings › Roles: the 8 roles, reading order (Figma 46:5114 / 53:10455). */
-export const ADMIN_ROLES = [
-  { key: 'super', locked: true, label: { ar: 'مشرف عام', en: 'Super admin' } },
-  { key: 'ops', label: { ar: 'العمليات', en: 'Operations' } },
-  { key: 'support', label: { ar: 'الدعم', en: 'Support' } },
-  { key: 'finance', label: { ar: 'المالية', en: 'Finance' } },
-  { key: 'financeMgr', label: { ar: 'المدير المالي', en: 'Finance mgr' } },
-  { key: 'marketing', label: { ar: 'التسويق', en: 'Marketing' } },
-  { key: 'supply', label: { ar: 'التوريد', en: 'Supply' } },
-  { key: 'auditor', label: { ar: 'مدقق', en: 'Auditor' } },
-]
-
-/** The 12 areas (rows), reading order. */
-export const ADMIN_AREAS = [
-  { key: 'users', label: { ar: 'المستخدمين', en: 'Users' } },
-  { key: 'providers', label: { ar: 'المزودين والجمعيات', en: 'Providers & charities' } },
-  { key: 'bookings', label: { ar: 'الحجوزات والتذاكر', en: 'Bookings & tickets' } },
-  { key: 'refunds', label: { ar: 'المبالغ المستردة', en: 'Refunds' } },
-  { key: 'settlements', label: { ar: 'التسويات', en: 'Settlements' } },
-  { key: 'commissions', label: { ar: 'العمولات والنقاط', en: 'Commissions & points' } },
-  { key: 'growth', label: { ar: 'البانرات والإشعارات', en: 'Banners and notifications' } },
-  { key: 'shipping', label: { ar: 'الشحن ونوف', en: 'Shipping & Noof' } },
-  { key: 'supply', label: { ar: 'نبضي للتوريد', en: 'Nabdi Supply' } },
-  { key: 'reports', label: { ar: 'التقارير', en: 'Reports' } },
-  { key: 'team', label: { ar: 'الفريق والإعدادات', en: 'Team & settings' } },
-  { key: 'audit', label: { ar: 'سجل التدقيق', en: 'Audit log' } },
-]
-
-const F = 'full'
-const V = 'view'
-const N = 'none'
-/** Figma cells, role order as ADMIN_ROLES. Limits are text values. */
-export const ADMIN_ROLE_CELLS = Object.fromEntries(
-  Object.entries({
-    users: [F, V, F, V, V, N, N, V],
-    providers: [F, F, V, V, V, N, N, V],
-    bookings: [F, F, F, V, V, N, N, V],
-    refunds: [F, N, { ar: 'لين 500', en: 'Up to 500' }, { ar: 'لين 2,000', en: 'Up to 2,000' }, F, N, N, V],
-    settlements: [F, N, N, { ar: 'تجهيز', en: 'Prepare' }, { ar: 'اعتماد', en: 'Approve' }, N, N, V],
-    commissions: [F, N, N, V, F, N, N, V],
-    growth: [F, N, N, N, N, F, N, V],
-    shipping: [F, F, { ar: 'التحويلات', en: 'Handovers' }, N, N, N, N, V],
-    supply: [F, N, N, V, V, N, F, V],
-    reports: [F, N, N, F, F, N, N, V],
-    team: [F, N, N, N, N, N, N, V],
-    audit: [F, N, N, N, V, N, N, V],
-  }).map(([area, row]) => [area, Object.fromEntries(ADMIN_ROLES.map((r, i) => [r.key, row[i]]))]),
-)
+export { ADMIN_ROLES, ADMIN_AREAS, ADMIN_ROLE_CELLS }
 
 function CellText({ value, locale, t }) {
   if (value === 'full') return <span className="type-label-sm text-primary">{t('full')}</span>

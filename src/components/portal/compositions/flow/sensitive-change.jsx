@@ -168,7 +168,7 @@ export function SensitiveChange({
             </div>
             <Field>
               <FieldLabel htmlFor={`${uid}-date`}>{t('appliesFrom')}</FieldLabel>
-              <DateField id={`${uid}-date`} value={date} onChange={setDate} calendar="hijri" minDate={minDate} invalid={tried && missing.date} className="w-full" />
+              <DateField id={`${uid}-date`} value={date} onChange={setDate} display="month" calendar="hijri" minDate={minDate} invalid={tried && missing.date} className="w-full" />
               {date && (
                 <p className="type-caption text-muted-foreground">
                   {[formatGregorian(date, locale), edit.scopeCaption].filter(Boolean).join(' · ')}

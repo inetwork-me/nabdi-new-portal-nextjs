@@ -185,10 +185,9 @@ export function ShowcaseE() {
             <GreetingRow
               title={L(D.greeting)}
               caption={
+                // Figma 58:10873 writes the Gregorian month in Arabic («17 ديسمبر 2026»), not «17 Dec 2026» (brief §5b).
                 locale === 'ar' ? (
-                  <>
-                    الخميس 8 رجب 1448 · <bdi dir="ltr">17 Dec 2026</bdi>
-                  </>
+                  'الخميس 8 رجب 1448 · 17 ديسمبر 2026'
                 ) : (
                   'Thursday 8 Rajab 1448 · 17 Dec 2026'
                 )

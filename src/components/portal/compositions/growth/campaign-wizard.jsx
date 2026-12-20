@@ -203,7 +203,7 @@ export function CampaignWizard({ campaign, options = {}, step: stepProp, onStepC
             <GroupCard title={t('steps.schedule')}>
               <div className="grid gap-4 sm:grid-cols-2">
                 <LabeledField label={t('review.sendDay')} htmlFor={`${id}-day`}>
-                  <DateField id={`${id}-day`} value={c.sendDay} onChange={set('sendDay')} minDate={today} today={today} />
+                  <DateField id={`${id}-day`} display="month" value={c.sendDay} onChange={set('sendDay')} minDate={today} today={today} />
                 </LabeledField>
                 <SelectField label={t('review.time')} value={c.time} onValueChange={set('time')} options={options.time} />
                 <SelectField label={t('review.pace')} value={c.pace} onValueChange={set('pace')} options={options.pace} />

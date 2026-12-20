@@ -98,7 +98,10 @@ export function NotificationMatrix({ events = NOTIFICATION_EVENTS, value, onChan
                 )
                 return (
                   <span key={c} role="cell" className="flex justify-center">
-                    {isLocked && !readOnly ? <SimpleTooltip label={t('keepOne')}>{box}</SimpleTooltip> : box}
+                    {isLocked && !readOnly ? <SimpleTooltip label={t('keepOne')}>
+                        {/* Tooltip on a wrapper: TooltipTrigger asChild would overwrite the checkbox's data-state. */}
+                        <span className="inline-flex">{box}</span>
+                      </SimpleTooltip> : box}
                   </span>
                 )
               })}
