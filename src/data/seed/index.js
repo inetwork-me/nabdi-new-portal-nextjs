@@ -15,12 +15,17 @@ import { shipments, zones } from './shipping'
 import { conversations, followUps } from './noof'
 import { audit, alerts, integrations } from './platform'
 import aggregates from './aggregates.json'
+// Wave 2 slices (one per builder): extra fields merged into the provider records by id.
+import { PROVIDER_PROFILES } from './provider-profiles'
+import { PROVIDER_REQUESTS } from './provider-requests'
+
+const withSlices = (list, ...slices) => list.map((p) => Object.assign({}, p, ...slices.map((s) => s[p.id] ?? {})))
 
 export const SEED = {
   session: { userId: 'AD-01' },
   data: {
     admins,
-    providers,
+    providers: withSlices(providers, PROVIDER_PROFILES, PROVIDER_REQUESTS),
     users,
     charities,
     bookings,
