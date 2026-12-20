@@ -1,1 +1,145 @@
-{}
+{
+  "rules": {
+    "loading": "Loading…",
+    "stats": {
+      "liability": "Points liability",
+      "liabilityValue": "{points} points",
+      "liabilityCaption": "Worth {sar} · held by {holders} users",
+      "redeemed": "Points redeemed this month",
+      "redeemedCaption": "Since 1 Rajab",
+      "commission": "Commission this week",
+      "commissionCaption": "Before VAT",
+      "reports": "Off-Nabdi reports",
+      "reportsCaption": "New this week"
+    },
+    "edit": "Edit",
+    "upcoming": "From {date}: {value}",
+    "points": {
+      "title": "Loyalty points",
+      "earn": "Earn",
+      "earnValue": "{rate} of every payment",
+      "pointValue": "Point value",
+      "pointValueValue": "1 point = {sar}",
+      "validity": "Valid for",
+      "validityValue": "{months} from earning",
+      "liability": "Points liability now",
+      "liabilityValue": "{points} points · {sar}",
+      "expiring": "Expiring this month",
+      "expiringValue": "{points} points"
+    },
+    "commissions": {
+      "title": "Commissions",
+      "centre": "Centres and hospitals",
+      "pharmacy": "Pharmacies",
+      "firstBooking": "Patient’s first booking with a provider",
+      "addOn": "Add-on services",
+      "referral": "Referral window",
+      "referralValue": "{months} per patient",
+      "charity": "Charity commission",
+      "charityValue": "Off unless set per charity"
+    },
+    "reports": {
+      "title": "Off-Nabdi reports (from Noof follow-ups)",
+      "review": "Review",
+      "empty": "No reports this week",
+      "title_sameProviderOutside": "{name} visited {provider} outside Nabdi",
+      "title_paidCash": "{name} paid {to} in cash",
+      "title_sameDoctor": "{name} continued with the same doctor",
+      "meta_sameProviderOutside": "Replied to the follow-up · {date} · {service}",
+      "meta_paidCash": "Told Noof {reply} · {date}",
+      "meta_sameDoctor": "Inside the referral window ({months} from first booking) · {date}",
+      "decided": {
+        "charge": "Provider charged · {amount}",
+        "contactPatient": "Contacting the patient",
+        "dismiss": "Dismissed"
+      }
+    },
+    "log": {
+      "title": "Change log",
+      "applies": "Applies from {date} · {name}",
+      "scheduled": "Applies from {date} · {name} · Not started yet",
+      "audit": "View audit log",
+      "caption": "Every change applies to new payments only and is logged under who made it."
+    },
+    "form": {
+      "cancel": "Cancel",
+      "continue": "Continue",
+      "appliesFrom": "Applies from",
+      "now": "Now {value}",
+      "reason": "Reason for the change",
+      "reasonPlaceholder": "Pick a reason",
+      "note": "Note",
+      "notePlaceholder": "Add any details for whoever reviews the log (optional)",
+      "errors": {
+        "rate": "Enter a rate above 0 and up to {max}, with at most 2 decimals",
+        "money": "Enter a value between SAR 0.01 and SAR 1",
+        "months": "Pick a period from the list",
+        "appliesFrom": "Pick a date at least a week ahead (from {date})",
+        "reason": "Pick a reason for the change",
+        "unchanged": "Nothing has changed yet"
+      }
+    },
+    "editPoints": {
+      "title": "Edit loyalty points",
+      "description": "Changes apply to new payments only",
+      "earn": "Earned per payment",
+      "pointValue": "Point value",
+      "validity": "Valid for",
+      "validityOption": "{months} from earning",
+      "impactUp": "Points liability grows by about {sar} a week.",
+      "impactDown": "Points liability drops by about {sar} a week.",
+      "impactNone": "Earning hasn’t changed, so the weekly points liability stays the same."
+    },
+    "editCommissions": {
+      "title": "Edit commissions",
+      "description": "Changes apply to new payments only",
+      "centre": "Centres and hospitals",
+      "pharmacy": "Pharmacies",
+      "firstBooking": "First booking with a provider",
+      "addOn": "Add-on services",
+      "referral": "Referral window",
+      "referralOption": "{months} per patient",
+      "caption": "Contracts with their own commission don’t change."
+    },
+    "confirm": {
+      "points": "Applies from {date} ({gregorian}) to new payments only. Points already earned don’t change. It is logged in the audit log under your name.",
+      "commissions": "Applies from {date} ({gregorian}) to new payments only, and providers are told a week before. It is logged in the audit log under your name.",
+      "back": "Back",
+      "confirm": "Confirm change",
+      "audit": "View audit log"
+    },
+    "toast": {
+      "points": "Points change confirmed",
+      "commissions": "Commission change confirmed",
+      "body": "Applies from {date} · in the audit log",
+      "error": "We couldn’t save the change, try again"
+    },
+    "review": {
+      "title": "Review report",
+      "description": "{name} · {provider}",
+      "noProvider": "Provider not named",
+      "reply": "{sex, select, female {Her} other {His}} reply to Noof: “{reply}” · {date}",
+      "decision": "Decision",
+      "charge": "Charge the provider the session commission ({amount})",
+      "chargeUnknown": "Charge the provider the session commission",
+      "chargeHint_sameProviderOutside": "Inside the referral window: the first booking came through Nabdi on {date}.",
+      "chargeHint_noAmount": "We don’t know the session amount yet, contact the patient first.",
+      "chargeHint_noProvider": "We don’t know the provider yet, contact the patient first.",
+      "chargeTotal": "We add {amount} + VAT {vat} = {total} to settlement {settlement}.",
+      "contactPatient": "Contact the patient to confirm",
+      "dismiss": "Dismiss the report",
+      "note": "Note",
+      "notePlaceholder": "Add a note for the team (optional)",
+      "drawnNote": "Second report about this centre this month.",
+      "cancel": "Cancel",
+      "error": "We couldn’t save the decision, try again",
+      "save": "Save decision"
+    },
+    "toastReport": {
+      "title": "Decision saved",
+      "charge": "We add {amount} to {provider}’s next settlement",
+      "contactPatient": "We’ll contact {name} to confirm",
+      "dismiss": "Report dismissed, no charge to the provider"
+    }
+  }
+}

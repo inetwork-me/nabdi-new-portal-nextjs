@@ -1,1 +1,211 @@
-{}
+{
+  "run": {
+    "header": {
+      "title": "تسوية الأسبوع {range}",
+      "meta": "{range} · {providers}"
+    },
+    "actions": {
+      "start": "جهّز التسوية",
+      "post": "رحّل القيود لوافق",
+      "retry": "جرّب مرة ثانية",
+      "sendForApproval": "أرسل للاعتماد",
+      "approve": "اعتمد وحوّل",
+      "downloadBankFile": "حمّل ملف البنك",
+      "downloadReport": "حمّل التقرير",
+      "exportBankFile": "صدّر ملف البنك",
+      "sendStatements": "أرسل الكشوف"
+    },
+    "deny": {
+      "manager": "يعتمدها المدير المالي",
+      "auditor": "المدقق يشوف بس",
+      "role": "المالية والمدير المالي والمشرف العام بس يجهّزون التسوية",
+      "bankFileFirst": "صدّر ملف البنك أول",
+      "statementsFirst": "أرسل الكشوف أول",
+      "order": "كمّل الخطوة اللي قبلها أول",
+      "sent": "أرسلناها {to} تعتمدها",
+      "done": "خلصت هالخطوة"
+    },
+    "alert": {
+      "failed": "وافق ما ردّ، وما رحّلنا ولا قيد. التسوية ما تتأثر، جرّب بعد دقايق.",
+      "financeView": "الاعتماد والتحويل عند المدير المالي. أرسلنا {to} تنبيه.",
+      "financeBefore": "الاعتماد والتحويل عند المدير المالي. أرسلها {to} تعتمدها.",
+      "transferred": "حوّلنا {amount} لـ {count} مزود {when} · مرجع البنك <ltr>{ref}</ltr>"
+    },
+    "exceptions": {
+      "title": "استثناءات لازم تنحل قبل الأحد",
+      "none": "ما فيه استثناءات هالأسبوع",
+      "ibanUnconfirmed": {
+        "title": "{name}: الآيبان الجديد ما تأكّد",
+        "meta": "نوقف تحويل {amount} لين يأكّده البنك"
+      },
+      "disputedDeduction": {
+        "title": "{name}: معترضين على خصم {amount}",
+        "meta": "استرداد الزيارة <ltr>{booking}</ltr> المتأخرة · التذكرة مفتوحة"
+      },
+      "carriedOver": {
+        "title": "{name}: الرصيد بالسالب {amount}",
+        "meta": "المرتجعات أكثر من المبيعات هالأسبوع · ينتقل للأسبوع الجاي"
+      }
+    },
+    "wafeq": {
+      "title": "قيود وافق · {n} أسطر",
+      "lines": {
+        "gatewayClearing": "مدين · مقاصة بوابات الدفع (MyFatoorah وTamara)",
+        "providerPayables": "دائن · مستحقات المزودين",
+        "commissionRevenue": "دائن · إيراد عمولة نبضي",
+        "outputVat": "دائن · ضريبة المخرجات على العمولة",
+        "paymentFees": "دائن · رسوم الدفع مع ضريبتها",
+        "patientRefunds": "دائن · مبالغ مستردة للمرضى"
+      },
+      "balanced": "المدين يساوي الدائن: {amount}. الشركة في وافق «{company}»."
+    },
+    "items": {
+      "title": "ملف البنك والكشوف",
+      "wafeqTitle": "قيود وافق رحّلناها",
+      "wafeqMeta": "{n} أسطر · {time}",
+      "bankFileTitle": "ملف تحويلات البنك",
+      "bankFileMeta": "{count} تحويل · {amount}",
+      "bankFileHeld": "{name} موقوف",
+      "bankFileDoneMeta": "{count} تحويل · {time}",
+      "statementsTitle": "كشوف المزودين",
+      "statementsMeta": "{count} كشف · {channels}",
+      "statementsDoneMeta": "{count} كشف · {channels} · {time}"
+    },
+    "channelWords": {
+      "portal": "بوابة المزود",
+      "email": "البريد",
+      "sms": "الرسائل النصية",
+      "whatsapp": "واتساب"
+    },
+    "transfer": {
+      "title": "التحويل",
+      "amount": "المبلغ اللي بنحوّله",
+      "count": "عدد التحويلات",
+      "from": "من حساب نبضي",
+      "account": "{bank} · اللي آخره {last4}",
+      "bankFile": "ملف البنك",
+      "notExported": "لسه ما صدّرناه",
+      "onHold": "موقوف",
+      "onHoldValue": "{name} · {amount} لين يتأكّد الآيبان",
+      "carried": "ينتقل للأسبوع الجاي",
+      "carriedValue": "{name} · {amount}",
+      "transferred": "المحوّل",
+      "bankRef": "مرجع البنك",
+      "wafeqEntry": "قيد وافق"
+    },
+    "bank": "الراجحي",
+    "summary": {
+      "title": "ملخص الأسبوع",
+      "payments": "المدفوعات المكتملة",
+      "commission": "عمولة نبضي مع الضريبة",
+      "fees": "رسوم الدفع مع الضريبة",
+      "refunds": "المبالغ المستردة",
+      "net": "الصافي للمزودين"
+    },
+    "activity": {
+      "title": "السجل",
+      "closed": "انقفل الأسبوع",
+      "closesAt": "ينقفل الأسبوع",
+      "closedDesc": "{when} · تلقائي",
+      "exceptionsNow": "نراجع الاستثناءات",
+      "exceptionsNowDesc": "{count, plural, =0 {ما فيه استثناءات} one {استثناء واحد} two {استثناءين} few {{count} استثناءات} other {{count} استثناء}} · المالية",
+      "exceptions": "راجعنا الاستثناءات",
+      "exceptionsDesc": "{held, plural, =0 {ما فيه موقوف} one {موقوف واحد} two {موقوفين} other {{held} موقوفين}} و{carried, plural, =0 {ما فيه شي ينتقل للجاي} one {واحد ينتقل للجاي} other {{carried} ينتقلون للجاي}} · {name}",
+      "wafeqNow": "ترحيل قيود وافق",
+      "wafeqDone": "رحّلنا قيود وافق",
+      "bankAndStatements": "ملف البنك والكشوف",
+      "finance": "المالية",
+      "bankFileDone": "صدّرنا ملف البنك",
+      "bankFileDoneDesc": "{count} تحويل · {time}",
+      "statementsNow": "إرسال الكشوف",
+      "statementsDone": "أرسلنا الكشوف",
+      "statementsDoneDesc": "{count} مزود · {channels} · {time}",
+      "statementsDoneShort": "{count} مزود · {time}",
+      "approve": "اعتماد وتحويل",
+      "manager": "المدير المالي",
+      "waiting": "بانتظار اعتماد المدير المالي",
+      "transferred": "{sex, select, female {اعتمدتها} other {اعتمدها}} {name} وحوّلناها",
+      "transferredDesc": "{time} · في سجل التدقيق",
+      "reaching": "يوصل للمزودين",
+      "reachingDesc": "خلال يوم عمل",
+      "reached": "وصلت للمزودين",
+      "bankAndStatementsDone": "صدّرنا ملف البنك وأرسلنا الكشوف",
+      "providersTime": "{count} مزود · {time}",
+      "providersOnly": "{count} مزود"
+    },
+    "dialogs": {
+      "cancel": "إلغاء",
+      "back": "رجوع",
+      "post": {
+        "title": "ترحّل القيود لوافق؟",
+        "company": "الشركة في وافق",
+        "date": "تاريخ القيد",
+        "info": "{n} أسطر، والمدين يساوي الدائن: {amount}. القيد يطلع في وافق باسمك.",
+        "confirm": "رحّل القيود"
+      },
+      "posting": {
+        "title": "نرحّل القيود لوافق…",
+        "description": "لا تقفل الصفحة، ياخذ أقل من دقيقة.",
+        "caption": "{n} من {total} أسطر",
+        "captionOne": "{n} من {total} أسطر · مقاصة بوابات الدفع خلصت",
+        "captionTwo": "{n} من {total} أسطر · مقاصة بوابات الدفع ومستحقات المزودين خلصت",
+        "captionAll": "{n} من {total} أسطر · كل الأسطر خلصت",
+        "progress": "تقدّم الترحيل"
+      },
+      "bankFile": {
+        "title": "صدّر ملف البنك",
+        "description": "{count} تحويل",
+        "from": "من حساب",
+        "fromValue": "{bank} · حساب نبضي اللي آخره {last4}",
+        "format": "صيغة الملف",
+        "formats": {
+          "sarie": "تحويلات جماعية (SARIE)"
+        },
+        "held": "{name} مستبعد ({amount}) لين يتأكّد الآيبان، ونضيفه للأسبوع الجاي.",
+        "caption": "المجموع {amount}. الملف يترفع لبوابة الراجحي للشركات.",
+        "confirm": "صدّر الملف"
+      },
+      "statements": {
+        "title": "أرسل كشوف المزودين",
+        "description": "{count} كشف · كل مزود يشوف كشفه بس",
+        "via": "أرسلها عبر",
+        "caption": "الكشف فيه المدفوعات والخصومات والصافي وموعد التحويل.",
+        "error": "اختر قناتين على الأقل، الكشف ما يروح بقناة وحدة.",
+        "confirm": "أرسل الكشوف"
+      },
+      "approve": {
+        "title": "تعتمد تحويل {amount} لـ {count} مزود؟",
+        "from": "يطلع من حساب نبضي في {bank} (اللي آخره {last4}) ويوصل للمزودين خلال يوم عمل.",
+        "held": "{names} موقوف لين يتأكّد الآيبان.",
+        "final": "بعد الاعتماد ما ينلغى، ويتسجّل في سجل التدقيق باسمك.",
+        "confirm": "اعتمد وحوّل"
+      }
+    },
+    "toasts": {
+      "posted": "رحّلنا القيود لوافق",
+      "postedBody": "{n} أسطر",
+      "bankFile": "جهّزنا ملف البنك",
+      "bankFileBody": "{count} تحويل",
+      "statements": "أرسلنا {count} كشف",
+      "statementsBody": "على {list}",
+      "sentForApproval": "أرسلناها {to} {sex, select, female {تعتمدها} other {يعتمدها}}",
+      "sentForApprovalBody": "نبلّغك أول ما {sex, select, female {تعتمد} other {يعتمد}}",
+      "transferred": "حوّلنا {amount}",
+      "transferredBody": "{count} مزود · في سجل التدقيق",
+      "report": "جهّزنا الملف",
+      "error": "ما قدرنا نكمّل، جرّب مرة ثانية"
+    },
+    "report": {
+      "sheet": "التسوية",
+      "provider": "المزود",
+      "providerId": "رقم المزود",
+      "payments": "المدفوعات (ر.س)",
+      "deductions": "الخصومات (ر.س)",
+      "net": "الصافي (ر.س)",
+      "status": "الوضع",
+      "item": "البند",
+      "amount": "المبلغ (ر.س)"
+    },
+    "stepsTitle": "خطوات التسوية · {id}"
+  }
+}

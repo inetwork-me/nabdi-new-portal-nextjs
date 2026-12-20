@@ -1,1 +1,194 @@
-{}
+{
+  "tabs": {
+    "tabs": {
+      "label": "Finance sections",
+      "weekly": "Weekly settlement",
+      "history": "Settlement history",
+      "refunds": "Refunds",
+      "rules": "Points & commissions"
+    },
+    "loading": "Loading…",
+    "error": {
+      "title": "We couldn’t load finance & settlements",
+      "body": "The connection dropped. Your data is safe, try again in a moment.",
+      "action": "Try again"
+    },
+    "stats": {
+      "label": "Finance figures",
+      "weekly": {
+        "payments": "Completed payments",
+        "commission": "Nabdi commission incl. VAT",
+        "fees": "Payment fees incl. VAT",
+        "net": "Net to providers"
+      },
+      "history": {
+        "lastTransfer": "Last transfer",
+        "transferredThisYear": "Transferred in 1448",
+        "transferTime": "Transfer arrival",
+        "wafeq": "Wafeq entries"
+      },
+      "refunds": {
+        "waiting": "Waiting for approval",
+        "refundedThisWeek": "Refunded this week",
+        "chargedToProviders": "Charged to providers",
+        "automatic": "Automatic"
+      },
+      "captions": {
+        "providersSince": "{num} providers · since {day}",
+        "vatIncluded": "VAT {vat}",
+        "paidByProvider": "Paid by the provider",
+        "exactly": "Exactly {amount}",
+        "exactlyOn": "Exactly {amount} · {day}",
+        "settlements": "{num} settlements",
+        "fromBank": "From bank records",
+        "allPosted": "All posted",
+        "waitingSplit": "{finance} with finance, {manager} with the finance manager",
+        "refundsCount": "{n, plural, one {1 refund} other {{num} refunds}}",
+        "deducted": "Deducted from settlements",
+        "automaticCaption": "Provider cancelled or no-show"
+      },
+      "units": {
+        "workingDays": "{n, plural, one {1 working day} other {{n} working days}}",
+        "countOf": "{value} of {of}"
+      }
+    },
+    "weekly": {
+      "stepsTitle": "Settlement steps · {id}",
+      "stepsNote": "Week {range} · closes {closes} · transfer {transfer}",
+      "exceptions": {
+        "title": "Exceptions to clear before Sunday",
+        "ibanUnconfirmed": {
+          "title": "{name}: new IBAN not confirmed",
+          "meta": "We hold {amount} until the bank confirms it"
+        },
+        "disputedDeduction": {
+          "title": "{name}: disputing a {amount} deduction",
+          "meta": "Refund for late visit <ltr>{booking}</ltr> · {ticket, select, open {ticket open} other {ticket closed}}"
+        },
+        "carriedOver": {
+          "title": "{name}: balance {amount}",
+          "meta": "Returns exceed sales this week · carried to next week"
+        },
+        "names": {
+          "PR-0128": "Tawazun Physiotherapy",
+          "PR-0146": "Diqqa Labs"
+        }
+      },
+      "cols": {
+        "provider": "Provider",
+        "payments": "Payments",
+        "deductions": "Deductions",
+        "status": "Status",
+        "net": "Net",
+        "actions": "Options"
+      },
+      "caption": "Providers in settlement {id}",
+      "note": {
+        "newIban": "new IBAN",
+        "disputed": "disputed",
+        "returns": "returns",
+        "refund": "refund <ltr>{id}</ltr>",
+        "refunds": "{num} refunds"
+      },
+      "showMore": "Show {num} more providers",
+      "empty": {
+        "title": "No payments this week yet",
+        "body": "Completed payments show here as soon as a provider gets one."
+      }
+    },
+    "history": {
+      "search": "Search by settlement no. or provider",
+      "yearLabel": "Year",
+      "statusLabel": "Status",
+      "allStatuses": "All statuses",
+      "count": "{num} settlements in {year}",
+      "countFiltered": "{n, plural, one {1 settlement} other {{num} settlements}}",
+      "none": "No results for this search",
+      "cols": {
+        "settlement": "Settlement",
+        "payments": "Payments",
+        "transfer": "Transfer",
+        "status": "Status",
+        "net": "Net",
+        "actions": "Options"
+      },
+      "meta": "{range} · {providers}",
+      "noResults": {
+        "title": "No settlement matches this search",
+        "body": "Check the settlement number, or search by provider name.",
+        "action": "Clear search"
+      },
+      "empty": {
+        "title": "No settlements yet",
+        "body": "Each weekly settlement shows here once we transfer it."
+      }
+    },
+    "refunds": {
+      "search": "Search by refund no. or patient",
+      "periodLabel": "Period",
+      "periods": {
+        "month": "This month",
+        "week": "This week",
+        "all": "All time"
+      },
+      "levelLabel": "Level",
+      "allLevels": "All levels",
+      "count": "{num} refunds in {month}",
+      "countFiltered": "{n, plural, one {1 refund} other {{num} refunds}}",
+      "none": "No results for this search",
+      "cols": {
+        "refund": "Refund",
+        "level": "Level",
+        "chargedTo": "Charged to",
+        "status": "Status",
+        "amount": "Amount",
+        "actions": "Options"
+      },
+      "ladder": "Approval ladder: support up to SAR 500, finance up to SAR 2,000, the finance manager above. If the provider was at fault, the amount comes off their settlement.",
+      "showMore": "Show {num} more refunds",
+      "noResults": {
+        "title": "No refund matches this search",
+        "body": "Check the refund number, or search by patient name.",
+        "action": "Clear search"
+      },
+      "empty": {
+        "title": "No refunds yet",
+        "body": "Refund requests show here as soon as one comes in."
+      }
+    },
+    "export": {
+      "toast": "File ready",
+      "cols": {
+        "providerId": "Provider no.",
+        "provider": "Provider",
+        "rate": "Commission",
+        "payments": "Payments",
+        "deductions": "Deductions",
+        "net": "Net",
+        "status": "Status",
+        "id": "No.",
+        "weekStart": "From",
+        "weekEnd": "To",
+        "providers": "Providers",
+        "transferOn": "Transfer day",
+        "reason": "Reason",
+        "level": "Level",
+        "chargedTo": "Charged to",
+        "amount": "Amount",
+        "rule": "Rule",
+        "value": "Value"
+      },
+      "rules": {
+        "earnRate": "Earned per payment",
+        "pointValue": "Point value (SAR)",
+        "validityMonths": "Valid for (months)",
+        "liabilityPoints": "Points liability (points)",
+        "centre": "Centres and hospitals commission",
+        "pharmacy": "Pharmacies commission",
+        "firstBooking": "Patient’s first booking with a provider commission",
+        "addOn": "Add-on services commission",
+        "referralMonths": "Referral window (months)"
+      }
+    }
+  }
+}

@@ -41,6 +41,7 @@ export const SEED = {
     refunds: withSlices(refunds, REFUND_DETAILS),
     settlements,
     rules,
+    settlementCharges: [],
     suppliers,
     facilities,
     supplyOrders,

@@ -1,1 +1,105 @@
-{}
+{
+  "title": "المالية والتسويات",
+  "actions": {
+    "run": "جهّز التسوية",
+    "viewSettlement": "شوف التسوية",
+    "export": "صدّر",
+    "messageProvider": "راسل المزود",
+    "openTicket": "افتح التذكرة",
+    "viewStatement": "افتح الكشف",
+    "viewRefund": "افتح الاسترداد",
+    "open": "افتح",
+    "options": "خيارات {id}",
+    "cancel": "إلغاء",
+    "back": "رجوع"
+  },
+  "deny": {
+    "settlement": {
+      "prepare": "المالية والمدير المالي والمشرف العام بس يجهّزون التسوية",
+      "approve": "يعتمدها المدير المالي",
+      "message": "المالية والمدير المالي والمشرف العام بس يراسلون المزودين عن التسوية"
+    },
+    "rules": {
+      "edit": "المدير المالي والمشرف العام بس يعدّلون العمولات والنقاط"
+    },
+    "offNabdi": {
+      "decide": "المالية والمدير المالي والمشرف العام بس يقررون في البلاغات"
+    },
+    "report": {
+      "export": "المالية والمدير المالي والمشرف العام والمدقق بس يصدّرون ملفات المالية"
+    },
+    "auditor": "المدقق يشوف بس"
+  },
+  "lineStatus": {
+    "ready": "جاهز",
+    "onHold": "موقوف",
+    "disputed": "عليه اعتراض",
+    "carriedOver": "ينتقل للجاي"
+  },
+  "runStatus": {
+    "open": "مفتوحة",
+    "running": "قيد التشغيل",
+    "waiting": "بانتظار الاعتماد",
+    "notPosted": "ما رحّلنا",
+    "transferred": "حوّلناها"
+  },
+  "refundStatus": {
+    "waitingFinance": "بانتظار المالية",
+    "waitingManager": "بانتظار المدير المالي",
+    "approved": "معتمد",
+    "approvedBySupport": "اعتمده الدعم",
+    "approvedByFinance": "اعتمدته المالية",
+    "approvedByManager": "اعتمده المدير المالي",
+    "auto": "تلقائي",
+    "declined": "مرفوض"
+  },
+  "refundLevel": {
+    "auto": "تلقائي",
+    "support": "الدعم",
+    "finance": "المالية",
+    "financeManager": "المدير المالي"
+  },
+  "nabdi": "نبضي",
+  "channels": {
+    "portal": "بوابة المزود",
+    "email": "البريد",
+    "sms": "رسالة نصية",
+    "whatsapp": "واتساب"
+  },
+  "via": {
+    "portal": "البوابة",
+    "email": "البريد",
+    "sms": "رسالة نصية",
+    "whatsapp": "واتساب",
+    "prefix": "على {list}"
+  },
+  "dates": {
+    "range": "من {from} لين {to}",
+    "rangeSameMonth": "من {from} لين {to} {month}",
+    "dayTime": "{day} {time}",
+    "dayGregorian": "{day} ({gregorian})"
+  },
+  "rate": "عمولة {rate}",
+  "providers": "{n, plural, one {مزود واحد} two {مزودين} few {{num} مزودين} other {{num} مزود}}",
+  "message": {
+    "title": "راسل المزود",
+    "body": "الرسالة",
+    "placeholder": "اكتب رسالتك للمزود",
+    "channels": "أرسلها عبر",
+    "send": "أرسل الرسالة",
+    "cancel": "إلغاء",
+    "errors": {
+      "body": "اكتب الرسالة أول.",
+      "channels": "اختر البريد أو رسالة نصية مع البوابة."
+    },
+    "toast": "أرسلنا رسالتك {to}",
+    "drawn": {
+      "ibanUnconfirmed": "هلا، الآيبان الجديد ما تأكّد من البنك للحين. ارفعوا خطاب البنك من البوابة (الإعدادات › الحساب البنكي) عشان نحوّل لكم {amount}."
+    },
+    "shortName": {
+      "PR-0128": "مركز توازن",
+      "PR-0146": "مختبرات دقة",
+      "PR-0009": "مستشفى طيبة"
+    }
+  }
+}

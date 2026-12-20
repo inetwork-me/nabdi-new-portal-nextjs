@@ -1,1 +1,105 @@
-{}
+{
+  "title": "Finance & settlements",
+  "actions": {
+    "run": "Run settlement",
+    "viewSettlement": "View settlement",
+    "export": "Export",
+    "messageProvider": "Message provider",
+    "openTicket": "Open ticket",
+    "viewStatement": "Open statement",
+    "viewRefund": "Open refund",
+    "open": "Open",
+    "options": "Options for {id}",
+    "cancel": "Cancel",
+    "back": "Back"
+  },
+  "deny": {
+    "settlement": {
+      "prepare": "Only Finance, the finance manager and the super admin can prepare the settlement",
+      "approve": "The finance manager approves this",
+      "message": "Only Finance, the finance manager and the super admin can message providers about the settlement"
+    },
+    "rules": {
+      "edit": "Only the finance manager and the super admin can edit commissions and points"
+    },
+    "offNabdi": {
+      "decide": "Only Finance, the finance manager and the super admin can decide on reports"
+    },
+    "report": {
+      "export": "Only Finance, the finance manager, the super admin and auditors can export finance files"
+    },
+    "auditor": "Auditors can only view"
+  },
+  "lineStatus": {
+    "ready": "Ready",
+    "onHold": "On hold",
+    "disputed": "Disputed",
+    "carriedOver": "Carried over"
+  },
+  "runStatus": {
+    "open": "Open",
+    "running": "Running",
+    "waiting": "Waiting for approval",
+    "notPosted": "Not posted",
+    "transferred": "Transferred"
+  },
+  "refundStatus": {
+    "waitingFinance": "Waiting for finance",
+    "waitingManager": "With manager",
+    "approved": "Approved",
+    "approvedBySupport": "Approved by support",
+    "approvedByFinance": "Approved by finance",
+    "approvedByManager": "Approved by finance manager",
+    "auto": "Automatic",
+    "declined": "Declined"
+  },
+  "refundLevel": {
+    "auto": "Automatic",
+    "support": "Support",
+    "finance": "Finance",
+    "financeManager": "Finance manager"
+  },
+  "nabdi": "Nabdi",
+  "channels": {
+    "portal": "Provider portal",
+    "email": "Email",
+    "sms": "SMS",
+    "whatsapp": "WhatsApp"
+  },
+  "via": {
+    "portal": "portal",
+    "email": "email",
+    "sms": "SMS",
+    "whatsapp": "WhatsApp",
+    "prefix": "By {list}"
+  },
+  "dates": {
+    "range": "{from} – {to}",
+    "rangeSameMonth": "{from}–{to} {month}",
+    "dayTime": "{day} {time}",
+    "dayGregorian": "{day} ({gregorian})"
+  },
+  "rate": "{rate} commission",
+  "providers": "{n, plural, one {1 provider} other {{num} providers}}",
+  "message": {
+    "title": "Message provider",
+    "body": "Message",
+    "placeholder": "Write your message to the provider",
+    "channels": "Send by",
+    "send": "Send message",
+    "cancel": "Cancel",
+    "errors": {
+      "body": "Write the message first.",
+      "channels": "Pick email or SMS with the portal."
+    },
+    "toast": "Message sent to {to}",
+    "drawn": {
+      "ibanUnconfirmed": "Hi, your new IBAN isn’t confirmed by the bank yet. Upload the bank letter in the portal (Settings › Bank account) so we can transfer {amount}."
+    },
+    "shortName": {
+      "PR-0128": "Tawazun",
+      "PR-0146": "Diqqa Labs",
+      "PR-0009": "Taiba Hospital"
+    }
+  }
+}

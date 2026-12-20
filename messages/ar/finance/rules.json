@@ -1,1 +1,145 @@
-{}
+{
+  "rules": {
+    "loading": "جاري التحميل…",
+    "stats": {
+      "liability": "التزام النقاط",
+      "liabilityValue": "{points} نقطة",
+      "liabilityCaption": "تعادل {sar} · عند {holders} مستخدم",
+      "redeemed": "نقاط انصرفت هالشهر",
+      "redeemedCaption": "من 1 رجب",
+      "commission": "عمولة هالأسبوع",
+      "commissionCaption": "قبل الضريبة",
+      "reports": "بلاغات برّا نبضي",
+      "reportsCaption": "جديدة هالأسبوع"
+    },
+    "edit": "عدّل",
+    "upcoming": "من {date}: {value}",
+    "points": {
+      "title": "نقاط الولاء",
+      "earn": "الكسب",
+      "earnValue": "{rate} من كل دفعة",
+      "pointValue": "قيمة النقطة",
+      "pointValueValue": "نقطة = {sar}",
+      "validity": "الصلاحية",
+      "validityValue": "{months} من الكسب",
+      "liability": "التزام النقاط الحين",
+      "liabilityValue": "{points} نقطة · {sar}",
+      "expiring": "تنتهي هالشهر",
+      "expiringValue": "{points} نقطة"
+    },
+    "commissions": {
+      "title": "العمولات",
+      "centre": "المراكز والمستشفيات",
+      "pharmacy": "الصيدليات",
+      "firstBooking": "أول حجز للمريض عند المزود",
+      "addOn": "الخدمات الإضافية",
+      "referral": "نافذة الإحالة",
+      "referralValue": "{months} لكل مريض",
+      "charity": "عمولة الجمعيات",
+      "charityValue": "مقفلة إلا لو فعّلناها للجمعية"
+    },
+    "reports": {
+      "title": "بلاغات برّا نبضي (من رسائل نوف)",
+      "review": "راجع",
+      "empty": "ما فيه بلاغات هالأسبوع",
+      "title_sameProviderOutside": "{name} {sex, select, female {راجعت} other {راجع}} {provider} برّا نبضي",
+      "title_paidCash": "{name} {sex, select, female {دفعت} other {دفع}} {to} كاش",
+      "title_sameDoctor": "{name} {sex, select, female {كمّلت علاجها} other {كمّل علاجه}} مع نفس الطبيب",
+      "meta_sameProviderOutside": "{sex, select, female {ردّت} other {ردّ}} على رسالة المتابعة · {date} · {service}",
+      "meta_paidCash": "{sex, select, female {قالت} other {قال}} لنوف إن {reply} · {date}",
+      "meta_sameDoctor": "داخل نافذة الإحالة ({months} من أول حجز) · {date}",
+      "decided": {
+        "charge": "طالبنا المزود · {amount}",
+        "contactPatient": "نتواصل مع المريض",
+        "dismiss": "تجاهلناه"
+      }
+    },
+    "log": {
+      "title": "سجل التغييرات",
+      "applies": "يطبّق من {date} · {name}",
+      "scheduled": "يطبّق من {date} · {name} · ما بدأ للحين",
+      "audit": "شوف سجل التدقيق",
+      "caption": "أي تغيير يطبّق على الدفعات الجديدة بس، ويتسجّل باسم اللي غيّره."
+    },
+    "form": {
+      "cancel": "إلغاء",
+      "continue": "كمّل",
+      "appliesFrom": "يطبّق من",
+      "now": "الحين {value}",
+      "reason": "سبب التغيير",
+      "reasonPlaceholder": "اختر السبب",
+      "note": "ملاحظة",
+      "notePlaceholder": "اكتب أي تفاصيل تفيد اللي يراجع السجل (اختياري)",
+      "errors": {
+        "rate": "اكتب نسبة أكبر من 0 ولين {max}، وبرقمين عشريين بالكثير",
+        "money": "اكتب قيمة بين 0.01 و1 ر.س",
+        "months": "اختر مدة من القائمة",
+        "appliesFrom": "اختر تاريخ بعد أسبوع على الأقل (من {date})",
+        "reason": "اختر سبب التغيير",
+        "unchanged": "ما غيّرت شي للحين"
+      }
+    },
+    "editPoints": {
+      "title": "عدّل نقاط الولاء",
+      "description": "التغيير يطبّق على الدفعات الجديدة بس",
+      "earn": "الكسب من كل دفعة",
+      "pointValue": "قيمة النقطة",
+      "validity": "الصلاحية",
+      "validityOption": "{months} من الكسب",
+      "impactUp": "التزام النقاط يزيد تقريباً {sar} بالأسبوع.",
+      "impactDown": "التزام النقاط ينقص تقريباً {sar} بالأسبوع.",
+      "impactNone": "الكسب ما تغيّر، فالتزام النقاط بالأسبوع ما يتأثر."
+    },
+    "editCommissions": {
+      "title": "عدّل العمولات",
+      "description": "التغيير يطبّق على الدفعات الجديدة بس",
+      "centre": "المراكز والمستشفيات",
+      "pharmacy": "الصيدليات",
+      "firstBooking": "أول حجز عند المزود",
+      "addOn": "الخدمات الإضافية",
+      "referral": "نافذة الإحالة",
+      "referralOption": "{months} لكل مريض",
+      "caption": "العقود اللي فيها عمولة خاصة ما تتغيّر."
+    },
+    "confirm": {
+      "points": "يطبّق من {date} ({gregorian}) على الدفعات الجديدة بس. النقاط اللي انكسبت قبل ما تتغيّر. يتسجّل في سجل التدقيق باسمك.",
+      "commissions": "يطبّق من {date} ({gregorian}) على الدفعات الجديدة بس، ونبلغ المزودين قبلها بأسبوع. يتسجّل في سجل التدقيق باسمك.",
+      "back": "رجوع",
+      "confirm": "اعتمد التغيير",
+      "audit": "شوف سجل التدقيق"
+    },
+    "toast": {
+      "points": "اعتمدنا تغيير النقاط",
+      "commissions": "اعتمدنا تغيير العمولة",
+      "body": "يطبّق من {date} · في سجل التدقيق",
+      "error": "ما قدرنا نحفظ التغيير، جرّب مرة ثانية"
+    },
+    "review": {
+      "title": "راجع البلاغ",
+      "description": "{name} · {provider}",
+      "noProvider": "المزود ما انذكر",
+      "reply": "{sex, select, female {ردّها} other {ردّه}} على نوف: «{reply}» · {date}",
+      "decision": "القرار",
+      "charge": "نطالب المزود بعمولة الجلسة ({amount})",
+      "chargeUnknown": "نطالب المزود بعمولة الجلسة",
+      "chargeHint_sameProviderOutside": "داخل نافذة الإحالة: أول حجز كان عن طريق نبضي في {date}.",
+      "chargeHint_noAmount": "ما نعرف مبلغ الجلسة للحين، {sex, select, female {تواصلوا مع المريضة} other {تواصلوا مع المريض}} أول.",
+      "chargeHint_noProvider": "ما نعرف المزود للحين، {sex, select, female {تواصلوا مع المريضة} other {تواصلوا مع المريض}} أول.",
+      "chargeTotal": "نضيف {amount} + ضريبة {vat} = {total} لتسوية {settlement}.",
+      "contactPatient": "نتواصل مع المريض نتأكّد",
+      "dismiss": "نتجاهل البلاغ",
+      "note": "ملاحظة",
+      "notePlaceholder": "اكتب ملاحظة للفريق (اختياري)",
+      "drawnNote": "ثاني بلاغ عن نفس المركز هالشهر.",
+      "cancel": "إلغاء",
+      "error": "ما قدرنا نحفظ القرار، جرّب مرة ثانية",
+      "save": "احفظ القرار"
+    },
+    "toastReport": {
+      "title": "حفظنا القرار",
+      "charge": "نضيف {amount} لتسوية {provider} الجاية",
+      "contactPatient": "نتواصل مع {name} ونتأكّد",
+      "dismiss": "تجاهلنا البلاغ، وما نطالب المزود بشي"
+    }
+  }
+}

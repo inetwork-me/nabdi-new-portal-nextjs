@@ -1,1 +1,194 @@
-{}
+{
+  "tabs": {
+    "tabs": {
+      "label": "أقسام المالية",
+      "weekly": "التسوية الأسبوعية",
+      "history": "سجل التسويات",
+      "refunds": "المبالغ المستردة",
+      "rules": "النقاط والعمولات"
+    },
+    "loading": "جاري التحميل…",
+    "error": {
+      "title": "ما قدرنا نحمّل المالية والتسويات",
+      "body": "صار خلل في الاتصال. بياناتك سليمة، جرّب مرة ثانية بعد شوي.",
+      "action": "جرّب مرة ثانية"
+    },
+    "stats": {
+      "label": "أرقام المالية",
+      "weekly": {
+        "payments": "المدفوعات المكتملة",
+        "commission": "عمولة نبضي مع الضريبة",
+        "fees": "رسوم الدفع مع الضريبة",
+        "net": "صافي للمزودين"
+      },
+      "history": {
+        "lastTransfer": "آخر تحويل",
+        "transferredThisYear": "حوّلنا في 1448",
+        "transferTime": "وقت وصول التحويل",
+        "wafeq": "قيود وافق"
+      },
+      "refunds": {
+        "waiting": "بانتظار موافقة",
+        "refundedThisWeek": "مستردة هالأسبوع",
+        "chargedToProviders": "على المزودين",
+        "automatic": "تلقائي"
+      },
+      "captions": {
+        "providersSince": "{num} مزود · من {day}",
+        "vatIncluded": "منها ضريبة {vat}",
+        "paidByProvider": "يتحمّلها المزود",
+        "exactly": "بالضبط {amount}",
+        "exactlyOn": "بالضبط {amount} · {day}",
+        "settlements": "{num} تسوية",
+        "fromBank": "من سجل البنك",
+        "allPosted": "كلها مرحّلة",
+        "waitingSplit": "{finance, plural, =0 {ما فيه شي عند المالية} one {واحد عند المالية} two {اثنين عند المالية} other {# عند المالية}} و{manager, plural, =0 {ما فيه شي عند المدير المالي} one {واحد عند المدير المالي} two {اثنين عند المدير المالي} other {# عند المدير المالي}}",
+        "refundsCount": "{num} استرداد",
+        "deducted": "تنخصم من تسوياتهم",
+        "automaticCaption": "المزود ألغى أو ما حضر"
+      },
+      "units": {
+        "workingDays": "{n, plural, one {يوم عمل} two {يومين عمل} few {{n} أيام عمل} other {{n} يوم عمل}}",
+        "countOf": "{value} من {of}"
+      }
+    },
+    "weekly": {
+      "stepsTitle": "خطوات التسوية · {id}",
+      "stepsNote": "الأسبوع {range} · ينقفل {closes} · نحوّل {transfer}",
+      "exceptions": {
+        "title": "استثناءات لازم تنحل قبل الأحد",
+        "ibanUnconfirmed": {
+          "title": "{name}: الآيبان الجديد ما تأكّد",
+          "meta": "نوقف تحويل {amount} لين يأكّده البنك"
+        },
+        "disputedDeduction": {
+          "title": "{name}: معترضين على خصم {amount}",
+          "meta": "استرداد الزيارة <ltr>{booking}</ltr> المتأخرة · {ticket, select, open {التذكرة مفتوحة} other {التذكرة مقفلة}}"
+        },
+        "carriedOver": {
+          "title": "{name}: الرصيد بالسالب {amount}",
+          "meta": "المرتجعات أكثر من المبيعات هالأسبوع · ينتقل للأسبوع الجاي"
+        },
+        "names": {
+          "PR-0128": "مركز توازن للعلاج الطبيعي",
+          "PR-0146": "مختبرات دقة"
+        }
+      },
+      "cols": {
+        "provider": "المزود",
+        "payments": "المدفوعات",
+        "deductions": "الخصومات",
+        "status": "الوضع",
+        "net": "الصافي",
+        "actions": "خيارات"
+      },
+      "caption": "مزودين التسوية {id}",
+      "note": {
+        "newIban": "آيبان جديد",
+        "disputed": "فيه اعتراض",
+        "returns": "مرتجعات",
+        "refund": "استرداد <ltr>{id}</ltr>",
+        "refunds": "{num} استرداد"
+      },
+      "showMore": "اعرض {num} مزود زيادة",
+      "empty": {
+        "title": "ما فيه مدفوعات هالأسبوع للحين",
+        "body": "أول ما تكتمل دفعة عند مزود تطلع هنا."
+      }
+    },
+    "history": {
+      "search": "دوّر برقم التسوية أو المزود",
+      "yearLabel": "السنة",
+      "statusLabel": "الوضع",
+      "allStatuses": "كل الأوضاع",
+      "count": "{num} تسوية في {year}",
+      "countFiltered": "{n, plural, one {تسوية وحدة} two {تسويتين} few {{num} تسويات} other {{num} تسوية}}",
+      "none": "ما فيه نتائج للبحث",
+      "cols": {
+        "settlement": "التسوية",
+        "payments": "المدفوعات",
+        "transfer": "التحويل",
+        "status": "الوضع",
+        "net": "الصافي",
+        "actions": "خيارات"
+      },
+      "meta": "{range} · {providers}",
+      "noResults": {
+        "title": "ما لقينا تسوية بهالبحث",
+        "body": "تأكّد من رقم التسوية، أو دوّر باسم المزود.",
+        "action": "امسح البحث"
+      },
+      "empty": {
+        "title": "ما فيه تسويات للحين",
+        "body": "أول ما نحوّل تسوية أسبوعية تطلع هنا."
+      }
+    },
+    "refunds": {
+      "search": "دوّر برقم الاسترداد أو المريض",
+      "periodLabel": "الفترة",
+      "periods": {
+        "month": "هالشهر",
+        "week": "هالأسبوع",
+        "all": "كل الفترات"
+      },
+      "levelLabel": "المستوى",
+      "allLevels": "كل المستويات",
+      "count": "{num} استرداد في {month}",
+      "countFiltered": "{num} استرداد",
+      "none": "ما فيه نتائج للبحث",
+      "cols": {
+        "refund": "الاسترداد",
+        "level": "المستوى",
+        "chargedTo": "على مين",
+        "status": "الوضع",
+        "amount": "المبلغ",
+        "actions": "خيارات"
+      },
+      "ladder": "سلّم الموافقات: الدعم لين 500 ر.س، المالية لين 2,000 ر.س، وفوقها المدير المالي. لو المزود غلطان ينخصم المبلغ من تسويته.",
+      "showMore": "اعرض {num} استرداد زيادة",
+      "noResults": {
+        "title": "ما لقينا استرداد بهالبحث",
+        "body": "تأكّد من رقم الاسترداد، أو دوّر باسم المريض.",
+        "action": "امسح البحث"
+      },
+      "empty": {
+        "title": "ما فيه مبالغ مستردة للحين",
+        "body": "أول ما ينطلب استرداد يطلع هنا."
+      }
+    },
+    "export": {
+      "toast": "جهّزنا الملف",
+      "cols": {
+        "providerId": "رقم المزود",
+        "provider": "المزود",
+        "rate": "العمولة",
+        "payments": "المدفوعات",
+        "deductions": "الخصومات",
+        "net": "الصافي",
+        "status": "الوضع",
+        "id": "الرقم",
+        "weekStart": "من",
+        "weekEnd": "لين",
+        "providers": "عدد المزودين",
+        "transferOn": "يوم التحويل",
+        "reason": "السبب",
+        "level": "المستوى",
+        "chargedTo": "على مين",
+        "amount": "المبلغ",
+        "rule": "القاعدة",
+        "value": "القيمة"
+      },
+      "rules": {
+        "earnRate": "الكسب من كل دفعة",
+        "pointValue": "قيمة النقطة (ر.س)",
+        "validityMonths": "الصلاحية (شهور)",
+        "liabilityPoints": "التزام النقاط (نقطة)",
+        "centre": "عمولة المراكز والمستشفيات",
+        "pharmacy": "عمولة الصيدليات",
+        "firstBooking": "عمولة أول حجز للمريض عند المزود",
+        "addOn": "عمولة الخدمات الإضافية",
+        "referralMonths": "نافذة الإحالة (شهور)"
+      }
+    }
+  }
+}

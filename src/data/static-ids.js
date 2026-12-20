@@ -18,7 +18,8 @@ export const ROUTE_IDS = {
   orders: () => ids(d.bookings, (b) => b.kind === 'pharmacy'),
   tickets: () => ids(d.tickets),
   refunds: () => ids(d.refunds),
-  settlements: () => ids(d.settlements),
+  // ST-1448-29 is created by the run at Wafeq posting (settlement-run.js ensureNextWeek); pre-render it.
+  settlements: () => [...ids(d.settlements), 'ST-1448-29'],
   supplierRequests: () => ids(d.suppliers, (s) => isRequest('suppliers', s)),
   suppliers: () => ids(d.suppliers, (s) => !isRequest('suppliers', s)),
   facilities: () => ids(d.facilities),

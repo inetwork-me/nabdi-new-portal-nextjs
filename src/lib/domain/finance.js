@@ -7,6 +7,7 @@
 //   settlementRelease (a Wave 4 decline gives the amount back: RF-0912 declined → Taiba 183,751.25).
 // Once the run is posted to Wafeq its totals freeze in st.run.snapshot (later refunds go to the next open week).
 import { providerStatement } from './settlement'
+import { vat } from '@/lib/money'
 
 const CHARGED = new Set(['auto', 'approved', 'waitingFinance', 'waitingManager'])
 
@@ -22,11 +23,22 @@ export function lineRefunds(state, stId, providerId) {
   )
 }
 
-/** One line, live: { ...line, refunds: [records], parts: providerStatement(), deductions, net }. */
+/** Settlement charges on a provider in a week (off-Nabdi commission + VAT; data.settlementCharges, Rules builder). */
+export const lineCharges = (state, stId, providerId) =>
+  (state.data.settlementCharges ?? []).filter((c) => c.settlementId === stId && c.providerId === providerId && (c.status === 'pending' || c.status === 'applied'))
+
+/**
+ * One line, live: { ...line, refunds, charges, parts, deductions, net }. Charges count as commission (amount) and
+ * commission VAT (vat); the statement shows them as their own rows.
+ */
 export function lineOf(state, st, line) {
   const refunds = lineRefunds(state, st.id, line.providerId)
-  const parts = providerStatement({ gross: line.payments, rate: line.rate, refunds: refunds.reduce((s, r) => s + r.amount, 0) })
-  return { ...line, refunds, refundIds: refunds.map((r) => r.id), parts, deductions: parts.gross - parts.net, net: parts.net }
+  const charges = lineCharges(state, st.id, line.providerId)
+  const base = providerStatement({ gross: line.payments, rate: line.rate, refunds: refunds.reduce((s, r) => s + r.amount, 0) })
+  const cAmount = charges.reduce((s, c) => s + c.amount, 0)
+  const cVat = charges.reduce((s, c) => s + c.vat, 0)
+  const parts = { ...base, commission: base.commission + cAmount, commissionVat: base.commissionVat + cVat, net: base.net - cAmount - cVat }
+  return { ...line, refunds, refundIds: refunds.map((r) => r.id), charges, parts, deductions: parts.gross - parts.net, net: parts.net }
 }
 
 export const linesOf = (state, st) => (st?.lines ?? []).map((l) => lineOf(state, st, l))
@@ -41,10 +53,10 @@ export const isPaid = (l) => l.status !== 'onHold' && l.net >= 0
 export function weekTotals(state, st) {
   if (!st) return null
   if (st.run?.snapshot) return st.run.snapshot
-  if (!st.lines?.length) {
+  if (!st.lines?.length && st.status === 'transferred') {
     // A past week: stored parts (history rows).
-    const commissionVat = Math.round((st.commission ?? 0) * 0.15)
-    const feesVat = Math.round((st.fees ?? 0) * 0.15)
+    const commissionVat = vat(st.commission ?? 0)
+    const feesVat = vat(st.fees ?? 0)
     return { payments: st.payments, commission: st.commission, commissionVat, fees: st.fees, feesVat, refunds: st.refunds, refundsCount: null, net: st.net, held: 0, carried: 0, transfer: st.net, providers: st.providers, paidProviders: st.providers }
   }
   const lines = linesOf(state, st)

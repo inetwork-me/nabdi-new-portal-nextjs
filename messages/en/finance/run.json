@@ -1,1 +1,211 @@
-{}
+{
+  "run": {
+    "header": {
+      "title": "Settlement for {range}",
+      "meta": "{range} · {providers}"
+    },
+    "actions": {
+      "start": "Run settlement",
+      "post": "Post to Wafeq",
+      "retry": "Try again",
+      "sendForApproval": "Send for approval",
+      "approve": "Approve & transfer",
+      "downloadBankFile": "Download bank file",
+      "downloadReport": "Download report",
+      "exportBankFile": "Export bank file",
+      "sendStatements": "Send statements"
+    },
+    "deny": {
+      "manager": "The finance manager approves this",
+      "auditor": "Auditors can only view",
+      "role": "Only Finance, the finance manager and the super admin can prepare the settlement",
+      "bankFileFirst": "Export the bank file first",
+      "statementsFirst": "Send the statements first",
+      "order": "Finish the step before this one first",
+      "sent": "Sent to {to} for approval",
+      "done": "This step is done"
+    },
+    "alert": {
+      "failed": "Wafeq didn’t respond and no entries were posted. The settlement is safe, try again in a few minutes.",
+      "financeView": "Approval and transfer sit with the finance manager. We alerted {to}.",
+      "financeBefore": "Approval and transfer sit with the finance manager. Send it to {to} to approve.",
+      "transferred": "We transferred {amount} to {count} providers on {when} · bank ref <ltr>{ref}</ltr>"
+    },
+    "exceptions": {
+      "title": "Exceptions to clear before Sunday",
+      "none": "No exceptions this week",
+      "ibanUnconfirmed": {
+        "title": "{name}: new IBAN not confirmed",
+        "meta": "We hold {amount} until the bank confirms it"
+      },
+      "disputedDeduction": {
+        "title": "{name}: disputing a {amount} deduction",
+        "meta": "Refund for late visit <ltr>{booking}</ltr> · ticket open"
+      },
+      "carriedOver": {
+        "title": "{name}: balance {amount}",
+        "meta": "Returns exceed sales this week · carried to next week"
+      }
+    },
+    "wafeq": {
+      "title": "Wafeq entries · {n} lines",
+      "lines": {
+        "gatewayClearing": "Debit · payment gateway clearing (MyFatoorah and Tamara)",
+        "providerPayables": "Credit · payable to providers",
+        "commissionRevenue": "Credit · Nabdi commission revenue",
+        "outputVat": "Credit · output VAT on commission",
+        "paymentFees": "Credit · payment fees with VAT",
+        "patientRefunds": "Credit · refunds to patients"
+      },
+      "balanced": "Debit equals credit: {amount}. Wafeq company: {company}."
+    },
+    "items": {
+      "title": "Bank file and statements",
+      "wafeqTitle": "Wafeq entries posted",
+      "wafeqMeta": "{n} lines · {time}",
+      "bankFileTitle": "Bank transfer file",
+      "bankFileMeta": "{count} transfers · {amount}",
+      "bankFileHeld": "{name} on hold",
+      "bankFileDoneMeta": "{count} transfers · {time}",
+      "statementsTitle": "Provider statements",
+      "statementsMeta": "{count} statements · {channels}",
+      "statementsDoneMeta": "{count} statements · {channels} · {time}"
+    },
+    "channelWords": {
+      "portal": "provider portal",
+      "email": "email",
+      "sms": "SMS",
+      "whatsapp": "WhatsApp"
+    },
+    "transfer": {
+      "title": "Transfer",
+      "amount": "Amount to transfer",
+      "count": "Transfers",
+      "from": "From Nabdi account",
+      "account": "{bank} · ending {last4}",
+      "bankFile": "Bank file",
+      "notExported": "Not exported yet",
+      "onHold": "On hold",
+      "onHoldValue": "{name} · {amount} until the IBAN is confirmed",
+      "carried": "Carried to next week",
+      "carriedValue": "{name} · {amount}",
+      "transferred": "Transferred",
+      "bankRef": "Bank reference",
+      "wafeqEntry": "Wafeq entry"
+    },
+    "bank": "Al Rajhi",
+    "summary": {
+      "title": "Week summary",
+      "payments": "Completed payments",
+      "commission": "Nabdi commission incl. VAT",
+      "fees": "Payment fees incl. VAT",
+      "refunds": "Refunds",
+      "net": "Net to providers"
+    },
+    "activity": {
+      "title": "Activity",
+      "closed": "Week closed",
+      "closesAt": "Week closes",
+      "closedDesc": "{when} · automatic",
+      "exceptionsNow": "Reviewing exceptions",
+      "exceptionsNowDesc": "{count, plural, =0 {No exceptions} one {1 exception} other {{count} exceptions}} · Finance",
+      "exceptions": "Exceptions reviewed",
+      "exceptionsDesc": "{held} on hold, {carried} carried over · {name}",
+      "wafeqNow": "Post Wafeq entries",
+      "wafeqDone": "Wafeq entries posted",
+      "bankAndStatements": "Bank file and statements",
+      "finance": "Finance",
+      "bankFileDone": "Bank file exported",
+      "bankFileDoneDesc": "{count} transfers · {time}",
+      "statementsNow": "Send statements",
+      "statementsDone": "Statements sent",
+      "statementsDoneDesc": "{count} providers · {channels} · {time}",
+      "statementsDoneShort": "{count} providers · {time}",
+      "approve": "Approve & transfer",
+      "manager": "Finance manager",
+      "waiting": "Waiting for the finance manager",
+      "transferred": "Approved by {name} and transferred",
+      "transferredDesc": "{time} · in the audit log",
+      "reaching": "Reaches providers",
+      "reachingDesc": "Within 1 working day",
+      "reached": "Reached providers",
+      "bankAndStatementsDone": "Bank file exported, statements sent",
+      "providersTime": "{count} providers · {time}",
+      "providersOnly": "{count} providers"
+    },
+    "dialogs": {
+      "cancel": "Cancel",
+      "back": "Back",
+      "post": {
+        "title": "Post entries to Wafeq?",
+        "company": "Wafeq company",
+        "date": "Entry date",
+        "info": "{n} lines, debit equals credit: {amount}. The entry shows in Wafeq under your name.",
+        "confirm": "Post entries"
+      },
+      "posting": {
+        "title": "Posting entries to Wafeq…",
+        "description": "Keep this page open, it takes under a minute.",
+        "caption": "{n} of {total} lines",
+        "captionOne": "{n} of {total} lines · gateway clearing done",
+        "captionTwo": "{n} of {total} lines · gateway clearing and provider payables done",
+        "captionAll": "{n} of {total} lines · all lines done",
+        "progress": "Posting progress"
+      },
+      "bankFile": {
+        "title": "Export bank file",
+        "description": "{count} transfers",
+        "from": "From account",
+        "fromValue": "{bank} · Nabdi account ending {last4}",
+        "format": "File format",
+        "formats": {
+          "sarie": "Bulk transfers (SARIE)"
+        },
+        "held": "{name} is left out ({amount}) until the IBAN is confirmed; we add it next week.",
+        "caption": "Total {amount}. The file is uploaded to Al Rajhi business banking.",
+        "confirm": "Export file"
+      },
+      "statements": {
+        "title": "Send provider statements",
+        "description": "{count} statements · each provider sees only theirs",
+        "via": "Send by",
+        "caption": "The statement lists payments, deductions, net and transfer date.",
+        "error": "Pick at least two channels, a statement never goes by one alone.",
+        "confirm": "Send statements"
+      },
+      "approve": {
+        "title": "Approve transferring {amount} to {count} providers?",
+        "from": "It leaves Nabdi’s {bank} account (ending {last4}) and reaches providers within 1 working day.",
+        "held": "{names} stays on hold until the IBAN is confirmed.",
+        "final": "Once approved it can’t be undone, and it is logged in the audit log under your name.",
+        "confirm": "Approve & transfer"
+      }
+    },
+    "toasts": {
+      "posted": "Entries posted to Wafeq",
+      "postedBody": "{n} lines",
+      "bankFile": "Bank file ready",
+      "bankFileBody": "{count} transfers",
+      "statements": "{count} statements sent",
+      "statementsBody": "By {list}",
+      "sentForApproval": "Sent to {to} for approval",
+      "sentForApprovalBody": "We’ll tell you once {sex, select, female {she approves} other {he approves}}",
+      "transferred": "{amount} transferred",
+      "transferredBody": "{count} providers · in the audit log",
+      "report": "File ready",
+      "error": "We couldn’t finish that, try again"
+    },
+    "report": {
+      "sheet": "Settlement",
+      "provider": "Provider",
+      "providerId": "Provider no.",
+      "payments": "Payments (SAR)",
+      "deductions": "Deductions (SAR)",
+      "net": "Net (SAR)",
+      "status": "Status",
+      "item": "Item",
+      "amount": "Amount (SAR)"
+    },
+    "stepsTitle": "Settlement steps · {id}"
+  }
+}

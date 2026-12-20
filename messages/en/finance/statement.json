@@ -1,1 +1,97 @@
-{}
+{
+  "statement": {
+    "crumb": "{name} statement",
+    "header": {
+      "title": "{name} statement",
+      "meta": "{range} · {count} completed payments",
+      "metaNoCount": "{range}"
+    },
+    "status": {
+      "transferred": "Transferred"
+    },
+    "actions": {
+      "send": "Send statement",
+      "pdf": "Download PDF",
+      "excel": "Download Excel"
+    },
+    "deny": {
+      "send": "Only Finance, the finance manager and the super admin can send statements",
+      "transferred": "The settlement is transferred; the statement went with it"
+    },
+    "payments": {
+      "title": "Payments by service",
+      "clinics": "Clinics · {count} payments",
+      "homeCare": "Home care · {count} visits",
+      "imagingLab": "Imaging and lab · {count} orders",
+      "all": "Completed payments",
+      "total": "Total"
+    },
+    "deductions": {
+      "title": "Deductions",
+      "commission": "Nabdi commission · {rate}",
+      "commissionVat": "VAT on commission · {rate}",
+      "fees": "Payment fees · {rate}",
+      "feesVat": "VAT on fees · {rate}",
+      "refund": "Refund <link>{id}</link> · provider at fault",
+      "refundPlain": "Refund {id} · provider at fault",
+      "total": "Total deductions",
+      "charge": "Off-Nabdi session commission with VAT · {id}"
+    },
+    "net": {
+      "title": "Net",
+      "net": "Net to provider",
+      "paidTo": "Paid to",
+      "account": "{bank} · ending {last4}",
+      "date": "Transfer date",
+      "onHold": "On hold",
+      "onHoldValue": "Until the IBAN is confirmed",
+      "carried": "Carried to next week",
+      "carriedValue": "Comes off next week’s settlement",
+      "transferred": "Transferred",
+      "transferredValue": "{day} · bank ref <ltr>{ref}</ltr>"
+    },
+    "provider": {
+      "title": "Provider",
+      "name": "Name",
+      "cr": "CR no.",
+      "vat": "VAT no.",
+      "commission": "Contract commission",
+      "iban": "IBAN",
+      "verified": "Verified · ending {last4}",
+      "unconfirmed": "Not confirmed · ending {last4}"
+    },
+    "timeline": {
+      "title": "Statement",
+      "prepared": "Prepared automatically",
+      "preparedDesc": "{day} · draft",
+      "updating": "Updates until the week closes",
+      "frozen": "Fixed with the Wafeq entries",
+      "sendLater": "Sent with the settlement",
+      "sendLaterDesc": "Provider portal and email",
+      "sentWith": "Sent with the settlement",
+      "sentAlone": "Sent to the provider",
+      "sentDesc": "{channels} · {when}"
+    },
+    "dialog": {
+      "title": "Send {name} statement",
+      "via": "Send by",
+      "captionHospital": "Email goes to the hospital’s finance contact on the contract.",
+      "captionOther": "Email goes to the provider’s finance contact on the contract.",
+      "draft": "The week hasn’t closed yet, so the statement goes as a draft.",
+      "error": "Pick at least two channels, a statement never goes by one alone.",
+      "cancel": "Cancel",
+      "confirm": "Send statement"
+    },
+    "toasts": {
+      "sent": "{name} statement sent",
+      "pdf": "PDF ready",
+      "excel": "File ready",
+      "error": "We couldn’t finish that, try again"
+    },
+    "file": {
+      "company": "Nabdi Health Services",
+      "item": "Item",
+      "amount": "Amount (SAR)"
+    }
+  }
+}
