@@ -10,6 +10,7 @@
 // totals, net 1,411,102.57, transfer 1,378,462.57.
 import { tx, hd, ht, sr, M } from './h'
 import { providerStatement } from '@/lib/domain/settlement'
+import { CHARGED } from '@/lib/domain/finance'
 
 const R = M.rajab
 const J2 = M.jumada2
@@ -44,8 +45,7 @@ export const refunds = [
 ]
 
 
-/** Refunds charged to a provider inside a settlement (pending ones count: RF-0912 is deducted while it waits). */
-const CHARGED = new Set(['auto', 'approved', 'waitingFinance', 'waitingManager'])
+/** Refunds charged to a provider inside a settlement (CHARGED from the read model: pending ones count). */
 const chargedIn = (stId, providerId) =>
   refunds.filter((r) => r.settlementId === stId && r.chargedTo === 'provider' && r.providerId === providerId && CHARGED.has(r.status) && !r.settlementRelease)
 

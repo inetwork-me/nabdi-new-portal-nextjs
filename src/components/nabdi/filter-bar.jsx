@@ -79,6 +79,10 @@ export function FilterBar({
   const searchEl = search ? (
     <SearchInput placeholder={search.placeholder} value={search.value} onChange={search.onChange} shortcut={search.shortcut ?? false} />
   ) : null
+  // Mobile / tablet row: the search is 44 px tall like the filters button next to it (touch targets, brief §7 rule 9).
+  const searchTouch = search ? (
+    <SearchInput placeholder={search.placeholder} value={search.value} onChange={search.onChange} shortcut={search.shortcut ?? false} className="h-11" />
+  ) : null
 
   const chipEls = chips.map((c) => (
     <FilterChip key={c.key ?? c.label} selected onRemove={c.onRemove} removeLabel={`${t('remove')}: ${c.label}`}>
@@ -120,7 +124,7 @@ export function FilterBar({
       {/* Mobile */}
       <div className={cn(mobileCls, 'flex-col gap-3')}>
         <div className="flex items-center gap-2">
-          <div className="min-w-0 flex-1">{searchEl}</div>
+          <div className="min-w-0 flex-1">{searchTouch}</div>
           <ResponsiveDialog kind="sheet" mode={mode === 'mobile' ? 'mobile' : 'auto'}>
             <SimpleTooltip label={filtersLabel}>
               <ResponsiveDialogTrigger asChild>

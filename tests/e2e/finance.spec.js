@@ -101,6 +101,9 @@ for (const locale of ['ar', 'en']) {
     const ex = page.locator('[data-slot="weekly-exceptions"]')
     await expect(ex).toContainText(c.exceptions)
     await expect(ex).toContainText(c.tawazun)
+    // One negative only: «الرصيد بالسالب 240 ر.س» / "balance SAR −240"; Diqqa by its drawn short name.
+    await expect(ex).toContainText(locale === 'ar' ? 'الرصيد بالسالب 240 ر.س' : 'balance SAR \u2212240')
+    await expect(ex).toContainText(locale === 'ar' ? 'مختبرات دقة: معترضين' : 'Diqqa Labs: disputing')
     await expect(ex.getByRole('link', { name: c.openTicket })).toHaveAttribute('href', /\/bookings\/tickets\/NB-T-2310/)
     await expect(primary(page)).toHaveAttribute('href', /\/finance\/settlements\/ST-1448-28/)
     await expect(page$(page).getByRole('button', { name: desktop() ? c.showMore : c.showMoreCards }).filter({ visible: true })).toBeVisible()
@@ -127,12 +130,17 @@ for (const locale of ['ar', 'en']) {
     await expect(empty).toContainText(c.noResults)
     if (desktop()) await expect(page.getByTestId('finance-count').filter({ visible: true }).first()).toHaveText(c.noResultsCount)
     await expect(page.locator('[data-slot="stat-card"]')).toHaveCount(4)
+    await expect(page.locator('[data-stat="lastTransfer"]')).toContainText(locale === 'ar' ? '1.30 مليون' : 'SAR 1.30M')
     await empty.getByRole('button', { name: c.clear }).filter({ visible: true }).first().click()
     await expect(page.locator('[data-slot="finance-page"] a[href*="/finance/settlements/ST-1448-27"]:visible').first()).toBeVisible()
   })
 
   test(`${locale}: a Refunds row opens the Wave 4 refund page`, async ({ page }) => {
     await page.goto(`${locale}/finance/?tab=refunds`, { waitUntil: 'networkidle' })
+    // The drawn five on the first page, in the drawn order (RF-0915 and RF-0906 included).
+    // 1440 shows 5 rows, 768 shows 4 cards before Show more (as Wave 4).
+    const drawn = ['RF-0912', 'RF-0914', 'RF-0915', 'RF-0908', 'RF-0906'].slice(0, desktop() ? 5 : 4)
+    for (const id of drawn) await expect(page.locator(`[data-slot="finance-page"] a[href*="/bookings/refunds/${id}"]:visible`).first()).toBeVisible()
     await page.locator('[data-slot="finance-page"] a[href*="/bookings/refunds/RF-0912"]:visible').first().click()
     await expect(page).toHaveURL(/\/bookings\/refunds\/RF-0912/)
   })
@@ -146,14 +154,14 @@ for (const locale of ['ar', 'en']) {
   })
 }
 
-test('en: Message provider refuses a portal-only send and follows the ticked channels', async ({ page }) => {
+test('en: Message provider refuses a single channel (portal-only) and follows the ticked channels', async ({ page }) => {
   const c = COPY.en
   await page.goto('en/finance/?tab=weekly', { waitUntil: 'networkidle' })
   await page.locator('[data-slot="weekly-exceptions"]').getByRole('button', { name: c.message }).click()
   const dialog = page.getByTestId('finance-message-provider')
   await dialog.getByRole('checkbox', { name: 'Email' }).click()
   await dialog.getByRole('button', { name: c.send }).click()
-  await expect(dialog).toContainText('Pick email or SMS with the portal.')
+  await expect(dialog).toContainText('Pick at least two channels, a message never goes by one alone.')
   await dialog.getByRole('checkbox', { name: 'Email' }).click()
   await dialog.getByRole('checkbox', { name: c.sms }).click()
   await dialog.getByRole('button', { name: c.send }).click()

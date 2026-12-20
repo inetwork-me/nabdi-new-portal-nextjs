@@ -26,7 +26,8 @@ import { InfoCard, RecordHeaderCard, RunItemsCard, SettlementStepsCard } from '@
 import { ActivityTimelineCard } from '@/components/portal/compositions/ops'
 import { matchDetail } from '@/components/modules/placeholder/routes'
 import { LoadingCard, RecordNotFound } from '@/components/modules/placeholder/placeholder-parts'
-import { MessageProviderDialog, useFinanceAccess } from '@/components/modules/finance/shared'
+import { MessageProviderDialog, useExceptionItems, useFinanceAccess } from '@/components/modules/finance/shared'
+import { exceptionsOf } from '@/lib/domain/finance-tabs'
 import { ApproveTransferDialog, ExportBankFileDialog, PostWafeqDialog, PostingDialog, SendStatementsDialog } from './dialogs'
 import { downloadBankFile, downloadXlsx, riyals } from './files'
 import { IdMeta, Ltr, useQueryFlag, useRunText } from './text'
@@ -158,7 +159,7 @@ function RunView({ st }) {
     const key = denyOf(role, st, action)
     if (!key) return undefined
     if (key === 'role') return fa.reason('settlement.prepare') ?? t('deny.role')
-    return t(`deny.${key}`, { to })
+    return t(`deny.${key}`, { to, sex: x.sex(manager) })
   }
 
   const approveAction = { label: t('actions.approve'), icon: 'tick-circle', onClick: () => setDialog('approve'), disabledReason: reason('approveTransfer') }
@@ -208,7 +209,7 @@ function RunView({ st }) {
           )}
           {financeAlert && (
             <Alert variant="info" data-testid="run-role-alert">
-              <AlertDescription>{t(sent ? 'alert.financeView' : 'alert.financeBefore', { to })}</AlertDescription>
+              <AlertDescription>{t(sent ? 'alert.financeView' : 'alert.financeBefore', { to, sex: x.sex(manager) })}</AlertDescription>
             </Alert>
           )}
           {step === 'transferred' && (
@@ -225,7 +226,7 @@ function RunView({ st }) {
             </Alert>
           )}
           <SettlementStepsCard data-testid="settlement-steps" step={stepIndex(st)} title={t('stepsTitle', { id: st.id })} />
-          {step === 'exceptions' && <ExceptionsCard st={st} lines={lines} onMessage={(m) => setDialog({ kind: 'message', ...m })} />}
+          {step === 'exceptions' && <ExceptionsCard st={st} onMessage={(m) => setDialog({ kind: 'message', ...m })} />}
           {step === 'wafeq' && <WafeqCard st={st} totals={totals} />}
           {(step === 'bankFile' || step === 'statements') && <ItemsCard st={st} totals={totals} lines={lines} held={held} reason={reason} open={setDialog} />}
           {(step === 'approve' || step === 'transferred') && <TransferCard st={st} totals={totals} lines={lines} />}
@@ -264,34 +265,12 @@ function RunView({ st }) {
 
 /* ------------------------------------------------------------------ state cards */
 
-const EXCEPTION_ICON = { ibanUnconfirmed: 'warning-2', disputedDeduction: 'danger', carriedOver: 'info-circle' }
-
-/** Step 1 (the Weekly exceptions, B 1017:55 §2.4): Tawazun IBAN · Diqqa dispute (ticket) · Dar Al-Dawa negative. */
-function ExceptionsCard({ st, lines, onMessage }) {
+/** Step 1 (the Weekly exceptions, B 1017:55 §2.4): Tawazun IBAN · Diqqa dispute (ticket) · Dar Al-Dawa negative — the same
+ * items as the Weekly tab (shared useExceptionItems: drawn names, ticket state). */
+function ExceptionsCard({ st, onMessage }) {
   const t = useTranslations('finance.run.exceptions')
-  const tf = useTranslations('finance')
-  const x = useRunText()
-  const fa = useFinanceAccess()
-  const byId = new Map(lines.map((l) => [l.providerId, l]))
-  const items = (st.exceptions ?? []).map((e, i) => {
-    const line = byId.get(e.providerId)
-    const name = x.pick(line?.providerName) || e.providerId
-    const amount = e.kind === 'disputedDeduction' ? e.amount : (line?.net ?? e.amount)
-    const shown = x.locale === 'ar' ? x.money(Math.abs(amount)) : x.money(amount)
-    const action =
-      e.kind === 'ibanUnconfirmed'
-        ? { label: tf('actions.messageProvider'), icon: 'message-text', disabledReason: fa.reason('settlement.message') ?? undefined, onClick: () => onMessage({ providerId: e.providerId, name: line?.providerName, exception: e.kind, amount }) }
-        : e.kind === 'disputedDeduction' && e.ticketId
-          ? { label: tf('actions.openTicket'), icon: 'message-question', href: `/bookings/tickets/${encodeURIComponent(e.ticketId)}` }
-          : null
-    return {
-      key: `${e.kind}-${i}`,
-      icon: EXCEPTION_ICON[e.kind] ?? 'info-circle',
-      title: t(`${e.kind}.title`, { name, amount: shown }),
-      meta: t.rich(`${e.kind}.meta`, { amount: x.money(amount), booking: e.bookingId ?? '', ltr: (c) => <Ltr>{c}</Ltr> }),
-      action,
-    }
-  })
+  const exceptions = useStore((s) => exceptionsOf(s, st))
+  const items = useExceptionItems(exceptions, (e) => onMessage({ providerId: e.providerId, name: e.name, exception: e.kind, amount: e.amount }))
   return (
     <RunItemsCard data-testid="run-exceptions" title={t('title')} items={items}>
       {!items.length && <p className="type-body-sm text-muted-foreground">{t('none')}</p>}
@@ -414,7 +393,9 @@ function RunActivity({ st, lines, manager }) {
     rows.push({ key: 'transferred', title: t('transferred', { sex: x.sex(by), name: x.pick(by?.name) }), desc: t('transferredDesc', { time: x.time(tr?.at ?? st.transferredAt) }), state: 'done' })
     rows.push({ key: 'reaching', title: t('reaching'), desc: t('reachingDesc'), state: 'current' })
   } else if (step === 'approve') {
-    rows.push({ key: 'waiting', title: t('waiting'), desc: x.pick(manager?.name), state: 'current' })
+    // Only after a hand-off («أرسل للاعتماد»): the finance manager running the steps herself approves it directly.
+    if (st.run?.sentForApprovalAt) rows.push({ key: 'waiting', title: t('waiting'), desc: x.pick(manager?.name), state: 'current' })
+    else rows.push({ key: 'approve', title: t('approve'), desc: t('manager'), state: 'current' })
     rows.push({ key: 'reaching', title: t('reaching'), desc: t('reachingDesc'), state: 'future' })
   } else rows.push({ key: 'approve', title: t('approve'), desc: t('manager'), state: 'future' })
 

@@ -34,6 +34,8 @@
       "feesVat": "ضريبة على الرسوم · {rate}",
       "refund": "استرداد <link>{id}</link> · غلطة المزود",
       "refundPlain": "استرداد {id} · غلطة المزود",
+      "released": "رجّعنا استرداد <link>{id}</link>",
+      "releasedPlain": "رجّعنا استرداد {id}",
       "total": "مجموع الخصومات",
       "charge": "عمولة جلسة برّا نبضي مع ضريبتها · {id}"
     },

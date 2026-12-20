@@ -1,6 +1,7 @@
 /**
  * Money is stored as integer halalas (1 SAR = 100 halalas). One formatter for the whole app.
- * EN "SAR 1,234.50" · AR shown "1,234.50 ر.س" (ر.س on the right, see formatMoney) · Latin digits · negatives use U+2212 "−".
+ * EN "SAR 1,234.50" · AR shown "1,234.50 ر.س" (ر.س on the right, see formatMoney) · Latin digits · negatives use U+2212 "−"
+ * after the currency in English ("SAR −240", Figma B 1024:6033) and an LTR-isolated «−240 ر.س» in Arabic.
  */
 export const VAT_RATE = 0.15
 const MINUS = '\u2212'
@@ -43,11 +44,14 @@ export function totals(netHalalas, { discount = 0, delivery = 0, rate = VAT_RATE
   return { subtotal: netHalalas, discount, delivery, vat: tax, total: taxable + tax }
 }
 
-/** Compact riyals for tight 768 layouts: 1,284,560 → "1.28M" / «1.28 مليون»; 342,180 → "342K" / «342 ألف»; under 1,000 as is. */
+/**
+ * Compact riyals for tight 768 layouts: 1,284,560 → "1.28M" / «1.28 مليون»; 1,296,415.80 → "1.30M" (millions under 10
+ * keep 2 decimals, as drawn: B 1017:1058); 32,400,000 → "32.4M"; 342,180 → "342K" / «342 ألف»; under 1,000 as is.
+ */
 export function compactAmount(halalas, locale = 'en') {
   const r = Math.abs(halalas) / 100
-  const fmt = (v) => v.toLocaleString('en-US', { maximumFractionDigits: v < 10 ? 2 : v < 100 ? 1 : 0 })
-  if (r >= 1e6) return locale === 'ar' ? `${fmt(r / 1e6)} مليون` : `${fmt(r / 1e6)}M`
+  const fmt = (v, min = 0) => v.toLocaleString('en-US', { minimumFractionDigits: v < 10 ? min : 0, maximumFractionDigits: v < 10 ? 2 : v < 100 ? 1 : 0 })
+  if (r >= 1e6) return locale === 'ar' ? `${fmt(r / 1e6, 2)} مليون` : `${fmt(r / 1e6, 2)}M`
   if (r >= 1e3) return locale === 'ar' ? `${fmt(r / 1e3)} ألف` : `${fmt(r / 1e3)}K`
   return fmt(r)
 }
@@ -79,7 +83,7 @@ export function formatMoney(halalas, locale = 'ar', { decimals = true, sign = 'a
     if (compact || (inline && !standalone)) return `${s ? `${LRI}${s}${n}${PDI}` : n} ر.س`
     return `ر.س ${LRI}${s}${n}${PDI}`
   }
-  return currency ? `${s}SAR ${n}` : `${s}${n}`
+  return currency ? `SAR ${s}${n}` : `${s}${n}`
 }
 
 /** Percent with Latin digits, LRM-wrapped for RTL ("‎8.4%‎"). */

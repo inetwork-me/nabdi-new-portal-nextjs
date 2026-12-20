@@ -20,7 +20,7 @@ import { Separator } from '@/components/ui/separator'
 import { IconTile } from '@/components/portal/icon-tile'
 import { RunItemsCard, SettlementStepsCard } from '@/components/portal/compositions/flow'
 import { ProviderRowMenu } from '@/components/modules/providers/shared'
-import { LineStatusBadge, Ltr, MessageProviderDialog, num, useFinanceAccess, useFinanceText } from '../shared'
+import { LineStatusBadge, Ltr, MessageProviderDialog, num, useExceptionItems, useFinanceAccess, useFinanceText } from '../shared'
 import { CARD_LINK, CardLine, ErrorCard, FinanceTabsRow, ShowMore, StatsRow, StatsSkeleton, StateCard, TableSkeleton, useExportHeader } from './parts'
 
 const sel = {
@@ -122,28 +122,9 @@ export function WeeklyTab({ forced }) {
 
 /* ------------------------------------------------------------------ exceptions */
 
-const EXCEPTION_ICON = { ibanUnconfirmed: 'warning-2', disputedDeduction: 'danger', carriedOver: 'info-circle' }
-
 function Exceptions({ exceptions, onMessage }) {
   const t = useTranslations('finance.tabs.weekly.exceptions')
-  const tf = useTranslations('finance.actions')
-  const x = useFinanceText()
-  const access = useFinanceAccess()
-  const items = exceptions.map((e) => {
-    const name = t.has(`names.${e.providerId}`) ? t(`names.${e.providerId}`) : x.pick(e.name)
-    const amount = x.money(e.amount)
-    const meta =
-      e.kind === 'disputedDeduction'
-        ? t.rich('disputedDeduction.meta', { booking: e.bookingId ?? '', ticket: e.ticketOpen ? 'open' : 'closed', ltr: (c) => <Ltr>{c}</Ltr> })
-        : t(`${e.kind}.meta`, { amount })
-    const action =
-      e.kind === 'ibanUnconfirmed'
-        ? { label: tf('messageProvider'), icon: 'message-text', onClick: () => onMessage(e), disabledReason: access.reason('settlement.message') ?? undefined, tour: 'finance-message-provider' }
-        : e.kind === 'disputedDeduction' && e.ticketId
-          ? { label: tf('openTicket'), icon: 'message-question', href: `/bookings/tickets/${encodeURIComponent(e.ticketId)}` }
-          : null
-    return { key: `${e.kind}-${e.providerId}`, icon: EXCEPTION_ICON[e.kind] ?? 'info-circle', title: t(`${e.kind}.title`, { name, amount }), meta, action }
-  })
+  const items = useExceptionItems(exceptions, onMessage)
   return <RunItemsCard data-slot="weekly-exceptions" title={t('title')} items={items} />
 }
 

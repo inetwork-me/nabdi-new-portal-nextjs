@@ -150,9 +150,12 @@ function MoreMenu({ items, tour }) {
 }
 
 /**
- * actions = { export, secondary, primary, more } (any can be missing). Export defaults to the `export` icon.
+ * actions = { export, secondary, primary, more, menu } (any can be missing). Export defaults to the `export` icon.
  * more = [{ key, label, icon, onSelect, disabled, disabledReason, variant }]: extra rows of the ⋯ menu below 1024 only
  * (e.g. a destructive cancel); never shown as buttons ≥ 1024.
+ * menu = rows of the same shape that live in a ⋯ menu at every width: ≥ 1024 a round Outline ⋯ at the far end from the
+ * primary (AR: primary rightmost, ⋯ leftmost); below 1024 they join the folded ⋯ after export / secondary / more
+ * (Finance statement «حمّل Excel», Wave 5 S9).
  * Full row ≥ 1024; below it the round primary with a ⋯ menu of export / secondary / more (v1.1 #9) — or, without a
  * primary, the other buttons as they are.
  * collapse={false} keeps the full row at every width (in-content section heads).
@@ -161,8 +164,9 @@ function MoreMenu({ items, tour }) {
 export function PageActions({ actions, collapse = true, tour = 'page', className }) {
   const locale = useLocale()
   if (!actions) return null
-  const { export: exp, secondary, primary, more = [], moreOnly = false } = actions
-  if (!exp && !secondary && !primary) return null
+  const { export: exp, secondary, primary, more = [], menu = [], moreOnly = false } = actions
+  const menuRows = Array.isArray(menu) ? menu : []
+  if (!exp && !secondary && !primary && !menuRows.length) return null
   // moreOnly (no primary): below 1024 the actions fold into the ⋯ menu alone (Charity Compare 768, B 2016:2951).
   const folds = collapse && (primary || moreOnly)
   const hidden = folds
@@ -170,9 +174,11 @@ export function PageActions({ actions, collapse = true, tour = 'page', className
         exp && { key: 'export', ...exp, icon: exp.icon ?? 'export' },
         secondary && { key: 'secondary', ...secondary },
         ...(Array.isArray(more) ? more : []),
+        ...menuRows,
       ].filter((a) => a && !a.wideOnly) // wideOnly: shown ≥ 1024 only, never folded into ⋯ (Charity case offers 768, B 2016:3436)
     : []
   const full = [
+    menuRows.length > 0 && <MoreMenu key="menu" items={menuRows} tour={tour ? `${tour}-more` : undefined} />,
     exp && <ActionButton key="export" variant="outline" action={{ ...exp, icon: exp.icon ?? 'export' }} tour={tour ? `${tour}-export` : undefined} />,
     secondary && <ActionButton key="secondary" variant="outline" action={secondary} tour={tour ? `${tour}-secondary` : undefined} />,
     primary && <ActionButton key="primary" variant="default" action={primary} tour={tour ? `${tour}-primary` : undefined} />,

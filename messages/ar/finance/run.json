@@ -22,35 +22,24 @@
       "bankFileFirst": "صدّر ملف البنك أول",
       "statementsFirst": "أرسل الكشوف أول",
       "order": "كمّل الخطوة اللي قبلها أول",
-      "sent": "أرسلناها {to} تعتمدها",
+      "sent": "أرسلناها {to} {sex, select, female {تعتمدها} other {يعتمدها}}",
       "done": "خلصت هالخطوة"
     },
     "alert": {
       "failed": "وافق ما ردّ، وما رحّلنا ولا قيد. التسوية ما تتأثر، جرّب بعد دقايق.",
       "financeView": "الاعتماد والتحويل عند المدير المالي. أرسلنا {to} تنبيه.",
-      "financeBefore": "الاعتماد والتحويل عند المدير المالي. أرسلها {to} تعتمدها.",
+      "financeBefore": "الاعتماد والتحويل عند المدير المالي. أرسلها {to} {sex, select, female {تعتمدها} other {يعتمدها}}.",
       "transferred": "حوّلنا {amount} لـ {count} مزود {when} · مرجع البنك <ltr>{ref}</ltr>"
     },
     "exceptions": {
       "title": "استثناءات لازم تنحل قبل الأحد",
-      "none": "ما فيه استثناءات هالأسبوع",
-      "ibanUnconfirmed": {
-        "title": "{name}: الآيبان الجديد ما تأكّد",
-        "meta": "نوقف تحويل {amount} لين يأكّده البنك"
-      },
-      "disputedDeduction": {
-        "title": "{name}: معترضين على خصم {amount}",
-        "meta": "استرداد الزيارة <ltr>{booking}</ltr> المتأخرة · التذكرة مفتوحة"
-      },
-      "carriedOver": {
-        "title": "{name}: الرصيد بالسالب {amount}",
-        "meta": "المرتجعات أكثر من المبيعات هالأسبوع · ينتقل للأسبوع الجاي"
-      }
+      "none": "ما فيه استثناءات هالأسبوع"
     },
     "wafeq": {
       "title": "قيود وافق · {n} أسطر",
       "lines": {
         "gatewayClearing": "مدين · مقاصة بوابات الدفع (MyFatoorah وTamara)",
+        "refundsReleased": "مدين · مبالغ مستردة رجعت للمزودين",
         "providerPayables": "دائن · مستحقات المزودين",
         "commissionRevenue": "دائن · إيراد عمولة نبضي",
         "outputVat": "دائن · ضريبة المخرجات على العمولة",

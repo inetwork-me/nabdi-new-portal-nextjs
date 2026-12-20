@@ -34,6 +34,8 @@
       "feesVat": "VAT on fees · {rate}",
       "refund": "Refund <link>{id}</link> · provider at fault",
       "refundPlain": "Refund {id} · provider at fault",
+      "released": "Refund <link>{id}</link> given back",
+      "releasedPlain": "Refund {id} given back",
       "total": "Total deductions",
       "charge": "Off-Nabdi session commission with VAT · {id}"
     },

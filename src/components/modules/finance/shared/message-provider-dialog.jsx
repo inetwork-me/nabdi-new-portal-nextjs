@@ -3,7 +3,7 @@
 // Message provider (B 10.6 AR 1022:6815 / EN 1024:19647; WAVE5_MAP §10.6, §11.6). Dialog 512 (Bottom Sheet below md):
 // title «راسل المزود», description = the provider's Finance name («مركز توازن للعلاج الطبيعي»), Textarea «الرسالة»
 // (the drawn text for an unconfirmed IBAN, with the live held amount), «أرسلها عبر» بوابة المزود ✓ · البريد ✓ · رسالة
-// نصية ☐ (never portal-only, brief §6g: email or SMS must stay ticked), footer Outline «إلغاء» + Primary «أرسل الرسالة»
+// نصية ☐ (never one channel alone: at least two ticked, the statement dialogs' rule; so never portal-only, brief §6g), footer Outline «إلغاء» + Primary «أرسل الرسالة»
 // (primary rightmost in AR, last in EN). Send → store (messageSettlementProvider: write() + logEvent) → toast 11.6
 // «أرسلنا رسالتك لمركز توازن · على البوابة والبريد» (the channel words follow the ticked channels).
 import * as React from 'react'
@@ -59,7 +59,7 @@ export function MessageProviderDialog({ settlementId, providerId, name, kind, am
     setTried(true)
     if (error) return
     const res = messageSettlementProvider({ settlementId, providerId, body: form.body, channels: form.channels })
-    if (!res) return
+    if (!res) return notify.error(t('error'))
     notify.success(t('toast', { to: x.locale === 'ar' ? arTo(short) : short }), { description: x.via(res.channels) })
     onOpenChange?.(false)
     onSent?.(res)

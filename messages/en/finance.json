@@ -90,8 +90,9 @@
     "cancel": "Cancel",
     "errors": {
       "body": "Write the message first.",
-      "channels": "Pick email or SMS with the portal."
+      "channels": "Pick at least two channels, a message never goes by one alone."
     },
+    "error": "We couldn’t send the message, try again",
     "toast": "Message sent to {to}",
     "drawn": {
       "ibanUnconfirmed": "Hi, your new IBAN isn’t confirmed by the bank yet. Upload the bank letter in the portal (Settings › Bank account) so we can transfer {amount}."

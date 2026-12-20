@@ -52,6 +52,16 @@ describe('points', () => {
   it('commission this week = 151,860 before VAT (live)', () => {
     expect(R.weekCommission(getState())).toBe(SAR(151860))
   })
+
+  it('after posting, the stat and the impact read the Weekly week (ST-1448-28, frozen), not the empty ST-1448-29', async () => {
+    const run = await import('@/lib/domain/settlement-run')
+    asRole('financeManager')
+    run.startRun({ settlementId: 'ST-1448-28' })
+    expect(run.postWafeq({ settlementId: 'ST-1448-28' })).toMatchObject({ ok: true })
+    const s = getState()
+    expect(R.weekCommission(s)).toBe(SAR(151860))
+    expect(R.pointsImpact(s, { from: 0.02, to: 0.025 })).toBe(SAR(8200))
+  })
 })
 
 describe('rule edit validation', () => {
@@ -186,6 +196,9 @@ describe('off-Nabdi decisions', () => {
     ])
     expect(s.data.audit.length).toBe(before + 1)
     expect(s.data.audit[0]).toMatchObject({ id: res.auditId, area: 'settlements', amount: SAR(36.8), target: { type: 'provider', id: 'PR-0128' } })
+    // No patient details in the audit entry (it is exported): the follow-up id only.
+    expect(s.data.audit[0].reason).toEqual({ ar: 'بلاغ برّا نبضي FU-30377', en: 'Off-Nabdi report FU-30377' })
+    expect(JSON.stringify(s.data.audit[0])).not.toMatch(/فهد|Fahad|U-21352/)
     const f = R.reportById(s, 'FU-30377')
     expect(R.reportDecision(f)).toMatchObject({ decision: 'charge', total: SAR(36.8), chargeId: 'SC-0001' })
     expect(R.isDecided(f)).toBe(true)

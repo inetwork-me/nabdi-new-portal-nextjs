@@ -2,3 +2,4 @@
 export { useFinanceText, LineStatusBadge, RunStatusBadge, RefundStatusBadge, Ltr, num, pct } from './text'
 export { useFinanceAccess, FINANCE_ACTIONS } from './access'
 export { MessageProviderDialog } from './message-provider-dialog'
+export { useExceptionItems } from './exceptions'

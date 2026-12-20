@@ -2,7 +2,8 @@
 // status = the Conversations-tab badge; handedOver + handover = the Handed-over tab (state waiting / withStaff).
 // Noof badge = handedOver and not solved = 12: 4 drawn + 8 extra fictional rows (waits under the drawn oldest, 18 min).
 // handedOverAt is relative to the demo now, so «تنتظر من» reads as drawn; lastMessageAt keeps the drawn clock time.
-// Follow-ups: «بلاغات برّا نبضي 3 جديدة هالأسبوع» = FU-30412 + 2 extra fictional paidOutside rows.
+// Follow-ups: «بلاغات برّا نبضي 3 جديدة هالأسبوع» = FU-30377 · FU-30361 · FU-30352 (paidOutside with offNabdi fields,
+// WAVE5_MAP §17 #6); the Noof-drawn FU-30412 is already reviewed by finance.
 import { tx, hd, ht, nowPlus, sr, M } from './h'
 
 const R = M.rajab

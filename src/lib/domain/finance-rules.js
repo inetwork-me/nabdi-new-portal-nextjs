@@ -22,7 +22,7 @@ import { currentUser } from './session'
 import { can } from './roles'
 import { percentOf } from './settlement'
 import { POINTS_VALIDITY } from './points'
-import { offNabdiReports, openSettlementOf, settlementsByWeek, weekTotals } from './finance'
+import { offNabdiReports, openSettlementOf, settlementsByWeek, weekTotals, weeklySettlement } from './finance'
 import { ensureChargeLines } from './settlement-run'
 
 const tx = (ar, en) => ({ ar, en })
@@ -139,11 +139,11 @@ export function pointsLiability(state) {
   return { points, halalas: points * (p.pointValueHalalas ?? 0), holders: p.holders ?? 0 }
 }
 
-/** This week's completed payments (halalas), live from the open settlement. */
-export const weekPayments = (state) => weekTotals(state, openSettlementOf(state))?.payments ?? 0
+/** This week's completed payments (halalas): the week the Weekly tab shows (weeklySettlement), frozen once posted. */
+export const weekPayments = (state) => weekTotals(state, weeklySettlement(state))?.payments ?? 0
 
-/** Commission this week before VAT (halalas), live (151,860 with the seed). */
-export const weekCommission = (state) => weekTotals(state, openSettlementOf(state))?.commission ?? 0
+/** Commission this week before VAT (halalas), same week as the Weekly tab (151,860 with the seed). */
+export const weekCommission = (state) => weekTotals(state, weeklySettlement(state))?.commission ?? 0
 
 /**
  * Edit points impact: Δ earn rate × this week's payments, rounded to the nearest 100 SAR (halalas, signed).
@@ -423,7 +423,6 @@ export function applyReportDecision(draft, { reportId, decision, note = '' }) {
     const settlementId = nextSettlementId(draft, f)
     const id = nextId('SC', draft.data.settlementCharges, { width: 4 })
     const names = providerNames(f.providerName)
-    const user = (draft.data.users ?? []).find((u) => u.id === f.userId)
     const sarA = `${formatAmount(money.total, { decimals: 'auto' })} ر.س`
     const sarE = `SAR ${formatAmount(money.total, { decimals: 'auto' })}`
     const audit = addAudit(draft, {
@@ -437,7 +436,8 @@ export function applyReportDecision(draft, { reportId, decision, note = '' }) {
       after: tx(`نطالب المزود · ${sarA}`, `Provider charged · ${sarE}`),
       amount: money.total,
       appliesTo: tx(`تسوية ${settlementId}`, `Settlement ${settlementId}`),
-      reason: tx(`بلاغ برّا نبضي ${f.id}${user ? ` · ${user.name.ar}` : ''}`, `Off-Nabdi report ${f.id}${user ? ` · ${user.name.en}` : ''}`),
+      // No patient name in the audit log (it is exported; brief §7 rule 10): the follow-up id only.
+      reason: tx(`بلاغ برّا نبضي ${f.id}`, `Off-Nabdi report ${f.id}`),
       ...(text ? { note: tx(text, text) } : {}),
       href: '/finance?tab=rules',
       timeline: [

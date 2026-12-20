@@ -27,12 +27,11 @@ import { addAudit, nextId } from './audit'
 import { adminForRole, currentUser } from './session'
 import { can } from './roles'
 import { isShe } from './providers'
-import { isPaid, linesOf, settlementById, settlementHref, statementHref, weekTotals } from './finance'
+import { CHARGE_KINDS, RUN_STEPS, freezeLines, isFrozen, isPaid, linesOf, openSettlementOf, runStatus, settlementById, settlementHref, statementHref, weekTotals } from './finance'
+
+export { RUN_STEPS }
 
 const tx = (ar, en) => ({ ar, en })
-
-/** Run steps in order; 'transferred' = all done. */
-export const RUN_STEPS = ['exceptions', 'wafeq', 'bankFile', 'statements', 'approve', 'transferred']
 /** Statement channels (10.4 / 10.12 draw portal ✓ · email ✓ · WhatsApp ☐; SMS added: providers get portal + email + SMS). */
 export const STATEMENT_CHANNELS = ['portal', 'email', 'sms', 'whatsapp']
 export const DEFAULT_STATEMENT_CHANNELS = ['portal', 'email']
@@ -79,13 +78,11 @@ export const isFailed = (st) => stepOf(st) === 'wafeq' && Boolean(st?.run?.faile
 export const hasRun = (st) => Boolean(st?.run)
 export const eventOf = (st, key) => (st?.run?.events ?? st?.events ?? []).find((e) => e.key === key) ?? null
 
-/** Header status: running (steps 1–4) · waiting (step 5) · transferred · notPosted (Wafeq failed). */
+/** Header status: running (steps 1–4) · waiting (step 5) · transferred · notPosted (Wafeq failed). finance.js runStatus
+ * without its 'open' (a week with a run page reads «running» before it starts). */
 export function headerStatus(st) {
-  const step = stepOf(st)
-  if (step === 'transferred') return 'transferred'
-  if (isFailed(st)) return 'notPosted'
-  if (step === 'approve') return 'waiting'
-  return 'running'
+  const k = runStatus(st)
+  return k === 'open' ? 'running' : k
 }
 
 export const canPrepare = (role) => can(role, 'settlement.prepare')
@@ -106,7 +103,7 @@ export function denyOf(role, st, action) {
     if (!canApprove(role)) return 'manager'
     if (step === 'transferred') return 'done'
     if (step === 'bankFile') return 'bankFileFirst'
-    if (step === 'statements') return 'statementsFirst'
+    if (step === 'statements' || (step === 'approve' && !st.run?.statementsSentAt)) return 'statementsFirst'
     return step === 'approve' ? null : 'order'
   }
   if (action === 'downloadBankFile') return canPrepare(role) || canApprove(role) ? (st.bankFile ? null : 'bankFileFirst') : 'role'
@@ -193,7 +190,7 @@ export function ensureChargeLines(draft, st) {
   for (const c of chargesOf(draft, st.id)) {
     if (c.status !== 'pending' || st.lines.some((l) => l.providerId === c.providerId)) continue
     const p = (draft.data.providers ?? []).find((x) => x.id === c.providerId)
-    const line = { providerId: c.providerId, providerName: c.providerName ?? p?.name ?? null, rate: p?.commission ?? 0.1, payments: 0, status: 'ready', note: null }
+    const line = { providerId: c.providerId, providerName: c.lineName ?? c.providerName ?? p?.name ?? null, rate: p?.commission ?? 0.1, payments: 0, status: 'ready', note: null }
     st.lines.push(line)
     added.push(line)
   }
@@ -212,6 +209,59 @@ function applyCharges(draft, st) {
     ids.push(c.id)
   }
   return ids
+}
+
+/* ------------------------------------------------------------------ refunds given back after a freeze */
+
+/**
+ * A refund that came off a frozen week (posted or transferred) is given back (declined, or no longer the provider's
+ * fault): the frozen week stays as posted, and the provider gets a credit on the next open week instead — a
+ * data.settlementCharges record { kind 'refundRelease', amount −refund, vat 0, total −refund, settlementId <open week>,
+ * providerId, raisedIn <frozen week>, source { type 'refund', id } }; finance.js reads it as parts.adjustments (+net).
+ * The provider gets a line in the open week (ensureChargeLines). → the credit, or null when the refund's week isn't
+ * frozen (then the caller releases it in its own week, as before).
+ */
+export function applyRefundRelease(draft, r, { by = null, at = DEMO_NOW } = {}) {
+  const st = r?.settlementId ? settlementById(draft, r.settlementId) : null
+  if (!st || !isFrozen(st) || !r.providerId) return null
+  const open = openSettlementOf(draft) ?? ensureNextWeek(draft, st)
+  if (!open || open.id === st.id) return null
+  draft.data.settlementCharges ??= []
+  const frozenLine = (st.lines ?? []).find((l) => l.providerId === r.providerId)
+  const credit = {
+    id: nextId('SC', draft.data.settlementCharges, { width: 4 }),
+    kind: CHARGE_KINDS.refundRelease,
+    status: 'pending',
+    providerId: r.providerId,
+    providerName: r.providerName ?? null,
+    lineName: frozenLine?.providerName ?? null,
+    settlementId: open.id,
+    raisedIn: st.id,
+    source: { type: 'refund', id: r.id },
+    amount: -r.amount,
+    vat: 0,
+    total: -r.amount,
+    reason: tx(`رجّعنا استرداد ${r.id}`, `Refund ${r.id} given back`),
+    createdAt: at,
+    createdBy: by,
+  }
+  draft.data.settlementCharges.push(credit)
+  ensureChargeLines(draft, open)
+  logEvent(draft, { type: 'refundReleaseCredit', refundId: r.id, chargeId: credit.id, settlementId: open.id, frozenIn: st.id, amount: r.amount })
+  return credit
+}
+
+/** The pending credit a refund got on an open week (applyRefundRelease), or null. */
+export const pendingRelease = (state, refundId) =>
+  (state.data.settlementCharges ?? []).find((c) => c.kind === CHARGE_KINDS.refundRelease && c.status === 'pending' && c.source?.id === refundId) ?? null
+
+/** Undo a pending credit (the provider is at fault again): it's cancelled; the frozen week's deduction stands. → it or null. */
+export function cancelRefundRelease(draft, refundId) {
+  const c = pendingRelease(draft, refundId)
+  if (!c) return null
+  c.status = 'cancelled'
+  c.cancelledAt = DEMO_NOW
+  return c
 }
 
 /* ------------------------------------------------------------------ step 1 · exceptions */
@@ -248,7 +298,8 @@ export function applyPostWafeq(draft, { settlementId, fail = false, entryDate } 
     return { ok: false, failed: true }
   }
   ensureChargeLines(draft, st)
-  const snapshot = weekTotals(draft, st)
+  // Freeze the totals and every line as posted: later refund changes go to the next open week (M1).
+  const snapshot = { ...weekTotals(draft, st), lines: freezeLines(draft, st) }
   st.run.snapshot = snapshot
   st.run.postedAt = runStamp(st, 'wafeq')
   st.run.postedBy = who.id
@@ -367,6 +418,12 @@ export function applyApproveTransfer(draft, { settlementId }) {
   const { st, who } = g
   const totals = weekTotals(draft, st)
   const at = runStamp(st, 'transferred')
+  // The finance manager ran the steps herself (nothing sent for approval): her approval is the hand-off too.
+  if (!st.run.sentForApprovalAt) {
+    st.run.sentForApprovalAt = at
+    st.run.sentForApprovalBy = who.id
+    st.run.selfApproved = true
+  }
   st.status = 'transferred'
   st.bankRef = bankRefOf(st)
   st.transferredAt = at
@@ -414,7 +471,7 @@ export function applyApproveTransfer(draft, { settlementId }) {
       settlementId: st.id,
     })
   }
-  logEvent(draft, { type: 'settlementTransfer', settlementId: st.id, bankRef: st.bankRef, amount: totals.transfer, count: totals.paidProviders, auditId: audit.id })
+  logEvent(draft, { type: 'settlementTransfer', settlementId: st.id, bankRef: st.bankRef, amount: totals.transfer, count: totals.paidProviders, auditId: audit.id, selfApproved: Boolean(st.run.selfApproved) })
   return { bankRef: st.bankRef, amount: totals.transfer, count: totals.paidProviders, auditId: audit.id }
 }
 

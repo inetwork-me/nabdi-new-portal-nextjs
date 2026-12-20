@@ -8,7 +8,11 @@
 //            Audit entry («يتسجّل في سجل التدقيق باسمك»), patient told by SMS + WhatsApp (mocked: log).
 //   Decline  pending → declined, reason + note to support required. Audit entry. The refund leaves its settlement:
 //            `settlementRelease` = { settlementId, providerId, amount } is the flag the Finance wave reads (provider net
-//            + amount; finance.js itself is not edited). The requester is told (log).
+//            + amount). The requester is told (log). If that settlement is frozen (posted to Wafeq or transferred,
+//            Wave 5 M1) the amount is given back on the next open week instead: a refundRelease credit
+//            (settlement-run.js applyRefundRelease); settlementRelease then names that week and the credit.
+//   Provider fault off on a refund in a frozen week → the same credit on the open week; on again → the credit is
+//            cancelled and the frozen deduction stands.
 // Role gates: approve / decline = refundApprovers() (super always); request = roles.js 'refund.request'. The auditor acts
 // on nothing. Every action has a draft form (apply…(draft, args), unit-tested) and a store form (…(args) → write()).
 import { write, logEvent } from '@/lib/store/store'
@@ -19,6 +23,7 @@ import { adminForRole, currentUser } from './session'
 import { can } from './roles'
 import { REFUND_LEVELS, SUPPORT_CEILING, FINANCE_CEILING, refundApprovers, refundLevel } from './refunds'
 import { isShe } from './providers'
+import { applyRefundRelease, cancelRefundRelease, pendingRelease } from './settlement-run'
 
 export { REFUND_LEVELS, SUPPORT_CEILING, FINANCE_CEILING }
 
@@ -334,7 +339,14 @@ export function applyDecline(draft, { refundId, reason, note }) {
   r.declineReasonKey = reason
   r.declineNote = text
   // The refund leaves its settlement (WAVE4_MAP §12 #5): the provider's net goes up by the amount. Read by Wave 5.
-  r.settlementRelease = r.chargedTo === 'provider' && r.settlementId ? { settlementId: r.settlementId, providerId: r.providerId ?? null, amount: r.amount } : null
+  // A frozen week stays as posted: the money comes back on the next open week (a credit), not on the frozen one.
+  const credit = r.chargedTo === 'provider' ? applyRefundRelease(draft, r, { by: who.id }) : null
+  r.settlementRelease =
+    r.chargedTo === 'provider' && r.settlementId
+      ? credit
+        ? { settlementId: credit.settlementId, providerId: r.providerId ?? null, amount: r.amount, chargeId: credit.id, frozenIn: r.settlementId }
+        : { settlementId: r.settlementId, providerId: r.providerId ?? null, amount: r.amount }
+      : null
   const name = nameOf(draft, r)
   const amount = sarText(r.amount)
   const verb = isShe(who.id) ? 'رفضته' : 'رفضه'
@@ -376,17 +388,22 @@ export function applyProviderFault(draft, { refundId, providerFault }) {
   const fault = Boolean(providerFault)
   const before = r.chargedTo === 'provider' ? 'provider' : 'nabdi'
   const settlementBefore = r.settlementId ?? null
+  let credit = null
   if (fault) {
     const providerId = r.providerId ?? b?.providerId ?? null
     if (!providerId) return null
     r.providerId = providerId
     r.providerName = (b ? providerNameOf(draft, b) : null) ?? r.providerName
-    r.settlementId = r.settlementId ?? openSettlement(draft)?.id ?? null
+    // Switched off after its week froze, then on again: drop the credit, the frozen deduction stands.
+    const back = pendingRelease(draft, r.id) ? cancelRefundRelease(draft, r.id) : null
+    r.settlementId = back?.raisedIn ?? r.settlementId ?? openSettlement(draft)?.id ?? null
   } else {
+    // Off on a frozen week: the provider gets the amount back on the next open week (a credit); the refund keeps no week.
+    if (r.chargedTo === 'provider' && !pendingRelease(draft, r.id)) credit = applyRefundRelease(draft, r, { by: who.id })
     r.settlementId = null
   }
   r.chargedTo = fault ? 'provider' : 'nabdi'
-  const settlementId = r.settlementId ?? settlementBefore
+  const settlementId = r.settlementId ?? credit?.settlementId ?? settlementBefore
   const audit = addAudit(draft, {
     area: 'refunds',
     section: 'finance',
@@ -400,8 +417,8 @@ export function applyProviderFault(draft, { refundId, providerFault }) {
     settlementId,
     href: `/bookings/refunds/${r.id}`,
   })
-  logEvent(draft, { type: 'refundProviderFault', refundId: r.id, chargedTo: r.chargedTo, settlementId, auditId: audit.id })
-  return { chargedTo: r.chargedTo, settlementId, auditId: audit.id }
+  logEvent(draft, { type: 'refundProviderFault', refundId: r.id, chargedTo: r.chargedTo, settlementId, auditId: audit.id, creditId: credit?.id ?? null })
+  return { chargedTo: r.chargedTo, settlementId, auditId: audit.id, creditId: credit?.id ?? null }
 }
 
 /* ------------------------------------------------------------------ activity («السجل») */

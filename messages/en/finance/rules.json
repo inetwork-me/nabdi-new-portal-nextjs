@@ -57,7 +57,7 @@
     "log": {
       "title": "Change log",
       "applies": "Applies from {date} · {name}",
-      "scheduled": "Applies from {date} · {name} · Not started yet",
+      "scheduled": "Applies from {date} · {name} · not started yet",
       "audit": "View audit log",
       "caption": "Every change applies to new payments only and is logged under who made it."
     },

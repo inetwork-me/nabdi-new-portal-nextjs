@@ -4,9 +4,11 @@
 // 1020:5077 · EN 1024:16663 / 1024:17359; WAVE5_MAP §8). Every other line of a settlement opens the same layout from its
 // own line (payments as one row when the line has no per-service split). Held lines read «موقوف», negative ones say the
 // balance carries over to next week. An unknown (settlement, provider) pair → the record Not found state.
-// Page top (no tabs): Primary «أرسل الكشف» (send-2, dialog 10.12) · Outline «حمّل Excel» (secondary, new: the .xlsx
-// export) · Tab end «حمّل PDF» (toast 11.12). Below 1024 the round primary + ⋯ (PDF / Excel). No patient details in either
-// file (refund ids only). Both exports write an audit entry (area settlements).
+// Page top (no tabs): Primary «أرسل الكشف» (send-2, dialog 10.12) · Tab end «حمّل PDF» (toast 11.12), as drawn; the
+// .xlsx export (not drawn) sits in a ⋯ menu at every width (Wave 5 S9). Below 1024 the round primary + ⋯ (PDF / Excel).
+// No patient details in either file (refund ids only). Both exports write an audit entry (area settlements).
+// A frozen week (posted to Wafeq) reads its line as posted; a refund given back after its week froze shows on the next
+// open week as its own row «رجّعنا استرداد RF-0912» (a negative deduction).
 // Layout 1440: Main (header · payments by service · deductions · net) + Side 360 (provider · statement timeline); one
 // column below 1024 in that order.
 import * as React from 'react'
@@ -66,6 +68,9 @@ export function StatementPage() {
   )
 }
 
+/** Inline links inside a row label: a 44 px touch target below 1024 (brief §7 rule 9), plain text height above. */
+const INLINE_LINK = 'max-lg:inline-flex max-lg:min-h-11 max-lg:items-center'
+
 const BANK_LAST4 = (provider) => profileOf(provider ?? {})?.ibanLast4 ?? String(provider?.iban ?? '').replace(/\s/g, '').slice(-4)
 
 function StatementView({ st, line, provider, short }) {
@@ -76,7 +81,7 @@ function StatementView({ st, line, provider, short }) {
   const { role } = useAccess()
   const [sending, setSending] = React.useState(false)
   const transferred = st.status === 'transferred'
-  const paid = line.status !== 'onHold' && line.net >= 0
+  const paid = line.status !== 'onHold' && line.net > 0
   const p = line.parts
   const slug = fileSlug(short.en, line.providerId.toLowerCase())
 
@@ -91,7 +96,7 @@ function StatementView({ st, line, provider, short }) {
   const paymentRows = [...payments, { key: 'total', label: t('payments.total'), amount: p.gross, strong: true }]
   const refundRows = line.refunds.map((r) => ({
     key: r.id,
-    label: t.rich('deductions.refund', { id: r.id, link: (c) => <RowLink href={`/bookings/refunds/${encodeURIComponent(r.id)}`} ltr>{c}</RowLink> }),
+    label: t.rich('deductions.refund', { id: r.id, link: (c) => <RowLink href={`/bookings/refunds/${encodeURIComponent(r.id)}`} ltr className={INLINE_LINK}>{c}</RowLink> }),
     plain: t('deductions.refundPlain', { id: r.id }),
     amount: r.amount,
   }))
@@ -101,6 +106,16 @@ function StatementView({ st, line, provider, short }) {
   const chargeSum = charges.reduce((sum, c) => sum + (c.amount ?? 0), 0)
   const chargeVat = charges.reduce((sum, c) => sum + (c.vat ?? 0), 0)
   const chargeRows = charges.map((c) => ({ key: c.id, label: t('deductions.charge', { id: c.id }), amount: c.total ?? (c.amount ?? 0) + (c.vat ?? 0) }))
+  // Refunds given back after their own week froze (refundRelease credits, parts.adjustments): a negative deduction each.
+  const creditRows = (line.credits ?? []).map((c) => {
+    const id = c.source?.id ?? c.id
+    return {
+      key: c.id,
+      label: t.rich('deductions.released', { id, link: (v) => <RowLink href={`/bookings/refunds/${encodeURIComponent(id)}`} ltr className={INLINE_LINK}>{v}</RowLink> }),
+      plain: t('deductions.releasedPlain', { id }),
+      amount: c.total ?? c.amount,
+    }
+  })
   const deductionRows = [
     { key: 'commission', label: t('deductions.commission', { rate: rate(line.rate) }), amount: p.commission - chargeSum },
     { key: 'commissionVat', label: t('deductions.commissionVat', { rate: rate(0.15) }), amount: p.commissionVat - chargeVat },
@@ -108,6 +123,7 @@ function StatementView({ st, line, provider, short }) {
     { key: 'fees', label: t('deductions.fees', { rate: rate(0.025) }), amount: p.fees },
     { key: 'feesVat', label: t('deductions.feesVat', { rate: rate(0.15) }), amount: p.feesVat },
     ...refundRows,
+    ...creditRows,
     { key: 'total', label: t('deductions.total'), amount: line.deductions, strong: true },
   ]
   const last4 = BANK_LAST4(provider)
@@ -155,7 +171,7 @@ function StatementView({ st, line, provider, short }) {
 
   const actions = {
     export: { label: t('actions.pdf'), icon: 'document-download', onClick: pdf, disabledReason: exportReason },
-    secondary: { label: t('actions.excel'), icon: 'document-download', onClick: excel, disabledReason: exportReason },
+    menu: [{ key: 'excel', label: t('actions.excel'), icon: 'document-download', onClick: excel, disabledReason: exportReason }],
     primary: { label: t('actions.send'), icon: 'send-2', compactIcon: 'send-2', onClick: () => setSending(true), disabledReason: sendReason },
   }
 

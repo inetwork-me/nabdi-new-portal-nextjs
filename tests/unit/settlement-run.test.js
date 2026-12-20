@@ -170,6 +170,31 @@ describe('approve & transfer', () => {
     expect(R.approveTransfer(args)).toMatchObject({ amount: SAR(1380262.57), count: 24 })
   })
 
+  it('the finance manager running alone: approving is the hand-off (self-approval, no alert, statements first)', () => {
+    runTo('sendStatements')
+    asRole('financeManager')
+    expect(R.denyOf('financeManager', st(), 'approveTransfer')).toBe('statementsFirst')
+    expect(R.approveTransfer(args)).toBeNull()
+    R.sendStatements(args)
+    expect(st().run.sentForApprovalAt).toBeNull()
+    expect(R.denyOf('financeManager', st(), 'approveTransfer')).toBeNull()
+    const alertsBefore = getState().data.alerts.length
+    expect(R.approveTransfer(args)).toMatchObject({ amount: SAR(1378462.57), count: 24 })
+    expect(st().run).toMatchObject({ sentForApprovalAt: '2026-12-20T10:05:00+03:00', sentForApprovalBy: 'AD-05', selfApproved: true })
+    expect(getState().data.alerts.length).toBe(alertsBefore) // nobody to tell
+    expect(getState().log.find((e) => e.type === 'settlementTransfer')).toMatchObject({ selfApproved: true })
+  })
+
+  it('after a hand-off, approving is not a self-approval', () => {
+    runTo()
+    asRole('finance')
+    R.sendForApproval(args)
+    asRole('financeManager')
+    R.approveTransfer(args)
+    expect(st().run.selfApproved).toBeFalsy()
+    expect(st().run.sentForApprovalAt).toBe('2026-12-20T07:15:00+03:00')
+  })
+
   it('the auditor and support act on nothing', () => {
     for (const role of ['auditor', 'support']) {
       asRole(role)
@@ -177,6 +202,71 @@ describe('approve & transfer', () => {
     }
     expect(R.denyOf('auditor', st(), 'startRun')).toBe('auditor')
     expect(R.denyOf('support', st(), 'startRun')).toBe('role')
+  })
+})
+
+describe('a frozen week stays frozen (M1)', () => {
+  const taiba = (id = ST) => F.statementOf(getState(), id, 'PR-0009')?.line
+
+  it('RF-0912 declined after posting: ST-1448-28 stays 1,378,462.57 / Taiba 181,951.25; ST-1448-29 Taiba +1,800', () => {
+    runTo('exportBankFile')
+    asRole('super')
+    const res = RF.declineRefund({ refundId: 'RF-0912', reason: 'visitCompleted', note: 'x' })
+    expect(res.release).toMatchObject({ settlementId: 'ST-1448-29', frozenIn: ST, amount: SAR(1800) })
+    // The frozen week: totals, Taiba's line + statement, the Weekly rows and the bank file list all keep the posting.
+    expect(F.weekTotals(getState(), st())).toMatchObject({ net: SAR(1411102.57), transfer: SAR(1378462.57), refunds: SAR(9420) })
+    expect(taiba().net).toBe(SAR(181951.25))
+    expect(taiba().refundIds).toContain('RF-0912')
+    const paid = R.paidLines(getState(), st())
+    expect(paid).toHaveLength(24)
+    expect(paid.reduce((x, l) => x + l.net, 0)).toBe(SAR(1378462.57))
+    // The next open week credits it (a refundRelease charge, not commission).
+    const credit = getState().data.settlementCharges.find((c) => c.kind === 'refundRelease')
+    expect(credit).toMatchObject({ settlementId: 'ST-1448-29', providerId: 'PR-0009', amount: -SAR(1800), vat: 0, total: -SAR(1800), raisedIn: ST, source: { type: 'refund', id: 'RF-0912' }, status: 'pending' })
+    const line = taiba('ST-1448-29')
+    expect(line).toMatchObject({ payments: 0, net: SAR(1800) })
+    expect(line.parts).toMatchObject({ commission: 0, commissionVat: 0, adjustments: SAR(1800) })
+    expect(line.credits.map((c) => c.id)).toEqual([credit.id])
+    expect(line.charges).toEqual([])
+    const t29 = F.weekTotals(getState(), st('ST-1448-29'))
+    expect(t29).toMatchObject({ commission: 0, adjustments: SAR(1800), net: SAR(1800), transfer: SAR(1800), paidProviders: 1 })
+    const j = F.journal(t29)
+    expect(j.reduce((x, l) => x + l.debit, 0)).toBe(j.reduce((x, l) => x + l.credit, 0))
+    // The rest of the run keeps the frozen money: the bank file, then the transfer.
+    expect(R.exportBankFile(args)).toMatchObject({ count: 24, amount: SAR(1378462.57) })
+    R.sendStatements(args)
+    asRole('financeManager')
+    expect(R.approveTransfer(args)).toMatchObject({ amount: SAR(1378462.57), count: 24 })
+  })
+
+  it('RF-0912 declined before posting still gives Taiba 183,751.25 in ST-1448-28 (no credit)', () => {
+    asRole('super')
+    expect(RF.declineRefund({ refundId: 'RF-0912', reason: 'visitCompleted', note: 'x' }).release).toEqual({ settlementId: ST, providerId: 'PR-0009', amount: SAR(1800) })
+    expect(taiba().net).toBe(SAR(183751.25))
+    runTo('exportBankFile')
+    expect(taiba().net).toBe(SAR(183751.25))
+    expect(getState().data.settlementCharges ?? []).toEqual([])
+  })
+
+  it('the provider-fault switch after posting: off → credit on ST-1448-29; on again → the credit is dropped', () => {
+    runTo('exportBankFile')
+    asRole('super')
+    const off = RF.setProviderFault({ refundId: 'RF-0912', providerFault: false })
+    expect(off).toMatchObject({ chargedTo: 'nabdi', settlementId: 'ST-1448-29' })
+    expect(off.creditId).toBeTruthy()
+    expect(taiba().net).toBe(SAR(181951.25))
+    expect(taiba('ST-1448-29').net).toBe(SAR(1800))
+    const on = RF.setProviderFault({ refundId: 'RF-0912', providerFault: true })
+    expect(on).toMatchObject({ chargedTo: 'provider', settlementId: ST })
+    expect(getState().data.settlementCharges.find((c) => c.id === off.creditId).status).toBe('cancelled')
+    expect(taiba('ST-1448-29').net).toBe(0)
+    expect(F.weekTotals(getState(), st())).toMatchObject({ transfer: SAR(1378462.57) })
+  })
+
+  it('an old snapshot without lines still reads live (stored before this fix)', () => {
+    runTo('exportBankFile')
+    write((d) => void delete d.data.settlements.find((x) => x.id === ST).run.snapshot.lines)
+    expect(taiba().net).toBe(SAR(181951.25))
   })
 })
 

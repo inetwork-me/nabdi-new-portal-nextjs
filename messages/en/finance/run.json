@@ -33,24 +33,13 @@
     },
     "exceptions": {
       "title": "Exceptions to clear before Sunday",
-      "none": "No exceptions this week",
-      "ibanUnconfirmed": {
-        "title": "{name}: new IBAN not confirmed",
-        "meta": "We hold {amount} until the bank confirms it"
-      },
-      "disputedDeduction": {
-        "title": "{name}: disputing a {amount} deduction",
-        "meta": "Refund for late visit <ltr>{booking}</ltr> · ticket open"
-      },
-      "carriedOver": {
-        "title": "{name}: balance {amount}",
-        "meta": "Returns exceed sales this week · carried to next week"
-      }
+      "none": "No exceptions this week"
     },
     "wafeq": {
       "title": "Wafeq entries · {n} lines",
       "lines": {
         "gatewayClearing": "Debit · payment gateway clearing (MyFatoorah and Tamara)",
+        "refundsReleased": "Debit · refunds given back to providers",
         "providerPayables": "Credit · payable to providers",
         "commissionRevenue": "Credit · Nabdi commission revenue",
         "outputVat": "Credit · output VAT on commission",

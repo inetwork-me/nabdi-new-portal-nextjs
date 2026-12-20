@@ -105,7 +105,9 @@ test('ar: the full run as the finance manager → transferred 1,378,462.57 to 24
   await expect(header(page)).toContainText(c.waiting)
   await expect(page.getByTestId('run-transfer')).toContainText(c.transfer)
   await expect(page.getByTestId('run-transfer')).toContainText('NB-BF-1448-28')
-  await expect(page.getByTestId('settlement-activity')).toContainText('بانتظار اعتماد المدير المالي')
+  // She ran the steps herself: nothing was sent for approval, so the activity shows the approve step, not «بانتظار…».
+  await expect(page.getByTestId('settlement-activity')).toContainText('اعتماد وتحويل')
+  await expect(page.getByTestId('settlement-activity')).not.toContainText('بانتظار اعتماد المدير المالي')
 
   await primary(page).click()
   const alert = page.getByTestId('approve-transfer-dialog')
@@ -120,6 +122,7 @@ test('ar: the full run as the finance manager → transferred 1,378,462.57 to 24
   const state = await stored(page)
   const st = state.data.settlements.find((s) => s.id === 'ST-1448-28')
   expect(st).toMatchObject({ status: 'transferred', bankRef: 'TRF-1448-28-0091', bankFile: 'NB-BF-1448-28' })
+  expect(st.run).toMatchObject({ selfApproved: true, sentForApprovalAt: '2026-12-20T10:05:00+03:00' })
   expect(state.data.settlements.find((s) => s.id === 'ST-1448-29')).toMatchObject({ status: 'open' })
   expect(state.data.audit.find((a) => a.id === st.auditId)).toMatchObject({ area: 'settlements', action: 'settlement.transfer' })
 })
@@ -190,6 +193,12 @@ for (const locale of ['ar', 'en']) {
     await expect(page.getByTestId('statement-deductions')).toContainText('32,648.75')
     await expect(page.getByTestId('statement-deductions').getByRole('link', { name: 'RF-0912' })).toHaveAttribute('href', /\/bookings\/refunds\/RF-0912\/?$/)
     await expect(page.getByTestId('statement-net')).toContainText('181,951.25')
+    // Excel is in the ⋯ menu at every width (Wave 5 S9); the page top keeps the drawn PDF + send.
+    const excel = locale === 'ar' ? 'حمّل Excel' : 'Download Excel'
+    await expect(page.locator('[data-slot="page-actions"] button:visible', { hasText: excel })).toHaveCount(0)
+    await page.locator('[data-tour="page-more"]:visible').first().click()
+    await expect(page.getByText(excel, { exact: true }).first()).toBeVisible()
+    await page.keyboard.press('Escape')
     await primary(page).click()
     const dialog = page.getByTestId('send-statement-dialog')
     await expect(dialog).toContainText(locale === 'ar' ? 'أرسل كشف طيبة' : 'Send Taiba statement')

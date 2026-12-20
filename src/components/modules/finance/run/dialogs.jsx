@@ -13,7 +13,8 @@
 // Footers: Outline «إلغاء» / «رجوع» + Primary (the DS footer puts the primary rightmost in Arabic, last in English).
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
-import { journal } from '@/lib/domain/finance'
+import { journal, weekTotals } from '@/lib/domain/finance'
+import { useStore } from '@/lib/store/use-store'
 import { DEFAULT_STATEMENT_CHANNELS, STATEMENT_CHANNELS, approveTransfer, channelsError, exportBankFile, postWafeq, sendStatements } from '@/lib/domain/settlement-run'
 import { notify } from '@/components/nabdi/notify'
 import { DateField } from '@/components/nabdi/date-field'
@@ -113,7 +114,6 @@ export function PostWafeqDialog({ settlement: st, totals, open, onOpenChange, on
 
 /* ------------------------------------------------------------------ 10.2 Posting */
 
-const TOTAL_LINES = 6
 const TICK_MS = 260
 const FAIL_AT = 2
 
@@ -122,6 +122,8 @@ export function PostingDialog({ settlement: st, open, onOpenChange, fail = false
   const t = useTranslations('finance.run.dialogs.posting')
   const tt = useTranslations('finance.run.toasts')
   const x = useRunText()
+  // 6 journal lines (B 1019:2721); a week with refunds given back has a 7th (finance.js journal).
+  const totalLines = useStore((s) => journal(weekTotals(s, st)).length) || 6
   const [n, setN] = React.useState(0)
   // The plan is fixed when the dialog opens: the store changes mid-way (the failed attempt sets failedAt) must not turn
   // a failing attempt into a posting one. `done` keeps the post to one call per opening.
@@ -135,7 +137,7 @@ export function PostingDialog({ settlement: st, open, onOpenChange, fail = false
       setFailing(fail && !st.run?.failedAt)
     }
   }
-  const stopAt = failing ? FAIL_AT : TOTAL_LINES
+  const stopAt = failing ? FAIL_AT : totalLines
 
   React.useEffect(() => {
     if (!open) {
@@ -153,12 +155,12 @@ export function PostingDialog({ settlement: st, open, onOpenChange, fail = false
       const res = postWafeq({ settlementId: st.id, fail, entryDate })
       onOpenChange(false)
       if (!res) return notify.error(tt('error'))
-      if (res.ok) notify.success(tt('posted'), { description: `${x.rlm}${res.entry} · ${tt('postedBody', { n: TOTAL_LINES })}` })
+      if (res.ok) notify.success(tt('posted'), { description: `${x.rlm}${res.entry} · ${tt('postedBody', { n: totalLines })}` })
     }, TICK_MS)
     return () => clearTimeout(id)
-  }, [open, n, stopAt, st.id, fail, entryDate, onOpenChange, tt, x.rlm])
+  }, [open, n, stopAt, st.id, fail, entryDate, onOpenChange, tt, x.rlm, totalLines])
 
-  const caption = n >= TOTAL_LINES ? 'captionAll' : n >= 2 ? 'captionTwo' : n === 1 ? 'captionOne' : 'caption'
+  const caption = n >= totalLines ? 'captionAll' : n >= 2 ? 'captionTwo' : n === 1 ? 'captionOne' : 'caption'
   return (
     <ResponsiveDialog open={open} onOpenChange={onOpenChange}>
       <ResponsiveDialogContent size="default" data-testid="posting-dialog" data-lines={n}>
@@ -167,9 +169,9 @@ export function PostingDialog({ settlement: st, open, onOpenChange, fail = false
           <ResponsiveDialogDescription>{t('description')}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="flex flex-col gap-3 pb-2">
-          <Progress value={(n / TOTAL_LINES) * 100} aria-label={t('progress')} />
+          <Progress value={(n / totalLines) * 100} aria-label={t('progress')} />
           <p className="type-caption text-muted-foreground" aria-live="polite">
-            {t(caption, { n, total: TOTAL_LINES })}
+            {t(caption, { n, total: totalLines })}
           </p>
         </ResponsiveDialogBody>
       </ResponsiveDialogContent>

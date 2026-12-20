@@ -66,7 +66,7 @@ const COPY = {
     confirm: 'Confirm change',
     toast: 'Commission change confirmed',
     toastBody: 'Applies from 18 Rajab · in the audit log',
-    scheduled: 'Not started yet',
+    scheduled: 'not started yet',
     upcoming: 'From 18 Rajab:',
     deny: 'Only the finance manager and the super admin can edit commissions and points',
     impact: 'Points liability grows by about SAR 8,200 a week.',

@@ -11,7 +11,10 @@ import { addAudit } from './audit'
 import { currentUser } from './session'
 import { can } from './roles'
 import { REFUND_LEVELS, statusKey } from './refund-flow'
-import { linesOf, settlementsByWeek, weekTotals } from './finance'
+import { RUN_STEPS, linesOf, runStatus, settlementsByWeek, weekTotals, weeklySettlement } from './finance'
+import { channelsError } from './settlement-run'
+
+export { RUN_STEPS, runStatus, weeklySettlement }
 
 export const FINANCE_TABS = ['weekly', 'history', 'refunds', 'rules']
 export const financeTab = (q) => (FINANCE_TABS.includes(q) ? q : 'weekly')
@@ -23,8 +26,6 @@ const matches = (q, ...vals) => vals.flatMap(names).some((v) => norm(v).includes
 
 /* ------------------------------------------------------------------ run status */
 
-/** Run steps in order; 'transferred' = all 5 done. */
-export const RUN_STEPS = ['exceptions', 'wafeq', 'bankFile', 'statements', 'approve', 'transferred']
 /** The 0-based current step of a settlement (5 = all done). */
 export function runStepIndex(st) {
   if (!st) return 0
@@ -33,18 +34,6 @@ export function runStepIndex(st) {
   return i < 0 ? 0 : i
 }
 
-/**
- * Header / badge status of a settlement: 'open' (not started) · 'running' · 'waiting' (step 5) · 'notPosted' (Wafeq
- * failed) · 'transferred'.
- */
-export function runStatus(st) {
-  if (!st) return null
-  if (st.status === 'transferred' || st.run?.step === 'transferred') return 'transferred'
-  if (st.run?.failedAt && (st.run?.step ?? 'wafeq') === 'wafeq') return 'notPosted'
-  if (st.run?.step === 'approve') return 'waiting'
-  if (st.status === 'open' && !st.run?.startedAt) return 'open'
-  return 'running'
-}
 export const RUN_STATUS_TONE = { open: 'secondary', running: 'info', waiting: 'warning', notPosted: 'destructive', transferred: 'success' }
 
 /** Line status → Badge variant (B 1017:55: Ready Success · On hold / Disputed Warning · Carried over muted outline). */
@@ -54,15 +43,8 @@ export const lineStatus = (l) => (l?.net < 0 ? 'carriedOver' : (l?.status ?? 're
 
 /* ------------------------------------------------------------------ weekly */
 
-/**
- * The settlement the Weekly tab shows: the oldest week with lines that isn't transferred yet (ST-1448-28 while it is
- * open or running), else the newest week with lines (ST-1448-28 after the transfer; a new empty ST-1448-29 is skipped).
- */
-export function weeklySettlement(state) {
-  const withLines = settlementsByWeek(state).filter((s) => s.lines?.length)
-  const pending = withLines.filter((s) => s.status !== 'transferred')
-  return pending.at(-1) ?? withLines[0] ?? null
-}
+// weeklySettlement (finance.js): the oldest week not transferred yet — ST-1448-28 while it runs, the open ST-1448-29
+// (empty state, or its charge / credit lines) once 28 is transferred; History keeps ST-1448-28 as transferred.
 
 /** The live lines of the weekly settlement, in seed order (the six drawn first). */
 export const weeklyLines = (state, st = weeklySettlement(state)) => (st ? linesOf(state, st) : [])
@@ -176,16 +158,24 @@ export const historyTotal = () => AGGREGATES.finance?.counts?.settlementsThisYea
 
 const PENDING_RANK = { waitingFinance: 0, waitingManager: 1 }
 const lastMove = (r) => r.decidedAt ?? r.requestedAt ?? ''
+/** The five rows B 1017:1840 draws, in its order (they head the list; the rest follow behind Show more). */
+export const DRAWN_REFUNDS = ['RF-0912', 'RF-0914', 'RF-0915', 'RF-0908', 'RF-0906']
 
-/** Every refund, the ones waiting for a decision first (newest first), then the rest by their last move. */
+/**
+ * Every refund: the five drawn rows first in the drawn order, then the rest — the ones waiting for a decision first
+ * (newest first), then by their last move.
+ */
 export function refundRows(state) {
-  return [...(state.data.refunds ?? [])].sort((a, b) => {
+  const all = state.data.refunds ?? []
+  const drawn = DRAWN_REFUNDS.map((id) => all.find((r) => r.id === id)).filter(Boolean)
+  const rest = all.filter((r) => !DRAWN_REFUNDS.includes(r.id))
+  return [...drawn, ...rest.sort((a, b) => {
     const pa = a.status in PENDING_RANK
     const pb = b.status in PENDING_RANK
     if (pa !== pb) return pa ? -1 : 1
     if (pa && pb) return String(b.requestedAt).localeCompare(String(a.requestedAt))
     return String(lastMove(b)).localeCompare(String(lastMove(a)))
-  })
+  })]
 }
 
 /** Ladder level key of a refund: auto · support · finance · financeManager. */
@@ -224,8 +214,6 @@ const SEEDED_RF = new Set((SEED.data.refunds ?? []).map((r) => r.id))
 /** Count line with the default filters: refunds this month (platform total 38 + refunds made in this browser). */
 export const refundsTotal = (state) => (AGGREGATES.finance?.counts?.refundsThisMonth ?? 0) + (state.data.refunds ?? []).filter((r) => !SEEDED_RF.has(r.id)).length
 
-const CHARGED = new Set(['auto', 'approved', 'waitingFinance', 'waitingManager'])
-
 /**
  * Refunds stats (§4): waiting (store: with finance / with the finance manager) · refunded this week (= the weekly run's
  * refunds, weekTotals) · charged to providers (provider-charged refunds in the weekly settlement, lead decision 3) ·
@@ -237,7 +225,8 @@ export function refundStats(state) {
   const manager = rf.filter((r) => r.status === 'waitingManager').length
   const st = weeklySettlement(state)
   const t = weekTotals(state, st)
-  const charged = st ? rf.filter((r) => r.settlementId === st.id && r.chargedTo === 'provider' && CHARGED.has(r.status) && !r.settlementRelease) : []
+  // Provider-charged refunds of that week, read from its lines (frozen once posted, like the Weekly rows).
+  const charged = linesOf(state, st).flatMap((l) => l.refunds)
   const auto = (AGGREGATES.finance?.refunds ?? []).find((a) => a.key === 'automatic')
   return [
     { key: 'waiting', icon: 'timer-1', value: finance + manager, unit: 'count', caption: { key: 'waitingSplit', values: { finance, manager } } },
@@ -331,11 +320,13 @@ export function applyFinanceExport(draft, { file, tab, rows }) {
 export const PROVIDER_CHANNELS = ['portal', 'email', 'sms']
 export const DEFAULT_PROVIDER_CHANNELS = ['portal', 'email']
 
-/** Validation → null | 'body' | 'channels' (never portal-only: email or SMS must be ticked, brief §6g). */
+/**
+ * Validation → null | 'body' | 'channels'. A message never goes by one channel alone: at least two known channels
+ * (the statement dialogs' rule, channelsError), so never portal-only either (brief §6g).
+ */
 export function providerMessageError({ body, channels = [] } = {}) {
   if (!String(body ?? '').trim()) return 'body'
-  if (!channels.some((c) => c === 'email' || c === 'sms')) return 'channels'
-  return null
+  return channelsError((channels ?? []).filter((c) => PROVIDER_CHANNELS.includes(c)))
 }
 
 /**

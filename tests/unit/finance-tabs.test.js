@@ -91,6 +91,47 @@ describe('weekly', () => {
   })
 })
 
+describe('weekly after the ST-1448-28 transfer (S2)', () => {
+  const transfer = async ({ charge = false } = {}) => {
+    const R = await import('@/lib/domain/settlement-run')
+    if (charge) {
+      const FR = await import('@/lib/domain/finance-rules')
+      asRole('financeManager')
+      expect(FR.decideReport({ reportId: 'FU-30377', decision: 'charge' })).toMatchObject({ settlementId: 'ST-1448-29' })
+    }
+    asRole('financeManager')
+    const args = { settlementId: 'ST-1448-28' }
+    for (const k of ['startRun', 'postWafeq', 'exportBankFile', 'sendStatements', 'approveTransfer']) expect(R[k](args), k).toBeTruthy()
+  }
+
+  it('while ST-1448-28 runs, Weekly stays on it', async () => {
+    const R = await import('@/lib/domain/settlement-run')
+    asRole('financeManager')
+    R.startRun({ settlementId: 'ST-1448-28' })
+    R.postWafeq({ settlementId: 'ST-1448-28' })
+    expect(T.weeklySettlement(getState()).id).toBe('ST-1448-28')
+  })
+
+  it('without a charge: the open ST-1448-29, empty; History keeps ST-1448-28 as transferred', async () => {
+    await transfer()
+    const s = getState()
+    const st = T.weeklySettlement(s)
+    expect(st.id).toBe('ST-1448-29')
+    expect(T.weeklyLines(s, st)).toEqual([])
+    const h = T.historyRows(s)
+    expect(h[0].id).toBe('ST-1448-28')
+    expect(T.runStatus(h[0])).toBe('transferred')
+  })
+
+  it('with an off-Nabdi charge: the same week, ST-1448-29, with its charge line', async () => {
+    await transfer({ charge: true })
+    const s = getState()
+    const st = T.weeklySettlement(s)
+    expect(st.id).toBe('ST-1448-29')
+    expect(T.weeklyLines(s, st).map((l) => [l.providerId, l.net])).toEqual([['PR-0128', -sar(36.8)]])
+  })
+})
+
 describe('history', () => {
   it('newest first, the open week left out until it runs', () => {
     const s = getState()
@@ -140,10 +181,14 @@ describe('history', () => {
 })
 
 describe('refunds', () => {
-  it('waiting ones first (RF-0912, RF-0916 with finance; RF-0914 with the manager)', () => {
-    const rows = T.refundRows(getState())
-    expect(rows.slice(0, 3).map((r) => r.id).sort()).toEqual(['RF-0912', 'RF-0914', 'RF-0916'])
-    expect(rows.slice(3).every((r) => !['waitingFinance', 'waitingManager'].includes(r.status))).toBe(true)
+  it('the five drawn rows first in the drawn order, then waiting ones (RF-0916), then the rest', () => {
+    const s = getState()
+    const rows = T.refundRows(s)
+    expect(rows.slice(0, 5).map((r) => r.id)).toEqual(['RF-0912', 'RF-0914', 'RF-0915', 'RF-0908', 'RF-0906'])
+    expect(rows[5].id).toBe('RF-0916')
+    expect(rows.slice(6).every((r) => !['waitingFinance', 'waitingManager'].includes(r.status))).toBe(true)
+    // RF-0915 and RF-0906 stay on the first page (5 rows) with the default filters (this month).
+    expect(T.filterRefunds(s, rows, {}).slice(0, 5).map((r) => r.id)).toEqual(['RF-0912', 'RF-0914', 'RF-0915', 'RF-0908', 'RF-0906'])
   })
 
   it('stats from the store: 3 waiting (2 + 1), 9,420 over 14 refunds this week = the run', () => {
@@ -219,7 +264,10 @@ describe('Message provider (10.6)', () => {
     expect(T.providerMessageError({ body: 'هلا', channels: ['portal'] })).toBe('channels')
     expect(T.providerMessageError({ body: 'هلا', channels: [] })).toBe('channels')
     expect(T.providerMessageError({ body: 'هلا', channels: ['portal', 'email'] })).toBeNull()
-    expect(T.providerMessageError({ body: 'هلا', channels: ['sms'] })).toBeNull()
+    expect(T.providerMessageError({ body: 'هلا', channels: ['email'] })).toBe('channels') // never one channel alone
+    expect(T.providerMessageError({ body: 'هلا', channels: ['sms'] })).toBe('channels')
+    expect(T.providerMessageError({ body: 'هلا', channels: ['email', 'sms'] })).toBeNull()
+    expect(T.providerMessageError({ body: 'هلا', channels: ['portal', 'whatsapp'] })).toBe('channels') // not a provider channel
     expect(T.DEFAULT_PROVIDER_CHANNELS).toEqual(['portal', 'email'])
   })
 
@@ -239,7 +287,8 @@ describe('Message provider (10.6)', () => {
   })
 
   it('refuses a provider with no line, or a portal-only send', () => {
-    expect(T.messageSettlementProvider({ settlementId: 'ST-1448-28', providerId: 'PR-9999', body: 'x', channels: ['email'] })).toBeNull()
+    expect(T.messageSettlementProvider({ settlementId: 'ST-1448-28', providerId: 'PR-9999', body: 'x', channels: ['portal', 'email'] })).toBeNull()
     expect(T.messageSettlementProvider({ settlementId: 'ST-1448-28', providerId: 'PR-0128', body: 'x', channels: ['portal'] })).toBeNull()
+    expect(T.messageSettlementProvider({ settlementId: 'ST-1448-28', providerId: 'PR-0128', body: 'x', channels: ['email'] })).toBeNull()
   })
 })
