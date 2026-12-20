@@ -1,0 +1,36 @@
+{
+  "nav": {
+    "main": "Main navigation",
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar",
+    "nabdi": "Nabdi",
+    "countDetail": {
+      "cases": "{count} active",
+      "offers": "{count} awaiting your decision",
+      "notifications": "{count} new"
+    }
+  },
+  "user": {
+    "menu": "Account menu",
+    "profile": "My profile",
+    "settings": "Settings",
+    "help": "Help",
+    "logout": "Log out",
+    "quickTour": "Quick tour"
+  },
+  "header": {
+    "search": "Search cases or people",
+    "loading": "Loading the page…"
+  },
+  "search": {
+    "title": "Search",
+    "description": "Search cases, beneficiaries, team members or bills, or jump to a page",
+    "open": "Open search",
+    "empty": "Nothing matches your search",
+    "goTo": "Go to",
+    "cases": "Cases",
+    "beneficiaries": "Beneficiaries",
+    "team": "Team",
+    "bills": "Invoices & receipts"
+  }
+}

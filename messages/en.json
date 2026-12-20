@@ -1,0 +1,10 @@
+{
+  "app": {
+    "name": "Nabdi admin",
+    "tagline": "The Nabdi team's back office for running the platform."
+  },
+  "ds": {
+    "title": "Nabdi Design System",
+    "description": "Every design-system component and composition the Nabdi admin pages use, in Arabic and English."
+  }
+}
