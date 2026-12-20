@@ -169,18 +169,21 @@ export const MODULES = {
       { key: 'vat', icon: 'receipt-2' },
       { key: 'integrations', icon: 'link' },
     ],
+    // WAVE9_MAP §1, §13: Team Primary «ادعُ مشرف» `user-add` (768: round icon-only); Roles «احفظ التغييرات» = the matrix
+    // save (roles.matrix); Audit Outline sm «صدّر» (audit.export: super, finance manager, auditor); Cities «أضف مدينة»
+    // (city.edit); VAT «احفظ التغييرات» (invoice.edit); Integrations: no actions.
     actions: (section) => {
       switch (section) {
         case 'team':
-          return { primary: { label: 'settings.actions.inviteAdmin', icon: 'add', action: 'admin.invite' } }
+          return { primary: { label: 'settings.actions.inviteAdmin', icon: 'user-add', action: 'admin.invite' } }
         case 'roles':
-          return { primary: { label: 'settings.actions.saveChanges', icon: 'tick-circle', action: 'admin.role' } }
+          return { primary: { label: 'settings.actions.saveChanges', icon: 'tick-circle', action: 'roles.matrix' } }
         case 'audit':
-          return { export: EXPORT }
+          return { export: { ...EXPORT, action: 'audit.export' } }
         case 'cities':
-          return { primary: { label: 'settings.actions.addCity', icon: 'add', action: 'platform.edit' } }
+          return { primary: { label: 'settings.actions.addCity', icon: 'add', action: 'city.edit' } }
         case 'vat':
-          return { primary: { label: 'settings.actions.saveChanges', icon: 'tick-circle', action: 'platform.edit' } }
+          return { primary: { label: 'settings.actions.saveChanges', icon: 'tick-circle', action: 'invoice.edit' } }
         default:
           return null
       }
@@ -197,7 +200,8 @@ export const MODULES = {
     wave: 9,
     href: '/help',
     icon: 'message-question',
-    actions: () => ({ primary: { label: 'help.actions.contactSupport', compactIcon: 'headphone' } }),
+    // WAVE9_MAP §1: Help «تواصل مع الدعم» is an Outline (secondary) with `headphone`, not a Primary.
+    actions: () => ({ secondary: { label: 'help.actions.contactSupport', icon: 'headphone' } }),
   },
 }
 
@@ -238,8 +242,8 @@ export const DETAILS = {
   // conversation waiting / with staff — else Shipments / Conversations. parent may be a function of the record.
   shipment: { module: 'shipping', pattern: /^\/shipping\/([^/]+)\/?$/, collection: 'shipments', parent: (r) => (r?.status === 'late' ? '/shipping?tab=late' : '/shipping?tab=shipments') },
   conversation: { module: 'noof', pattern: /^\/noof\/([^/]+)\/?$/, collection: 'conversations', parent: (r) => (r?.handedOver ? '/noof?tab=handed-over' : '/noof?tab=conversations') },
-  audit: { module: 'settings', section: 'audit', pattern: /^\/settings\/audit\/([^/]+)\/?$/, collection: 'audit' },
-  admin: { module: 'settings', section: 'team', pattern: /^\/settings\/team\/([^/]+)\/?$/, collection: 'admins', named: true },
+  audit: { module: 'settings', section: 'audit', pattern: /^\/settings\/audit\/([^/]+)\/?$/, collection: 'audit', parent: '/settings/audit' },
+  admin: { module: 'settings', section: 'team', pattern: /^\/settings\/team\/([^/]+)\/?$/, collection: 'admins', named: true, parent: '/settings/team' },
 }
 
 /** The list a detail's module crumb opens: DETAILS parent (string or (record) => href), else the module's href. */

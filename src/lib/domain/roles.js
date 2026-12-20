@@ -70,11 +70,52 @@ export function roleOverride(as) {
   return ROLES.includes(as) ? { role: as } : null
 }
 
-/* ------------------------------------------------------------------ access (one source: matrix + 26-flow table) */
+/* ------------------------------------------------------------------ access (one source: the store's matrix) */
+
+// Wave 9 (WAVE9_MAP §17 decisions 1–2): the matrix lives in the store (`data.roleMatrix`, seeded from ADMIN_ROLE_CELLS) and
+// is the single source of access — sidebar modules, Settings sections and every action read it, so a matrix save on
+// Settings › Roles «يطبّق الحين». Every helper takes an optional `matrix`; without one it reads the live store document
+// through the source the store registers (registerMatrixSource), falling back to the seed cells (prerender, pure tests).
+let matrixSource = null
+/** The store registers `() => state.data.roleMatrix` (store.js). Tests may pass null to forget it. */
+export function registerMatrixSource(fn) {
+  matrixSource = typeof fn === 'function' ? fn : null
+}
+/** The matrix in force: the given one, else the store's, else the seed cells. */
+export function activeMatrix(matrix) {
+  if (matrix) return matrix
+  try {
+    return matrixSource?.() ?? ADMIN_ROLE_CELLS
+  } catch {
+    return ADMIN_ROLE_CELLS
+  }
+}
 
 /** Cell of the matrix for a role and area: 'full' | 'view' | 'none' | { ar, en } (a limited right, e.g. «لين 500»). */
-export const accessLevel = (role, area) => ADMIN_ROLE_CELLS[area]?.[role] ?? 'none'
-const opens = (role, area) => accessLevel(role, area) !== 'none'
+export const accessLevel = (role, area, matrix) => activeMatrix(matrix)[area]?.[role] ?? 'none'
+const opens = (role, area, matrix) => accessLevel(role, area, matrix) !== 'none'
+/** A limited cell («لين 500», «تجهيز», «التحويلات»): neither full, view nor none. */
+export const isLimited = (cell) => Boolean(cell) && typeof cell === 'object'
+/** Can the role change things in the area (full or a limited right)? View and none can't. */
+export const actsIn = (role, area, matrix) => {
+  const c = accessLevel(role, area, matrix)
+  return c === 'full' || isLimited(c)
+}
+
+/**
+ * Documented exceptions to the matrix (kept as code rules, WAVE9_MAP §14.1 / §17.2):
+ * - financeManagerShipping: the finance manager opens Shipping to set zone fees (Wave 1 user decision, flow 18) although
+ *   «الشحن ونوف» is «—» for the role. The fee actions (zone.edit / zone.new / shipping.fees) ride on the role's
+ *   «العمولات والنقاط» right, so the exception holds while that cell lets the finance manager act.
+ * - shippingHandovers: a limited «الشحن ونوف» cell («التحويلات», support) opens Noof only, not Shipping.
+ * - exportsOnView: report.export and audit.export are reading rights — a View cell is enough for the roles listed
+ *   (the auditor exports reports and the audit log, the finance manager the audit log).
+ */
+export const ACCESS_EXCEPTIONS = {
+  financeManagerShipping: { role: 'financeManager', module: 'shipping', area: 'commissions' },
+  shippingHandovers: { area: 'shipping', module: 'noof' },
+  exportsOnView: ['report.export', 'audit.export', 'report.open'],
+}
 
 /**
  * Sidebar modules a role can open (brief §6i: hidden from its sidebar otherwise). Derived from the matrix areas, with the
@@ -83,30 +124,52 @@ const opens = (role, area) => accessLevel(role, area) !== 'none'
  */
 export const MODULE_AREAS = {
   dashboard: () => true,
-  users: (r) => opens(r, 'users'),
-  providers: (r) => opens(r, 'providers'),
-  charities: (r) => opens(r, 'providers'),
-  bookings: (r) => opens(r, 'bookings'),
-  finance: (r) => opens(r, 'settlements') || opens(r, 'commissions'),
-  banners: (r) => opens(r, 'growth'),
-  notifications: (r) => opens(r, 'growth'),
-  // Matrix «الشحن ونوف»: support only has handovers (Noof). The finance manager sets zone fees (flow 18) so opens Shipping too.
-  shipping: (r) => ['super', 'operations', 'financeManager', 'auditor'].includes(r),
-  noof: (r) => opens(r, 'shipping'),
-  supply: (r) => opens(r, 'supply'),
-  reports: (r) => opens(r, 'reports'),
-  settings: (r) => opens(r, 'team'),
-  // Not in the sidebar: every admin has their own alerts, help and profile.
+  users: (r, m) => opens(r, 'users', m),
+  providers: (r, m) => opens(r, 'providers', m),
+  charities: (r, m) => opens(r, 'providers', m),
+  bookings: (r, m) => opens(r, 'bookings', m),
+  finance: (r, m) => opens(r, 'settlements', m) || opens(r, 'commissions', m),
+  banners: (r, m) => opens(r, 'growth', m),
+  notifications: (r, m) => opens(r, 'growth', m),
+  // «الشحن ونوف»: full / view open Shipping; a limited cell (support «التحويلات») is Noof only. Exception: the finance
+  // manager opens Shipping for zone fees while their commissions cell lets them act (ACCESS_EXCEPTIONS).
+  shipping: (r, m) => {
+    const c = accessLevel(r, 'shipping', m)
+    if (c === 'full' || c === 'view') return true
+    const ex = ACCESS_EXCEPTIONS.financeManagerShipping
+    return r === ex.role && actsIn(r, ex.area, m)
+  },
+  noof: (r, m) => opens(r, 'shipping', m),
+  supply: (r, m) => opens(r, 'supply', m),
+  reports: (r, m) => opens(r, 'reports', m),
+  // Settings opens for «الفريق والإعدادات» OR «سجل التدقيق» (the finance manager: Audit log only, SETTINGS_SECTION_AREA).
+  settings: (r, m) => opens(r, 'team', m) || opens(r, 'audit', m),
+  // Not in the sidebar: every admin has their own alerts, help and profile («ملفي الشخصي» = /settings/team/<me>).
   alerts: () => true,
   help: () => true,
 }
 
-export const canOpen = (role, module) => Boolean(MODULE_AREAS[module]?.(role))
-export const hiddenModulesFor = (role) => Object.keys(MODULE_AREAS).filter((m) => !canOpen(role, m))
+export const canOpen = (role, module, matrix) => Boolean(MODULE_AREAS[module]?.(role, activeMatrix(matrix)))
+export const hiddenModulesFor = (role, matrix) => Object.keys(MODULE_AREAS).filter((m) => !canOpen(role, m, matrix))
+
+/** Settings sections → the matrix area that opens them (WAVE9_MAP §17.2). */
+export const SETTINGS_SECTION_AREA = { team: 'team', roles: 'team', audit: 'audit', cities: 'team', vat: 'team', integrations: 'team' }
+export const SETTINGS_SECTIONS = Object.keys(SETTINGS_SECTION_AREA)
+export const canOpenSettingsSection = (role, section, matrix) => {
+  const area = SETTINGS_SECTION_AREA[section]
+  return Boolean(area) && opens(role, area, activeMatrix(matrix))
+}
+/** The Settings sections a role sees in its side nav, in order (the finance manager: ['audit']). */
+export const settingsSectionsFor = (role, matrix) => SETTINGS_SECTIONS.filter((s) => canOpenSettingsSection(role, s, matrix))
+/** What bare /settings shows: the first section the role opens (Admin team, or Audit log for the finance manager). */
+export const settingsLanding = (role, matrix) => settingsSectionsFor(role, matrix)[0] ?? null
+/** An admin page /settings/team/<id>: the own profile always («ملفي الشخصي»), any other with the team area. */
+export const canOpenAdminPage = (role, adminId, selfId, matrix) => (Boolean(selfId) && adminId === selfId) || canOpenSettingsSection(role, 'team', matrix)
 
 /**
- * Actions from the 26-flow table (DESIGN_LOG "Roles"). Roles that may DO the action; everyone who can open the page
- * sees it, disabled with the role tooltip (§6b). The auditor never acts. Waves add their actions here.
+ * Actions from the 26-flow table (DESIGN_LOG "Roles"). Roles that may DO the action with the seed matrix; everyone who
+ * can open the page sees it, disabled with the role tooltip (§6b). The auditor never acts (exports aside). Waves add
+ * their actions here, and their matrix area in ACTION_AREA.
  */
 export const ACTIONS = {
   // 2–5 providers
@@ -185,14 +248,145 @@ export const ACTIONS = {
   'supplier.suspend': ['super', 'supply'],
   'supply.blockBuying': ['super', 'supply'],
   'supply.message': ['super', 'supply'],
-  // 22–23 settings
+  // 22–23 settings (Wave 9, WAVE9_MAP §17.3): the team, the matrix and the platform settings = the super admin
+  // («الفريق والإعدادات» is Full for super only). The auditor sees every button disabled.
   'admin.invite': ['super'],
+  'admin.resend': ['super'],
+  'admin.cancelInvite': ['super'],
   'admin.role': ['super'],
+  'admin.pause': ['super'],
+  'admin.resume': ['super'],
+  'admin.password': ['super'],
+  'admin.signOut': ['super'],
+  'roles.matrix': ['super'],
   'platform.edit': ['super'],
+  'city.edit': ['super'],
+  'invoice.edit': ['super'],
+  'integration.test': ['super'],
+  'integration.key': ['super'],
+  // Audit log export (CSV of the filtered rows): everyone who opens the Audit log (super, finance manager, auditor).
+  'audit.export': ['super', 'financeManager', 'auditor'],
+  // Own alerts and help: every admin, on their own items.
+  'alerts.read': ROLES,
+  'alerts.prefs': ROLES,
+  'help.contact': ROLES,
   // 24 reports
   'report.export': ['super', 'finance', 'financeManager', 'auditor'],
-  // Opening a module from another page's button (e.g. Dashboard «التقارير»).
-  'report.open': ROLES.filter((r) => canOpen(r, 'reports')),
+  // Opening Reports from another page's button (e.g. Dashboard «التقارير»): whoever opens Reports (matrix).
+  'report.open': ROLES,
 }
 
-export const can = (role, action) => Boolean(ACTIONS[action]?.includes(role))
+/**
+ * The matrix area each action needs (null = not bound to one area: own alerts / help, and message.resend, which follows
+ * the module the message is reached from). The message actions on providers / charities / bookings ride on «الحجوزات
+ * والتذاكر» (who talks to patients and providers about bookings: super, operations, support).
+ */
+export const ACTION_AREA = {
+  'provider.invite': 'providers',
+  'provider.review': 'providers',
+  'provider.contract': 'providers',
+  'provider.commission': 'commissions',
+  'provider.message': 'bookings',
+  'provider.suspend': 'providers',
+  'charity.invite': 'providers',
+  'charity.review': 'providers',
+  'charity.commission': 'commissions',
+  'charity.suspend': 'providers',
+  'charity.message': 'bookings',
+  'user.block': 'users',
+  'user.points': 'users',
+  'user.message': 'users',
+  'booking.message': 'bookings',
+  'ticket.handle': 'bookings',
+  'refund.request': 'refunds',
+  'settlement.prepare': 'settlements',
+  'settlement.approve': 'settlements',
+  'rules.edit': 'commissions',
+  'offNabdi.decide': 'settlements',
+  'settlement.message': 'settlements',
+  'banner.edit': 'growth',
+  'template.edit': 'growth',
+  'campaign.send': 'growth',
+  'notifications.matrix': 'growth',
+  'banner.publish': 'growth',
+  'banner.pause': 'growth',
+  'banner.end': 'growth',
+  'banner.duplicate': 'growth',
+  'banner.reorder': 'growth',
+  'template.test': 'growth',
+  'campaign.schedule': 'growth',
+  'campaign.cancel': 'growth',
+  'message.resend': null,
+  'shipping.handle': 'shipping',
+  // Zone fees: the finance manager exception (ACCESS_EXCEPTIONS.financeManagerShipping) — fees are a money right.
+  'shipping.fees': 'commissions',
+  'zone.edit': 'commissions',
+  'zone.new': 'commissions',
+  'noof.handle': 'shipping',
+  'noof.settings': 'shipping',
+  'shipping.notify': 'shipping',
+  'shipping.ticket': 'shipping',
+  'shipping.settings': 'shipping',
+  'noof.takeOver': 'shipping',
+  'noof.reply': 'shipping',
+  'noof.handBack': 'shipping',
+  'noof.ticket': 'shipping',
+  'noof.knowledge': 'shipping',
+  'noof.rules': 'shipping',
+  'supplier.review': 'supply',
+  'supply.dispute': 'supply',
+  'supply.commission': 'supply',
+  'supply.catalogue': 'supply',
+  'supply.noof': 'supply',
+  'supplier.invite': 'supply',
+  'supplier.suspend': 'supply',
+  'supply.blockBuying': 'supply',
+  'supply.message': 'supply',
+  'admin.invite': 'team',
+  'admin.resend': 'team',
+  'admin.cancelInvite': 'team',
+  'admin.role': 'team',
+  'admin.pause': 'team',
+  'admin.resume': 'team',
+  'admin.password': 'team',
+  'admin.signOut': 'team',
+  'roles.matrix': 'team',
+  'platform.edit': 'team',
+  'city.edit': 'team',
+  'invoice.edit': 'team',
+  'integration.test': 'team',
+  'integration.key': 'team',
+  'audit.export': 'audit',
+  'alerts.read': null,
+  'alerts.prefs': null,
+  'help.contact': null,
+  'report.export': 'reports',
+  'report.open': 'reports',
+}
+
+/**
+ * Rights a Full cell does NOT grant to unlisted roles (segregation of duties): only the «اعتماد» holder approves a
+ * settlement — the super admin's Full settlements cell prepares, it doesn't approve (flow 13).
+ */
+export const LISTED_ONLY = new Set(['settlement.approve'])
+
+/**
+ * Can `role` do `action` under the matrix in force?
+ *  - no area → the ACTIONS list;
+ *  - the role's cell is «—» → no; «عرض» → no, except the reading rights in ACCESS_EXCEPTIONS.exportsOnView for the
+ *    roles listed;
+ *  - Full → yes (a right granted on Settings › Roles applies now), except LISTED_ONLY actions;
+ *  - a limited cell → only the roles listed (the limit itself — «لين 500», «تجهيز» — is the module's rule).
+ * With the seed matrix this is exactly the 26-flow table (unit-tested for every role × action).
+ */
+export function can(role, action, matrix) {
+  if (!(action in ACTIONS)) return false
+  const listed = ACTIONS[action].includes(role)
+  const area = ACTION_AREA[action]
+  if (!area) return listed
+  const cell = accessLevel(role, area, matrix)
+  if (cell === 'none') return false
+  if (cell === 'view') return listed && ACCESS_EXCEPTIONS.exportsOnView.includes(action)
+  if (cell === 'full') return listed || !LISTED_ONLY.has(action)
+  return listed
+}

@@ -1,9 +1,9 @@
 import { setRequestLocale } from 'next-intl/server'
-import { SectionPage } from '@/components/modules/placeholder/module-page'
+import { SettingsPage } from '@/components/modules/settings/shell'
 
-// The sidebar's /settings shows the first section.
+// The sidebar's /settings shows the role's first section (Admin team; the finance manager: Audit log).
 export default async function Page({ params }) {
   const { locale } = await params
   setRequestLocale(locale)
-  return <SectionPage module="settings" />
+  return <SettingsPage />
 }

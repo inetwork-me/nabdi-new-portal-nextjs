@@ -135,7 +135,8 @@ describe('seed ids and links', () => {
   it('audit holds only entries older than the demo flows', () => {
     // Wave 8 lead decision 1: AU-20884 (Noof emergency rule, 3 Rajab) is seeded as an older entry — Noof › Settings
     // draws it as the last change, already live.
-    const SEEDED_IN_FLOW_RANGE = new Set(['AU-20884'])
+    // Wave 9 lead decision 2: AU-20871 (Turki's invite, 2 Rajab 1:45 pm) likewise — Turki is seeded already invited.
+    const SEEDED_IN_FLOW_RANGE = new Set(['AU-20884', 'AU-20871'])
     for (const a of d.audit.filter((x) => !SEEDED_IN_FLOW_RANGE.has(x.id))) {
       expect(Number(a.id.slice(3))).toBeLessThan(20871)
       expect(a.at < `${fromHijri(1448, 7, 2)}T00:00`).toBe(true)

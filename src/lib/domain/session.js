@@ -2,7 +2,7 @@
 // session.userId stays the real admin (Reem). session.asRole (role switcher / ?as=) swaps in that role's seeded admin
 // («سارة العنزي · الدعم»), so the user card, greeting, sidebar and role-only actions all follow it.
 import { useStore } from '@/lib/store/use-store'
-import { ROLES, ROLE_LABELS, hiddenModulesFor, canOpen, can } from './roles'
+import { ROLES, ROLE_LABELS, ADMIN_ROLE_CELLS, hiddenModulesFor, canOpen, can, settingsSectionsFor, canOpenSettingsSection } from './roles'
 
 /** The seeded admin who stands for a role: the first active one, else any. */
 export function adminForRole(admins = [], role) {
@@ -29,10 +29,26 @@ export const currentRole = (state) => currentUser(state)?.role ?? 'super'
 
 export const useCurrentUser = () => useStore(currentUser)
 export const useCurrentRole = () => useStore(currentRole)
-/** { role, can(action), canOpen(module), hidden: modules hidden from this role's sidebar } */
+/** The roles matrix in force (Settings › Roles, store `data.roleMatrix`; the seed cells before Wave 9's slice). */
+export const roleMatrix = (state) => state.data.roleMatrix ?? ADMIN_ROLE_CELLS
+export const useRoleMatrix = () => useStore(roleMatrix)
+
+/**
+ * { role, matrix, can(action), canOpen(module), canOpenSection(settingsSection), sections (Settings side nav), hidden:
+ * modules hidden from this role's sidebar }. Subscribes to the matrix, so a matrix save re-renders every role view.
+ */
 export function useAccess() {
   const role = useCurrentRole()
-  return { role, can: (a) => can(role, a), canOpen: (m) => canOpen(role, m), hidden: hiddenModulesFor(role) }
+  const matrix = useRoleMatrix()
+  return {
+    role,
+    matrix,
+    can: (a) => can(role, a, matrix),
+    canOpen: (m) => canOpen(role, m, matrix),
+    canOpenSection: (s) => canOpenSettingsSection(role, s, matrix),
+    sections: settingsSectionsFor(role, matrix),
+    hidden: hiddenModulesFor(role, matrix),
+  }
 }
 
 export { ROLE_LABELS }

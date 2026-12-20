@@ -321,6 +321,8 @@ export function applyScheduleCampaign(draft, { form, draftId } = {}) {
   const total = campaignTotal(c)
   const audit = addAudit(draft, {
     area: 'growth',
+    section: 'notifications', // Audit log section + type (WAVE9_MAP §14.9)
+    kind: 'status',
     action: 'campaign.schedule',
     target: { type: 'campaign', id: c.id, name: { ...c.name } },
     change: { ar: `جدولة الحملة ${c.name.ar}`, en: `Scheduled campaign ${c.name.en}` },
@@ -346,6 +348,8 @@ export function applyCancelCampaign(draft, { campaignId } = {}) {
   const u = currentUser(draft)
   const audit = addAudit(draft, {
     area: 'growth',
+    section: 'notifications',
+    kind: 'status',
     action: 'campaign.cancel',
     target: { type: 'campaign', id: c.id, name: { ...c.name } },
     change: { ar: `إلغاء الحملة ${c.name.ar}`, en: `Cancelled campaign ${c.name.en}` },

@@ -220,7 +220,20 @@
     "arrass": "Ar Rass",
     "tabuk": "Tabuk",
     "jazan": "Jazan",
-    "najran": "Najran"
+    "najran": "Najran",
+    "khamis": "Khamis Mushait"
+  },
+  "region": {
+    "riyadh": "Riyadh Region",
+    "makkah": "Makkah Region",
+    "madinah": "Madinah Region",
+    "eastern": "Eastern Province",
+    "asir": "Asir Region",
+    "qassim": "Qassim Region",
+    "tabuk": "Tabuk Region",
+    "jazan": "Jazan Region",
+    "najran": "Najran Region",
+    "hail": "Hail Region"
   },
   "channel": {
     "app": "App",

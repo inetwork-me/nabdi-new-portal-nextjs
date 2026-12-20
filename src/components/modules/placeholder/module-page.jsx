@@ -78,8 +78,11 @@ const supplyCounts = (s) => ({
 })
 const noCounts = () => null
 
-/** Supply / Settings: `/<module>/<section>` (the bare module URL shows the first section). */
-export function SectionPage({ module, section }) {
+/**
+ * Supply / Settings: `/<module>/<section>` (the bare module URL shows the first section). visible: the section keys
+ * the side nav lists (Settings per role, roles.js settingsSectionsFor), default all.
+ */
+export function SectionPage({ module, section, visible }) {
   const t = useTranslations('pages')
   const tc = useTranslations('common')
   const def = MODULES[module]
@@ -87,7 +90,7 @@ export function SectionPage({ module, section }) {
   const counts = useStore(module === 'supply' ? supplyCounts : noCounts, shallowEqual)
   const actions = useActions(module, key)
   const label = t(`${module}.sections.${key}`)
-  const items = def.sections.map((s) => ({ key: s.key, icon: s.icon, label: t(`${module}.sections.${s.key}`), count: counts?.[s.key], href: sectionHref(module, s.key) }))
+  const items = def.sections.filter((s) => !visible || visible.includes(s.key) || s.key === key).map((s) => ({ key: s.key, icon: s.icon, label: t(`${module}.sections.${s.key}`), count: counts?.[s.key], href: sectionHref(module, s.key) }))
   return (
     <div data-slot="module-page" data-module={module} data-section={key} className="flex flex-col gap-6">
       <PageCrumbs items={[{ label: tc('home'), href: '/' }, { label: t(`${module}.title`), href: def.href }, { label }]} />

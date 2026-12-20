@@ -152,7 +152,7 @@ describe('new zone (C 1019:3586 → toast 1019:3983)', () => {
     expect(res).toMatchObject({ id: 'ZN-05', startsAt: R15 })
     expect(zone('ZN-05')).toMatchObject({ nextDayOnly: true, cutoff: null, fees: { sameDay: null, nextDay: 3000 }, status: 'scheduled', ordersThisMonth: 0 })
     expect(S.zoneStatus(zone('ZN-05'))).toEqual({ key: 'scheduled', from: R15 })
-    expect(S.zoneCityOptions(getState())).toEqual(['hail', 'tabuk', 'jazan', 'najran'])
+    expect(S.zoneCityOptions(getState())).toEqual(['abha', 'khamis', 'tabuk', 'jazan', 'najran']) // Wave 9: Settings › Cities (Hail closed)
     expect(getState().data.audit[0]).toMatchObject({ id: res.auditId, action: 'zone.add', appliesFrom: R15 })
     expect(getState().data.audit[0].after.ar).toBe('اليوم الثاني 30 ر.س شامل الضريبة (26.09 + 3.91)')
     expect(zone('ZN-05').name).toEqual({ ar: 'القصيم', en: 'Qassim' })

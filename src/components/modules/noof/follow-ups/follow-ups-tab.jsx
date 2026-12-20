@@ -34,6 +34,7 @@ const CARD_LINK =
 
 const selFollowUps = (s) => s.data.followUps
 const selUsers = (s) => s.data.users
+const selMatrix = (s) => s.data.roleMatrix
 
 /** The tab's page actions (PageActions shape): none drawn on Follow-ups. */
 export function useFollowUpsActions() {
@@ -45,13 +46,14 @@ function useRows() {
   const followUps = useStore(selFollowUps)
   const users = useStore(selUsers)
   const role = useCurrentRole()
+  const matrix = useStore(selMatrix)
   return React.useMemo(() => {
     const byId = new Map((users ?? []).map((u) => [u.id, u]))
     return followUpRows({ data: { followUps } }).map((f) => {
       const link = followUpLink(f)
-      return { ...f, user: byId.get(f.userId) ?? null, link: link && canOpen(role, link.module) ? link : null }
+      return { ...f, user: byId.get(f.userId) ?? null, link: link && canOpen(role, link.module, matrix) ? link : null }
     })
-  }, [followUps, users, role])
+  }, [followUps, users, role, matrix])
 }
 
 export function FollowUpsTab({ className }) {

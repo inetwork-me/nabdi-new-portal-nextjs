@@ -144,12 +144,8 @@
     ],
     "counts": { "conversationsToday": 3412, "knowledge": 148 }
   },
-  "alerts": {
-    "last7Days": { "alerts": 46, "neededAction": 11, "done": 9 }
-  },
-  "audit": {
-    "olderTotal": 208
-  },
+  "alerts": { "last7Days": { "alerts": 46, "neededAction": 11, "done": 9 } },
+  "audit": { "olderTotal": 208, "_about": "Audit log total (WAVE9_MAP §12.3, lead decision 2): olderTotal + entries with id >= AU-20871 → 210 at load, 214 after the 4 drawn flows.", "countFrom": "AU-20871" },
   "dashboard": {
     "kpis": [
       { "key": "bookingsToday", "value": 612, "unit": "count", "caption": { "ar": "لين الحين · 8% أكثر من الخميس الماضي", "en": "So far · 8% more than last Thursday" } },
@@ -234,7 +230,6 @@
       ]
     },
     "1447": {
-      "_note": "Only the stats and period were read from Figma (B 1040:1911). The body values below are fictional and consistent with the stats (orders 142,300 incl. 29,600 pharmacy; SAR 51.92 million).",
       "period": { "from": "2025-06-26", "to": "2026-06-15" },
       "stats": [
         { "key": "bookingsAndOrders", "value": 142300, "unit": "count", "caption": { "ar": "منها 29,600 طلب صيدلية", "en": "Incl. 29,600 pharmacy orders" } },
@@ -243,48 +238,77 @@
         { "key": "activeProviders", "value": 141, "unit": "count", "caption": { "ar": "في 11 مدينة", "en": "In 11 cities" } }
       ],
       "ordersByType": [
-        { "key": "clinicBookings", "value": 79400 },
+        { "key": "clinicBookings", "value": 79800 },
         { "key": "pharmacyOrders", "value": 29600 },
-        { "key": "homeVisits", "value": 16900 },
-        { "key": "imagingAndLab", "value": 16400 }
+        { "key": "homeVisits", "value": 14200 },
+        { "key": "imagingAndLab", "value": 18700 }
       ],
       "valueByMonth": [
-        { "month": 1, "value": 360000000 },
-        { "month": 2, "value": 380000000 },
-        { "month": 3, "value": 400000000 },
-        { "month": 4, "value": 410000000 },
-        { "month": 5, "value": 430000000 },
-        { "month": 6, "value": 440000000 },
-        { "month": 7, "value": 450000000 },
+        { "month": 1, "value": 320000000 },
+        { "month": 2, "value": 350000000 },
+        { "month": 3, "value": 370000000 },
+        { "month": 4, "value": 390000000 },
+        { "month": 5, "value": 410000000 },
+        { "month": 6, "value": 430000000 },
+        { "month": 7, "value": 440000000 },
         { "month": 8, "value": 460000000 },
-        { "month": 9, "value": 420000000 },
-        { "month": 10, "value": 460000000 },
-        { "month": 11, "value": 480000000 },
-        { "month": 12, "value": 500000000 }
+        { "month": 9, "value": 520000000 },
+        { "month": 10, "value": 440000000 },
+        { "month": 11, "value": 490000000 },
+        { "month": 12, "value": 570000000 }
       ],
       "quality": [
         { "key": "avgRating", "value": 4.6, "unit": "rating" },
-        { "key": "reviews", "value": 52480, "unit": "count" },
+        { "key": "reviews", "value": 51400, "unit": "count" },
         { "key": "complaintsSolved48h", "value": 0.91, "unit": "percent" },
-        { "key": "refunded", "value": 0.014, "unit": "percentOfOrders" },
-        { "key": "noofSolved", "value": 0.76, "unit": "percent" },
-        { "key": "shipmentsOnTime", "value": 0.95, "unit": "percent" }
+        { "key": "refunded", "value": 0.015, "unit": "percentOfOrders" },
+        { "key": "noofSolved", "value": 0.74, "unit": "percent" },
+        { "key": "shipmentsOnTime", "value": 0.94, "unit": "percent" }
       ],
       "byCity": [
-        { "city": "riyadh", "value": 57800 },
-        { "city": "jeddah", "value": 31900 },
+        { "city": "riyadh", "value": 59100 },
+        { "city": "jeddah", "value": 32800 },
         { "city": "dammam", "value": 16400 },
-        { "city": "makkah", "value": 12700 },
-        { "city": "madinah", "value": 10100 },
-        { "city": "other", "value": 13400 }
+        { "city": "makkah", "value": 12300 },
+        { "city": "madinah", "value": 9700 },
+        { "city": "other", "value": 12000 }
       ],
       "topProviders": [
-        { "providerId": "PR-0009", "name": { "ar": "مستشفى طيبة", "en": "Taiba Hospital" }, "unit": "bookings", "volume": 12860, "value": 451230000 },
-        { "providerId": "PR-0017", "name": { "ar": "مستشفى رواء التخصصي", "en": "Rawa Specialist Hospital" }, "unit": "bookings", "volume": 8940, "value": 340210000 },
-        { "providerId": "PR-0040", "name": { "ar": "صيدلية الريحان الطبية", "en": "Al Rayhan Medical Pharmacy" }, "unit": "orders", "volume": 10420, "value": 148690000 },
-        { "providerId": "PR-0024", "name": { "ar": "مركز الرؤية للعيون", "en": "Al-Ruya Eye Centre" }, "unit": "bookings", "volume": 3180, "value": 132260000 },
-        { "providerId": "PR-0031", "name": { "ar": "مركز ابتسامة نجد", "en": "Najd Smile Dental Centre" }, "unit": "bookings", "volume": 2760, "value": 101840000 }
-      ]
-    }
-  }
+        { "providerId": "PR-0009", "name": { "ar": "مستشفى طيبة", "en": "Taiba Hospital" }, "unit": "bookings", "volume": 11420, "value": 410530000 },
+        { "providerId": "PR-0017", "name": { "ar": "مستشفى رواء التخصصي", "en": "Rawa Specialist Hospital" }, "unit": "bookings", "volume": 8260, "value": 331870000 },
+        { "providerId": "PR-0040", "name": { "ar": "صيدلية الريحان الطبية", "en": "Al Rayhan Medical Pharmacy" }, "unit": "orders", "volume": 9940, "value": 139780000 },
+        { "providerId": "PR-0024", "name": { "ar": "مركز الرؤية للعيون", "en": "Al-Ruya Eye Centre" }, "unit": "bookings", "volume": 3050, "value": 124060000 },
+        { "providerId": "PR-0031", "name": { "ar": "مركز ابتسامة نجد", "en": "Najd Smile Dental Centre" }, "unit": "bookings", "volume": 2610, "value": 96840000 }
+      ],
+      "_note": "Read from Figma (B 1040:1911, WAVE9_MAP §5.2): stats, type, months (SAR millions), quality, city and top 5. Wave 9 lead decision 7 replaced the Wave 1 placeholder body."
+    },
+    "monthly": [
+      { "year": 1446, "month": 9, "value": 60000000, "orders": 1644, "revenue": 5452886 },
+      { "year": 1446, "month": 10, "value": 130000000, "orders": 3563, "revenue": 11814585 },
+      { "year": 1446, "month": 11, "value": 200000000, "orders": 5481, "revenue": 18176285 },
+      { "year": 1446, "month": 12, "value": 270000000, "orders": 7400, "revenue": 24537985 },
+      { "year": 1447, "month": 1, "value": 320125780, "orders": 8773, "revenue": 29093487 },
+      { "year": 1447, "month": 2, "value": 350137572, "orders": 9596, "revenue": 31821001 },
+      { "year": 1447, "month": 3, "value": 370145433, "orders": 10144, "revenue": 33639344 },
+      { "year": 1447, "month": 4, "value": 390153294, "orders": 10693, "revenue": 35457687 },
+      { "year": 1447, "month": 5, "value": 410161156, "orders": 11241, "revenue": 37276030 },
+      { "year": 1447, "month": 6, "value": 430169017, "orders": 11789, "revenue": 39094373 },
+      { "year": 1447, "month": 7, "value": 440172947, "orders": 12063, "revenue": 40003545 },
+      { "year": 1447, "month": 8, "value": 460180809, "orders": 12612, "revenue": 41821888 },
+      { "year": 1447, "month": 9, "value": 520204393, "orders": 14257, "revenue": 47276917 },
+      { "year": 1447, "month": 10, "value": 440172947, "orders": 12063, "revenue": 40003545 },
+      { "year": 1447, "month": 11, "value": 490192601, "orders": 13434, "revenue": 44549402 },
+      { "year": 1447, "month": 12, "value": 570224051, "orders": 15635, "revenue": 51822781 },
+      { "year": 1448, "month": 1, "value": 510531139, "orders": 12747, "revenue": 46407357 },
+      { "year": 1448, "month": 2, "value": 560583212, "orders": 13997, "revenue": 50957098 },
+      { "year": 1448, "month": 3, "value": 600624870, "orders": 14996, "revenue": 54596891 },
+      { "year": 1448, "month": 4, "value": 640666528, "orders": 15996, "revenue": 58236683 },
+      { "year": 1448, "month": 5, "value": 690718601, "orders": 17246, "revenue": 62786424 },
+      { "year": 1448, "month": 6, "value": 700729015, "orders": 17496, "revenue": 63696373 },
+      { "year": 1448, "month": 7, "value": 160166635, "orders": 4002, "revenue": 14559174, "soFar": true, "days": 8 }
+    ],
+    "_monthly": "Wave 9 (WAVE9_MAP §12.8, lead decision 7): whole Hijri months from 1 Ramadan 1446 (launch) to 8 Rajab 1448 (so far, 8 days). value / revenue in halalas, orders = bookings and orders. 1447 / 1448 months split the year stats by the drawn chart weights, so they sum exactly to the stats; 1446 is a fictional ramp with the 1447 mix. Custom periods sum these months (partial months pro-rated by days); type / city mix and quality / top providers come from the year of the end date.",
+    "launch": { "year": 1446, "month": 9, "day": 1 }
+  },
+  "integrations": { "_about": "Settings › Integrations (A 47:6480): WhatsApp templates outside the seeded ones (approved 15 + 3 seeded = 18, in review 1 + 1 seeded = 2).", "whatsappTemplates": { "approvedOther": 15, "reviewOther": 1 } }
 }

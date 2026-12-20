@@ -14,6 +14,7 @@ import { banners, templates, notificationMatrix, campaigns, messages } from './g
 import { shipments, zones, shippingSettings } from './shipping'
 import { conversations, followUps, noofSettings, noofKnowledge } from './noof'
 import { audit, alerts, integrations } from './platform'
+import { roleMatrix, cities, invoiceSettings, alertPrefs, supportRequests } from './settings'
 import aggregates from './aggregates.json'
 // Wave 2 slices (one per builder): extra fields merged into the provider records by id.
 import { PROVIDER_PROFILES } from './provider-profiles'
@@ -68,6 +69,12 @@ export const SEED = {
     audit,
     alerts,
     integrations,
+    // Wave 9: Settings › Roles matrix (the access source), Cities, VAT & invoices, My alerts switches, Help requests.
+    roleMatrix,
+    cities,
+    invoiceSettings,
+    alertPrefs,
+    supportRequests,
   },
 }
 

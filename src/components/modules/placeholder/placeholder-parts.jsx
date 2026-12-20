@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Empty } from '@/components/ui/empty'
 import { SkeletonCard } from '@/components/ui/skeleton'
-import { useCurrentRole } from '@/lib/domain/session'
+import { useCurrentRole, useRoleMatrix } from '@/lib/domain/session'
 import { can } from '@/lib/domain/roles'
 
 /** spec → PageTop action ({ label, icon, compactIcon, href | onClick, disabledReason }). */
@@ -18,12 +18,13 @@ export function useResolveActions() {
   const t = useTranslations('pages')
   const tc = useTranslations('common')
   const role = useCurrentRole()
+  const matrix = useRoleMatrix()
   return React.useCallback(
     (specs) => {
       if (!specs) return null
       const one = (spec) => {
         if (!spec) return undefined
-        const allowed = spec.action ? can(role, spec.action) : spec.roles ? spec.roles.includes(role) : true
+        const allowed = spec.action ? can(role, spec.action, matrix) : spec.roles ? spec.roles.includes(role) : true
         return {
           label: t(spec.label),
           icon: spec.icon,
@@ -36,7 +37,7 @@ export function useResolveActions() {
       }
       return { export: one(specs.export), secondary: one(specs.secondary), primary: one(specs.primary) }
     },
-    [t, tc, role],
+    [t, tc, role, matrix],
   )
 }
 

@@ -9,7 +9,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { usePathname, useRouter } from '@/i18n/navigation'
 import { useStore, useHydrated, shallowEqual } from '@/lib/store/use-store'
 import { setSidebarCollapsed, signOut } from '@/lib/store/actions'
-import { currentUser } from '@/lib/domain/session'
+import { currentUser, roleMatrix } from '@/lib/domain/session'
 import { hiddenModulesFor, ROLE_LABELS } from '@/lib/domain/roles'
 import { navCounts, hasUnread } from '@/lib/domain/counts'
 import { pick } from '@/lib/format'
@@ -27,17 +27,18 @@ function useShell() {
   const counts = useStore(navCounts, shallowEqual)
   const unread = useStore(hasUnread)
   const sidebarCollapsed = useStore((s) => s.prefs.sidebarCollapsed)
+  const matrix = useStore(roleMatrix)
   return React.useMemo(
     () => ({
       // The admin's own title as drawn («مشرفة عامة»), else the role label.
       user: user && { id: user.id, name: user.name, initials: user.initials, role: user.title ?? ROLE_LABELS[user.role], viewAs: user.viewAs ?? null },
       // Pages this role can't open are hidden from its sidebar (brief §6i); their counts go with them.
-      hiddenModules: hiddenModulesFor(user?.role ?? 'super'),
+      hiddenModules: hiddenModulesFor(user?.role ?? 'super', matrix),
       counts,
       unread,
       sidebarCollapsed,
     }),
-    [user, counts, unread, sidebarCollapsed],
+    [user, counts, unread, sidebarCollapsed, matrix],
   )
 }
 
@@ -49,7 +50,8 @@ function useRoleGuard(active) {
   const pathname = usePathname()
   const user = useStore(currentUser)
   const role = user?.role ?? 'super'
-  const allowed = !active || canOpenPath(role, pathname, user?.id)
+  const matrix = useStore(roleMatrix)
+  const allowed = !active || canOpenPath(role, pathname, user?.id, matrix)
   const handled = React.useRef(null)
   React.useEffect(() => {
     if (allowed) {

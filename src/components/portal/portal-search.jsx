@@ -97,7 +97,7 @@ export function searchRecords(data, query, role, locale, headings = {}) {
   if (!q) return []
   const groups = new Map()
   for (const src of SEARCH_SOURCES) {
-    if (!canOpen(role, src.module)) continue
+    if (!canOpen(role, src.module, data.roleMatrix)) continue
     const hits = []
     for (const rec of data[src.collection] ?? []) {
       if (!rec?.id) continue

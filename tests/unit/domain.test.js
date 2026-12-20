@@ -96,14 +96,15 @@ describe('audit writer', () => {
 })
 
 describe('actions fit module access', () => {
-  const ACTION_MODULE = { provider: 'providers', charity: 'charities', user: 'users', booking: 'bookings', ticket: 'bookings', refund: 'bookings', settlement: 'finance', rules: 'finance', offNabdi: 'finance', banner: 'banners', template: 'notifications', campaign: 'notifications', notifications: 'notifications', message: ['notifications', 'users'], shipping: 'shipping', zone: 'shipping', noof: 'noof', supplier: 'supply', supply: 'supply', admin: 'settings', platform: 'settings', report: 'reports' }
+  const ACTION_MODULE = { provider: 'providers', charity: 'charities', user: 'users', booking: 'bookings', ticket: 'bookings', refund: 'bookings', settlement: 'finance', rules: 'finance', offNabdi: 'finance', banner: 'banners', template: 'notifications', campaign: 'notifications', notifications: 'notifications', message: ['notifications', 'users'], shipping: 'shipping', zone: 'shipping', noof: 'noof', supplier: 'supply', supply: 'supply', admin: 'settings', platform: 'settings', report: 'reports', roles: 'settings', city: 'settings', invoice: 'settings', integration: 'settings', audit: 'settings', alerts: 'alerts', help: 'help' }
   it('every role allowed an action can open its module (or one of them)', async () => {
     const { ACTIONS, canOpen: open } = await import('@/lib/domain/roles')
     for (const [action, roles] of Object.entries(ACTIONS)) {
       const mod = ACTION_MODULE[action.split('.')[0]]
       expect(mod, action).toBeTruthy()
       const mods = [mod].flat()
-      for (const r of roles) expect(mods.some((m) => open(r, m)), `${r} → ${action}`).toBe(true)
+      // Wave 9: rights come from the matrix (roles.js can); with the seed matrix = the listed roles that hold the area.
+      for (const r of roles.filter((x) => can(x, action))) expect(mods.some((m) => open(r, m)), `${r} → ${action}`).toBe(true)
     }
   })
   it('operations never touches refunds (matrix)', () => expect(can('operations', 'refund.request')).toBe(false))

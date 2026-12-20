@@ -1,5 +1,5 @@
 import { setRequestLocale } from 'next-intl/server'
-import { SectionPage } from '@/components/modules/placeholder/module-page'
+import { SettingsPage } from '@/components/modules/settings/shell'
 import { sectionKeys } from '@/components/modules/placeholder/routes'
 
 export const dynamicParams = false
@@ -8,5 +8,5 @@ export const generateStaticParams = () => sectionKeys('settings').map((section) 
 export default async function Page({ params }) {
   const { locale, section } = await params
   setRequestLocale(locale)
-  return <SectionPage module="settings" section={section} />
+  return <SettingsPage section={section} />
 }

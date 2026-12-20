@@ -107,7 +107,7 @@ export const zones = [
 
 // Shipping › Settings (C 1017:2085; WAVE8_MAP §12.3). OTO status / last sync read data.integrations `oto`.
 // lastChangeId = the newest seeded shipping-settings audit entry (cut-off 1:00 → 2:00 pm, applies 1 Jumada II).
-// cityOptions = the live cities a New zone can take (Settings › Cities is Wave 9; a small list until then).
+// cityOptions = the Wave 8 list of cities a New zone could take; Wave 9 reads Settings › Cities (data.cities) instead.
 export const shippingSettings = {
   deliveryDays: 'satThu',
   sameDayCutoff: '14:00',

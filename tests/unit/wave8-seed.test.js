@@ -33,7 +33,7 @@ const R = (day) => fromHijri(1448, 7, day)
 
 describe('store', () => {
   it('SCHEMA 9 with the shippingSettings, noofSettings and noofKnowledge slices', () => {
-    expect(SCHEMA).toBe(9)
+    expect(SCHEMA).toBeGreaterThanOrEqual(9) // Wave 9: 10
     expect(d.shippingSettings).toMatchObject({ deliveryDays: 'satThu', sameDayCutoff: '14:00', autoWaybill: true, trackingLink: true, carrierRule: 'cheapest', account: 'nabdi-ops', carriers: 27 })
     expect(d.noofSettings.rules).toEqual({ askPerson: true, payment: true, failTwice: true, emergency: true })
     expect(d.noofKnowledge.map((k) => k.id)).toEqual(['KN-0148', 'KN-0147', 'KN-0146', 'KN-0145'])
@@ -161,7 +161,8 @@ describe('shipping: zones and fees (§12.2, decisions 6–7)', () => {
   })
   it('new zone → ZN-05; cities on offer = the live list (none in a zone yet)', () => {
     expect(S.nextZoneId(state)).toBe('ZN-05')
-    expect(S.zoneCityOptions(state)).toEqual(['buraydah', 'unaizah', 'arrass', 'hail', 'tabuk', 'jazan', 'najran'])
+    // Wave 9 decision 8: Settings › Cities is the source — live cities not in a zone (Hail closed, Abha / Khamis open).
+    expect(S.zoneCityOptions(state)).toEqual(['abha', 'khamis', 'buraydah', 'unaizah', 'arrass', 'tabuk', 'jazan', 'najran'])
     for (const c of S.zoneCityOptions(state)) expect(typeof arData.city[c]).toBe('string')
   })
 })

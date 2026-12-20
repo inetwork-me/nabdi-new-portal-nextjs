@@ -126,6 +126,8 @@ export const admins = [
     status: 'invited',
     invitedAt: ht(M.rajab, 2, '13:45'),
     invitedBy: 'AD-01',
+    // Wave 9 (WAVE9_MAP §14.5, decision 2): the link lasts 7 days; resent 6 Rajab → expires 13 Rajab («تنتهي بعد 5 أيام»).
+    resentAt: ht(M.rajab, 6, '10:00'),
     inviteExpiresOn: hd(M.rajab, 13), // «تنتهي بعد 5 أيام»
   }),
   admin({

@@ -7,6 +7,11 @@
 // Alerts (A 50:8139): drawn rows, except «هند السالم غيّرت عمولة مستشفى طيبة» — that change (AU-20917) is made by
 // the commission flow, which should add its own alert. EN alert copy was not read from Figma (written here).
 // Integrations (Dashboard 58:10873): Tamara's key ends in 12 days (20 Rajab).
+// Wave 9 (WAVE9_MAP §12, lead decisions 2–3, 10): AU-20871 (Turki's invite, 2 Rajab 1:45 pm) is seeded like AU-20884 —
+// Turki is seeded already invited, so no flow can make it. Audit total = olderTotal 208 + entries with id ≥ AU-20871:
+// 210 at load (AU-20871 + AU-20884), 214 after the 4 drawn flows (AU-20896 matrix, AU-20905 Wasl, AU-20917 Taiba,
+// AU-20931 Riyadh fee). AU-20808 is rewritten to the VAT page's drawn «آخر تغيير» (commission invoice now weekly, Hind,
+// applies 1 Jumada II). Integrations: Figma names (AR + EN, file A 47:6480) and the drawn card fields.
 import { tx, hd, ht, at, nowPlus, M } from './h'
 
 const R = M.rajab
@@ -23,6 +28,14 @@ const HIND = by('AD-05', 'هند السالم', 'Hind Al-Salem', 'financeManager
 const step = (ar, en, when) => ({ text: tx(ar, en), at: when })
 
 export const audit = [
+  {
+    id: 'AU-20871', area: 'team', section: 'team', kind: 'team', action: 'admin.invite',
+    change: tx('دعوة تركي العتيبي بدور إدارة التوريد', 'Invited Turki Al-Otaibi as Supply admin'),
+    target: { type: 'admin', id: 'AD-09', name: tx('تركي العتيبي', 'Turki Al-Otaibi') },
+    before: null, after: tx('إدارة التوريد · دعوة معلّقة', 'Supply admin · invite pending'), appliesFrom: hd(R, 2), appliesTo: null,
+    reason: tx('مسؤول قسم نبضي للتوريد', 'Runs the Nabdi Supply section'), by: REEM, at: ht(R, 2, '13:45'), device: WIN, ip: '10.0.•••.17',
+    timeline: [step('دعته ريم الحربي', 'Invited by Reem Al-Harbi', ht(R, 2, '13:45')), step('انرسل الرابط بالإيميل و SMS', 'Link sent by email and SMS', ht(R, 2, '13:45'))],
+  },
   {
     id: 'AU-20884', area: 'shipping', section: 'noof', kind: 'rule', action: 'noof.rules',
     change: tx('شغّلنا قاعدة الأعراض الطارئة', 'Turned on the emergency rule'),
@@ -104,12 +117,13 @@ export const audit = [
     timeline: [step('غيّرتها ريم الحربي', 'Changed by Reem Al-Harbi', ht(J1, 26, '11:30')), step('يبدأ التطبيق', 'Takes effect', at(hd(J2, 1), '00:00'))],
   },
   {
-    id: 'AU-20808', area: 'team', section: 'settings', kind: 'rule', action: 'invoice.prefix',
-    change: tx('بادئة الفواتير صارت NB-INV-1448', 'Invoice prefix is now NB-INV-1448'),
-    target: { type: 'setting', id: 'invoice-prefix', name: tx('الضريبة والفواتير', 'VAT & invoices') },
-    before: tx('NB-INV-1447', 'NB-INV-1447'), after: tx('NB-INV-1448', 'NB-INV-1448'), appliesFrom: hd(J2, 1), appliesTo: tx('الفواتير الجديدة بس', 'New invoices only'),
-    reason: tx('سنة هجرية جديدة', 'New Hijri year'), by: REEM, at: ht(J1, 29, '10:00'), device: WIN, ip: '10.0.•••.17',
-    timeline: [step('غيّرتها ريم الحربي', 'Changed by Reem Al-Harbi', ht(J1, 29, '10:00')), step('يبدأ التطبيق', 'Takes effect', at(hd(J2, 1), '00:00'))],
+    id: 'AU-20808', area: 'team', section: 'vat', kind: 'rule', action: 'invoice.settings',
+    change: tx('فاتورة العمولة صارت أسبوعية', 'Commission invoice now weekly'),
+    target: { type: 'setting', id: 'invoice-settings', name: tx('الضريبة والفواتير', 'VAT & invoices') },
+    before: tx('كل شهر', 'Monthly'), after: tx('كل أسبوع مع التسوية', 'Weekly, with the settlement'), appliesFrom: hd(J2, 1), appliesTo: tx('الفواتير الجديدة بس', 'New invoices only'),
+    reason: tx('الفاتورة تطلع مع التسوية الأسبوعية', 'The invoice goes out with the weekly settlement'), by: HIND, at: ht(J1, 29, '10:00'), device: WIN, ip: '10.0.•••.24',
+    changes: [{ key: 'invoiceCycle', from: 'monthly', to: 'weekly' }],
+    timeline: [step('غيّرتها هند السالم', 'Changed by Hind Al-Salem', ht(J1, 29, '10:00')), step('يبدأ التطبيق', 'Takes effect', at(hd(J2, 1), '00:00'))],
   },
   {
     id: 'AU-20801', area: 'team', section: 'team', kind: 'team', action: 'admin.role',
@@ -146,11 +160,23 @@ export const alerts = [
   { id: 'AL-112', source: 'team', text: tx('تركي العتيبي ما قبل الدعوة للحين', 'Turki Al-Otaibi hasn’t accepted the invite yet'), at: ht(R, 7, '11:00'), read: true, needsAction: true, action: tx('أرسلها مرة ثانية', 'Resend'), adminId: 'AD-09' },
 ]
 
+// Card order = Figma reading order (3 rows × 2): MyFatoorah · Tamara / Wafeq · OTO / WhatsApp · Unifonic. keyLast4 = the
+// masked key's last 4 («••••••••••••» + last 4); OTO's carriers / waybill read shippingSettings; WhatsApp template counts
+// = aggregates.integrations offsets + the seeded templates (settings-platform.js).
 export const integrations = [
-  { key: 'myfatoorah', name: tx('MyFatoorah · الدفع', 'MyFatoorah · Payments'), status: 'connected', lastEventAt: nowPlus(-2) },
-  { key: 'tamara', name: tx('Tamara · الدفع لاحقًا', 'Tamara · Pay later'), status: 'expiringSoon', lastEventAt: nowPlus(-26), keyExpiresOn: hd(R, 20) },
-  { key: 'wafeq', name: tx('Wafeq · المحاسبة', 'Wafeq · Accounting'), status: 'connected', lastEventAt: ht(R, 4, '10:30') },
-  { key: 'oto', name: tx('OTO · الشحن', 'OTO · Shipping'), status: 'connected', lastEventAt: ht(R, 8, '09:41') },
-  { key: 'whatsapp', name: tx('WhatsApp Business', 'WhatsApp Business'), status: 'connected', lastEventAt: nowPlus(-1) },
-  { key: 'unifonic', name: tx('Unifonic · SMS', 'Unifonic · SMS'), status: 'connected', lastEventAt: nowPlus(-3), balanceMessages: 48200 },
+  {
+    key: 'myfatoorah', name: tx('MyFatoorah · الدفع', 'MyFatoorah · Payments'), status: 'connected', lastEventAt: nowPlus(-2),
+    methods: tx('مدى · فيزا · ماستركارد · Apple Pay', 'mada · Visa · Mastercard · Apple Pay'), merchant: 'NB-MF-2291', keyLast4: '7c21',
+  },
+  {
+    key: 'tamara', name: tx('تمارا · قسّمها', 'Tamara · Pay later'), status: 'expiringSoon', lastEventAt: nowPlus(-40), keyExpiresOn: hd(R, 20),
+    service: tx('قسّمها على 4 دفعات', 'Split in 4 payments'), keyLast4: '81d0',
+  },
+  {
+    key: 'wafeq', name: tx('وافق · المحاسبة', 'Wafeq · Accounting'), status: 'connected', lastEventAt: ht(R, 4, '10:30'),
+    posts: tx('قيود التسوية كل أحد', 'Settlement entries every Sunday'), company: tx('نبضي للخدمات الصحية', 'Nabdi Health Services'), lastEntry: 'JV-1448-0927', keyLast4: '4be9',
+  },
+  { key: 'oto', name: tx('OTO · الشحن', 'OTO · Shipping'), status: 'connected', lastEventAt: ht(R, 8, '09:41'), keyLast4: '09fa' },
+  { key: 'whatsapp', name: tx('واتساب للأعمال', 'WhatsApp Business'), status: 'connected', lastEventAt: nowPlus(-1), number: '+966 11 ••• 0920', keyLast4: 'e612' },
+  { key: 'unifonic', name: tx('Unifonic · الرسائل النصية', 'Unifonic · SMS'), status: 'connected', lastEventAt: nowPlus(-3), balanceMessages: 48200, sender: 'Nabdi', keyLast4: '5a3d' },
 ]

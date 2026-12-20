@@ -239,10 +239,14 @@ export function parseFee(input) {
 /** Next zone id: ZN-05 with the seed. */
 export const nextZoneId = (state) => nextId('ZN', state.data.zones ?? [])
 
-/** Cities a New zone can take: the settings' live list minus cities already in a zone. */
+/**
+ * Cities a New zone can take (Wave 9 lead decision 8): Settings › Cities is the source — the cities open to patients
+ * (`live`) and not already in a zone (Hail is closed → not offered). Before the cities slice: the Wave 8 settings list.
+ */
 export function zoneCityOptions(state) {
   const used = new Set((state.data.zones ?? []).flatMap((z) => z.cities ?? []))
-  return (state.data.shippingSettings?.cityOptions ?? []).filter((c) => !used.has(c))
+  const list = state.data.cities ? state.data.cities.filter((c) => c.live).map((c) => c.key) : (state.data.shippingSettings?.cityOptions ?? [])
+  return list.filter((c) => !used.has(c))
 }
 
 /* ------------------------------------------------------------------ settings */
@@ -546,7 +550,7 @@ export function applyZoneFees(draft, { zoneId, sameDay, nextDay, appliesFrom } =
     ...(drawn ? { id: DRAWN_FEE_CHANGE.auditId, at: DRAWN_FEE_CHANGE.at } : {}),
     area: 'shipping',
     section: 'shipping',
-    kind: 'rule',
+    kind: 'fee', // Audit log type «رسوم» / Fee (A 46:5700, WAVE9_MAP §14.7)
     action: 'zone.fee',
     change: { ar: `رسوم ${z.name.ar}: ${sentence.ar}`, en: `${z.name.en} fees: ${sentence.en}` },
     target: { type: 'zone', id: z.id, name: z.name },
@@ -565,8 +569,10 @@ export function applyZoneFees(draft, { zoneId, sameDay, nextDay, appliesFrom } =
 
 /* ------------------------------------------------------------------ new zone (C 1019:3586 → toast 1019:3983) */
 
-/** The open cities' names (seed cityOptions, as messages data.city.*) and their region, for a new zone's AR + EN name. */
+/** The open cities' names (Settings › Cities, as messages data.city.*) and their region, for a new zone's AR + EN name. */
 const OPEN_CITY = {
+  abha: { ar: 'أبها', en: 'Abha', region: 'asir' },
+  khamis: { ar: 'خميس مشيط', en: 'Khamis Mushait', region: 'asir' },
   buraydah: { ar: 'بريدة', en: 'Buraydah', region: 'qassim' },
   unaizah: { ar: 'عنيزة', en: 'Unaizah', region: 'qassim' },
   arrass: { ar: 'الرس', en: 'Ar Rass', region: 'qassim' },
@@ -576,6 +582,7 @@ const OPEN_CITY = {
   najran: { ar: 'نجران', en: 'Najran', region: 'najran' },
 }
 const REGION = {
+  asir: { ar: 'عسير', en: 'Asir' },
   qassim: { ar: 'القصيم', en: 'Qassim' },
   hail: { ar: 'حائل', en: 'Hail' },
   tabuk: { ar: 'تبوك', en: 'Tabuk' },

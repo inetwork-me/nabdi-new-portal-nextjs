@@ -91,6 +91,18 @@
     "zone": {
       "edit": "Only the finance manager and the super admin can change zone fees",
       "new": "Only the finance manager and the super admin can add zones"
+    },
+    "roles": {
+      "matrix": "Only the super admin can change permissions"
+    },
+    "city": {
+      "edit": "Only the super admin can change platform settings"
+    },
+    "invoice": {
+      "edit": "Only the super admin can change platform settings"
+    },
+    "audit": {
+      "export": "Only the super admin, the finance manager and auditors can export the log"
     }
   },
   "dashboard": {

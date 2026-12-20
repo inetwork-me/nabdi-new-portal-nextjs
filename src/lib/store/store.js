@@ -11,9 +11,10 @@
 // No server: on the build (prerender) the store is the seed, read-only.
 import { SEED } from '@/data/seed'
 import { DEMO_NOW } from '@/lib/clock'
+import { registerMatrixSource } from '@/lib/domain/roles'
 
 export const STORAGE_KEY = 'nabdi-admin:v1'
-export const SCHEMA = 9
+export const SCHEMA = 10
 
 const clone = (v) => (typeof structuredClone === 'function' ? structuredClone(v) : JSON.parse(JSON.stringify(v)))
 
@@ -119,6 +120,9 @@ if (isBrowser()) {
     emit()
   })
 }
+
+// Wave 9: access reads the roles matrix from the live document (Settings › Roles «يطبّق الحين», roles.js).
+registerMatrixSource(() => getState()?.data?.roleMatrix)
 
 /** Test hook: forget the in-memory document. */
 export function __resetForTests() {
