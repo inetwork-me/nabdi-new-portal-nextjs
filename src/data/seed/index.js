@@ -8,7 +8,7 @@ import { providers } from './providers'
 import { users } from './users'
 import { charities } from './charities'
 import { bookings, tickets } from './bookings'
-import { refunds, settlements } from './finance'
+import { refunds, settlements, rules } from './finance'
 import { suppliers, facilities, supplyOrders, disputes, catalogue } from './supply'
 import { banners, templates, campaigns, messages } from './growth'
 import { shipments, zones } from './shipping'
@@ -40,6 +40,7 @@ export const SEED = {
     tickets: withSlices(tickets, TICKET_DETAILS),
     refunds: withSlices(refunds, REFUND_DETAILS),
     settlements,
+    rules,
     suppliers,
     facilities,
     supplyOrders,

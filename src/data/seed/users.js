@@ -33,5 +33,7 @@ export const users = [
   u({ id: 'U-22015', name: tx('لطيفة المالكي', 'Latifa Al-Malki'), initials: tx('لم', 'LM'), city: 'riyadh', mobile: '+966 50 ••• 3904', bookings: 4, lastActive: ht(M.rajab, 8, '16:21'), points: 230, joinedOn: hd(M.jumada1, 19) }),
   u({ id: 'U-21877', name: tx('مشاعل البيشي', 'Mashael Al-Bishi'), initials: tx('مب', 'MB'), city: 'jeddah', mobile: '+966 55 ••• 6618', bookings: 2, lastActive: ht(M.rajab, 8, '16:15'), points: 70, joinedOn: hd(M.jumada2, 11) }),
   u({ id: 'U-20688', name: tx('نواف العسيري', 'Nawaf Al-Asiri'), initials: tx('نع', 'NA'), city: 'abha', mobile: '+966 54 ••• 1259', bookings: 9, lastActive: ht(M.rajab, 8, '16:24'), points: 540, joinedOn: hd(M.safar, 29, 1447) }),
+  // Wave 5: Fahad Al-Anazi, the off-Nabdi report on Finance (B 1022:7388)
+  u({ id: 'U-21352', name: tx('فهد العنزي', 'Fahad Al-Anazi'), initials: tx('فع', 'FA'), city: 'riyadh', mobile: '+966 55 ••• 7413', bookings: 2, lastActive: ht(M.rajab, 6, '19:20'), points: 120, joinedOn: hd(M.jumada2, 10) }),
   u({ id: 'U-21460', name: tx('رهف الدخيل', 'Rahaf Al-Dakhil'), initials: tx('رد', 'RD'), city: 'riyadh', mobile: '+966 56 ••• 4473', bookings: 3, lastActive: at(hd(M.rajab, 8), '16:26'), points: 160, joinedOn: hd(M.rabi2, 14) }),
 ]

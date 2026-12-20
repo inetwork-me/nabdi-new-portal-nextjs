@@ -135,6 +135,8 @@ export const ACTIONS = {
   'settlement.approve': ['financeManager'],
   'rules.edit': ['super', 'financeManager'],
   'offNabdi.decide': ['super', 'finance', 'financeManager'],
+  // Wave 5: «راسل المزود» on a settlement exception (B 1022:6815) sits on the Finance page.
+  'settlement.message': ['super', 'finance', 'financeManager'],
   // 15–17 growth
   'banner.edit': ['super', 'marketing'],
   'template.edit': ['super', 'marketing'],

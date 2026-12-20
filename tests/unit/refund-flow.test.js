@@ -148,7 +148,7 @@ describe('request refund', () => {
     expect(F.requestErrors(s, { bookingId: 'OR-11846', amount: 0, reason: 'itemMissing' })).toEqual({ amount: 'required' })
     expect(F.requestErrors(s, { bookingId: 'OR-11846', amount: NaN, reason: '' })).toEqual({ amount: 'required', reason: true })
     expect(F.requestRefund({ bookingId: 'OR-11846', amount: SAR(125), reason: 'itemMissing' })).toBe(null)
-    expect(getState().data.refunds).toHaveLength(6)
+    expect(getState().data.refunds).toHaveLength(17) // 6 + the 11 Wave 5 settlement refunds
   })
 
   it('a fully refunded booking has nothing left (BK-48172, RF-0908 1,350 of 1,350)', () => {

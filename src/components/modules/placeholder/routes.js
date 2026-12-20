@@ -50,7 +50,7 @@ export const MODULES = {
           export: EXPORT,
           primary: { label: 'finance.actions.viewSettlement', compactIcon: 'eye', href: openSettlement ? `/finance/settlements/${openSettlement}` : undefined },
         }
-      return { export: EXPORT, primary: { label: 'finance.actions.run', compactIcon: 'wallet-money', action: 'settlement.prepare' } }
+      return { export: EXPORT, primary: { label: 'finance.actions.run', compactIcon: 'arrow-swap-horizontal', action: 'settlement.prepare' } }
     },
   },
   supply: {

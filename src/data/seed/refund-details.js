@@ -75,4 +75,20 @@ export const REFUND_DETAILS = {
       of: sr(1280),
     },
   },
+  // Wave 5, fictional: the other ST-1448-28 deductions (finance.js RF-0881…0891).
+  ...Object.fromEntries(
+    [
+      ['RF-0881', tx('استرداد كامل لسحب عينات', 'Full refund for a sample collection'), tx('مختبرات دقة الطبية', 'Diqqa Medical Labs'), tx('دقة', 'Diqqa'), 180],
+      ['RF-0882', tx('مرتجع طلب صيدلية', 'Pharmacy order return'), tx('صيدلية دار الدواء', 'Dar Al-Dawa Pharmacy'), tx('دار الدواء', 'Dar Al-Dawa'), 812.4],
+      ['RF-0883', tx('مرتجع طلب صيدلية', 'Pharmacy order return'), tx('صيدلية دار الدواء', 'Dar Al-Dawa Pharmacy'), tx('دار الدواء', 'Dar Al-Dawa'), 905.15],
+      ['RF-0884', tx('مرتجع طلب صيدلية', 'Pharmacy order return'), tx('صيدلية دار الدواء', 'Dar Al-Dawa Pharmacy'), tx('دار الدواء', 'Dar Al-Dawa'), 640],
+      ['RF-0885', tx('مرتجع طلب صيدلية', 'Pharmacy order return'), tx('صيدلية دار الدواء', 'Dar Al-Dawa Pharmacy'), tx('دار الدواء', 'Dar Al-Dawa'), 760.76],
+      ['RF-0886', tx('استرداد كامل لحجز', 'Full refund for a booking'), tx('مستشفى الندى العام', 'Al-Nada General Hospital'), tx('الندى', 'Al-Nada'), 680],
+      ['RF-0887', tx('استرداد جزئي لحجز', 'Partial refund for a booking'), tx('مستشفى الندى العام', 'Al-Nada General Hospital'), tx('الندى', 'Al-Nada'), 1250],
+      ['RF-0888', tx('استرداد جزئي لحجز', 'Partial refund for a booking'), tx('مستشفى الأفق التخصصي', 'Al-Ofoq Specialist Hospital'), tx('الأفق', 'Al-Ofoq'), 820],
+      ['RF-0889', tx('استرداد جزئي لحجز', 'Partial refund for a booking'), tx('مستشفى الأفق التخصصي', 'Al-Ofoq Specialist Hospital'), tx('الأفق', 'Al-Ofoq'), 450],
+      ['RF-0890', tx('استرداد جزئي لحجز', 'Partial refund for a booking'), tx('مجمع عيادات الريم', 'Al-Reem Clinics Complex'), tx('الريم', 'Al-Reem'), 1620],
+      ['RF-0891', tx('استرداد كامل لحجز', 'Full refund for a booking'), tx('مجمع عيادات الريم', 'Al-Reem Clinics Complex'), tx('الريم', 'Al-Reem'), 480],
+    ].map(([id, title, provider, providerShort, of]) => [id, { detail: { title, reasonDetail: null, method: 'mada', approverId: null, provider, providerShort, of: sr(of) } }]),
+  ),
 }

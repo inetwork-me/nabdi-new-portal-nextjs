@@ -80,7 +80,7 @@ describe('seed counts (Figma 4 · 1 · 3 · 1 · 3 · 12 · 3)', () => {
     expect(count(d.supplyOrders, (o) => o.status === 'waitingSupplier')).toBe(17)
     expect(count(d.catalogue, (c) => c.status === 'duplicate')).toBe(3)
     expect(count(d.catalogue, (c) => c.status === 'pendingReview')).toBe(12)
-    expect(count(d.followUps, (f) => f.result === 'paidOutside')).toBe(3)
+    expect(count(d.followUps, (f) => f.result === 'paidOutside' && f.finance === 'new')).toBe(3) // «3 جديدة هالأسبوع» (B 1017:2544)
     expect(count(d.suppliers, (s) => s.stage === 'new' && s.status === 'missingDocument')).toBe(1)
     expect(Math.max(...d.conversations.filter((c) => c.handedOver).map((c) => (nowMs - new Date(c.handover.at).getTime()) / 60000))).toBe(18)
   })
@@ -167,38 +167,57 @@ describe('status labels (messages/*/data.json)', () => {
   })
 })
 
-describe('ST-1448-28 (brief §6c)', () => {
+describe('ST-1448-28 (brief §6c, WAVE5_MAP §12.2)', () => {
   const st = d.settlements.find((s) => s.id === 'ST-1448-28')
-  it('every line: payments − deductions = net', () => {
-    for (const l of st.lines) expect(l.payments - l.deductions, l.providerId).toBe(l.net)
+  const sum = (list, f) => list.reduce((s, x) => s + f(x), 0)
+  it('every line: payments − deductions = net, by the money rules + its refund records', () => {
+    for (const l of st.lines) {
+      expect(l.payments - l.deductions, l.providerId).toBe(l.net)
+      const refunds = sum(d.refunds.filter((r) => l.refundIds.includes(r.id)), (r) => r.amount)
+      expect(providerStatement({ gross: l.payments, rate: l.rate, refunds }).net, l.providerId).toBe(l.net)
+    }
   })
   it('Taiba net 181,951.25 = the statement rule', () => {
     const taiba = st.lines.find((l) => l.providerId === 'PR-0009')
     expect(taiba.net).toBe(sar(181951.25))
-    expect(providerStatement({ gross: taiba.payments, rate: 0.1, refunds: sar(1800) }).net).toBe(taiba.net)
+    expect(taiba.refundIds).toEqual(['RF-0912'])
+    expect(sum(taiba.byService, (x) => x.amount)).toBe(taiba.payments)
+    expect(sum(taiba.byService, (x) => x.count)).toBe(412)
   })
-  it('drawn lines as Figma', () => {
+  it('drawn lines as Figma (Al Rayhan computed half up: 47,617.47)', () => {
     const net = Object.fromEntries(st.lines.map((l) => [l.providerId, l.net]))
     expect(net['PR-0017']).toBe(sar(142714.06))
-    expect(net['PR-0040']).toBe(sar(47617.48))
+    expect(net['PR-0040']).toBe(sar(47617.47))
     expect(net['PR-0128']).toBe(sar(32880))
     expect(net['PR-0146']).toBe(sar(21192))
     expect(net['PR-0143']).toBe(sar(-240))
   })
-  it('26 lines add up to the run totals: payments 1,642,380.00, net 1,411,102.57, transfer 1,378,462.57 to 24', () => {
+  it('every component of the 26 lines adds up to the drawn totals; 14 refunds = 9,420', () => {
     expect(st.lines).toHaveLength(st.providers)
-    const sum = (f) => st.lines.reduce((s, l) => s + f(l), 0)
-    expect(sum((l) => l.payments)).toBe(st.totals.payments)
-    const t = settlementTotals(st.totals)
-    expect(sum((l) => l.net)).toBe(t.net)
+    const parts = st.lines.map((l) => providerStatement({ gross: l.payments, rate: l.rate, refunds: sum(d.refunds.filter((r) => l.refundIds.includes(r.id)), (r) => r.amount) }))
+    expect(sum(parts, (p) => p.gross)).toBe(sar(1642380))
+    expect(sum(parts, (p) => p.commission)).toBe(sar(151860))
+    expect(sum(parts, (p) => p.commissionVat)).toBe(sar(22779))
+    expect(sum(parts, (p) => p.fees)).toBe(sar(41059.5))
+    expect(sum(parts, (p) => p.feesVat)).toBe(sar(6158.93))
+    expect(sum(parts, (p) => p.refunds)).toBe(sar(9420))
+    expect(st.lines.flatMap((l) => l.refundIds)).toHaveLength(14)
+    expect(sum(st.lines, (l) => l.net)).toBe(sar(1411102.57))
+    const t = settlementTotals({ payments: sar(1642380), commission: sar(151860), fees: sar(41059.5), refunds: sar(9420), held: sar(32880), carried: sar(240) })
     expect(t.net).toBe(sar(1411102.57))
-    expect(t.transfer).toBe(sar(1378462.57))
     const paid = st.lines.filter((l) => l.status === 'ready' || l.status === 'disputed')
     expect(paid).toHaveLength(st.transferProviders)
-    const held = st.lines.find((l) => l.status === 'onHold').net
-    const carried = st.lines.find((l) => l.status === 'carriedOver').net
-    expect(held).toBe(st.totals.held)
-    expect(-carried).toBe(st.totals.carried)
+    expect(sum(paid, (l) => l.net)).toBe(sar(1378462.57))
+    expect(st.lines.find((l) => l.status === 'onHold').net).toBe(sar(32880))
+    expect(st.lines.find((l) => l.status === 'carriedOver').net).toBe(sar(-240))
+  })
+  it('ST-1448-27 parts tie to its drawn net 1,296,415.80', () => {
+    const w = d.settlements.find((s) => s.id === 'ST-1448-27')
+    expect(settlementTotals(w).net).toBe(sar(1296415.8))
+    for (const h of d.settlements.slice(2)) {
+      expect(settlementTotals(h).net, h.id).toBe(h.net)
+      expect(h.refunds, h.id).toBeGreaterThan(0)
+    }
   })
 })
 

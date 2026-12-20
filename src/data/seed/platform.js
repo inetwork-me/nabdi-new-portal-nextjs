@@ -81,9 +81,9 @@ export const audit = [
     id: 'AU-20815', area: 'commissions', section: 'finance', kind: 'rule', action: 'points.validity',
     change: tx('صلاحية النقاط من 6 إلى 12 شهر', 'Points validity from 6 to 12 months'),
     target: { type: 'rule', id: 'points', name: tx('النقاط', 'Points') },
-    before: tx('6 شهور', '6 months'), after: tx('12 شهر', '12 months'), appliesFrom: hd(J2, 5), appliesTo: tx('النقاط الجديدة بس', 'New points only'),
-    reason: tx('طلبات كثيرة من المستخدمين', 'Many user requests'), by: HIND, at: ht(J2, 5, '16:40'), device: WIN, ip: '10.0.•••.24',
-    timeline: [step('غيّرتها هند السالم', 'Changed by Hind Al-Salem', ht(J2, 5, '16:40')), step('يبدأ التطبيق', 'Takes effect', at(hd(J2, 5), '16:40'))],
+    before: tx('6 شهور', '6 months'), after: tx('12 شهر', '12 months'), appliesFrom: hd(M.rabi2, 1), appliesTo: tx('النقاط الجديدة بس', 'New points only'),
+    reason: tx('طلبات كثيرة من المستخدمين', 'Many user requests'), by: HIND, at: ht(M.rabi1, 22, '16:40'), device: WIN, ip: '10.0.•••.24',
+    timeline: [step('غيّرتها هند السالم', 'Changed by Hind Al-Salem', ht(M.rabi1, 22, '16:40')), step('يبدأ التطبيق', 'Takes effect', at(hd(M.rabi2, 1), '00:00'))],
   },
   {
     id: 'AU-20808', area: 'team', section: 'settings', kind: 'rule', action: 'invoice.prefix',

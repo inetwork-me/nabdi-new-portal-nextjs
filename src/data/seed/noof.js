@@ -3,7 +3,7 @@
 // Noof badge = handedOver and not solved = 12: 4 drawn + 8 extra fictional rows (waits under the drawn oldest, 18 min).
 // handedOverAt is relative to the demo now, so «تنتظر من» reads as drawn; lastMessageAt keeps the drawn clock time.
 // Follow-ups: «بلاغات برّا نبضي 3 جديدة هالأسبوع» = FU-30412 + 2 extra fictional paidOutside rows.
-import { tx, ht, nowPlus, sr, M } from './h'
+import { tx, hd, ht, nowPlus, sr, M } from './h'
 
 const R = M.rajab
 
@@ -35,11 +35,13 @@ export const conversations = [
 ]
 
 export const followUps = [
-  { id: 'FU-30412', kind: 'afterVisit', userId: 'U-17654', providerId: 'PR-0031', providerName: tx('عيادات نجد سمايل', 'Najd Smile'), question: tx('كيف كانت زيارتك؟', 'How was your visit?'), reply: tx('دفعت 300 ريال كاش للعيادة', 'I paid SAR 300 cash at the clinic'), result: 'paidOutside', amount: sr(300), finance: 'new', sentAt: ht(R, 7, '19:00') },
+  { id: 'FU-30412', kind: 'afterVisit', userId: 'U-17654', providerId: 'PR-0031', providerName: tx('عيادات نجد سمايل', 'Najd Smile'), question: tx('كيف كانت زيارتك؟', 'How was your visit?'), reply: tx('دفعت 300 ريال كاش للعيادة', 'I paid SAR 300 cash at the clinic'), result: 'paidOutside', amount: sr(300), finance: 'reviewed', sentAt: ht(R, 7, '19:00') },
   { id: 'FU-30405', kind: 'afterVisit', userId: 'U-20417', providerId: 'PR-0009', providerName: tx('مستشفى طيبة', 'Taiba Hospital'), question: tx('كيف كانت زيارتك؟', 'How was your visit?'), reply: tx('ممتازة، الدكتور واضح', 'Great, the doctor was clear'), result: 'rated', rating: 5, sentAt: ht(R, 7, '18:30') },
   { id: 'FU-30398', kind: 'afterOrder', userId: 'U-20951', providerId: 'PR-0143', providerName: tx('صيدلية دار الدواء', 'Dar Al-Dawa Pharmacy'), question: tx('وصلك طلبك كامل؟', 'Did your order arrive complete?'), reply: tx('للحين ما وصل', 'Not yet'), result: 'shippingComplaint', sentAt: ht(R, 7, '21:00') },
   { id: 'FU-30390', kind: 'afterVisit', userId: 'U-20338', providerId: 'PR-0058', providerName: tx('عيادات الأندلس', 'Al-Andalus'), question: tx('كيف كانت زيارتك؟', 'How was your visit?'), reply: null, result: 'noReply', sentAt: ht(R, 7, '17:00') },
-  // Extra, fictional: paid outside Nabdi this week (4–10 Rajab)
-  { id: 'FU-30377', kind: 'afterVisit', userId: 'U-19530', providerId: 'PR-0024', providerName: tx('مركز الرؤية للعيون', 'Al-Ruya Eye Centre'), question: tx('كيف كانت زيارتك؟', 'How was your visit?'), reply: tx('حوّلت المبلغ للدكتور مباشرة', 'I transferred the amount to the doctor directly'), result: 'paidOutside', amount: sr(450), finance: 'new', sentAt: ht(R, 6, '20:00') },
-  { id: 'FU-30361', kind: 'afterVisit', userId: 'U-22015', providerId: 'PR-0014', providerName: tx('مجمع عيادات الياسمين', 'Al-Yasmin Clinics Complex'), question: tx('كيف كانت زيارتك؟', 'How was your visit?'), reply: tx('الاستقبال قالوا ادفعي عندنا وتاخذين خصم', 'Reception said pay at the desk for a discount'), result: 'paidOutside', amount: sr(200), finance: 'new', sentAt: ht(R, 5, '19:30') },
+  // Off-Nabdi reports drawn on Finance › Points & commissions (B 1017:2544, dialog 1022:7388): «3 جديدة هالأسبوع».
+  // offNabdi.kind: sameProviderOutside · paidCash · sameDoctor. The Noof-drawn FU-30412 was already reviewed last week.
+  { id: 'FU-30377', kind: 'afterVisit', userId: 'U-21352', providerId: 'PR-0128', providerName: tx('مركز توازن للعلاج الطبيعي', 'Tawazun Physiotherapy Centre'), question: tx('كيف كانت جلستك؟', 'How was your session?'), reply: tx('رحت لنفس المركز ودفعت لهم مباشرة، أرخص لي.', 'I went to the same centre and paid them directly, it’s cheaper for me.'), result: 'paidOutside', amount: sr(320), finance: 'new', sentAt: ht(R, 6, '19:00'), offNabdi: { kind: 'sameProviderOutside', service: tx('جلسة علاج طبيعي', 'physio session'), firstBookingOn: hd(M.jumada2, 12), commission: sr(32) } },
+  { id: 'FU-30361', kind: 'afterVisit', userId: 'U-21118', providerId: 'PR-0009', providerName: tx('مستشفى طيبة', 'Taiba Hospital'), question: tx('كيف كانت زيارتك؟', 'How was your visit?'), reply: tx('الدكتور طلب الدفع بالعيادة', 'The doctor asked for payment at the clinic'), result: 'paidOutside', amount: null, finance: 'new', sentAt: ht(R, 5, '19:30'), offNabdi: { kind: 'paidCash' } },
+  { id: 'FU-30352', kind: 'afterVisit', userId: 'U-18742', providerId: null, providerName: null, question: tx('كيف كانت زيارتك؟', 'How was your visit?'), reply: tx('كمّلت مع نفس الطبيب', 'I continued with the same doctor'), result: 'paidOutside', amount: null, finance: 'new', sentAt: ht(R, 3, '18:00'), offNabdi: { kind: 'sameDoctor', monthsFromFirstBooking: 2 } },
 ]
