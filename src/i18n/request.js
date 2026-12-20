@@ -12,7 +12,7 @@ export const NAMESPACES = ['common', 'shell', 'portal']
  * Part files deep-merged into a namespace, so parallel builders never edit the same JSON:
  * messages/<locale>/<ns>/<part>.json (every listed part must exist in both locales, even as {}).
  */
-export const PARTS = {}
+export const PARTS = { portal: ['flow', 'ops', 'growth'] }
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v)
 function deepMerge(a, b) {

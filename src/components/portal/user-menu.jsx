@@ -1,8 +1,9 @@
 'use client'
 
-// User menu (Shell 8:3623 / EN 11:5261; brief §5d): DS Dropdown Menu (w-56) from the header avatar, the sidebar user
-// card and the rail avatar. Label = the user's name · ملفي الشخصي · بيانات الجمعية · المساعدة · English (the other
+// User menu (Shell 3:3757 / EN 5:5661; brief §5d): DS Dropdown Menu (w-56) from the header avatar, the sidebar user
+// card and the rail avatar. Label = name · role (AR and EN) · ملفي الشخصي · الإعدادات · المساعدة · English (the other
 // language, keeps the page) · separator · سجّلي خروجك (destructive → Sign in). Logout lives ONLY here.
+// The role switcher «شوف البوابة كـ…» (brief §6i, not drawn) joins in Wave 1 through `extraItems`.
 // Below md: DS Bottom Sheet menu with 48 rows.
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
@@ -23,8 +24,8 @@ import { DEMO_USER } from '@/components/portal/nav-config'
 import { useCurrentUser } from '@/lib/domain/session'
 
 /** Default targets; onSelect(key) replaces the routing when given. Profile = the signed-in user's own page (Wave 8). */
-const TARGETS = { profile: '/team', settings: '/settings', help: '/help', logout: '/sign-in' }
-const profileHref = (id) => (id ? `/team/users/${encodeURIComponent(id)}` : TARGETS.profile)
+const TARGETS = { profile: '/settings/team', settings: '/settings', help: '/help', logout: '/sign-in' }
+const profileHref = (id) => (id ? `/settings/team/${encodeURIComponent(id)}` : TARGETS.profile)
 const OTHER = { ar: { locale: 'en', label: 'English' }, en: { locale: 'ar', label: 'العربية' } }
 
 export function UserMenu({ trigger, user = DEMO_USER, onLogout, onSelect, extraItems = [], align = 'end', side }) {
@@ -48,8 +49,8 @@ export function UserMenu({ trigger, user = DEMO_USER, onLogout, onSelect, extraI
     { key: 'language', icon: 'translate', label: <span lang={other.locale}>{other.label}</span>, onSelect: switchLanguage },
     { key: 'logout', icon: 'logout', label: t('logout'), variant: 'destructive', separatorBefore: true, onSelect: onLogout ?? go('logout') },
   ]
-  // Figma 8:3925: AR label = name · role; EN 11:5261 = name only.
-  const name = locale === 'ar' && user.role ? `${pick(user.name, locale)} · ${pick(user.role, locale)}` : pick(user.name, locale)
+  // Figma 3:3757 / 5:5661: name · role in both languages.
+  const name = user.role ? `${pick(user.name, locale)} · ${pick(user.role, locale)}` : pick(user.name, locale)
 
   if (!desktop) return <ResponsiveMenu mode="mobile" title={name} trigger={trigger} items={items} />
 

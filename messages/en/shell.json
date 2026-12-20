@@ -5,9 +5,13 @@
     "expand": "Expand sidebar",
     "nabdi": "Nabdi",
     "countDetail": {
-      "cases": "{count} active",
-      "offers": "{count} awaiting your decision",
-      "notifications": "{count} new"
+      "providers": "{count}",
+      "charities": "{count}",
+      "bookings": "{count}",
+      "finance": "{count}",
+      "shipping": "{count}",
+      "noof": "{count}",
+      "supply": "{count}"
     }
   },
   "user": {
@@ -19,18 +23,14 @@
     "quickTour": "Quick tour"
   },
   "header": {
-    "search": "Search cases or people",
+    "search": "Search providers or users",
     "loading": "Loading the page…"
   },
   "search": {
     "title": "Search",
-    "description": "Search cases, beneficiaries, team members or bills, or jump to a page",
+    "description": "Search providers, users or any ID (BK- · OR- · NB-T- · RF- · ST- · PR-…), or jump to a page",
     "open": "Open search",
     "empty": "Nothing matches your search",
-    "goTo": "Go to",
-    "cases": "Cases",
-    "beneficiaries": "Beneficiaries",
-    "team": "Team",
-    "bills": "Invoices & receipts"
+    "goTo": "Go to"
   }
 }

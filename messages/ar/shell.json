@@ -5,32 +5,32 @@
     "expand": "كبّر القائمة",
     "nabdi": "نبضي",
     "countDetail": {
-      "cases": "{count} نشطة",
-      "offers": "{count} بانتظار قراركم",
-      "notifications": "{count} جديدة"
+      "providers": "{count}",
+      "charities": "{count}",
+      "bookings": "{count}",
+      "finance": "{count}",
+      "shipping": "{count}",
+      "noof": "{count}",
+      "supply": "{count}"
     }
   },
   "user": {
     "menu": "قائمة الحساب",
     "profile": "ملفي الشخصي",
-    "settings": "بيانات الجمعية",
+    "settings": "الإعدادات",
     "help": "المساعدة",
     "logout": "سجّلي خروجك",
     "quickTour": "جولة سريعة"
   },
   "header": {
-    "search": "دوّر على حالة أو مستفيد",
+    "search": "دوّر على مزود أو مستخدم",
     "loading": "نجهّز الصفحة…"
   },
   "search": {
     "title": "البحث",
-    "description": "دوّر على حالة أو مستفيد أو أحد من الفريق أو فاتورة، أو روح لأي صفحة",
+    "description": "دوّر على مزود أو مستخدم أو أي رقم (BK- · OR- · NB-T- · RF- · ST- · PR-…)، أو روح لأي صفحة",
     "open": "افتح البحث",
     "empty": "ما لقينا شي يطابق بحثك",
-    "goTo": "روح إلى",
-    "cases": "الحالات",
-    "beneficiaries": "المستفيدون",
-    "team": "الفريق",
-    "bills": "الفواتير والإيصالات"
+    "goTo": "روح إلى"
   }
 }

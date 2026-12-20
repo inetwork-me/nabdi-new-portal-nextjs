@@ -1,12 +1,12 @@
 'use client'
 
-// Portal Sidebar (file A Components · local 4:3570 · RTL 4:1930 / LTR 4:3067; brief §5a).
+// Portal Sidebar (file A Components · local 2:3677 · RTL 2:1974 / LTR 2:3158; brief §5a).
 // w-64 (256) p-3 gap-4 bg-sidebar, 1 px sidebar-border on the inner edge (border-e), full height.
-// Header (px-1 py-2 gap-2): Nabdi tile 44×32 → charity tile (logo 32, icon `lovely`, name Label sm max 2 lines + city
-// Caption) → Collapse Icon Button ghost sm (`sidebar-left`). Groups الحالات · المال · الجمعية (label p-2 Label xs muted)
-// + DS Sidebar Items; counts = Badge primary, soft — SOLID on the active item. Spacer → user card (Avatar sm + name/role
-// + `more`) that opens the User menu (Logout lives there). Copied from the Provider Portal (bed17b4) minus the branch
-// switcher and the «closing» module state.
+// Header (px-1 py-2 gap-2): Nabdi tile 44×32 → admin identity tile (32, primary-soft, icon `shield-tick`; «إدارة نبضي»
+// Label sm + «لوحة الإدارة» Caption) → Collapse Icon Button ghost sm (`sidebar-left`). Dashboard alone on top (no group
+// label), then التشغيل · المال · النمو والتواصل · المنصة (label p-2 Label xs muted) + DS Sidebar Items; counts = Badge
+// primary, soft — SOLID on the active item. Spacer → user card (Avatar sm + name/role + `more`) that opens the User menu
+// (Logout lives there). Copied from the Charity Portal (f97c7a8) with the identity tile in place of the charity tile.
 import * as React from 'react'
 import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
@@ -21,7 +21,7 @@ import { SimpleTooltip } from '@/components/ui/tooltip'
 import { sidebarItemClass } from '@/components/nabdi/sidebar-item'
 import { useEndSide } from '@/components/nabdi/rail-item'
 import { UserMenu } from '@/components/portal/user-menu'
-import { DEMO_CHARITY, DEMO_USER, isActive, visibleGroups } from '@/components/portal/nav-config'
+import { IDENTITY, DEMO_USER, isActive, visibleGroups } from '@/components/portal/nav-config'
 import { withBase } from '@/lib/demo'
 
 /** Nabdi tile: bg-primary + the white logo (Nabdi owns the system; always the first tile). compact = rail 40×32. */
@@ -34,11 +34,11 @@ export function NabdiTile({ className, compact = false }) {
   )
 }
 
-/** Charity logo tile 32: primary-soft + `lovely` 20. Pass `logo` (an element) for the charity's real logo. */
-export function CharityTile({ logo, className }) {
+/** Admin identity tile 32: primary-soft + `shield-tick` 20. */
+export function IdentityTile({ className }) {
   return (
     <span className={cn('inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-md bg-primary-soft text-primary', className)}>
-      {logo ?? <Icon name="lovely" size={20} />}
+      <Icon name={IDENTITY.icon} size={20} />
     </span>
   )
 }
@@ -75,8 +75,6 @@ export function PortalSidebar({
   hiddenModules = [],
   onCollapse,
   collapseLabel,
-  charity = DEMO_CHARITY,
-  charityLogo,
   user = DEMO_USER,
   onLogout,
   className,
@@ -96,11 +94,11 @@ export function PortalSidebar({
     >
       <div className="flex items-center gap-2 px-1 py-2">
         <NabdiTile />
-        <div data-tour="charity" className="flex min-w-0 flex-1 items-center gap-2">
-          <CharityTile logo={charityLogo} />
+        <div data-tour="identity" className="flex min-w-0 flex-1 items-center gap-2">
+          <IdentityTile />
           <span className="flex min-w-0 flex-1 flex-col">
-            <span className="line-clamp-2 type-label-sm text-foreground">{pick(charity.name, locale)}</span>
-            <span className="truncate type-caption text-muted-foreground">{pick(charity.city, locale)}</span>
+            <span className="line-clamp-2 type-label-sm text-foreground">{pick(IDENTITY.name, locale)}</span>
+            <span className="truncate type-caption text-muted-foreground">{pick(IDENTITY.line, locale)}</span>
           </span>
         </div>
         {onCollapse !== null && (
@@ -114,10 +112,17 @@ export function PortalSidebar({
 
       <nav aria-label={t('main')} data-tour="nav" className="-mx-3 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-3">
         {groups.map((g) => (
-          <div key={g.key} role="group" aria-labelledby={`portal-nav-${g.key}`} className="flex flex-col gap-0.5">
-            <div id={`portal-nav-${g.key}`} className="p-2 type-label-xs text-muted-foreground">
-              {g.label[locale]}
-            </div>
+          <div
+            key={g.key}
+            role="group"
+            {...(g.label ? { 'aria-labelledby': `portal-nav-${g.key}` } : { 'aria-label': g.items[0].label[locale] })}
+            className="flex flex-col gap-0.5"
+          >
+            {g.label && (
+              <div id={`portal-nav-${g.key}`} className="p-2 type-label-xs text-muted-foreground">
+                {g.label[locale]}
+              </div>
+            )}
             {g.items.map((i) => (
               <PortalNavItem key={i.module} item={i} label={i.label[locale]} count={counts[i.module]} active={isActive(current, i.href)} />
             ))}

@@ -18,7 +18,7 @@ import { useNavCountsHidden, useNavHref, usePageCrumbs } from '@/components/port
 const DESKTOP = '(min-width: 1024px)'
 
 /**
- * shell = { charity, user, counts, unread, hiddenModules, sidebarCollapsed }.
+ * shell = { user, counts, unread, hiddenModules, sidebarCollapsed }.
  * onCollapsedChange(next): persist the sidebar ⇄ rail choice. onLogout: user menu «سجّلي خروجك».
  */
 export function AppShell({ shell = {}, onCollapsedChange, onLogout, children }) {
@@ -65,7 +65,6 @@ export function AppShell({ shell = {}, onCollapsedChange, onLogout, children }) 
     counts: countsHidden === true ? {} : Array.isArray(countsHidden) ? Object.fromEntries(Object.entries(shell.counts ?? {}).filter(([k]) => !countsHidden.includes(k))) : (shell.counts ?? {}),
     ...(navHref ? { activeHref: navHref } : {}),
     hiddenModules: shell.hiddenModules ?? [],
-    ...(shell.charity ? { charity: shell.charity } : {}),
     ...(shell.user ? { user: shell.user } : {}),
     onLogout,
   }
