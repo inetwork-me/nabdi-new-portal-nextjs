@@ -103,7 +103,7 @@ function generated(u) {
     signIn: 'mobileCode',
     language: n % 6 === 0 ? 'en' : 'ar',
     lastSignIn: u.lastActive ? { at: u.lastActive, device: DEVICES[n % DEVICES.length] } : null,
-    reach: n % 3 === 0 ? ['sms'] : ['sms', 'whatsapp'],
+    reach: n % 3 === 0 && u.id !== 'U-19866' ? ['sms'] : ['sms', 'whatsapp'], // Abdulrahman: SMS + WhatsApp as drawn (B toast 10.8)
     hasApp: true,
     family: [],
     activity: null,

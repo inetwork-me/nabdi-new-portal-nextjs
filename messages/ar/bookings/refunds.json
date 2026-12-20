@@ -1,1 +1,188 @@
-{}
+{
+  "refunds": {
+    "actions": {
+      "approve": "وافق على الاسترداد",
+      "decline": "ارفض",
+      "openSettlement": "افتح التسوية"
+    },
+    "deny": {
+      "finance": "توافق عليه المالية: المبلغ فوق 500 ر.س",
+      "manager": "يوافق عليه المدير المالي: المبلغ فوق 2,000 ر.س",
+      "request": "الدعم والمالية بس يطلبون استرداد"
+    },
+    "header": {
+      "requested": "{name} · {sex, select, female {طلبته} other {طلبه}} {by} {when}",
+      "auto": "{name} · تلقائي {when}"
+    },
+    "alert": {
+      "finance": "المبلغ فوق سقف الدعم (500 ر.س)، فالموافقة عند المالية. تقدر تتابعه من هنا.",
+      "manager": "المبلغ فوق سقف المالية (2,000 ر.س)، فالموافقة عند المدير المالي. تقدر تتابعه من هنا.",
+      "declined": "رفضنا هالاسترداد، والمبلغ ما ينخصم من المزود."
+    },
+    "ladder": {
+      "rows": {
+        "auto": "المستوى 1 · تلقائي",
+        "support": "المستوى 2 · الدعم",
+        "finance": "المستوى 3 · المالية",
+        "financeManager": "المستوى 4 · المدير المالي"
+      },
+      "values": {
+        "auto": "لما يلغي المزود أو ما يحضر",
+        "support": "لين {amount}",
+        "finance": "لين {amount}",
+        "financeManager": "فوق {amount}"
+      },
+      "here": "{value} · هنا الحين"
+    },
+    "details": {
+      "title": "تفاصيل الاسترداد",
+      "amount": "المبلغ المطلوب",
+      "of": "من أصل",
+      "reason": "السبب",
+      "ticket": "التذكرة",
+      "refundedTo": "يرجع إلى",
+      "refundedToValue": "{method} · من 3 لين 5 أيام عمل",
+      "decided": "تاريخ القرار",
+      "declineReason": "سبب الرفض",
+      "declineNote": "ملاحظة للدعم"
+    },
+    "methods": {
+      "mada": "بطاقة مدى",
+      "visa": "بطاقة فيزا"
+    },
+    "fault": {
+      "title": "على مين؟",
+      "label": "غلطة المزود",
+      "on": "ينخصم المبلغ من تسوية {provider} يوم {day}، ويطلع في كشف حسابه.",
+      "onNoSettlement": "ينخصم المبلغ من المزود في التسوية الجاية، ويطلع في كشف حسابه.",
+      "off": "على حساب نبضي، وما ينخصم من المزود.",
+      "settlement": "التسوية",
+      "deducted": "ينخصم من المزود",
+      "released": "رجع للمزود",
+      "decided": "انحفظ القرار، وما يتغيّر الحين",
+      "toastOn": "صار على حساب {provider}",
+      "toastOff": "صار على حساب نبضي"
+    },
+    "patient": {
+      "title": "{sex, select, female {المريضة} other {المريض}}",
+      "name": "الاسم",
+      "userId": "رقم المستخدم",
+      "mobile": "الجوال",
+      "provider": "المزود"
+    },
+    "trail": {
+      "title": "السجل",
+      "requested": "{sex, select, female {طلبته} other {طلبه}} {name}",
+      "requestedDesc": "{when} · {role}",
+      "aboveSupport": "فوق سقف الدعم",
+      "aboveSupportDesc": "انتقل للمالية تلقائي",
+      "aboveFinance": "فوق سقف المالية",
+      "aboveFinanceDesc": "انتقل للمدير المالي تلقائي",
+      "underSupport": "تحت سقف الدعم",
+      "underSupportDesc": "انعتمد على طول",
+      "waitingFinance": "بانتظار موافقة المالية",
+      "waitingManager": "بانتظار موافقة المدير المالي",
+      "payback": "يرجع المبلغ {sex, select, female {للمريضة} other {للمريض}}",
+      "paybackDesc": "{sex, select, female {ونبلغها} other {ونبلغه}} برسالة نصية وواتساب",
+      "approved": "{sex, select, female {وافقت عليه} other {وافق عليه}} {name}",
+      "declined": "{sex, select, female {رفضته} other {رفضه}} {name}",
+      "decidedDesc": "{when} · {role}",
+      "notified": "{sex, select, female {بلّغنا المريضة} other {بلّغنا المريض}}",
+      "notifiedDesc": "برسالة نصية وواتساب · يرجع المبلغ خلال 3 لين 5 أيام عمل",
+      "toldRequester": "أبلغنا {name}",
+      "toldRequesterDesc": "{sex, select, female {ترد} other {يرد}} على {patient}",
+      "toldRequesterTicketDesc": "{sex, select, female {ترد} other {يرد}} على {patient} من التذكرة",
+      "providerCancelled": "{reason}",
+      "providerCancelledDesc": "{when}",
+      "autoApproved": "استرداد تلقائي",
+      "autoApprovedDesc": "انعتمد على طول · {when}"
+    },
+    "approve": {
+      "title": "توافق على استرداد {amount}؟",
+      "bodyProvider": "يرجع لبطاقة {name} خلال 3 لين 5 أيام عمل، وينخصم من تسوية {provider} يوم {day}. يتسجّل في سجل التدقيق باسمك.",
+      "bodyNabdi": "يرجع لبطاقة {name} خلال 3 لين 5 أيام عمل، وعلى حساب نبضي. يتسجّل في سجل التدقيق باسمك.",
+      "back": "رجوع",
+      "confirm": "وافق على الاسترداد",
+      "toast": "وافقنا على استرداد {amount}",
+      "toastProvider": "ينخصم من تسوية {provider} {day} · في سجل التدقيق",
+      "toastNabdi": "على حساب نبضي · في سجل التدقيق"
+    },
+    "decline": {
+      "title": "ترفض الاسترداد؟",
+      "reason": "السبب",
+      "reasonPlaceholder": "اختر السبب",
+      "note": "ملاحظة للدعم",
+      "notePlaceholder": "وش يقول الدعم للمريض؟",
+      "hint": "نبلغ {requester}، و{sex, select, female {ترد} other {يرد}} على {patient} من التذكرة. يتسجّل في سجل التدقيق.",
+      "hintNoTicket": "نبلغ {requester}، و{sex, select, female {ترد} other {يرد}} على {patient}. يتسجّل في سجل التدقيق.",
+      "back": "رجوع",
+      "confirm": "ارفض الاسترداد",
+      "toast": "رفضنا الاسترداد",
+      "toastBody": "أبلغنا {requester} {sex, select, female {ترد} other {يرد}} على {patient}",
+      "drawnNote": "التقرير فيه الفحص كامل مع توقيع المريضة. اعرضوا عليها 200 نقطة تعويض عن التأخير.",
+      "errors": {
+        "reason": "اختر سبب الرفض",
+        "note": "اكتب ملاحظة للدعم"
+      },
+      "reasons": {
+        "visitCompleted": "الزيارة اكتملت حسب تقرير الفريق",
+        "deliveredAsOrdered": "الطلب وصل كامل حسب التوقيع",
+        "outsidePolicy": "الطلب خارج سياسة الاسترداد",
+        "duplicate": "فيه استرداد ثاني لنفس الحجز",
+        "other": "سبب ثاني"
+      }
+    },
+    "request": {
+      "title": "اطلب استرداد",
+      "amount": "المبلغ",
+      "max": "الحد الأعلى {amount}",
+      "maxRefunded": "الحد الأعلى {amount} · رجّعنا {refunded} قبل",
+      "reason": "السبب",
+      "reasonPlaceholder": "اختر السبب",
+      "faultLabel": "غلطة المزود",
+      "faultOn": "ينخصم من تسوية {provider} يوم {day}.",
+      "faultOnNoSettlement": "ينخصم من {provider} في التسوية الجاية.",
+      "faultOff": "على حساب نبضي، وما ينخصم من المزود.",
+      "ladder": {
+        "support": "المبلغ تحت سقف الدعم (500 ر.س)، فينعتمد على طول ويرجع لبطاقة {name}.",
+        "finance": "المبلغ فوق سقف الدعم (500 ر.س)، فيروح للمالية توافق عليه قبل ما يرجع لبطاقة {name}.",
+        "manager": "المبلغ فوق سقف المالية (2,000 ر.س)، فيروح للمدير المالي يوافق عليه قبل ما يرجع لبطاقة {name}."
+      },
+      "none": "رجّعنا مبلغ الطلب كامل، وما بقى شي ينرد.",
+      "cancel": "إلغاء",
+      "submit": {
+        "support": "اعتمد الاسترداد",
+        "finance": "أرسله للمالية",
+        "manager": "أرسله للمدير المالي"
+      },
+      "toast": {
+        "support": "اعتمدنا استرداد {amount}",
+        "supportBody": "{id} · على حساب {provider}",
+        "finance": "أرسلنا الاسترداد للمالية",
+        "manager": "أرسلنا الاسترداد للمدير المالي",
+        "waitingBody": "{id} · {amount} · بانتظار موافقة {approver}"
+      },
+      "kinds": {
+        "booking": "حجز",
+        "homeVisit": "زيارة منزلية",
+        "pharmacy": "طلب صيدلية"
+      },
+      "errors": {
+        "required": "اكتب المبلغ",
+        "max": "أكثر مبلغ تقدر ترجعه {amount}",
+        "reason": "اختر سبب الاسترداد"
+      },
+      "reasons": {
+        "itemMissing": "صنف ما وصل",
+        "wrongItem": "وصل صنف غلط",
+        "damaged": "صنف وصل تالف",
+        "late": "المزود تأخر عن الموعد",
+        "incomplete": "الخدمة ما اكتملت",
+        "overcharged": "انخصم مبلغ زيادة",
+        "other": "سبب ثاني"
+      }
+    },
+    "nabdi": "نبضي",
+    "error": "ما قدرنا نحفظ، جرّب مرة ثانية"
+  }
+}

@@ -1,1 +1,149 @@
-{}
+{
+  "list": {
+    "title": "Bookings & orders",
+    "tabsLabel": "Bookings & orders sections",
+    "tabs": {
+      "bookings": "Bookings",
+      "home-visits": "Home visits",
+      "pharmacy": "Pharmacy orders",
+      "tickets": "Complaints & tickets"
+    },
+    "search": {
+      "bookings": "Search by booking no. or patient",
+      "home-visits": "Search by visit no. or patient",
+      "pharmacy": "Search by order no. or patient",
+      "tickets": "Search by ticket no. or user"
+    },
+    "allCities": "All cities",
+    "allStatuses": "All statuses",
+    "cityLabel": "City",
+    "statusLabel": "Status",
+    "count": {
+      "bookings": "{num} bookings today",
+      "home-visits": "{num} visits this week",
+      "pharmacy": "{num} orders this week",
+      "tickets": "{n, plural, one {1 open ticket} other {{num} open tickets}}",
+      "filtered": {
+        "bookings": "{n, plural, one {1 booking} other {{num} bookings}}",
+        "home-visits": "{n, plural, one {1 visit} other {{num} visits}}",
+        "pharmacy": "{n, plural, one {1 order} other {{num} orders}}",
+        "tickets": "{n, plural, one {1 ticket} other {{num} tickets}}"
+      },
+      "none": "No results for this search",
+      "noOpen": "No open tickets"
+    },
+    "loading": "Loading…",
+    "stats": {
+      "label": "Bookings & orders figures",
+      "bookings": {
+        "today": "Bookings today",
+        "valueThisMonth": "Bookings value this month",
+        "cancelledThisWeek": "Cancelled this week",
+        "attendance": "Attendance"
+      },
+      "home-visits": {
+        "today": "Visits today",
+        "thisWeek": "Visits this week",
+        "avgArrival": "Average arrival time",
+        "late": "Past SLA"
+      },
+      "pharmacy": {
+        "today": "Orders today",
+        "shipping": "Being shipped",
+        "late": "Past SLA",
+        "incomplete": "Arrived incomplete"
+      },
+      "tickets": {
+        "open": "Open tickets",
+        "close": "Close to SLA",
+        "past": "Past SLA",
+        "avgResolution": "Average time to resolve"
+      },
+      "captions": {
+        "teamLate": "Team {n} min late",
+        "noneLate": "All on time",
+        "oldestSince": "Oldest since {day}",
+        "incompleteCaption": "This week · with tickets",
+        "newToday": "{n} new today",
+        "under6h": "Under 6 hours left",
+        "autoEscalated": "Escalated automatically"
+      },
+      "units": {
+        "minutes": "{num} min",
+        "hours": "{num} hours"
+      }
+    },
+    "cols": {
+      "patient": "Patient",
+      "provider": "Provider",
+      "appointment": "Appointment",
+      "pharmacy": "Pharmacy",
+      "date": "Date",
+      "status": "Status",
+      "amount": "Amount",
+      "ticket": "Ticket",
+      "owner": "Owner",
+      "class": "Class",
+      "timeLeft": "Time left",
+      "actions": "Actions"
+    },
+    "showMore": "Show {n, plural, one {1 more booking} other {# more bookings}}",
+    "slaInfo": "Every ticket has one owner and a response time. When time runs out it escalates to the team lead automatically.",
+    "noResults": {
+      "bookings": {
+        "title": "No booking matches this search",
+        "body": "Check the booking number, or search by patient name or mobile."
+      },
+      "home-visits": {
+        "title": "No visit matches this search",
+        "body": "Check the visit number, or search by patient name or mobile."
+      },
+      "pharmacy": {
+        "title": "No order matches this search",
+        "body": "Check the order number, or search by patient name or mobile."
+      },
+      "tickets": {
+        "title": "No ticket matches this search",
+        "body": "Check the ticket number, or search by user name."
+      },
+      "action": "Clear search"
+    },
+    "allClear": {
+      "title": "No open tickets",
+      "body": "Every complaint is resolved. New tickets show here as soon as a user opens one or Noof passes one on.",
+      "action": "Open ticket"
+    },
+    "empty": {
+      "title": "Nothing here yet",
+      "body": "New bookings and orders show here as soon as they come in."
+    },
+    "error": {
+      "title": "We couldn’t load bookings and orders",
+      "body": "The connection dropped. Your data is safe, try again in a moment.",
+      "action": "Try again"
+    },
+    "export": {
+      "toast": {
+        "bookings": "Bookings file ready",
+        "home-visits": "Home visits file ready",
+        "pharmacy": "Pharmacy orders file ready",
+        "tickets": "Tickets file ready"
+      },
+      "cols": {
+        "id": "No.",
+        "patient": "Patient",
+        "user": "User",
+        "service": "Service",
+        "provider": "Provider",
+        "when": "Appointment",
+        "status": "Status",
+        "amount": "Amount (SAR)",
+        "subject": "Subject",
+        "owner": "Owner",
+        "class": "Class",
+        "timeLeft": "Time left",
+        "dueAt": "Ends"
+      }
+    }
+  }
+}

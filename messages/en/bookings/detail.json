@@ -1,1 +1,93 @@
-{}
+{
+  "detail": {
+    "titleOf": "{title} · {name}",
+    "alert": {
+      "providerCancelled": "The provider cancelled, so we refunded the full amount automatically. This is level 1 of the refund ladder and needs no approval.",
+      "cancelledRefunded": "The booking was cancelled and refunded in full.",
+      "refundWaiting": "A refund request is waiting for approval.",
+      "teamLate": "The team is {n} min late for the visit.",
+      "incompleteOne": "{name} reported {item} didn’t arrive.",
+      "incompleteMany": "{name} reported {n} items didn’t arrive.",
+      "lateOrder": "The order is late for delivery.",
+      "openTicket": "There is an open ticket with {team}.",
+      "team": {
+        "super": "management",
+        "operations": "operations",
+        "support": "support",
+        "finance": "finance",
+        "financeManager": "finance",
+        "marketing": "marketing",
+        "supply": "supply",
+        "auditor": "audit"
+      }
+    },
+    "booking": {
+      "title": "Booking details",
+      "service": "Service",
+      "doctor": "Doctor",
+      "team": "Team",
+      "appointment": "Appointment",
+      "gregorian": "Gregorian date",
+      "channel": "Booked through"
+    },
+    "payment": {
+      "title": "Payment",
+      "amount": "Amount",
+      "method": "Method",
+      "commission": "Nabdi commission",
+      "refunded": "Refunded",
+      "refundWaiting": "waiting for approval",
+      "refundDeclined": "declined",
+      "chargedTo": "Charged to provider",
+      "chargedToValue": "Deducted in the {day} settlement",
+      "openRefund": "Open refund {id}"
+    },
+    "items": {
+      "title": "Items · {n}",
+      "missing": "{name} · missing",
+      "totalFree": "Total · free delivery",
+      "total": "Total · delivery {fee}"
+    },
+    "shipping": {
+      "title": "Shipping",
+      "carrier": "Carrier",
+      "waybill": "Waybill no.",
+      "left": "Left the pharmacy",
+      "delivered": "Delivered",
+      "receivedBy": "{when} · received by {name}",
+      "notYet": "Not delivered yet",
+      "notLeft": "Not left yet"
+    },
+    "ticket": {
+      "title": "Linked ticket",
+      "open": "Open",
+      "openLabel": "Open ticket {id}",
+      "resolved": "Resolved"
+    },
+    "activity": {
+      "title": "Activity",
+      "booked": "{channel, select, web {Booked on the website} other {Booked in the app}}",
+      "paid": "Paid {with}",
+      "providerCancelled": "Cancelled by provider",
+      "autoRefund": "Refunded automatically",
+      "notified": "Patient notified",
+      "awaiting": "Waiting for the appointment",
+      "attended": "Attended the appointment",
+      "noShow": "Didn’t show up",
+      "completed": "Visit completed",
+      "refundRequested": "Refund requested",
+      "cancelled": "Booking cancelled",
+      "refunded": "Refunded in full",
+      "teamLeft": "Team set off",
+      "onTheWay": "Team on the way",
+      "teamLate": "Team {n} min late",
+      "ordered": "{channel, select, web {Ordered on the website} other {Ordered in the app}}",
+      "prepared": "Prepared by the pharmacy",
+      "delivered": "Delivered by {carrier}",
+      "reportedMissing": "Reported a missing item",
+      "shipped": "Left with {carrier}",
+      "lateDelivery": "Late for delivery",
+      "onTheWayOrder": "On the way with {carrier}"
+    }
+  }
+}

@@ -1,1 +1,104 @@
-{}
+{
+  "actions": {
+    "openTicket": "افتح تذكرة",
+    "export": "صدّر",
+    "messagePatient": "{sex, select, female {راسل المريضة} other {راسل المريض}}",
+    "requestRefund": "اطلب استرداد",
+    "open": "افتح",
+    "view": "اعرض التفاصيل",
+    "viewRefund": "افتح الاسترداد",
+    "viewTicket": "افتح التذكرة",
+    "options": "خيارات {id}"
+  },
+  "deny": {
+    "message": "الدعم والتشغيل والمشرف العام بس يراسلون المرضى",
+    "ticket": "الدعم والتشغيل والمشرف العام بس يفتحون تذاكر",
+    "refund": "الدعم والمالية والمدير المالي والمشرف العام بس يطلبون استرداد"
+  },
+  "status": {
+    "confirmed": "مؤكد",
+    "attended": "{sex, select, female {حضرت} other {حضر}}",
+    "providerCancelled": "ألغاه المزود",
+    "noShow": "{sex, select, female {ما حضرت} other {ما حضر}}",
+    "onTheWay": "في الطريق",
+    "late": "متأخرة",
+    "lateMinutes": "متأخرة {n} دقيقة",
+    "lateOrder": "متأخر",
+    "scheduled": "مجدولة",
+    "completed": "مكتملة",
+    "completedBooking": "مكتمل",
+    "cancelled": "ملغي",
+    "incomplete": "وصل ناقص",
+    "shipping": "في الشحن",
+    "delivered": "وصل"
+  },
+  "statusLong": {
+    "providerCancelled": "ألغاه المزود"
+  },
+  "ticketStatus": {
+    "open": "مفتوحة",
+    "escalated": "متصعّدة",
+    "resolved": "محلولة"
+  },
+  "ticketClass": {
+    "provider": "المزود",
+    "shipping": "الشحن",
+    "payment": "الدفع",
+    "noof": "نوف"
+  },
+  "team": {
+    "super": "الإدارة",
+    "operations": "العمليات",
+    "support": "الدعم",
+    "finance": "المالية",
+    "financeManager": "المالية",
+    "marketing": "التسويق",
+    "supply": "التوريد",
+    "auditor": "التدقيق"
+  },
+  "payMethod": {
+    "mada": "مدى عبر MyFatoorah",
+    "applePay": "Apple Pay عبر MyFatoorah",
+    "visa": "فيزا عبر MyFatoorah",
+    "tamara": "تمارا"
+  },
+  "payWith": {
+    "mada": "بمدى",
+    "applePay": "بـ Apple Pay",
+    "visa": "بفيزا",
+    "tamara": "بتمارا"
+  },
+  "channel": {
+    "app": "تطبيق نبضي",
+    "web": "موقع نبضي"
+  },
+  "patient": "{sex, select, female {المريضة} other {المريض}}",
+  "person": {
+    "name": "الاسم",
+    "userNo": "رقم المستخدم",
+    "mobile": "الجوال",
+    "city": "المدينة",
+    "address": "العنوان",
+    "provider": "المزود",
+    "openProfile": "افتح ملف {name}"
+  },
+  "message": {
+    "title": "{sex, select, female {راسل المريضة} other {راسل المريض}}",
+    "body": "الرسالة",
+    "placeholder": "اكتب رسالتك…",
+    "caption": "{sex, select, female {ما نرسل للمريضة عبر التطبيق بس، دايم معها قناة ثانية.} other {ما نرسل للمريض عبر التطبيق بس، دايم معه قناة ثانية.}}",
+    "cancel": "إلغاء",
+    "send": "أرسل الرسالة",
+    "errors": {
+      "body": "اكتب الرسالة أول.",
+      "channels": "ما نقدر نرسلها بدون رسالة نصيّة أو واتساب."
+    },
+    "toast": "أرسلنا رسالتك {to}",
+    "drawn": {
+      "BK-48172": "هلا عبدالرحمن، نعتذر عن إلغاء موعدك. رجّعنا المبلغ كامل، وتقدر تحجز موعد ثاني من التطبيق.",
+      "OR-11846": "هلا نورة، وصلتنا ملاحظتك عن الكريم الناقص. الصيدلية بتتحمّل قيمته، وبنرجّع لك المبلغ اليوم."
+    }
+  },
+  "today": "اليوم",
+  "dateTime": "{date} · {time}"
+}

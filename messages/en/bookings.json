@@ -1,1 +1,104 @@
-{}
+{
+  "actions": {
+    "openTicket": "Open ticket",
+    "export": "Export",
+    "messagePatient": "Message patient",
+    "requestRefund": "Request refund",
+    "open": "Open",
+    "view": "View details",
+    "viewRefund": "Open refund",
+    "viewTicket": "Open ticket",
+    "options": "Options for {id}"
+  },
+  "deny": {
+    "message": "Only Support, Operations and the super admin can message patients",
+    "ticket": "Only Support, Operations and the super admin can open tickets",
+    "refund": "Only Support, Finance, the finance manager and the super admin can request refunds"
+  },
+  "status": {
+    "confirmed": "Confirmed",
+    "attended": "Attended",
+    "providerCancelled": "Provider cancelled",
+    "noShow": "No-show",
+    "onTheWay": "On the way",
+    "late": "Late",
+    "lateMinutes": "{n} min late",
+    "lateOrder": "Late",
+    "scheduled": "Scheduled",
+    "completed": "Completed",
+    "completedBooking": "Completed",
+    "cancelled": "Cancelled",
+    "incomplete": "Arrived incomplete",
+    "shipping": "Being shipped",
+    "delivered": "Delivered"
+  },
+  "statusLong": {
+    "providerCancelled": "Cancelled by provider"
+  },
+  "ticketStatus": {
+    "open": "Open",
+    "escalated": "Escalated",
+    "resolved": "Resolved"
+  },
+  "ticketClass": {
+    "provider": "Provider",
+    "shipping": "Shipping",
+    "payment": "Payment",
+    "noof": "Noof"
+  },
+  "team": {
+    "super": "Management",
+    "operations": "Operations",
+    "support": "Support",
+    "finance": "Finance",
+    "financeManager": "Finance",
+    "marketing": "Marketing",
+    "supply": "Supply",
+    "auditor": "Audit"
+  },
+  "payMethod": {
+    "mada": "mada via MyFatoorah",
+    "applePay": "Apple Pay via MyFatoorah",
+    "visa": "Visa via MyFatoorah",
+    "tamara": "Tamara"
+  },
+  "payWith": {
+    "mada": "with mada",
+    "applePay": "with Apple Pay",
+    "visa": "with Visa",
+    "tamara": "with Tamara"
+  },
+  "channel": {
+    "app": "Nabdi app",
+    "web": "Nabdi website"
+  },
+  "patient": "Patient",
+  "person": {
+    "name": "Name",
+    "userNo": "User no.",
+    "mobile": "Mobile",
+    "city": "City",
+    "address": "Address",
+    "provider": "Provider",
+    "openProfile": "Open {name}’s profile"
+  },
+  "message": {
+    "title": "Message patient",
+    "body": "Message",
+    "placeholder": "Write your message…",
+    "caption": "We never message a patient by the app alone. There is always a second channel.",
+    "cancel": "Cancel",
+    "send": "Send message",
+    "errors": {
+      "body": "Write the message first.",
+      "channels": "We can’t send it without SMS or WhatsApp."
+    },
+    "toast": "Message sent to {to}",
+    "drawn": {
+      "BK-48172": "Hi Abdulrahman, sorry your appointment was cancelled. We refunded you in full, and you can book another slot in the app.",
+      "OR-11846": "Hi Noura, we got your note about the missing cream. The pharmacy will cover it, and we’ll refund you today."
+    }
+  },
+  "today": "Today",
+  "dateTime": "{date} · {time}"
+}

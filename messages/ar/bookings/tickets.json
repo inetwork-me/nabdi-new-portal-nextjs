@@ -1,1 +1,171 @@
-{}
+{
+  "tickets": {
+    "actions": {
+      "resolve": "حلّ التذكرة",
+      "escalate": "صعّد",
+      "reassign": "غيّر المسؤول"
+    },
+    "deny": {
+      "handle": "الدعم والتشغيل والمشرف العام بس يتعاملون مع التذاكر",
+      "resolved": "التذكرة محلولة، ما فيه شي ينسوّى عليها",
+      "alreadyEscalated": "التذكرة متصعّدة من قبل. لو تبي تحوّلها لأحد ثاني غيّر المسؤول",
+      "noTargets": "ما فيه أحد ثاني نحوّلها له"
+    },
+    "header": {
+      "meta": "{name} · {sex, select, female {فتحتها} other {فتحها}} {when}"
+    },
+    "response": {
+      "title": "وقت الرد",
+      "owner": "{sex, select, female {المسؤولة} other {المسؤول}}",
+      "ownerNow": "{sex, select, female {المسؤولة الحين} other {المسؤول الحين}}",
+      "before": "{sex, select, female {قبلها} other {قبله}}",
+      "agreed": "الوقت المتفق عليه",
+      "hours": "{n} ساعة",
+      "timeLeft": "الوقت المتبقي",
+      "overBy": "تأخرت",
+      "ends": "ينتهي",
+      "escalatesTo": "بعدها تتصعّد إلى",
+      "resolvedOn": "انحلّت",
+      "resolution": "الحل",
+      "person": "{name} · {title}"
+    },
+    "duration": {
+      "hours": "{n, plural, one {ساعة} two {ساعتين} few {{count} ساعات} other {{count} ساعة}}",
+      "minutes": "{n, plural, one {دقيقة} two {دقيقتين} few {{count} دقائق} other {{count} دقيقة}}",
+      "both": "{hours} و{minutes}"
+    },
+    "alert": {
+      "auto": "خلص وقت الرد قبل {over}، فصعّدناها تلقائي {to}، وأبلغنا {from}.",
+      "manual": "{sex, select, female {صعّدتها} other {صعّدها}} {by} {to}، والسبب: {reason}. وأبلغنا {from}."
+    },
+    "thread": {
+      "user": "{sex, select, female {المستخدمة} other {المستخدم}}",
+      "via": {
+        "app": "من التطبيق",
+        "whatsapp": "واتساب",
+        "providerPortal": "من بوابة المزودين"
+      },
+      "recordedBy": "{sex, select, female {سجّلتها} other {سجّلها}} {name}",
+      "automatic": "تلقائي",
+      "provider": "المزود",
+      "noof": "نوف",
+      "noofInitials": "نف",
+      "when": "{date} {time}",
+      "closed": "التذكرة محلولة، فالرد عليها مقفل. لو رجع المستخدم يشتكي افتح تذكرة جديدة."
+    },
+    "linked": {
+      "order": "الطلب المرتبط",
+      "booking": "الحجز المرتبط",
+      "homeVisit": "الزيارة المرتبطة",
+      "kind": {
+        "pharmacy": "طلب صيدلية",
+        "booking": "حجز",
+        "homeVisit": "زيارة منزلية"
+      },
+      "openAria": "افتح {id}"
+    },
+    "trail": {
+      "title": "مسار التذكرة",
+      "opened": {
+        "app": "{sex, select, female {فتحتها} other {فتحها}} {name} من التطبيق",
+        "whatsapp": "{sex, select, female {فتحتها} other {فتحها}} {name} من واتساب",
+        "providerPortal": "فتحها {name} من بوابة المزودين",
+        "portal": "{sex, select, female {فتحتها} other {فتحها}} {name} من البوابة"
+      },
+      "classed": "صنّفتها نوف: {category}",
+      "automatic": "تلقائي",
+      "taken": "{sex, select, female {استلمتها} other {استلمها}} {name}",
+      "takenDesc": "{when} · {title}",
+      "left": "{left} على الرد",
+      "over": "{over} على الرد",
+      "ends": "ينتهي {when}",
+      "future": "تتصعّد {to}",
+      "futureDesc": "لو ما انحلّت في الوقت",
+      "expired": "خلص وقت الرد",
+      "escalated": "تصعّدت {to}",
+      "autoDesc": "تلقائي · {when}",
+      "escalatedBy": "{sex, select, female {صعّدتها} other {صعّدها}} {name} · {when}",
+      "reassigned": "انتقلت {to}",
+      "reassignedBy": "{sex, select, female {حوّلتها} other {حوّلها}} {name} · {when}",
+      "resolved": "انحلّت التذكرة",
+      "resolvedBy": "{sex, select, female {حلّتها} other {حلّها}} {name} · {when}"
+    },
+    "reply": {
+      "toast": "أرسلنا ردّك {to}",
+      "noteToast": "حفظنا الملاحظة الداخلية",
+      "noteToastBody": "تشوفها فرق نبضي بس"
+    },
+    "new": {
+      "title": "افتح تذكرة",
+      "lead": "التذكرة تاخذ مسؤول واحد ووقت رد من أول ما تنفتح",
+      "user": "المستخدم",
+      "userPlaceholder": "اختر المستخدم",
+      "record": "الحجز أو الطلب",
+      "recordNone": "بدون حجز أو طلب",
+      "category": "التصنيف",
+      "categoryHint": "نوف تقترحه من الوصف",
+      "sla": "وقت الرد",
+      "owner": "المسؤول",
+      "details": "الوصف",
+      "detailsPlaceholder": "اكتب وش صار مع المستخدم",
+      "cancel": "إلغاء",
+      "submit": "افتح التذكرة",
+      "toast": "فتحنا التذكرة {id}",
+      "toastBody": "{sex, select, female {المسؤولة} other {المسؤول}} {owner} · وقت الرد {n} ساعة",
+      "drawn": "الطلب وصل بدون الكريم المرطب، والمبلغ انخصم كامل.",
+      "errors": {
+        "user": "اختر المستخدم",
+        "category": "اختر التصنيف",
+        "sla": "اختر وقت الرد",
+        "owner": "اختر المسؤول",
+        "description": "اكتب وش صار"
+      }
+    },
+    "reassign": {
+      "title": "غيّر المسؤول",
+      "current": "{sex, select, female {المسؤولة الحين} other {المسؤول الحين}}",
+      "to": "المسؤول الجديد",
+      "note": "ملاحظة للمسؤول الجديد",
+      "notePlaceholder": "وش باقي على التذكرة؟",
+      "hint": "وقت الرد ما يتغيّر: {left}.",
+      "cancel": "إلغاء",
+      "submit": "غيّر المسؤول",
+      "toast": "صارت التذكرة عند {name}",
+      "toastBody": "{sex, select, female {أبلغناها} other {أبلغناه}} برسالة داخلية",
+      "drawn": "الصيدلية وافقت تتحمّل قيمة الكريم. باقي الاسترداد وإبلاغ نورة."
+    },
+    "escalate": {
+      "title": "صعّد التذكرة",
+      "to": "صعّدها إلى",
+      "reason": "السبب",
+      "reasonPlaceholder": "اختر السبب",
+      "note": "ملاحظة",
+      "notePlaceholder": "وش يحتاج يعرف؟",
+      "hint": "{sex, select, female {تصير هي المسؤولة} other {يصير هو المسؤول}}، ونبلغ {from}.",
+      "cancel": "إلغاء",
+      "submit": "صعّد التذكرة",
+      "toast": "صعّدنا التذكرة {to}",
+      "toastBody": "{sex, select, female {صارت هي المسؤولة} other {صار هو المسؤول}}",
+      "drawn": "المستخدمة طلبت تعويض فوق قيمة الصنف.",
+      "errors": {
+        "reason": "اختر السبب"
+      }
+    },
+    "resolve": {
+      "title": "حلّ التذكرة",
+      "resolution": "الحل",
+      "resolutionPlaceholder": "اختر الحل",
+      "message": "{sex, select, female {رسالة للمستخدمة} other {رسالة للمستخدم}}",
+      "messageStart": "هلا {name}، ",
+      "hint": "{sex, select, female {نسألها بعدها عن رضاها عن الحل.} other {نسأله بعدها عن رضاه عن الحل.}}",
+      "cancel": "إلغاء",
+      "submit": "{sex, select, female {حلّ وأبلغها} other {حلّ وأبلغه}}",
+      "toast": "حلّينا التذكرة وأبلغنا {name}",
+      "drawn": "هلا نورة، رجّعنا لك 62 ر.س قيمة الكريم، توصلك خلال 3 لين 5 أيام عمل. نعتذر عن الإزعاج.",
+      "errors": {
+        "resolution": "اختر الحل",
+        "message": "اكتب الرسالة أول"
+      }
+    }
+  }
+}

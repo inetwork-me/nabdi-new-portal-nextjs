@@ -1,1 +1,93 @@
-{}
+{
+  "detail": {
+    "titleOf": "{title} · {name}",
+    "alert": {
+      "providerCancelled": "المزود ألغى الموعد، فرجّعنا المبلغ كامل تلقائي. هذا أول مستوى في سلّم الاسترداد وما يحتاج موافقة.",
+      "cancelledRefunded": "انلغى الحجز ورجّعنا المبلغ كامل.",
+      "refundWaiting": "فيه طلب استرداد بانتظار الموافقة.",
+      "teamLate": "الفريق متأخر {n} دقيقة عن موعد الزيارة.",
+      "incompleteOne": "{name} {sex, select, female {بلّغت} other {بلّغ}} إن {item} ما وصل.",
+      "incompleteMany": "{name} {sex, select, female {بلّغت} other {بلّغ}} إن {n, plural, two {صنفين} few {# أصناف} other {# صنف}} ما وصلت.",
+      "lateOrder": "الطلب متأخر عن موعد التوصيل.",
+      "openTicket": "فيه تذكرة مفتوحة عند {team}.",
+      "team": {
+        "super": "الإدارة",
+        "operations": "العمليات",
+        "support": "الدعم",
+        "finance": "المالية",
+        "financeManager": "المالية",
+        "marketing": "التسويق",
+        "supply": "التوريد",
+        "auditor": "التدقيق"
+      }
+    },
+    "booking": {
+      "title": "تفاصيل الحجز",
+      "service": "الخدمة",
+      "doctor": "الطبيب",
+      "team": "الفريق",
+      "appointment": "الموعد",
+      "gregorian": "الموعد بالميلادي",
+      "channel": "الحجز من"
+    },
+    "payment": {
+      "title": "الدفع",
+      "amount": "المبلغ",
+      "method": "طريقة الدفع",
+      "commission": "عمولة نبضي",
+      "refunded": "المسترد",
+      "refundWaiting": "بانتظار الموافقة",
+      "refundDeclined": "مرفوض",
+      "chargedTo": "على المزود",
+      "chargedToValue": "ينخصم من تسوية {day}",
+      "openRefund": "افتح الاسترداد {id}"
+    },
+    "items": {
+      "title": "الأصناف · {n}",
+      "missing": "{name} · ما وصل",
+      "totalFree": "المجموع · التوصيل مجاني",
+      "total": "المجموع · التوصيل {fee}"
+    },
+    "shipping": {
+      "title": "الشحن",
+      "carrier": "الناقل",
+      "waybill": "رقم البوليصة",
+      "left": "طلع من الصيدلية",
+      "delivered": "وصل",
+      "receivedBy": "{when} · {sex, select, female {استلمته} other {استلمه}} {name}",
+      "notYet": "لسه ما وصل",
+      "notLeft": "لسه ما طلع"
+    },
+    "ticket": {
+      "title": "التذكرة المرتبطة",
+      "open": "افتح",
+      "openLabel": "افتح التذكرة {id}",
+      "resolved": "انحلّت"
+    },
+    "activity": {
+      "title": "السجل",
+      "booked": "{sex, select, female {حجزت} other {حجز}} {channel, select, web {من الموقع} other {من التطبيق}}",
+      "paid": "{sex, select, female {دفعت} other {دفع}} {with}",
+      "providerCancelled": "ألغاه المزود",
+      "autoRefund": "رجّعنا المبلغ تلقائي",
+      "notified": "{sex, select, female {أبلغنا المريضة} other {أبلغنا المريض}}",
+      "awaiting": "بانتظار الموعد",
+      "attended": "{sex, select, female {حضرت الموعد} other {حضر الموعد}}",
+      "noShow": "{sex, select, female {ما حضرت الموعد} other {ما حضر الموعد}}",
+      "completed": "اكتملت الزيارة",
+      "refundRequested": "انرفع طلب استرداد",
+      "cancelled": "انلغى الحجز",
+      "refunded": "رجّعنا المبلغ كامل",
+      "teamLeft": "طلع الفريق للزيارة",
+      "onTheWay": "الفريق في الطريق",
+      "teamLate": "الفريق متأخر {n} دقيقة",
+      "ordered": "{sex, select, female {طلبت} other {طلب}} {channel, select, web {من الموقع} other {من التطبيق}}",
+      "prepared": "جهّزته الصيدلية",
+      "delivered": "وصل مع {carrier}",
+      "reportedMissing": "{sex, select, female {بلّغت} other {بلّغ}} إن صنف ناقص",
+      "shipped": "طلع مع {carrier}",
+      "lateDelivery": "متأخر عن موعد التوصيل",
+      "onTheWayOrder": "في الطريق مع {carrier}"
+    }
+  }
+}

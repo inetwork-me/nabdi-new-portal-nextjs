@@ -49,8 +49,8 @@
       "resolved": "Resolved"
     },
     "refunds": {
-      "waitingFinance": "With finance",
-      "waitingManager": "With manager",
+      "waitingFinance": "Waiting for finance",
+      "waitingManager": "Waiting for finance manager",
       "approved": "Approved",
       "approvedBySupport": "Approved by support",
       "approvedByFinance": "Approved by finance",

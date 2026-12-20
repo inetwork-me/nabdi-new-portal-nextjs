@@ -6,7 +6,7 @@
 // Alert under the table.
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
-import { recordHref } from '@/lib/domain/record-href'
+import { bookingHref } from '@/lib/domain/bookings'
 import { shallowEqual, useStore } from '@/lib/store/use-store'
 import { userOrders } from '@/lib/domain/users'
 import { Alert, AlertDescription } from '@/components/ui/alert'
@@ -17,7 +17,7 @@ import { ProviderRowMenu } from '@/components/modules/providers/shared'
 import { useUserText } from '../shared'
 import { ORDER_TONE, useRecordText } from './parts'
 
-const hrefOf = (r) => recordHref('bookings', r)
+const hrefOf = (r) => bookingHref(r)
 
 export function OrdersTab({ user }) {
   const t = useTranslations('users.profile.orders')

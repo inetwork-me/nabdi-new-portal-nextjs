@@ -1,1 +1,171 @@
-{}
+{
+  "tickets": {
+    "actions": {
+      "resolve": "Resolve ticket",
+      "escalate": "Escalate",
+      "reassign": "Reassign"
+    },
+    "deny": {
+      "handle": "Only Support, Operations and the super admin can handle tickets",
+      "resolved": "This ticket is resolved. There is nothing left to do on it",
+      "alreadyEscalated": "This ticket is already escalated. To pass it to someone else, reassign it",
+      "noTargets": "There is no one else to pass it to"
+    },
+    "header": {
+      "meta": "{name} · opened {when}"
+    },
+    "response": {
+      "title": "Response time",
+      "owner": "Owner",
+      "ownerNow": "Owner now",
+      "before": "Before",
+      "agreed": "Agreed time",
+      "hours": "{n} hours",
+      "timeLeft": "Time left",
+      "overBy": "Over by",
+      "ends": "Ends",
+      "escalatesTo": "Then escalates to",
+      "resolvedOn": "Resolved",
+      "resolution": "Resolution",
+      "person": "{name} · {title}"
+    },
+    "duration": {
+      "hours": "{n, plural, one {1 hour} other {{count} hours}}",
+      "minutes": "{n, plural, one {1 minute} other {{count} minutes}}",
+      "both": "{hours} {minutes}"
+    },
+    "alert": {
+      "auto": "Response time ran out {over} ago, so we escalated it to {to}, and told {from}.",
+      "manual": "{by} escalated it to {to}. Reason: {reason}. We told {from}."
+    },
+    "thread": {
+      "user": "User",
+      "via": {
+        "app": "from the app",
+        "whatsapp": "WhatsApp",
+        "providerPortal": "from the provider portal"
+      },
+      "recordedBy": "logged by {name}",
+      "automatic": "Automatic",
+      "provider": "Provider",
+      "noof": "Noof",
+      "noofInitials": "NF",
+      "when": "{date} {time}",
+      "closed": "This ticket is resolved, so replies are closed. If the user comes back, open a new ticket."
+    },
+    "linked": {
+      "order": "Linked order",
+      "booking": "Linked booking",
+      "homeVisit": "Linked home visit",
+      "kind": {
+        "pharmacy": "Pharmacy order",
+        "booking": "Booking",
+        "homeVisit": "Home visit"
+      },
+      "openAria": "Open {id}"
+    },
+    "trail": {
+      "title": "Ticket trail",
+      "opened": {
+        "app": "Opened by {name} in the app",
+        "whatsapp": "Opened by {name} on WhatsApp",
+        "providerPortal": "Opened by {name} in the provider portal",
+        "portal": "Opened by {name} in the portal"
+      },
+      "classed": "Classed by Noof: {category}",
+      "automatic": "Automatic",
+      "taken": "Taken by {name}",
+      "takenDesc": "{when} · {title}",
+      "left": "{left} to reply",
+      "over": "{over} to reply",
+      "ends": "Ends {when}",
+      "future": "Escalates to {to}",
+      "futureDesc": "If not resolved in time",
+      "expired": "Response time ran out",
+      "escalated": "Escalated to {to}",
+      "autoDesc": "Automatic · {when}",
+      "escalatedBy": "By {name} · {when}",
+      "reassigned": "Reassigned to {to}",
+      "reassignedBy": "By {name} · {when}",
+      "resolved": "Ticket resolved",
+      "resolvedBy": "By {name} · {when}"
+    },
+    "reply": {
+      "toast": "Reply sent to {to}",
+      "noteToast": "Internal note saved",
+      "noteToastBody": "Only Nabdi teams can see it"
+    },
+    "new": {
+      "title": "Open ticket",
+      "lead": "A ticket gets one owner and a response time from the moment it opens",
+      "user": "User",
+      "userPlaceholder": "Choose the user",
+      "record": "Booking or order",
+      "recordNone": "No booking or order",
+      "category": "Class",
+      "categoryHint": "Noof suggests it from the description",
+      "sla": "Response time",
+      "owner": "Owner",
+      "details": "Description",
+      "detailsPlaceholder": "Write what happened to the user",
+      "cancel": "Cancel",
+      "submit": "Open ticket",
+      "toast": "Ticket {id} opened",
+      "toastBody": "Owner {owner} · {n}-hour response time",
+      "drawn": "The order came without the moisturising cream, and she was charged in full.",
+      "errors": {
+        "user": "Choose the user",
+        "category": "Choose a class",
+        "sla": "Choose a response time",
+        "owner": "Choose an owner",
+        "description": "Write what happened"
+      }
+    },
+    "reassign": {
+      "title": "Reassign",
+      "current": "Current owner",
+      "to": "New owner",
+      "note": "Note for the new owner",
+      "notePlaceholder": "What is left on this ticket?",
+      "hint": "The response time stays the same: {left}.",
+      "cancel": "Cancel",
+      "submit": "Reassign",
+      "toast": "Ticket now with {name}",
+      "toastBody": "We told {sex, select, female {her} other {him}} with an internal message",
+      "drawn": "The pharmacy agreed to cover the cream. Left: the refund and telling Noura."
+    },
+    "escalate": {
+      "title": "Escalate ticket",
+      "to": "Escalate to",
+      "reason": "Reason",
+      "reasonPlaceholder": "Choose a reason",
+      "note": "Note",
+      "notePlaceholder": "What do they need to know?",
+      "hint": "{sex, select, female {She becomes} other {He becomes}} the owner, and we tell {from}.",
+      "cancel": "Cancel",
+      "submit": "Escalate ticket",
+      "toast": "Ticket escalated to {to}",
+      "toastBody": "{sex, select, female {She is} other {He is}} now the owner",
+      "drawn": "The user asked for compensation above the item’s value.",
+      "errors": {
+        "reason": "Choose a reason"
+      }
+    },
+    "resolve": {
+      "title": "Resolve ticket",
+      "resolution": "Resolution",
+      "resolutionPlaceholder": "Choose a resolution",
+      "message": "Message to the user",
+      "messageStart": "Hi {name}, ",
+      "hint": "We then ask {sex, select, female {her how happy she is} other {him how happy he is}} with the fix.",
+      "cancel": "Cancel",
+      "submit": "Resolve and tell {sex, select, female {her} other {him}}",
+      "toast": "Ticket resolved and {name} told",
+      "drawn": "Hi Noura, we refunded SAR 62 for the cream. It reaches you in 3 to 5 working days. Sorry for the trouble.",
+      "errors": {
+        "resolution": "Choose a resolution",
+        "message": "Write the message first"
+      }
+    }
+  }
+}

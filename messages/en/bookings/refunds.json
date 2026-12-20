@@ -1,1 +1,188 @@
-{}
+{
+  "refunds": {
+    "actions": {
+      "approve": "Approve refund",
+      "decline": "Decline",
+      "openSettlement": "Open settlement"
+    },
+    "deny": {
+      "finance": "Finance approves this: the amount is above SAR 500",
+      "manager": "The finance manager approves this: the amount is above SAR 2,000",
+      "request": "Only support and finance request refunds"
+    },
+    "header": {
+      "requested": "{name} · requested by {by} {when}",
+      "auto": "{name} · automatic {when}"
+    },
+    "alert": {
+      "finance": "The amount is above the support ceiling (SAR 500), so finance approves it. You can follow it from here.",
+      "manager": "The amount is above the finance ceiling (SAR 2,000), so the finance manager approves it. You can follow it from here.",
+      "declined": "This refund was declined, and nothing comes off the provider."
+    },
+    "ladder": {
+      "rows": {
+        "auto": "Level 1 · Automatic",
+        "support": "Level 2 · Support",
+        "finance": "Level 3 · Finance",
+        "financeManager": "Level 4 · Finance manager"
+      },
+      "values": {
+        "auto": "When the provider cancels or doesn’t show",
+        "support": "Up to {amount}",
+        "finance": "Up to {amount}",
+        "financeManager": "Above {amount}"
+      },
+      "here": "{value} · here now"
+    },
+    "details": {
+      "title": "Refund details",
+      "amount": "Amount requested",
+      "of": "Out of",
+      "reason": "Reason",
+      "ticket": "Ticket",
+      "refundedTo": "Refunded to",
+      "refundedToValue": "{method} · in 3 to 5 working days",
+      "decided": "Decided on",
+      "declineReason": "Decline reason",
+      "declineNote": "Note to support"
+    },
+    "methods": {
+      "mada": "mada card",
+      "visa": "Visa card"
+    },
+    "fault": {
+      "title": "Who pays?",
+      "label": "Provider at fault",
+      "on": "The amount comes off {provider}’s settlement on {day} and shows in their statement.",
+      "onNoSettlement": "The amount comes off the provider’s next settlement and shows in their statement.",
+      "off": "Nabdi pays; nothing comes off the provider.",
+      "settlement": "Settlement",
+      "deducted": "Deducted from provider",
+      "released": "Back to the provider",
+      "decided": "The decision is saved and can’t change now",
+      "toastOn": "Now charged to {provider}",
+      "toastOff": "Now charged to Nabdi"
+    },
+    "patient": {
+      "title": "Patient",
+      "name": "Name",
+      "userId": "User no.",
+      "mobile": "Mobile",
+      "provider": "Provider"
+    },
+    "trail": {
+      "title": "Activity",
+      "requested": "Requested by {name}",
+      "requestedDesc": "{when} · {role}",
+      "aboveSupport": "Above the support ceiling",
+      "aboveSupportDesc": "Moved to finance automatically",
+      "aboveFinance": "Above the finance ceiling",
+      "aboveFinanceDesc": "Moved to the finance manager automatically",
+      "underSupport": "Under the support ceiling",
+      "underSupportDesc": "Approved straight away",
+      "waitingFinance": "Waiting for finance approval",
+      "waitingManager": "Waiting for finance manager approval",
+      "payback": "Money back to the patient",
+      "paybackDesc": "We tell {sex, select, female {her} other {him}} by SMS and WhatsApp",
+      "approved": "Approved by {name}",
+      "declined": "Declined by {name}",
+      "decidedDesc": "{when} · {role}",
+      "notified": "Patient told",
+      "notifiedDesc": "By SMS and WhatsApp · money back in 3 to 5 working days",
+      "toldRequester": "{name} told",
+      "toldRequesterDesc": "{sex, select, female {She} other {He}} replies to {patient}",
+      "toldRequesterTicketDesc": "{sex, select, female {She} other {He}} replies to {patient} from the ticket",
+      "providerCancelled": "{reason}",
+      "providerCancelledDesc": "{when}",
+      "autoApproved": "Automatic refund",
+      "autoApprovedDesc": "Approved straight away · {when}"
+    },
+    "approve": {
+      "title": "Approve a {amount} refund?",
+      "bodyProvider": "It goes back to {name}’s card in 3 to 5 working days and comes off {provider}’s settlement on {day}. It is logged in the audit log under your name.",
+      "bodyNabdi": "It goes back to {name}’s card in 3 to 5 working days, and Nabdi pays. It is logged in the audit log under your name.",
+      "back": "Back",
+      "confirm": "Approve refund",
+      "toast": "{amount} refund approved",
+      "toastProvider": "Off {provider}’s {day} settlement · in the audit log",
+      "toastNabdi": "Charged to Nabdi · in the audit log"
+    },
+    "decline": {
+      "title": "Decline the refund?",
+      "reason": "Reason",
+      "reasonPlaceholder": "Pick a reason",
+      "note": "Note to support",
+      "notePlaceholder": "What should support tell the patient?",
+      "hint": "We tell {requester}, who replies to {patient} from the ticket. It is logged in the audit log.",
+      "hintNoTicket": "We tell {requester}, who replies to {patient}. It is logged in the audit log.",
+      "back": "Back",
+      "confirm": "Decline refund",
+      "toast": "Refund declined",
+      "toastBody": "We told {requester} to reply to {patient}",
+      "drawnNote": "The report shows a full check-up signed by the patient. Offer her 200 points for the delay.",
+      "errors": {
+        "reason": "Pick a decline reason",
+        "note": "Write a note to support"
+      },
+      "reasons": {
+        "visitCompleted": "The visit was completed per the team’s report",
+        "deliveredAsOrdered": "The order arrived complete per the signed receipt",
+        "outsidePolicy": "Outside the refund policy",
+        "duplicate": "Another refund already covers this booking",
+        "other": "Another reason"
+      }
+    },
+    "request": {
+      "title": "Request refund",
+      "amount": "Amount",
+      "max": "Up to {amount}",
+      "maxRefunded": "Up to {amount} · {refunded} already refunded",
+      "reason": "Reason",
+      "reasonPlaceholder": "Pick a reason",
+      "faultLabel": "Provider at fault",
+      "faultOn": "Comes off {provider}’s settlement on {day}.",
+      "faultOnNoSettlement": "Comes off {provider}’s next settlement.",
+      "faultOff": "Nabdi pays; nothing comes off the provider.",
+      "ladder": {
+        "support": "The amount is under the support ceiling (SAR 500), so it is approved straight away and goes back to {name}’s card.",
+        "finance": "The amount is above the support ceiling (SAR 500), so finance approves it before it goes back to {name}’s card.",
+        "manager": "The amount is above the finance ceiling (SAR 2,000), so the finance manager approves it before it goes back to {name}’s card."
+      },
+      "none": "The full amount is already refunded; nothing is left to refund.",
+      "cancel": "Cancel",
+      "submit": {
+        "support": "Approve refund",
+        "finance": "Send to finance",
+        "manager": "Send to finance manager"
+      },
+      "toast": {
+        "support": "{amount} refund approved",
+        "supportBody": "{id} · charged to {provider}",
+        "finance": "Refund sent to finance",
+        "manager": "Refund sent to the finance manager",
+        "waitingBody": "{id} · {amount} · waiting for {approver}"
+      },
+      "kinds": {
+        "booking": "Booking",
+        "homeVisit": "Home visit",
+        "pharmacy": "Pharmacy order"
+      },
+      "errors": {
+        "required": "Enter the amount",
+        "max": "The most you can refund is {amount}",
+        "reason": "Pick a refund reason"
+      },
+      "reasons": {
+        "itemMissing": "Item missing",
+        "wrongItem": "Wrong item delivered",
+        "damaged": "Item arrived damaged",
+        "late": "The provider was late",
+        "incomplete": "The service wasn’t completed",
+        "overcharged": "Charged too much",
+        "other": "Another reason"
+      }
+    },
+    "nabdi": "Nabdi",
+    "error": "Couldn’t save. Try again"
+  }
+}
