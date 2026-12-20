@@ -95,6 +95,11 @@ const COPY = {
     saveConfirm: 'احفظ',
     settingsToast: 'انحفظت الإعدادات',
     lastChange: 'آخر وقت من 1:00 م إلى 2:00 م',
+    newLastChange: 'آخر وقت من 2:00 م إلى 2:30 م',
+    ticketSubject: 'تأخر الشحنة SH-90377',
+    internalNote: 'ملاحظة داخلية',
+    linkedShipment: 'الشحنة المرتبطة',
+    vat: 'الرسوم شاملة الضريبة · نفس اليوم 19.13 + 2.87 ضريبة · اليوم الثاني 17.39 + 2.61 ضريبة',
     oto: 'اليوم · 9:41 ص',
     deny: 'المدقق يشوف بس',
     denyZone: 'المدير المالي والمشرف العام بس يضيفون مناطق',
@@ -125,7 +130,7 @@ const COPY = {
     emptyAction: 'View shipments',
     detailAlert: '1 day late: OTO says the address is missing the building number. Aramex will try again today before 8:00 pm.',
     steps: ['Order placed', 'Waybill created automatically', 'Picked up by carrier', 'Delivery attempt failed', 'Second attempt', 'Delivered'],
-    secondAttempt: 'today before 8:00 pm',
+    secondAttempt: 'Today before 8:00 pm',
     pharmacy: 'Dar Al-Dawa Pharmacy · Al Rawdah branch',
     items: '3 items · 1 needs cooling',
     fee: 'SAR 25 · next day',
@@ -168,6 +173,11 @@ const COPY = {
     saveConfirm: 'Save',
     settingsToast: 'Settings saved',
     lastChange: 'Cut-off from 1:00 pm to 2:00 pm',
+    newLastChange: 'Cut-off from 2:00 pm to 2:30 pm',
+    ticketSubject: 'Shipment SH-90377 delayed',
+    internalNote: 'Internal note',
+    linkedShipment: 'Linked shipment',
+    vat: 'Fees include VAT · Same day SAR 19.13 + 2.87 VAT · Next day SAR 17.39 + 2.61 VAT',
     oto: 'Today · 9:41 am',
     deny: 'Auditors can only view',
     denyZone: null,
@@ -304,6 +314,19 @@ for (const locale of ['ar', 'en']) {
 
     const state = await stored(page)
     expect(state.data.tickets.find((t) => t.id === 'NB-T-2327')).toMatchObject({ shipmentId: 'SH-90377', category: 'shipping', ownerId: 'AD-02' })
+
+    // M2: the ticket shows the subject from the shipment, the note as an internal staff note, and links back.
+    await page.goto(`${locale}/bookings/tickets/NB-T-2327/`, { waitUntil: 'networkidle' })
+    const detail = page.locator('[data-slot="ticket-detail"]')
+    await expect(detail).toContainText(c.ticketSubject)
+    const first = detail.locator('[data-slot="ticket-message"]').first()
+    await expect(first).toHaveAttribute('data-kind', 'note')
+    await expect(first).toContainText(c.internalNote)
+    const source = detail.locator('[data-slot="ticket-source"]:visible')
+    await expect(source).toContainText(c.linkedShipment)
+    await expect(source).toContainText('SH-90377')
+    await source.getByRole('link').click()
+    await expect(page).toHaveURL(/\/shipping\/SH-90377\/?$/)
   })
 
   test(`${locale}: zones — ZN-01 → Edit (22 / 20 / 15 Rajab) → Confirm → toast → pending + AU-20931; New zone → ZN-05`, async ({ page }) => {
@@ -317,6 +340,7 @@ for (const locale of ['ar', 'en']) {
     await expect(edit.locator('input').first()).toHaveValue('22')
     await expect(edit.locator('input').nth(1)).toHaveValue('20')
     await expect(edit).toContainText(c.gregorian)
+    await expect(edit.locator('[data-slot="zone-vat-split"]')).toHaveText(c.vat)
     await edit.getByRole('button', { name: c.continue, exact: true }).click()
     const confirm = page.getByTestId('zone-confirm')
     await expect(confirm).toContainText(c.confirmTitle)
@@ -327,6 +351,13 @@ for (const locale of ['ar', 'en']) {
     let state = await stored(page)
     expect(state.data.zones.find((z) => z.id === 'ZN-01').pendingFees).toMatchObject({ sameDay: 2200, from: '2026-12-24', auditId: 'AU-20931' })
     expect(state.data.audit.find((a) => a.id === 'AU-20931')).toMatchObject({ action: 'zone.fee', at: '2026-12-17T09:12:00+03:00' })
+
+    // M1: reopening the scheduled change → nothing edited → «كمّل» disabled (no second audit).
+    await rowMenu(page, 'ZN-01', c.editFees)
+    await expect(edit.locator('input').first()).toHaveValue('22')
+    await expect(edit.getByRole('button', { name: c.continue, exact: true })).toBeDisabled()
+    await page.keyboard.press('Escape')
+    await expect(edit).toBeHidden()
 
     await pageAction(page, 'primary', c.newZone)
     const add = page.getByTestId('zone-new')
@@ -367,6 +398,10 @@ for (const locale of ['ar', 'en']) {
     expect(state.data.shippingSettings.sameDayCutoff).toBe('14:30')
     expect(state.data.audit[0]).toMatchObject({ action: 'shipping.settings', appliesFrom: '2026-12-18' })
     expect(state.data.shippingSettings.lastChangeId).toBe(state.data.audit[0].id)
+    // S2 + S3: neutral audit wording; the link opens that entry; S5-style focus stays on the tab root.
+    const last = root.locator('[data-slot="shipping-last-change"]')
+    await expect(last).toContainText(c.newLastChange)
+    await expect(last.getByRole('link')).toHaveAttribute('href', new RegExp(`/settings/audit/${state.data.audit[0].id}/?$`))
   })
 
   test(`${locale}: ?as=auditor — export open; New zone, Save, Notify disabled with the tooltip`, async ({ page }) => {

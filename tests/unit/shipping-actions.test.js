@@ -75,6 +75,10 @@ describe('open a ticket (C 1019:3211 → toast 1019:3939, decision 4)', () => {
     const t = getState().data.tickets.find((x) => x.id === 'NB-T-2327')
     expect(t).toMatchObject({ category: 'shipping', userId: 'U-20951', ownerId: 'AD-02', shipmentId: 'SH-90377', orderRef: 'OR-55844', source: 'shipping', status: 'open' })
     expect(ship('SH-90377').ticketIds).toEqual(['NB-T-2327'])
+    // M2: the note is an internal staff note by the acting admin, the subject comes from the shipment.
+    expect(t.subject).toEqual({ ar: 'تأخر الشحنة SH-90377', en: 'Shipment SH-90377 delayed' })
+    expect(t.detail.messages[0]).toMatchObject({ id: 'M1', kind: 'note', authorId: 'AD-01', body: { ar: note.ar } })
+    expect(t.detail.messages[0].recordedBy).toBeUndefined()
     expect(S.openShipmentTicket({ shipmentId: 'SH-90377', note: 'again' }).id).toBe('NB-T-2328')
   })
   it('an empty note or a role without shipping.ticket opens nothing', () => {
@@ -101,12 +105,27 @@ describe('zone fees (C 1019:3328 → 1019:3747 → toast 1019:3961, decision 7)'
     expect(res).toMatchObject({ zoneId: 'ZN-01', auditId: 'AU-20931', appliesFrom: R15 })
     const a = getState().data.audit[0]
     expect(a).toMatchObject({ id: 'AU-20931', at: '2026-12-17T09:12:00+03:00', area: 'shipping', action: 'zone.fee', appliesFrom: R15, reason: null })
-    expect(a.before.ar).toBe('نفس اليوم 25 ر.س')
-    expect(a.after.en).toBe('Same day SAR 22')
+    expect(a.before.ar).toBe('نفس اليوم 25 ر.س شامل الضريبة (21.74 + 3.26)')
+    expect(a.after.en).toBe('Same day SAR 22 incl. VAT (19.13 + 2.87)')
+    expect(a.changes[0]).toMatchObject({ key: 'sameDay', toSplit: { gross: 2200, net: 1913, vat: 287 }, fromSplit: { net: 2174, vat: 326 } })
+    expect(S.feeSplitText(2200)).toEqual({ ar: 'شامل الضريبة: 19.13 + 2.87 ضريبة', en: 'Incl. VAT: SAR 19.13 + 2.87 VAT' })
     expect(zone('ZN-01').fees.sameDay).toBe(2500)
     expect(zone('ZN-01').pendingFees).toEqual({ sameDay: 2200, from: R15, auditId: 'AU-20931' })
     expect(S.zoneFeesOn(zone('ZN-01')).sameDay).toBe(2500)
     expect(S.zoneFeesOn(zone('ZN-01'), R15).sameDay).toBe(2200)
+  })
+  it('M1: reopening a scheduled change compares with its target; the same change again is refused (no second audit)', () => {
+    S.changeZoneFees({ zoneId: 'ZN-01', sameDay: 2200, nextDay: 2000, appliesFrom: R15 })
+    const z = zone('ZN-01')
+    expect(S.zoneTargetFees(z)).toMatchObject({ sameDay: 2200, nextDay: 2000, from: R15 })
+    expect(S.zoneFeeErrors(z, { sameDay: 2200, nextDay: 2000, appliesFrom: R15 })).toEqual({ unchanged: true })
+    const audits = getState().data.audit.length
+    expect(S.changeZoneFees({ zoneId: 'ZN-01', sameDay: 2200, nextDay: 2000, appliesFrom: R15 })).toBeNull()
+    expect(getState().data.audit.length).toBe(audits)
+    expect(zone('ZN-01').pendingFees).toEqual({ sameDay: 2200, from: R15, auditId: 'AU-20931' })
+    // A different fee or date is still a change.
+    expect(S.zoneFeeErrors(z, { sameDay: 2100, nextDay: 2000, appliesFrom: R15 })).toEqual({})
+    expect(S.zoneFeeErrors(z, { sameDay: 2200, nextDay: 2000, appliesFrom: fromHijri(1448, 7, 16) })).toEqual({})
   })
   it('any other change → the next AU id now; both fees in one sentence', () => {
     const diff = S.zoneFeeDiff(zone('ZN-01'), { sameDay: 2200, nextDay: 1800 })
@@ -135,6 +154,13 @@ describe('new zone (C 1019:3586 → toast 1019:3983)', () => {
     expect(S.zoneStatus(zone('ZN-05'))).toEqual({ key: 'scheduled', from: R15 })
     expect(S.zoneCityOptions(getState())).toEqual(['hail', 'tabuk', 'jazan', 'najran'])
     expect(getState().data.audit[0]).toMatchObject({ id: res.auditId, action: 'zone.add', appliesFrom: R15 })
+    expect(getState().data.audit[0].after.ar).toBe('اليوم الثاني 30 ر.س شامل الضريبة (26.09 + 3.91)')
+    expect(zone('ZN-05').name).toEqual({ ar: 'القصيم', en: 'Qassim' })
+  })
+  it('new zone names: region / city names get both languages; any other name is stored as typed', () => {
+    expect(S.newZoneNames('Qassim', ['buraydah'])).toEqual({ ar: 'القصيم', en: 'Qassim' })
+    expect(S.newZoneNames('بريدة، عنيزة', ['buraydah', 'unaizah'])).toEqual({ ar: 'بريدة، عنيزة', en: 'Buraydah, Unaizah' })
+    expect(S.newZoneNames('الشمال', ['hail', 'tabuk'])).toEqual({ ar: 'الشمال', en: 'الشمال' })
   })
   it('validation: name, cities, next day', () => {
     const e = S.newZoneErrors(getState(), { name: ' ', cities: [], sameDay: null, nextDay: null, startsAt: R15 })
@@ -153,6 +179,12 @@ describe('shipping settings (C 1019:3805 → toast 1019:4005)', () => {
     expect(res.appliesFrom).toBe(fromHijri(1448, 7, 9))
     expect(getState().data.shippingSettings).toMatchObject({ sameDayCutoff: '14:30', lastChangeId: res.auditId })
     expect(S.lastSettingsChange(getState())).toMatchObject({ id: res.auditId, action: 'shipping.settings', before: { ar: '2:00 م' }, after: { en: '2:30 pm' } })
+    // S2: the audit «التغيير» is neutral (we-form), never the dialog's «طفّيت» / "You turned off".
+    expect(S.lastSettingsChange(getState()).change).toEqual({ ar: 'آخر وقت من 2:00 م إلى 2:30 م', en: 'Cut-off from 2:00 pm to 2:30 pm' })
+    expect(S.settingsAuditChange(S.settingsDiff(getState().data.shippingSettings, { autoWaybill: false, carrierRule: 'fastest' }))).toEqual({
+      ar: 'طفّينا «تطلع البوليصة تلقائي»، واختيار شركة الشحن صار «الأسرع دايم»',
+      en: 'Turned off “Create the waybill automatically”; carrier choice is now “Always the fastest”',
+    })
   })
   it('clock labels; finance manager cannot save', () => {
     expect(S.clockLabel('12:00')).toEqual({ ar: '12:00 م', en: '12:00 pm' })

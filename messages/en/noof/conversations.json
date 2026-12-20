@@ -39,7 +39,8 @@
         "channel": "Channel",
         "status": "Status",
         "time": "Last message",
-        "messages": "Messages"
+        "messages": "Messages",
+        "sheet": "Conversations"
       }
     },
     "handed": {
@@ -106,7 +107,7 @@
     "dialogs": {
       "takeOver": {
         "title": "Take over the conversation?",
-        "body": "Noof pauses and {name} gets: “{intro}” You can hand it back to Noof later.",
+        "body": "Noof pauses and {name} gets: “This is {admin} from the Nabdi team.” You can hand it back to Noof later.",
         "confirm": "Take over"
       },
       "handBack": {

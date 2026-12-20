@@ -61,6 +61,10 @@
         "booking": "حجز",
         "homeVisit": "زيارة منزلية"
       },
+      "shipmentTitle": "الشحنة المرتبطة",
+      "shipment": "الشحنة",
+      "conversationTitle": "المحادثة المرتبطة",
+      "conversation": "المحادثة",
       "openAria": "افتح {id}"
     },
     "trail": {

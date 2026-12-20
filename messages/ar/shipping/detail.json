@@ -77,6 +77,8 @@
       "feeError": "اكتب رسوم صحيحة",
       "dateError": "اختر تاريخ من بكرة وطالع",
       "unchangedError": "ما غيّرت شي في الرسوم",
+      "vat": "الرسوم شاملة الضريبة · {parts}",
+      "vatPart": "{key, select, sameDay {نفس اليوم} other {اليوم الثاني}} {net} + {vat} ضريبة",
       "cancel": "إلغاء",
       "continue": "كمّل"
     },

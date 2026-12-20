@@ -10,7 +10,7 @@ import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { Link, useRouter } from '@/i18n/navigation'
 import { DEMO_TODAY, toHijri } from '@/lib/dates'
-import { csvDocument } from '@/lib/csv'
+import { xlsxDocument, XLSX_TYPE } from '@/lib/xlsx'
 import { downloadBlob } from '@/lib/pdf'
 import { useHydrated, useStore } from '@/lib/store/use-store'
 import {
@@ -112,8 +112,9 @@ export function ConversationsTab({ forced } = {}) {
     const entry = exportConversations({ file, rows: data.length })
     if (!entry) return notify.error(tn('export.error'))
     const keys = ['id', 'channel', 'status', 'time', 'messages']
-    const table = [keys.map((k) => t(`export.${k}`)), ...data.map((r) => [r.id, x.channel(r.channel), x.status(r.status), x.when(r.at), r.messages])]
-    downloadBlob(file, new Blob([csvDocument(table)], { type: 'text/csv;charset=utf-8' }))
+    const table = [keys.map((k) => t(`export.${k}`)), ...data.map((r) => [r.id, x.channel(r.channel), x.status(r.status), x.absolute(r.at), r.messages])]
+    const bytes = xlsxDocument(table, { sheet: t('export.sheet'), rtl: x.locale === 'ar' })
+    downloadBlob(file, new Blob([bytes], { type: XLSX_TYPE }))
     notify.success(tn('export.toast'), { description: file })
   }
   const actions = { export: { label: tn('actions.export'), icon: 'export', onClick: doExport, disabledReason: access.reason('conversations.export') } }

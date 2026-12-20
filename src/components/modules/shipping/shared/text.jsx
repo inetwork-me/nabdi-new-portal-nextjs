@@ -46,10 +46,17 @@ export function useShipText() {
       /** «24 ديسمبر 2026» / "24 Dec 2026". */
       gregorian: (iso) => (iso ? formatGregorian(String(iso).slice(0, 10), locale) : ''),
       clock: (iso) => (iso ? clock(iso) : ''),
+      /** Absolute Hijri day + time for files that outlive the day: «7 رجب 1448 8:00 م» / "7 Rajab 1448 8:00 pm". */
+      absolute: (iso) => (iso ? `${day(iso, true)} ${clock(iso)}` : ''),
       /** «اليوم 6:00 م» / "Today 6:00 pm". */
       when: (iso) => (iso ? rel(iso, 'time') : '—'),
       /** «اليوم قبل 8:00 م» / "today before 8:00 pm". */
       before: (iso) => (iso ? rel(iso, 'before') : '—'),
+      /** The same as a caption on its own: «اليوم قبل 8:00 م» / "Today before 8:00 pm" (Figma 1023:6717). */
+      beforeCaption: (iso) => {
+        const s = iso ? rel(iso, 'before') : '—'
+        return s.charAt(0).toUpperCase() + s.slice(1)
+      },
       /** «الثلاثاء 6 رجب · 3:12 م» / "Tue 6 Rajab · 3:12 pm". */
       stamp: (iso) => `${weekdayName(String(iso).slice(0, 10), locale, locale === 'ar' ? 'long' : 'short')} ${day(iso)} · ${clock(iso)}`,
       carrier: (k) => pick(CARRIER_NAME[k] ?? { ar: k, en: k }, locale),

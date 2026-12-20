@@ -40,6 +40,12 @@ export function useNoofText() {
       pick: pk,
       num,
       clock: (iso) => (iso ? clock(iso) : ''),
+      /** Absolute Hijri day + time for exported files: «8 رجب 1448 4:19 م» / "8 Rajab 1448 4:19 pm". */
+      absolute: (iso) => {
+        if (!iso) return ''
+        const h = toHijri(riyadhDay(iso))
+        return `${day(iso)} ${h.year} ${clock(iso)}`
+      },
       /** «اليوم · 4:19 م» / "Today · 4:19 pm"; «أمس · …»; another day «7 رجب · 9:02 ص». */
       when: (iso) => {
         if (!iso) return '—'

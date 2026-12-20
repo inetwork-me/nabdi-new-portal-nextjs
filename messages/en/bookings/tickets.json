@@ -61,6 +61,10 @@
         "booking": "Booking",
         "homeVisit": "Home visit"
       },
+      "shipmentTitle": "Linked shipment",
+      "shipment": "Shipment",
+      "conversationTitle": "Linked conversation",
+      "conversation": "Noof conversation",
       "openAria": "Open {id}"
     },
     "trail": {

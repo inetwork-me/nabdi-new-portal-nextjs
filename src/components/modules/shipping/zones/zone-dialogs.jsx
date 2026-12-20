@@ -19,9 +19,11 @@ import { formatAmount } from '@/lib/money'
 import { useStore } from '@/lib/store/use-store'
 import {
   DRAWN_FEE_CHANGE,
+  FEE_KEYS,
   addZone,
   changeZoneFees,
   feeChangeSentence,
+  feeSplit,
   minFeeDate,
   newZoneErrors,
   parseFee,
@@ -135,6 +137,11 @@ export function EditZoneFlow({ zone, open, onOpenChange }) {
     </Field>
   )
   const sentence = x.pick(feeChangeSentence(diff))
+  // VAT-inclusive split of the typed fees (§12.2, lead decision 6): «نفس اليوم 19.13 + 2.87 ضريبة».
+  const vatParts = FEE_KEYS.filter((k) => Number.isFinite(args[k]) && args[k] != null).map((k) => {
+    const s = feeSplit(args[k])
+    return t('vatPart', { key: k, net: formatAmount(s.net), vat: formatAmount(s.vat) })
+  })
 
   return (
     <>
@@ -145,9 +152,16 @@ export function EditZoneFlow({ zone, open, onOpenChange }) {
             <ResponsiveDialogDescription>{t('sub', { id: `${x.locale === 'ar' ? RLM : ''}${zone.id}` })}</ResponsiveDialogDescription>
           </ResponsiveDialogHeader>
           <ResponsiveDialogBody className="flex flex-col gap-4">
-            <div className="grid gap-4 sm:grid-cols-2">
-              {fee('sameDay')}
-              {fee('nextDay')}
+            <div className="flex flex-col gap-2">
+              <div className="grid gap-4 sm:grid-cols-2">
+                {fee('sameDay')}
+                {fee('nextDay')}
+              </div>
+              {vatParts.length > 0 && (
+                <p data-slot="zone-vat-split" className="type-caption text-muted-foreground">
+                  {t('vat', { parts: vatParts.join(' · ') })}
+                </p>
+              )}
             </div>
             <Field data-invalid={show('appliesFrom') ? true : undefined}>
               <FieldLabel htmlFor={`${uid}-date`}>{t('appliesFrom')}</FieldLabel>
@@ -160,7 +174,7 @@ export function EditZoneFlow({ zone, open, onOpenChange }) {
             <Button variant="outline" onClick={close}>
               {t('cancel')}
             </Button>
-            <Button onClick={review} disabled={!diff.length && !errors.sameDay && !errors.nextDay}>
+            <Button onClick={review} disabled={Boolean(errors.unchanged)}>
               {t('continue')}
             </Button>
           </ResponsiveDialogFooter>

@@ -51,7 +51,8 @@ const COPY = {
     handBackTitle: 'ترجّعين المحادثة لنوف؟',
     handBackConfirm: 'رجّعها',
     handedBackToast: 'رجعت المحادثة لنوف',
-    deny: 'الدعم والتشغيل والمشرف العام بس يمسكون المحادثات',
+    deny: 'المدقق يشوف بس',
+    takeOverBody: 'نوف بتوقف ويوصل لمنيرة: «معك ريم من فريق نبضي». تقدرين ترجّعينها لنوف بعدين.',
   },
   en: {
     tabs: ['Conversations', 'Handed over', 'Follow-ups', 'Settings'],
@@ -84,7 +85,8 @@ const COPY = {
     handBackTitle: 'Hand the conversation back to Noof?',
     handBackConfirm: 'Hand back',
     handedBackToast: 'Back with Noof',
-    deny: 'Only Support, Operations and the super admin can take over conversations',
+    deny: 'Auditors can only view',
+    takeOverBody: 'Noof pauses and Munira gets: “This is Reem from the Nabdi team.” You can hand it back to Noof later.',
   },
 }
 
@@ -132,11 +134,14 @@ for (const locale of ['ar', 'en']) {
     await pageAction(page, 'primary', c.takeOver)
     const takeOver = page.getByTestId('noof-take-over-alert')
     await expect(takeOver).toContainText(c.takeOverTitle)
+    await expect(takeOver.locator('[data-slot="alert-dialog-description"]')).toHaveText(c.takeOverBody)
     await page.keyboard.press('Escape')
     await expect(takeOver).toBeHidden()
     await pageAction(page, 'primary', c.takeOver)
     await page.getByTestId('noof-take-over-confirm').click()
     await expect(toast(page, c.takenToast)).toBeVisible()
+    // S5: focus moves to the composer (the Take over button is gone).
+    await expect(root.locator('[data-slot="take-over-composer"] textarea')).toBeFocused()
     await expect(root.locator('[data-slot="noof-message"]')).toHaveCount(5)
     await expect(root.locator('[data-slot="noof-message"][data-from="staff"]').last()).toContainText(c.intro)
     await expect(root.locator('[data-slot="conversation-alert"]')).toHaveText(c.takenAlert)
@@ -182,7 +187,7 @@ for (const locale of ['ar', 'en']) {
     if ((await exp.count()) > 0) {
       const download = page.waitForEvent('download')
       await exp.first().click()
-      expect((await download).suggestedFilename()).toBe('conversations-1448-07-08.csv')
+      expect((await download).suggestedFilename()).toBe('conversations-1448-07-08.xlsx')
     }
   })
 }

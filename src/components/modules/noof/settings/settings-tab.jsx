@@ -147,12 +147,15 @@ function StandaloneSettings({ className }) {
 
 function SettingsBody({ c, className }) {
   const hydrated = useHydrated()
+  const rootRef = React.useRef(null)
   if (!hydrated) return <LoadingCard />
   return (
     <div
+      ref={rootRef}
+      tabIndex={-1}
       data-slot="noof-settings-tab"
       data-dirty={!c.diff.empty || undefined}
-      className={className ?? 'grid min-w-0 items-stretch gap-6 max-lg:gap-4 lg:grid-cols-[minmax(0,1fr)_360px]'}
+      className={`outline-none ${className ?? 'grid min-w-0 items-stretch gap-6 max-lg:gap-4 lg:grid-cols-[minmax(0,1fr)_360px]'}`}
     >
       <div className="flex min-w-0 flex-col gap-6 max-lg:gap-4">
         <KnowledgeCard c={c} />
@@ -164,7 +167,7 @@ function SettingsBody({ c, className }) {
         <LastChangeCard className="lg:flex-1" />
       </div>
       <KnowledgeDialog open={Boolean(c.knowledge)} item={c.knowledge?.item ?? null} onOpenChange={(o) => !o && c.closeKnowledge()} />
-      <SaveRulesAlert c={c} />
+      <SaveRulesAlert c={c} rootRef={rootRef} />
     </div>
   )
 }
@@ -345,13 +348,24 @@ function LastChangeCard({ className }) {
 
 /* ------------------------------------------------------------------ Save rules alert (C 1022:4074) */
 
-function SaveRulesAlert({ c }) {
+function SaveRulesAlert({ c, rootRef }) {
   const t = useTranslations('noof.settings.save')
   const x = useNoofSettingsText()
   const sentence = x.pick(noofSettingsSentence(c.diff))
   return (
     <AlertDialog open={c.confirming && !c.diff.empty} onOpenChange={c.setConfirming}>
-      <AlertDialogContent size="confirm" data-testid="noof-rules-confirm" onEscapeKeyDown={() => c.setConfirming(false)}>
+      <AlertDialogContent
+        size="confirm"
+        data-testid="noof-rules-confirm"
+        onEscapeKeyDown={() => c.setConfirming(false)}
+        // After a save the Save button turns disabled: don't hand focus back to it (as Shipping Settings).
+        onCloseAutoFocus={(e) => {
+          if (c.diff.empty) {
+            e.preventDefault()
+            rootRef?.current?.focus()
+          }
+        }}
+      >
         <AlertDialogHeader>
           <AlertDialogTitle>{t('title')}</AlertDialogTitle>
           <AlertDialogDescription data-testid="noof-rules-sentence">{t('body', { change: sentence })}</AlertDialogDescription>

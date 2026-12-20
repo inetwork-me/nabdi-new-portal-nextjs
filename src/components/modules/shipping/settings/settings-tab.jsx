@@ -12,6 +12,7 @@ import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { Link, useRouter } from '@/i18n/navigation'
 import { useHydrated, useStore } from '@/lib/store/use-store'
+import { recordHref } from '@/lib/domain/record-href'
 import {
   CARRIER_RULES,
   CUTOFF_OPTIONS,
@@ -218,7 +219,7 @@ function LastChangeCard() {
     : []
   const link = (
     <Button variant="link" size="sm" asChild className="px-0 max-lg:h-11">
-      <Link href="/settings/audit">{ta('viewAudit')}</Link>
+      <Link href={entry ? recordHref('audit', entry) : '/settings/audit'}>{ta('viewAudit')}</Link>
     </Button>
   )
   return <InfoCard title={t('lastChangeCard')} action={link} rows={rows} className="h-auto flex-1" data-slot="shipping-last-change" />

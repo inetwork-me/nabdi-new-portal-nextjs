@@ -190,6 +190,8 @@ for (const locale of ['ar', 'en']) {
     expect(labels.map((s) => s.trim())).toEqual(c.footer)
     await page.getByTestId('noof-rules-save').click()
     await expect(toast(page, c.rulesToast)).toBeVisible()
+    // S5: Save turns disabled → focus goes to the tab root, never stranded on <body>.
+    await expect.poll(() => page.evaluate(() => document.activeElement?.getAttribute('data-slot') ?? document.activeElement?.tagName)).toBe('noof-settings-tab')
     const last = settings(page).locator('[data-slot="noof-last-change"]')
     await expect(last).not.toHaveAttribute('data-audit', 'AU-20884')
     await expect(last).toContainText(c.lastChangeNew)

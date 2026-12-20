@@ -33,7 +33,7 @@ export function useShippingExport() {
       }
       const table = [
         keys.map((k) => tl(k)),
-        ...data.map((r) => [r.id, r.order, r.waybill, x.carrier(r.carrier), t('zoneLine', { zone: x.city(r.city), speed: x.speed(r.speed) }), status(r), x.when(r.dueAt), r.reason ? x.pick(r.reason) : '']),
+        ...data.map((r) => [r.id, r.order, r.waybill, x.carrier(r.carrier), t('zoneLine', { zone: x.city(r.city), speed: x.speed(r.speed) }), status(r), x.absolute(r.dueAt), r.reason ? x.pick(r.reason) : '']),
       ]
       const bytes = xlsxDocument(table, { sheet: tl('sheet'), rtl: x.locale === 'ar' })
       downloadBlob(file, new Blob([bytes], { type: XLSX_TYPE }))

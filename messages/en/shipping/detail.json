@@ -77,6 +77,8 @@
       "feeError": "Enter a valid fee",
       "dateError": "Pick a date from tomorrow on",
       "unchangedError": "You haven’t changed the fees",
+      "vat": "Fees include VAT · {parts}",
+      "vatPart": "{key, select, sameDay {Same day} other {Next day}} SAR {net} + {vat} VAT",
       "cancel": "Cancel",
       "continue": "Continue"
     },

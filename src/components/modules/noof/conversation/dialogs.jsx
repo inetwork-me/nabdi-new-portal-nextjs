@@ -20,7 +20,6 @@ import {
   TEAM_OF_CATEGORY,
   createNoofTicket,
   handBack,
-  introText,
   noofTicketError,
   openConversationTickets,
   takeOver,
@@ -66,18 +65,36 @@ export function TakeOverAlert({ conversation: c, open, onOpenChange, onDone }) {
   const me = useCurrentUser()
   const user = useStore(React.useMemo(() => userOfSel(c), [c]))
   const sex = x.adminSex(me?.id)
+  const taken = React.useRef(false)
   const confirm = () => {
     const res = takeOver({ conversationId: c?.id })
     if (!res) return notify.error(t('toasts.error'))
+    taken.current = true
     notify.success(t('toasts.taken', { sex }), { description: t('toasts.takenBody', { id: iso(c.id) }) })
     onDone?.(c)
   }
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent size="confirm" data-testid="noof-take-over-alert" onEscapeKeyDown={() => onOpenChange(false)}>
+      <AlertDialogContent
+        size="confirm"
+        data-testid="noof-take-over-alert"
+        onEscapeKeyDown={() => onOpenChange(false)}
+        // After «امسكها» the trigger is replaced by «رجّعها لنوف»: focus the composer, the next thing the admin does.
+        onCloseAutoFocus={(e) => {
+          if (!taken.current) return
+          taken.current = false
+          e.preventDefault()
+          const go = (n = 0) => {
+            const el = document.querySelector('[data-slot="take-over-composer"] textarea')
+            if (el) el.focus()
+            else if (n < 10) requestAnimationFrame(() => go(n + 1))
+          }
+          go()
+        }}
+      >
         <AlertDialogHeader>
           <AlertDialogTitle>{t('dialogs.takeOver.title', { sex })}</AlertDialogTitle>
-          <AlertDialogDescription>{t('dialogs.takeOver.body', { sex, name: x.first(user?.name), intro: x.pick(introText(user, me)) })}</AlertDialogDescription>
+          <AlertDialogDescription>{t('dialogs.takeOver.body', { sex, name: x.first(user?.name), admin: x.first(me?.name) })}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>{tn('cancel')}</AlertDialogCancel>

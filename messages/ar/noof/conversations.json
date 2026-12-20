@@ -39,7 +39,8 @@
         "channel": "القناة",
         "status": "الوضع",
         "time": "آخر رسالة",
-        "messages": "عدد الرسائل"
+        "messages": "عدد الرسائل",
+        "sheet": "المحادثات"
       }
     },
     "handed": {
@@ -106,7 +107,7 @@
     "dialogs": {
       "takeOver": {
         "title": "{sex, select, female {تمسكين المحادثة؟} other {تمسك المحادثة؟}}",
-        "body": "نوف بتوقف ويوصل ل{name}: «{intro}». {sex, select, female {تقدرين ترجّعينها} other {تقدر ترجّعها}} لنوف بعدين.",
+        "body": "نوف بتوقف ويوصل ل{name}: «معك {admin} من فريق نبضي». {sex, select, female {تقدرين ترجّعينها} other {تقدر ترجّعها}} لنوف بعدين.",
         "confirm": "امسكها"
       },
       "handBack": {

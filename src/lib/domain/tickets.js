@@ -206,21 +206,30 @@ const handler = (draft) => {
 }
 const findTicket = (draft, id) => (draft.data.tickets ?? []).find((t) => t.id === id) ?? null
 
+/** Sources whose «ملاحظة» is a staff note to the owner team, not the user's words (Wave 8: Shipping, Noof). */
+const STAFF_NOTE_SOURCES = new Set(['shipping', 'noof'])
+
 /**
  * New ticket (B 1009:6243 → toast 10.1): next free NB-T id, one owner, SLA from now, the description as the user's
  * complaint (recorded by the signed-in admin). Linked record gets the ticket when it has none. The user is not messaged.
+ * Opened from a shipment / a Noof conversation (`links.source` 'shipping' | 'noof'): the note is an internal staff note
+ * by the acting admin and `subject` ({ ar, en }, from the record) replaces the description's first sentence.
  * Returns { id, ownerId, slaHours } or null.
  */
-export function applyNewTicket(draft, { userId, bookingId = null, category, slaHours = DEFAULT_SLA, ownerId, description, links = null }) {
+export function applyNewTicket(draft, { userId, bookingId = null, category, slaHours = DEFAULT_SLA, ownerId, description, links = null, subject: recordSubject = null }) {
   const who = handler(draft)
   if (!who || newTicketError({ userId, category, slaHours, ownerId, description })) return null
   const id = nextTicketId(draft)
   const text = String(description).trim()
   const hours = Number(slaHours)
   const subject = subjectFrom(text)
+  const staffNote = STAFF_NOTE_SOURCES.has(links?.source)
+  const first = staffNote
+    ? { id: 'M1', kind: 'note', authorId: who?.id ?? null, at: DEMO_NOW, body: { ar: text, en: text } }
+    : { id: 'M1', kind: 'user', authorId: userId, via: 'portal', recordedBy: who?.id ?? null, at: DEMO_NOW, body: { ar: text, en: text } }
   const ticket = {
     id,
-    subject: { ar: subject, en: subject },
+    subject: staffNote && recordSubject ? { ar: recordSubject.ar, en: recordSubject.en } : { ar: subject, en: subject },
     status: 'open',
     userId,
     providerId: null,
@@ -237,7 +246,7 @@ export function applyNewTicket(draft, { userId, bookingId = null, category, slaH
     openedBy: who?.id ?? null,
     takenAt: DEMO_NOW,
     detail: {
-      messages: [{ id: 'M1', kind: 'user', authorId: userId, via: 'portal', recordedBy: who?.id ?? null, at: DEMO_NOW, body: { ar: text, en: text } }],
+      messages: [first],
       events: [
         { type: 'opened', at: DEMO_NOW, by: who?.id ?? null, via: 'portal', category },
         { type: 'taken', at: DEMO_NOW, adminId: ownerId },

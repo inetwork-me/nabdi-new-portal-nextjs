@@ -22,7 +22,7 @@ import { ActionsRow } from '@/components/portal/page-top'
 import { matchDetail } from '@/components/modules/placeholder/routes'
 import { LoadingCard, RecordNotFound } from '@/components/modules/placeholder/placeholder-parts'
 import { EscalateDialog, ReassignDialog, ResolveDialog } from './dialogs'
-import { LinkedRecordCard, ResponseTimeCard, TicketEscalationAlert, TicketHeaderCard, TicketTrailCard, ThreadCard, useOpener } from './parts'
+import { LinkedRecordCard, ResponseTimeCard, SourceRecordCard, TicketEscalationAlert, TicketHeaderCard, TicketTrailCard, ThreadCard, useOpener } from './parts'
 import { useTicketText } from './text'
 import { RequestRefundDialog, useRefundRequestAccess } from '@/components/modules/bookings/refunds'
 
@@ -110,6 +110,7 @@ function Ticket({ ticket }) {
           <ThreadCard ticket={ticket} composer={composer} />
         </div>
         <div className="flex min-w-0 flex-col gap-6">
+          <SourceRecordCard ticket={ticket} />
           <LinkedRecordCard ticket={ticket} refund={refund} />
           <TicketTrailCard ticket={ticket} />
         </div>

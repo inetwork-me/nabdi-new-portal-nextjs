@@ -277,6 +277,12 @@ export function noofTicketError({ category, team, note } = {}) {
   return null
 }
 
+/** The ticket subject from the conversation: «شكوى دفع من نوف · NF-88213» / "Payment complaint from Noof · NF-88213". */
+export const noofTicketSubject = (c, category) =>
+  category === 'payment'
+    ? { ar: `شكوى دفع من نوف · ${c.id}`, en: `Payment complaint from Noof · ${c.id}` }
+    : { ar: `شكوى من نوف · ${c.id}`, en: `Complaint from Noof · ${c.id}` }
+
 /**
  * Create ticket (C 1022:3867 → toast with a link): the next NB-T id (NB-T-2327 with the seed), owned by the team's
  * admin, linked to the conversation (+ its booking); the whole conversation is attached to the ticket thread as a
@@ -295,6 +301,7 @@ export function applyNoofTicket(draft, { conversationId, category, team, note } 
     ownerId,
     description: String(note).trim(),
     links: { conversationId: c.id, source: 'noof' },
+    subject: noofTicketSubject(c, category),
   })
   if (!res) return null
   const t = (draft.data.tickets ?? []).find((x) => x.id === res.id)
@@ -314,10 +321,10 @@ export function applyNoofTicket(draft, { conversationId, category, team, note } 
 
 /* ------------------------------------------------------------------ export (privacy: no names, mobiles or topics) */
 
-/** «conversations-1448-07-08.csv». */
+/** «conversations-1448-07-08.xlsx» (.xlsx like every other module's export). */
 export function conversationsExportFileName(hijri) {
   const p = (n) => String(n).padStart(2, '0')
-  return `conversations-${hijri.year}-${p(hijri.month)}-${p(hijri.day)}.csv`
+  return `conversations-${hijri.year}-${p(hijri.month)}-${p(hijri.day)}.xlsx`
 }
 /** Every role that opens Noof may export (support, auditor included). */
 export const canExportConversations = (role) => canOpen(role, 'noof')

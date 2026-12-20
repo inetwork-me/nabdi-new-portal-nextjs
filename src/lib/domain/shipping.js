@@ -165,6 +165,15 @@ export function feeSplit(halalas) {
 
 export const FEE_KEYS = ['sameDay', 'nextDay']
 
+/** «شامل الضريبة: 19.13 + 2.87 ضريبة» / "Incl. VAT: SAR 19.13 + 2.87 VAT" for a VAT-inclusive fee (null → null). */
+export function feeSplitText(halalas) {
+  const s = feeSplit(halalas)
+  if (!s) return null
+  const n = formatAmount(s.net)
+  const v = formatAmount(s.vat)
+  return { ar: `شامل الضريبة: ${n} + ${v} ضريبة`, en: `Incl. VAT: SAR ${n} + ${v} VAT` }
+}
+
 /**
  * The fees a zone charges on a day (ISO): the stored fees, with a scheduled change (pendingFees.from ≤ day) applied,
  * or an older fee from feeHistory (ZN-04 next day 30 until 14 Jumada II).
@@ -177,6 +186,25 @@ export function zoneFeesOn(zone, day = DEMO_TODAY) {
   const past = (zone.feeHistory ?? []).filter((h) => h.until && day <= h.until).sort((a, b) => a.until.localeCompare(b.until))[0]
   if (past) for (const k of FEE_KEYS) if (k in past) fees[k] = past[k]
   return fees
+}
+
+/**
+ * The fees a zone is heading to: today's fees with a scheduled change applied whatever its date (pendingFees), plus
+ * that change's `from` (null when nothing is scheduled). The Edit zone «ما تغيّر» check compares with this (M1).
+ */
+export function zoneTargetFees(zone) {
+  if (!zone) return null
+  const fees = zoneFeesOn(zone)
+  const p = zone.pendingFees
+  if (p) for (const k of FEE_KEYS) if (k in p) fees[k] = p[k]
+  return { ...fees, from: p?.from ?? null }
+}
+
+/** True when the edited fees + date are exactly the change already scheduled (nothing new to save). */
+export function isPendingRepeat(zone, next, appliesFrom) {
+  if (!zone?.pendingFees) return false
+  const target = zoneTargetFees(zone)
+  return target.from === appliesFrom && FEE_KEYS.every((k) => !(k in (next ?? {})) || (next[k] ?? null) === (target[k] ?? null))
 }
 
 /** Fee changes between the zone's current fees and the edited ones → [{ key, from, to }] (unchanged left out). */
@@ -411,6 +439,10 @@ export const CARRIER_NAME = {
   spl: { ar: 'سبل', en: 'SPL' },
 }
 
+/** The ticket subject from the shipment: «تأخر الشحنة SH-90377» / "Shipment SH-90377 delayed" (else a follow-up). */
+export const shipmentTicketSubject = (s) =>
+  isLate(s) ? { ar: `تأخر الشحنة ${s.id}`, en: `Shipment ${s.id} delayed` } : { ar: `متابعة الشحنة ${s.id}`, en: `Follow up shipment ${s.id}` }
+
 /**
  * Open a ticket for a shipment (role shipping.ticket; tickets.js applyNewTicket also needs ticket.handle): class
  * (default shipping), the owner team's admin (teamOwnerId), the note as the description, linked { shipmentId, source:
@@ -423,7 +455,14 @@ export function applyShipmentTicket(draft, { shipmentId, category = 'shipping', 
   const owningTeam = team ?? TEAM_OF_CATEGORY[category] ?? 'operations'
   const ownerId = teamOwnerId(draft, owningTeam)
   if (!ownerId) return null
-  const res = applyNewTicket(draft, { userId: s.userId, category, ownerId, description: note, links: { shipmentId: s.id, orderRef: s.orderRef, source: 'shipping' } })
+  const res = applyNewTicket(draft, {
+    userId: s.userId,
+    category,
+    ownerId,
+    description: note,
+    links: { shipmentId: s.id, orderRef: s.orderRef, source: 'shipping' },
+    subject: shipmentTicketSubject(s),
+  })
   if (!res) return null
   s.ticketIds = [...(s.ticketIds ?? []), res.id]
   return { id: res.id, team: owningTeam, ownerId }
@@ -444,6 +483,13 @@ export function applyPrintWaybill(draft, { shipmentId } = {}) {
 
 const FEE_WORD = { sameDay: { ar: 'نفس اليوم', en: 'Same day' }, nextDay: { ar: 'اليوم الثاني', en: 'Next day' } }
 const feeText = (h, locale) => (h == null ? '—' : formatMoney(h, locale, { decimals: 'auto' }))
+/** «نفس اليوم 22 ر.س شامل الضريبة (19.13 + 2.87)» / "Same day SAR 22 incl. VAT (19.13 + 2.87)"; no fee → «… —». */
+function feeWithSplit(word, h, locale) {
+  const s = feeSplit(h)
+  if (!s) return `${word} ${feeText(h, locale)}`
+  const parts = `(${formatAmount(s.net)} + ${formatAmount(s.vat)})`
+  return locale === 'ar' ? `${word} ${feeText(h, 'ar')} شامل الضريبة ${parts}` : `${word} ${feeText(h, 'en')} incl. VAT ${parts}`
+}
 
 /** Earliest «يطبّق من» / «يبدأ من»: tomorrow (fee changes and new zones never touch today's orders). */
 export const minFeeDate = () => addDays(DEMO_TODAY, 1)
@@ -475,7 +521,7 @@ export function zoneFeeErrors(zone, { sameDay, nextDay, appliesFrom } = {}) {
   if (Number.isNaN(sameDay)) e.sameDay = 'fee'
   if (Number.isNaN(nextDay) || nextDay == null) e.nextDay = 'fee'
   if (!appliesFrom || appliesFrom < minFeeDate()) e.appliesFrom = 'date'
-  if (!e.sameDay && !e.nextDay && !zoneFeeDiff(zone, { sameDay, nextDay }).length) e.unchanged = true
+  if (!e.sameDay && !e.nextDay && (!zoneFeeDiff(zone, { sameDay, nextDay }).length || isPendingRepeat(zone, { sameDay, nextDay }, appliesFrom))) e.unchanged = true
   return e
 }
 
@@ -494,7 +540,8 @@ export function applyZoneFees(draft, { zoneId, sameDay, nextDay, appliesFrom } =
   const drawn = isDrawnFeeChange(z, next, appliesFrom)
   const sentence = feeChangeSentence(diff)
   const pick = (key) => Object.fromEntries(diff.map((d) => [d.key, key === 'from' ? d.from : d.to]))
-  const fmt = (vals, locale) => diff.map((d) => `${FEE_WORD[d.key][locale]} ${feeText(vals[d.key], locale)}`).join(' · ')
+  // Each fee with its VAT-inclusive split: «نفس اليوم 22 ر.س شامل الضريبة (19.13 + 2.87)» (§12.2, lead decision 6).
+  const fmt = (vals, locale) => diff.map((d) => feeWithSplit(FEE_WORD[d.key][locale], vals[d.key], locale)).join(' · ')
   const entry = addAudit(draft, {
     ...(drawn ? { id: DRAWN_FEE_CHANGE.auditId, at: DRAWN_FEE_CHANGE.at } : {}),
     area: 'shipping',
@@ -505,7 +552,7 @@ export function applyZoneFees(draft, { zoneId, sameDay, nextDay, appliesFrom } =
     target: { type: 'zone', id: z.id, name: z.name },
     before: { ar: fmt(pick('from'), 'ar'), en: fmt(pick('from'), 'en') },
     after: { ar: fmt(pick('to'), 'ar'), en: fmt(pick('to'), 'en') },
-    changes: diff,
+    changes: diff.map((d) => ({ ...d, fromSplit: feeSplit(d.from), toSplit: feeSplit(d.to) })),
     appliesFrom,
     appliesTo: { ar: 'الطلبات الجديدة بس', en: 'New orders only' },
     reason: null,
@@ -517,6 +564,45 @@ export function applyZoneFees(draft, { zoneId, sameDay, nextDay, appliesFrom } =
 }
 
 /* ------------------------------------------------------------------ new zone (C 1019:3586 → toast 1019:3983) */
+
+/** The open cities' names (seed cityOptions, as messages data.city.*) and their region, for a new zone's AR + EN name. */
+const OPEN_CITY = {
+  buraydah: { ar: 'بريدة', en: 'Buraydah', region: 'qassim' },
+  unaizah: { ar: 'عنيزة', en: 'Unaizah', region: 'qassim' },
+  arrass: { ar: 'الرس', en: 'Ar Rass', region: 'qassim' },
+  hail: { ar: 'حائل', en: 'Hail', region: 'hail' },
+  tabuk: { ar: 'تبوك', en: 'Tabuk', region: 'tabuk' },
+  jazan: { ar: 'جازان', en: 'Jazan', region: 'jazan' },
+  najran: { ar: 'نجران', en: 'Najran', region: 'najran' },
+}
+const REGION = {
+  qassim: { ar: 'القصيم', en: 'Qassim' },
+  hail: { ar: 'حائل', en: 'Hail' },
+  tabuk: { ar: 'تبوك', en: 'Tabuk' },
+  jazan: { ar: 'جازان', en: 'Jazan' },
+  najran: { ar: 'نجران', en: 'Najran' },
+}
+const normName = (s) => String(s ?? '').trim().toLowerCase().replace(/^ال/, '').replace(/[\s،,]+/g, ' ')
+
+/**
+ * A new zone's { ar, en } name from the one typed name (the dialog has one field, as drawn): the selected cities'
+ * region («القصيم» / "Qassim") or the cities' own names joined («بريدة، عنيزة» / "Buraydah, Unaizah") get the other
+ * language too; any other name is stored as typed in both (demo limitation).
+ */
+export function newZoneNames(name, cities = []) {
+  const label = String(name ?? '').trim()
+  const known = cities.map((c) => OPEN_CITY[c]).filter(Boolean)
+  const regions = [...new Set(known.map((c) => c.region))]
+  if (regions.length === 1) {
+    const r = REGION[regions[0]]
+    if (normName(label) === normName(r.ar) || normName(label) === normName(r.en)) return { ...r }
+  }
+  if (known.length && known.length === cities.length) {
+    const joined = { ar: known.map((c) => c.ar).join('، '), en: known.map((c) => c.en).join(', ') }
+    if (normName(label) === normName(joined.ar) || normName(label) === normName(joined.en)) return joined
+  }
+  return { ar: label, en: label }
+}
 
 /** New zone validation → { name?, cities?, sameDay?, nextDay?, startsAt? }. */
 export function newZoneErrors(state, { name, cities = [], sameDay, nextDay, startsAt } = {}) {
@@ -544,7 +630,7 @@ export function applyNewZone(draft, { name, cities = [], sameDay = null, nextDay
   const cutoff = nextDayOnly ? null : (draft.data.shippingSettings?.sameDayCutoff ?? '14:00')
   const zone = {
     id,
-    name: { ar: label, en: label },
+    name: newZoneNames(label, cities),
     cities: [...cities],
     cutoff,
     nextDayOnly,
@@ -556,13 +642,13 @@ export function applyNewZone(draft, { name, cities = [], sameDay = null, nextDay
   }
   draft.data.zones.push(zone)
   const fees = (locale) =>
-    [!nextDayOnly && `${FEE_WORD.sameDay[locale]} ${feeText(sameDay, locale)}`, `${FEE_WORD.nextDay[locale]} ${feeText(nextDay, locale)}`].filter(Boolean).join(' · ')
+    [!nextDayOnly && feeWithSplit(FEE_WORD.sameDay[locale], sameDay, locale), feeWithSplit(FEE_WORD.nextDay[locale], nextDay, locale)].filter(Boolean).join(' · ')
   const entry = addAudit(draft, {
     area: 'shipping',
     section: 'shipping',
     kind: 'rule',
     action: 'zone.add',
-    change: { ar: `أضفنا منطقة ${label}`, en: `Added the ${label} zone` },
+    change: { ar: `أضفنا منطقة ${zone.name.ar}`, en: `Added the ${zone.name.en} zone` },
     target: { type: 'zone', id, name: zone.name },
     before: null,
     after: { ar: fees('ar'), en: fees('en') },
@@ -614,6 +700,32 @@ export function settingsSentence(diff = []) {
   return { ar: parts.map((p) => p.ar).join('، و'), en: en ? en.charAt(0).toUpperCase() + en.slice(1) : '' }
 }
 
+/**
+ * The audit «التغيير» for a settings save, neutral we-form like Noof's (seeded AU-20812 «آخر وقت من 1:00 م إلى 2:00 م»):
+ * «آخر وقت من … إلى …» · «أيام التوصيل من … إلى …» · «طفّينا / شغّلنا «…»» · «اختيار شركة الشحن صار «…»». The
+ * second-person settingsSentence stays for the confirm dialog only. → { ar, en }.
+ */
+export function settingsAuditChange(diff = []) {
+  const words = ({ key, from, to }) => {
+    if (key === 'sameDayCutoff') {
+      const a = clockLabel(from)
+      const b = clockLabel(to)
+      return { ar: `آخر وقت من ${a.ar} إلى ${b.ar}`, en: `cut-off from ${a.en} to ${b.en}` }
+    }
+    if (key === 'deliveryDays') {
+      const a = DAYS_TEXT[from] ?? { ar: from, en: from }
+      const b = DAYS_TEXT[to] ?? { ar: to, en: to }
+      return { ar: `أيام التوصيل من ${a.ar} إلى ${b.ar}`, en: `delivery days from ${a.en} to ${b.en}` }
+    }
+    if (key === 'carrierRule') return { ar: `اختيار شركة الشحن صار «${RULE_TEXT[to]?.ar ?? to}»`, en: `carrier choice is now “${RULE_TEXT[to]?.en ?? to}”` }
+    const s = SWITCH_TEXT[key]
+    return to ? { ar: `شغّلنا «${s.ar}»`, en: `turned on “${s.en}”` } : { ar: `طفّينا «${s.ar}»`, en: `turned off “${s.en}”` }
+  }
+  const parts = diff.map(words)
+  const en = parts.map((p) => p.en).join('; ')
+  return { ar: parts.map((p) => p.ar).join('، و'), en: en ? en.charAt(0).toUpperCase() + en.slice(1) : '' }
+}
+
 /** Settings changes apply to orders from tomorrow (9 Rajab). */
 export const settingsAppliesFrom = () => addDays(DEMO_TODAY, 1)
 
@@ -639,7 +751,6 @@ export function applyShippingSettings(draft, { next } = {}) {
   if (clean.carrierRule && !CARRIER_RULES.includes(clean.carrierRule)) return null
   const diff = settingsDiff(st, clean)
   if (!diff.length) return null
-  const sentence = settingsSentence(diff)
   const joinVals = (side, locale) => diff.map((d) => settingValue(d.key, d[side])[locale]).join(' · ')
   const appliesFrom = settingsAppliesFrom()
   const entry = addAudit(draft, {
@@ -647,7 +758,7 @@ export function applyShippingSettings(draft, { next } = {}) {
     section: 'shipping',
     kind: 'rule',
     action: 'shipping.settings',
-    change: sentence,
+    change: settingsAuditChange(diff),
     target: { type: 'settings', id: 'shipping-settings', name: { ar: 'إعدادات الشحن', en: 'Shipping settings' } },
     before: { ar: joinVals('from', 'ar'), en: joinVals('from', 'en') },
     after: { ar: joinVals('to', 'ar'), en: joinVals('to', 'en') },

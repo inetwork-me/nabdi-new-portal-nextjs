@@ -79,7 +79,7 @@ function ShipmentView({ s }) {
       const extra = st.carrier ? x.carrier(st.carrier) : st.note ? x.pick(st.note) : null
       desc = extra ? `${x.stamp(st.at)} · ${extra}` : x.stamp(st.at)
     } else if (st.state === 'current') {
-      if (st.by) desc = x.before(st.by)
+      if (st.by) desc = x.beforeCaption(st.by)
       else if (s.status === 'preparing') desc = t('preparingNow')
       else if (st.key === 'delivered') desc = t('expected', { when: x.when(s.dueAt) })
     }

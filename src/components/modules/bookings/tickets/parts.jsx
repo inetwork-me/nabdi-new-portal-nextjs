@@ -364,6 +364,42 @@ export function LinkedRecordCard({ ticket, refund }) {
   )
 }
 
+/**
+ * The shipment / Noof conversation a ticket was opened from (Wave 8, brief §5c cross-links): «الشحنة المرتبطة» ·
+ * «الشحنة SH-90377» → /shipping/SH-90377, or «المحادثة المرتبطة» · «المحادثة NF-88213» → /noof/NF-88213.
+ */
+export function SourceRecordCard({ ticket }) {
+  const t = useTranslations('bookings.tickets.linked')
+  const tb = useTranslations('bookings')
+  const x = useTicketText()
+  const shipment = useStore((s) => (ticket.shipmentId ? ((s.data.shipments ?? []).find((r) => r.id === ticket.shipmentId) ?? null) : null))
+  const conversation = useStore((s) => (ticket.conversationId ? ((s.data.conversations ?? []).find((r) => r.id === ticket.conversationId) ?? null) : null))
+  const kind = ticket.shipmentId ? 'shipment' : ticket.conversationId ? 'conversation' : null
+  if (!kind) return null
+  const id = kind === 'shipment' ? ticket.shipmentId : ticket.conversationId
+  const href = kind === 'shipment' ? recordHref('shipments', { id }) : recordHref('conversations', { id })
+  const caption = kind === 'shipment' ? (shipment?.orderRef ?? ticket.orderRef ?? null) : conversation?.topic ? x.pick(conversation.topic) : null
+  return (
+    <Card data-slot="ticket-source" data-kind={kind} className={FLOW_CARD}>
+      <CardTitle as="h3">{t(`${kind}Title`)}</CardTitle>
+      <div className="flex items-center gap-3">
+        <IconTile icon={kind === 'shipment' ? 'truck-fast' : 'message-text'} />
+        <div className="flex min-w-0 flex-1 flex-col">
+          <span className="type-label text-foreground">
+            {t(kind)} <Ltr>{id}</Ltr>
+          </span>
+          {caption && <span className="type-caption text-muted-foreground">{kind === 'shipment' ? <Ltr>{caption}</Ltr> : caption}</span>}
+        </div>
+        <Button variant="outline" size="sm" asChild className="shrink-0">
+          <Link href={href} aria-label={t('openAria', { id })}>
+            {tb('actions.open')}
+          </Link>
+        </Button>
+      </div>
+    </Card>
+  )
+}
+
 /* ------------------------------------------------------------------ trail */
 
 export function TicketTrailCard({ ticket }) {
