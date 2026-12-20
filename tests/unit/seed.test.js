@@ -95,7 +95,8 @@ describe('seed counts (Figma 4 · 1 · 3 · 1 · 3 · 12 · 3)', () => {
     expect(byId(d.bookings, 'OR-11846')).toMatchObject({ status: 'incomplete', ticketId: 'NB-T-2304' })
     expect(byId(d.refunds, 'RF-0912')).toMatchObject({ status: 'waitingFinance', level: 2 })
     expect(byId(d.settlements, 'ST-1448-27').status).toBe('transferred')
-    expect(byId(d.suppliers, 'SP-0318').docs).toMatchObject({ done: 2, total: 3 })
+    // Wave 6: three document records with their own state (2 verified, the warehouse licence uploaded, waiting).
+    expect(byId(d.suppliers, 'SP-0318').documents.map((x) => x.state)).toEqual(['verified', 'verified', 'uploaded'])
     expect(byId(d.disputes, 'DR-0142').status).toBe('open')
     expect(byId(d.templates, 'TP-021').whatsapp).toBe('pending')
     expect(byId(d.messages, 'MS-7731902').status).toBe('failed')

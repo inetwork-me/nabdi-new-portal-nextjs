@@ -44,6 +44,7 @@ export const FIELD_KIND = {
   'commissions.firstBooking': 'rate',
   'commissions.addOn': 'rate',
   'commissions.referralMonths': 'months',
+  'commissions.supply': 'rate', // Wave 6: Supply › Commissions (not in COMMISSION_FIELDS, so Finance's edit never shows it)
 }
 /** Allowed ranges. Rates: above 0, up to max, at most 2 decimals of a percent (basis points). */
 export const RULE_LIMITS = {
@@ -55,6 +56,7 @@ export const RULE_LIMITS = {
   'commissions.firstBooking': { max: 0.5 },
   'commissions.addOn': { max: 0.5 },
   'commissions.referralMonths': { options: [3, 6, 9, 12] },
+  'commissions.supply': { min: 0.02, max: 0.08 }, // «بين 2% و 8%» (B 1032:6193)
 }
 
 /** Rule labels: `label` starts a line (history, AR confirm), `inline` sits mid-sentence (EN confirm). */
@@ -67,6 +69,7 @@ export const RULE_TEXT = {
   'commissions.firstBooking': { label: tx('عمولة أول حجز عند المزود', 'First booking commission'), inline: tx('عمولة أول حجز عند المزود', 'first booking commission') },
   'commissions.addOn': { label: tx('عمولة الخدمات الإضافية', 'Add-on services commission'), inline: tx('عمولة الخدمات الإضافية', 'add-on services commission') },
   'commissions.referralMonths': { label: tx('نافذة الإحالة', 'Referral window'), inline: tx('نافذة الإحالة', 'referral window') },
+  'commissions.supply': { label: tx('عمولة نبضي للتوريد', 'Nabdi Supply commission'), inline: tx('عمولة نبضي للتوريد', 'Nabdi Supply commission') },
 }
 
 /** Change reasons (brief §6b reason Select; not drawn — new copy). */
@@ -209,7 +212,7 @@ export function fieldError(rule, v) {
   const n = Number(v)
   if (kind === 'rate') {
     const bp = n * 10000
-    if (!(n > 0 && n <= lim.max) || Math.abs(bp - Math.round(bp)) > 1e-6) return 'range'
+    if (!(n > 0 && n <= lim.max && (lim.min == null || n >= lim.min)) || Math.abs(bp - Math.round(bp)) > 1e-6) return 'range'
     return null
   }
   if (kind === 'money') return Number.isInteger(n) && n >= lim.min && n <= lim.max ? null : 'range'

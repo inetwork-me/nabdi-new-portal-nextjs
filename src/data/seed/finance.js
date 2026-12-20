@@ -158,7 +158,10 @@ export const settlements = [
 const J1 = M.jumada1
 export const rules = {
   points: { earnRate: 0.02, pointValueHalalas: 5, validityMonths: 12, liabilityPoints: 386240, holders: 41280, expiringThisMonth: 18420, redeemedThisMonth: 52610 },
-  commissions: { centre: 0.1, pharmacy: 0.05, firstBooking: 0.15, addOn: 0.05, referralMonths: 6, charity: null },
+  // supply (Wave 6, lead decision 1): Nabdi Supply commission, 4% of the pre-VAT item value since 1 Muharram 1448
+  // (AU-20790), no VAT on it, off the supplier's net. Not a Finance field (COMMISSION_FIELDS): Supply › Commissions
+  // changes it through the same scheduled / history pattern (rule 'commissions.supply').
+  commissions: { centre: 0.1, pharmacy: 0.05, firstBooking: 0.15, addOn: 0.05, referralMonths: 6, charity: null, supply: 0.04 },
   scheduled: [],
   history: [
     { id: 'RC-0003', rule: 'commissions.pharmacy', before: 0.04, after: 0.05, appliesFrom: hd(J1 + 1, 1), by: 'AD-05', at: ht(J1, 20, '11:30') },

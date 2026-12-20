@@ -77,7 +77,8 @@
       "rejected": "مرفوض"
     },
     "supplierSettlements": {
-      "ready": "جاهزة"
+      "ready": "جاهزة",
+      "partOnHold": "جزء معلّق"
     },
     "facilities": {
       "active": "نشطة",
@@ -89,7 +90,8 @@
       "delivered": "وصل",
       "waitingSupplier": "بانتظار المزوّد",
       "disputed": "فيه نزاع",
-      "closed": "مقفل"
+      "closed": "مقفل",
+      "hasReturn": "فيه مرتجع"
     },
     "disputes": {
       "open": "مفتوح",

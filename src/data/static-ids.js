@@ -21,10 +21,11 @@ export const ROUTE_IDS = {
   // ST-1448-29 is created by the run at Wafeq posting (settlement-run.js ensureNextWeek); pre-render it.
   settlements: () => [...ids(d.settlements), 'ST-1448-29'],
   supplierRequests: () => ids(d.suppliers, (s) => isRequest('suppliers', s)),
-  suppliers: () => ids(d.suppliers, (s) => !isRequest('suppliers', s)),
+  // Every supplier, requests included: an approved request (SP-0318, SP-0315) moves to /supply/suppliers/<id>.
+  suppliers: () => ids(d.suppliers),
   facilities: () => ids(d.facilities),
   supplyOrders: () => ids(d.supplyOrders),
-  disputes: () => ids(d.disputes),
+  disputes: () => ids(d.disputes), // DR- disputes and RT- returns share /supply/disputes/[id]
   banners: () => ids(d.banners),
   templates: () => ids(d.templates),
   messages: () => ids(d.messages),

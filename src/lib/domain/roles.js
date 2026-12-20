@@ -153,6 +153,11 @@ export const ACTIONS = {
   'supply.commission': ['super', 'supply'],
   'supply.catalogue': ['super', 'supply'],
   'supply.noof': ['super', 'supply'],
+  // Wave 6 (flows 20–21; approve / return / reject = supplier.review). Finance, finance manager and auditor see them disabled.
+  'supplier.invite': ['super', 'supply'],
+  'supplier.suspend': ['super', 'supply'],
+  'supply.blockBuying': ['super', 'supply'],
+  'supply.message': ['super', 'supply'],
   // 22–23 settings
   'admin.invite': ['super'],
   'admin.role': ['super'],

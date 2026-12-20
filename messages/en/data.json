@@ -77,7 +77,8 @@
       "rejected": "Rejected"
     },
     "supplierSettlements": {
-      "ready": "Ready"
+      "ready": "Ready",
+      "partOnHold": "Part on hold"
     },
     "facilities": {
       "active": "Active",
@@ -89,7 +90,8 @@
       "delivered": "Delivered",
       "waitingSupplier": "Waiting for supplier",
       "disputed": "Disputed",
-      "closed": "Closed"
+      "closed": "Closed",
+      "hasReturn": "Has a return"
     },
     "disputes": {
       "open": "Open",

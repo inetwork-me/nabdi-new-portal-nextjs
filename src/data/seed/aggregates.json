@@ -77,11 +77,11 @@
       { "key": "sales", "value": 186000000, "unit": "money", "display": "compact", "caption": { "ar": "زادت 14% عن جمادى الآخرة", "en": "Up 14% on Jumada II" } },
       { "key": "ordersThisWeek", "value": 412, "unit": "count", "caption": { "ar": "38 منها في الشحن", "en": "38 being shipped" } },
       { "key": "buyingFacilities", "value": 218, "unit": "count", "caption": { "ar": "نشطة آخر 30 يوم", "en": "Active in the last 30 days" } },
-      { "key": "approvedSuppliers", "value": 46, "unit": "count", "caption": { "ar": "وطلبين جديدة", "en": "Plus 2 new requests" } }
+      { "key": "approvedSuppliers", "value": 46, "unit": "count", "caption": null, "computedCaption": "joinRequests(state).total («وطلبين جديدة» / \"2 new requests\")" }
     ],
     "facilities": [
       { "key": "registered", "value": 264, "unit": "count", "caption": { "ar": "218 نشطة", "en": "218 active" } },
-      { "key": "purchasesThisMonth", "value": 186000000, "unit": "money", "display": "compact", "caption": null },
+      { "key": "purchasesThisMonth", "value": 186000000, "unit": "money", "display": "compact", "caption": { "ar": "من 1 رجب", "en": "Since 1 Rajab" } },
       { "key": "topFacility", "value": { "ar": "الريحان", "en": "Al Rayhan" }, "unit": "text", "facilityId": "FC-0112", "caption": { "ar": "186 طلب هالشهر", "en": "186 orders this month" } }
     ],
     "suppliers": [
@@ -99,11 +99,12 @@
     "commissions": [
       { "key": "rate", "value": 0.04, "unit": "percent", "caption": { "ar": "من 1 محرم 1448", "en": "Since 1 Muharram 1448" } },
       { "key": "commissionThisMonth", "value": 7440000, "unit": "money", "caption": { "ar": "من 1.86 مليون", "en": "Of 1.86 million" } },
-      { "key": "weekSettlement", "value": 46684800, "unit": "money", "caption": { "ar": "لـ 31 مزوّد · الأحد 11 رجب", "en": "To 31 suppliers · Sun 11 Rajab" } }
+      { "key": "weekSettlement", "value": null, "computed": "supplyWeekTotals(state).transfer (464,448; Figma 466,848 has no hold) · suppliers 31 · transferOn", "unit": "money", "caption": { "ar": "لـ 31 مزوّد · الأحد 11 رجب", "en": "31 suppliers · Sun 11 Rajab" } }
     ],
     "catalogue": [
       { "key": "products", "value": 3412, "unit": "count", "caption": { "ar": "في 18 فئة", "en": "In 18 categories" } }
-    ]
+    ],
+    "thisWeek": { "_note": "Overview «هالأسبوع»: sales / commission / average order compute from supplyWeekTotals (486,300 · 19,452 · 486,300 / 412 = 1,180.34); only the delivery time is a platform figure.", "deliveryDays": 2 }
   },
   "banners": {
     "stats": [

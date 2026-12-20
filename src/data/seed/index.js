@@ -9,7 +9,7 @@ import { users } from './users'
 import { charities } from './charities'
 import { bookings, tickets } from './bookings'
 import { refunds, settlements, rules } from './finance'
-import { suppliers, facilities, supplyOrders, disputes, catalogue } from './supply'
+import { suppliers, facilities, supplyOrders, disputes, catalogue, supplySettlements, supplyNoof } from './supply'
 import { banners, templates, campaigns, messages } from './growth'
 import { shipments, zones } from './shipping'
 import { conversations, followUps } from './noof'
@@ -47,6 +47,9 @@ export const SEED = {
     supplyOrders,
     disputes,
     catalogue,
+    // Wave 6: supplier week settlements (separate from Finance ST-) and Noof for Supply settings.
+    supplySettlements,
+    supplyNoof,
     banners,
     templates,
     campaigns,
