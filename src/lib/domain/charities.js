@@ -14,6 +14,7 @@ import { addAudit, nextId } from './audit'
 import { currentUser } from './session'
 import { recordHref } from './record-href'
 import { isShe, joinChannels } from './providers'
+import { CHARITY_COMMISSION_RATE } from './charity-requests'
 
 export { joinChannels }
 
@@ -254,7 +255,7 @@ export function applySettingsChange(draft, { charityId, commission, hold, caseLi
       at,
       auditId: audit.id,
     })
-    if (appliesFrom <= DEMO_TODAY) c.settings = { ...(c.settings ?? {}), [x.key]: x.key === 'commission' ? (x.to ? true : null) : x.to }
+    if (appliesFrom <= DEMO_TODAY) c.settings = { ...(c.settings ?? {}), [x.key]: x.key === 'commission' ? (x.to ? CHARITY_COMMISSION_RATE : null) : x.to } // commission: a rate or null, same shape as approve
   })
 
   draft.data.alerts ??= []

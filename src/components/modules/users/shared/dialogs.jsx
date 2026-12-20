@@ -103,10 +103,14 @@ export function BlockUserDialog({ user, open, onOpenChange, onDone }) {
   const x = useUserText()
   const uid = React.useId()
   const isDrawn = user?.id === DRAWN_BLOCK
+  // §6g: a channel the user has no contact for is disabled with its reason (same rows as Message user).
+  const contacts = React.useMemo(() => (user ? contactsOf(user) : null), [user])
+  const contactRows = useUserChannels(contacts, { showContacts: false })
+  const reasonOf = (k) => contactRows.find((r) => r.key === k)?.disabledReason ?? null
   const { form, set, tried, setTried } = useOpenReset(open, () => ({
     reason: isDrawn ? 'abuse' : '',
     note: isDrawn ? t('block.drawnNote') : '',
-    channels: BLOCK_DEFAULT_CHANNELS,
+    channels: BLOCK_DEFAULT_CHANNELS.filter((k) => !reasonOf(k)),
   }))
   const upcoming = useStore((s) => (user ? upcomingBookings(s, user.id).length : 0))
   if (!user) return null
@@ -116,11 +120,11 @@ export function BlockUserDialog({ user, open, onOpenChange, onDone }) {
   const errors = { reason: !form.reason && t('block.errors.reason'), channels: !form.channels.length && t('block.errors.channels') }
   const show = (k) => (tried ? errors[k] || null : null)
   const options = BLOCK_REASONS.map((k) => ({ value: k, label: t(`reasons.${k}`) }))
-  const channels = BLOCK_CHANNELS.map((k) => ({ key: k, label: t(`channels.${k}`), reason: null }))
+  const channels = BLOCK_CHANNELS.map((k) => ({ key: k, label: t(`channels.${k}`), reason: reasonOf(k) }))
   const confirm = () => {
     setTried(true)
     if (Object.values(errors).some(Boolean)) return
-    const res = blockUser({ userId: user.id, reason: form.reason, note: form.note.trim(), channels: BLOCK_CHANNELS.filter((k) => form.channels.includes(k)) })
+    const res = blockUser({ userId: user.id, reason: form.reason, note: form.note.trim(), channels: BLOCK_CHANNELS.filter((k) => form.channels.includes(k) && !reasonOf(k)) })
     onOpenChange(false)
     if (!res) return notify.error(tErr('server'))
     const count = res.cancelled.length
@@ -317,7 +321,7 @@ export function MessageGroupDialog({ open, onOpenChange }) {
           <Field data-invalid={Boolean(show('when')) || undefined}>
             <FieldLabel htmlFor={`${uid}-date`}>{t('group.sendOn')}</FieldLabel>
             <div className="grid grid-cols-[minmax(0,1fr)_8rem] gap-2">
-              <DateField id={`${uid}-date`} value={form.date} onChange={set('date')} calendar="hijri" today={DEMO_TODAY} minDate={DEMO_TODAY} invalid={Boolean(show('when'))} className="w-full" />
+              <DateField id={`${uid}-date`} value={form.date} onChange={set('date')} display="month" calendar="hijri" today={DEMO_TODAY} minDate={DEMO_TODAY} invalid={Boolean(show('when'))} className="w-full" />
               <ResponsiveSelect value={form.time} onValueChange={set('time')} options={times} title={t('group.time')} aria-label={t('group.time')} invalid={Boolean(show('when'))} />
             </div>
             <FieldDescription>{x.gregorian(form.date)}</FieldDescription>

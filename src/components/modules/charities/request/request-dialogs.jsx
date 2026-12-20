@@ -52,7 +52,7 @@ function useOnOpen(open, reset) {
 export function ApproveAlert({ open, onOpenChange, title, description, back, confirm, onConfirm }) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent data-slot="request-approve-alert">
+      <AlertDialogContent size="confirm" data-slot="request-approve-alert">
         <AlertDialogHeader>
           <AlertDialogTitle>{title}</AlertDialogTitle>
           <AlertDialogDescription>{description}</AlertDialogDescription>

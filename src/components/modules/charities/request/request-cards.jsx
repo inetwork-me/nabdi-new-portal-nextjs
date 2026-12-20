@@ -88,7 +88,7 @@ export function SettingsCard({ settings, editable, onChange, denyReason }) {
           data-setting="commission"
           label={t('commission')}
           description={settings.commission ? t('commissionOn', { pct: rate }) : t('commissionOff')}
-          checked={settings.commission}
+          checked={Boolean(settings.commission)}
           onCheckedChange={(v) => onChange({ ...settings, commission: Boolean(v) })}
           disabled={locked}
         />

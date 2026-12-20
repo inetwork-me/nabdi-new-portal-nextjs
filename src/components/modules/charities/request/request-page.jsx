@@ -110,8 +110,8 @@ export function RequestBody({ c, crumbs }) {
 
   // Settings switches: a draft on the page until approval (saved by approve, no 6b flow before approval).
   const saved = requestSettings(c)
-  const [draft, setDraft] = React.useState(() => ({ ...saved, rate: c.settings?.commission ?? undefined }))
-  const settings = openReq ? draft : { ...saved, rate: c.settings?.commission ?? undefined }
+  const [draft, setDraft] = React.useState(() => ({ ...saved, rate: typeof c.settings?.commission === 'number' ? c.settings.commission : undefined }))
+  const settings = openReq ? draft : { ...saved, rate: typeof c.settings?.commission === 'number' ? c.settings.commission : undefined }
 
   // ---- actions
   const onApprove = () => {

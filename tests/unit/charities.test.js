@@ -156,6 +156,11 @@ describe('settings change', () => {
     expect(w.settings.caseLimit).toBe(SAR(60000))
   })
 
+  it('commission turned on today is stored as the rate (same shape as approve), never `true`', () => {
+    C.changeSettings({ ...DRAWN, commission: true, caseLimit: SAR(50000), appliesFrom: '2026-12-17' })
+    expect(charity('CHR-0007').settings.commission).toBe(0.1)
+  })
+
   it('role: only super and the finance manager edit charity settings', () => {
     expect(can('super', 'charity.commission')).toBe(true)
     expect(can('financeManager', 'charity.commission')).toBe(true)
