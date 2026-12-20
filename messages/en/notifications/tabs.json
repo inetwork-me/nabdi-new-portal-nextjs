@@ -16,6 +16,7 @@
     },
     "matrix": {
       "alert": "Patient messages never go by the app alone: SMS or WhatsApp always goes with them.",
+      "smsFallback": "By SMS until WhatsApp approves the template",
       "readOnly": "You can view the matrix only. Marketing and the super admin edit it.",
       "save": {
         "title": "Save the matrix changes?",

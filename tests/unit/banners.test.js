@@ -164,10 +164,24 @@ describe('row menu actions', () => {
     expect(id).toBe('BN-0218')
     const all = B.bannerTabs(getState(), 'all').map((b) => b.id)
     expect(all.slice(0, 2)).toEqual(['BN-0218', 'BN-0214'])
-    expect(banner(id)).toMatchObject({ status: 'draft', order: null, ctr: null, copiedFrom: 'BN-0214', offerBadge: { ar: 'خصم 25%', en: '25% off' } })
+    expect(banner(id)).toMatchObject({ status: 'draft', order: null, ctr: null, copiedFrom: 'BN-0214', start: R(1), end: R(15) })
+    expect(banner(id).offerBadge).toBeUndefined() // S8: gold stays on BN-0214 only
+    expect(banner('BN-0214').offerBadge).toEqual({ ar: 'خصم 25%', en: '25% off' })
     expect(B.deleteBannerDraft({ id: 'BN-0214' })).toBe(false)
     expect(B.deleteBannerDraft({ id })).toBe(true)
     expect(banner(id)).toBeUndefined()
+  })
+
+  it('M3: an ended banner duplicates with fresh dates (today → +14); a past end date blocks publishing', () => {
+    const id = B.duplicateBanner({ id: 'BN-0198' })
+    expect(banner(id)).toMatchObject({ status: 'draft', start: R(8), end: addDays(R(8), 14) })
+    const f = B.bannerForm(banner(id))
+    expect(B.bannerFormErrors(f, 'publish').end).toBeUndefined()
+    const past = { ...f, start: R(1), end: R(7) }
+    expect(B.bannerFormErrors(past, 'publish')).toMatchObject({ end: true })
+    expect(B.bannerFormErrors(past, 'draft').end).toBeUndefined()
+    expect(B.saveBanner({ form: past, mode: 'publish' })).toBe(false)
+    expect(banner(id).status).toBe('draft')
   })
 })
 

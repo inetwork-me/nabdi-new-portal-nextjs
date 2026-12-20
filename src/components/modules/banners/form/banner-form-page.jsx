@@ -136,7 +136,7 @@ function BannerEditor({ rec }) {
   const total = Math.max(1, liveCount + (form.placements.app && !onHomeNow ? 1 : 0))
 
   const firstError = (errs) => {
-    const order = ['title', 'target', 'placements', 'dates']
+    const order = ['title', 'target', 'placements', 'dates', 'end']
     const k = order.find((key) => errs[key])
     if (k) document.getElementById(`${uid}-${k}`)?.focus()
     else if (errs.images) document.getElementById(`${uid}-images`)?.scrollIntoView({ block: 'center' })
@@ -358,8 +358,10 @@ function BannerEditor({ rec }) {
                   onChange={set('end')}
                   today={DEMO_TODAY}
                   minDate={form.start ?? DEMO_TODAY}
+                  invalid={Boolean(show('end'))}
                   disabled={readOnly}
                 />
+                {show('end') && <FieldError>{t('errors.endPassed')}</FieldError>}
                 <FieldDescription id={`${uid}-end-hint`}>{tg('schedule.endsHint')}</FieldDescription>
               </Field>
             </div>
@@ -438,7 +440,7 @@ function ImageRow({ slot, file, error, needed, onPick, className }) {
   const action = bad ? t('uploadAgain') : file ? t('replace') : tf('upload')
   return (
     <div data-slot="banner-image-row" data-image={slot} data-state={error ? 'error' : file ? 'ok' : 'empty'} className={cn('flex min-h-[78px] items-center gap-3 py-3', className)}>
-      <IconTile icon={error ? 'danger' : 'gallery'} tone={error ? 'destructive' : 'success'} />
+      <IconTile icon={error ? 'danger' : 'gallery'} tone={error ? 'destructive' : file ? 'success' : 'secondary'} />
       <div className="flex min-w-0 flex-1 flex-col">
         <p className="truncate type-label text-foreground">{title}</p>
         <p className={cn('type-body-sm', error ? 'text-destructive' : 'text-muted-foreground')}>{desc}</p>

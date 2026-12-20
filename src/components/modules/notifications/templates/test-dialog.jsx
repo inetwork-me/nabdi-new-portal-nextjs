@@ -77,7 +77,7 @@ export function TestSendDialog({ template, text, open, onOpenChange }) {
           ) : (
             <Field>
               <FieldLabel htmlFor={`${uid}-contact`}>{channel === 'email' ? t('email') : t('mobile')}</FieldLabel>
-              <Input id={`${uid}-contact`} dir="ltr" readOnly value={contact ?? ''} aria-describedby={`${uid}-hint`} className="text-start" />
+              <Input id={`${uid}-contact`} dir="ltr" readOnly value={contact ?? ''} aria-describedby={`${uid}-hint`} className={x.locale === 'ar' ? 'text-right' : 'text-left'} />
               <FieldDescription id={`${uid}-hint`}>{channel === 'email' ? t('emailHint') : t('mobileHint')}</FieldDescription>
             </Field>
           )}

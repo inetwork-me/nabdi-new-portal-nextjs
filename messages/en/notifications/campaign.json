@@ -110,7 +110,8 @@
       "cancelled": "Campaign cancelled",
       "draft": "Draft saved",
       "draftBody": "Find it under Campaigns",
-      "deleted": "Draft deleted"
+      "deleted": "Draft deleted",
+      "error": "That didn’t go through. Try again."
     },
     "view": {
       "back": "Back",

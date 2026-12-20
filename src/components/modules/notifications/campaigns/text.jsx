@@ -43,7 +43,7 @@ export function useCampaignText() {
        * older «27 جمادى الآخرة».
        */
       sendTime: (c) => {
-        if (!c?.sendAt) return '—'
+        if (!c?.sendAt || c.status === 'draft') return '—'
         if (c.status === 'scheduled') return `${hijri(c.sendAt, { weekday: true, year: false })} · ${clock(c.sendAt)}`
         const a = toHijri(dayOf(c.sendAt))
         const now = toHijri(DEMO_TODAY)

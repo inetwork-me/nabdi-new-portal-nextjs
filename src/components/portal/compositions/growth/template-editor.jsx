@@ -177,9 +177,9 @@ const CHANNEL_KEYS = ['app', 'sms', 'whatsapp', 'email']
 /**
  * Channels card (C 1008:2368): App · SMS · WhatsApp · Email checkboxes, Separator, the never-app-only caption.
  * For a patient recipient the last of SMS / WhatsApp that is on can't be switched off (disabled, the caption says why).
- * channels: { app, sms, whatsapp, email }.
+ * channels: { app, sms, whatsapp, email }. disabled: read-only (role without edit rights) → every row disabled.
  */
-export function TemplateChannelsCard({ channels, onChange, recipient = 'patient', className }) {
+export function TemplateChannelsCard({ channels, onChange, recipient = 'patient', disabled = false, className }) {
   const t = useTranslations('portal.growth.template.channels')
   const id = React.useId()
   return (
@@ -193,7 +193,7 @@ export function TemplateChannelsCard({ channels, onChange, recipient = 'patient'
               className="min-h-6"
               label={t(k)}
               checked={!!channels[k]}
-              disabled={locked}
+              disabled={disabled || locked}
               controlProps={locked ? { 'aria-describedby': `${id}-never` } : undefined}
               onCheckedChange={(v) => onChange?.({ ...channels, [k]: v === true })}
             />

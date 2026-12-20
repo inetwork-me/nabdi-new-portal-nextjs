@@ -7,6 +7,7 @@
 // export / secondary actions into the round ⋯ (`page-more`) when there is a primary, so those go through pageAction.
 import { test, expect } from '@playwright/test'
 
+const stored = async (page) => JSON.parse(await page.evaluate(() => localStorage.getItem('nabdi-admin:v1')))
 const toast = (page, text) => page.locator('[data-sonner-toast]').filter({ hasText: text })
 const slot = (page, name) => page.locator(`[data-tour="page-${name}"]:visible`).first()
 const desktop = () => test.info().project.name === 'desktop'
@@ -185,6 +186,9 @@ for (const locale of ['ar', 'en']) {
     await rowMenu(page, 'BN-0214', c.duplicate)
     await expect(toast(page, c.copiedToast)).toBeVisible()
     await expect(row(page, 'BN-0218')).toContainText(c.draft)
+    // S8: the gold offer badge stays on BN-0214 only.
+    const copy = (await stored(page)).data.banners.find((b) => b.id === 'BN-0218')
+    expect(copy.offerBadge).toBeUndefined()
 
     await rowMenu(page, 'BN-0216', c.publishNow)
     const pub = page.getByTestId('banner-publish-alert')
@@ -270,6 +274,11 @@ for (const locale of ['ar', 'en']) {
     await expect(page.getByLabel(c.title, { exact: true })).toBeDisabled()
     await expect(slot(page, 'secondary')).toHaveText(c.duplicate)
     await expect(page.locator('[data-tour="page-primary"]')).toHaveCount(0)
+    // M3: the copy of an ended banner opens as a draft with fresh dates (today 8 Rajab → +14), not the past ones.
+    await slot(page, 'secondary').click()
+    await expect(toast(page, c.copiedToast)).toBeVisible()
+    const copy = (await stored(page)).data.banners.find((b) => b.copiedFrom === 'BN-0198')
+    expect(copy).toMatchObject({ status: 'draft', start: '2026-12-17', end: '2026-12-31' })
   })
 
   test(`${locale}: Export → file toast`, async ({ page }) => {

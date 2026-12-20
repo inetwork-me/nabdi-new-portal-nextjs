@@ -219,11 +219,14 @@ export function logCount(state, filters = {}) {
   return { shown: logRows(state, filters).length, total: base + addedMessages(state) }
 }
 
-/** The drawn resend id (toast «‏MS-7731955 · خالد المطيري»), then the next free one after it. */
+/**
+ * The drawn resend id (toast «‏MS-7731955 · خالد المطيري»), then the next free one after it. The drawn id is kept for
+ * the first real resend (WAVE7 review S2): test sends ({ test: true }) always take the next id after it.
+ */
 export const RESEND_DRAWN_ID = 'MS-7731955'
-export function nextMessageId(state) {
+export function nextMessageId(state, { test = false } = {}) {
   const all = state?.data?.messages ?? []
-  if (!all.some((m) => m.id === RESEND_DRAWN_ID)) return RESEND_DRAWN_ID
+  if (!test && !all.some((m) => m.id === RESEND_DRAWN_ID)) return RESEND_DRAWN_ID
   return nextId('MS', all, { start: Number(RESEND_DRAWN_ID.slice(3)) + 1 })
 }
 
@@ -268,11 +271,23 @@ export const CHANNEL_BY = {
 const joinAr = (words) => (words.length < 2 ? (words[0] ?? '') : `${words.slice(0, -1).join('، ')} و${words.at(-1)}`)
 const joinEn = (words) => (words.length < 2 ? (words[0] ?? '') : `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`)
 
-/** «بالنصية والتطبيق» / "by SMS and in the app" (reading order of NOTIFY_CHANNELS). */
+/** A resend's channel order: the outside channels first, the app last (WAVE7 review S1: MS-7731955 = the SMS). */
+export const RESEND_ORDER = ['sms', 'whatsapp', 'email', 'app']
+
+/** «بالنصية والإيميل» / "by SMS and by email" (RESEND_ORDER: outside channels first, the app last). */
 export function channelsBy(channels = []) {
-  const keys = NOTIFY_CHANNELS.filter((c) => channels.includes(c))
+  const keys = RESEND_ORDER.filter((c) => channels.includes(c))
   const ar = keys.map((c, i) => (i === 0 ? CHANNEL_BY[c].ar : CHANNEL_BY[c].ar.replace(/^ب/, '')))
   return tx(keys.length < 2 ? (ar[0] ?? '') : `${ar.slice(0, -1).join('، ')} و${ar.at(-1)}`, joinEn(keys.map((c) => CHANNEL_BY[c].en)))
+}
+
+/**
+ * The channels the Resent toast names (C 1010:4882 «انرسلت بالنصية»): the outside channels; the in-app copy that rides
+ * along with them isn't named (SMS + app → «بالنصية», as drawn). An app-only resend (providers) names the app.
+ */
+export function resentToastChannels(channels = []) {
+  const outside = channels.filter((c) => c !== 'app')
+  return outside.length ? outside : channels
 }
 
 /* ------------------------------------------------------------------ matrix save */
@@ -320,9 +335,17 @@ export function applyMatrixSave(draft, { edited = {} } = {}) {
     const row = draft.data.notificationMatrix.find((r) => r.key === d.key)
     row.channels = { ...d.after }
     const tpl = (draft.data.templates ?? []).find((t) => t.id === row.templateId)
-    if (tpl) tpl.channels = NOTIFY_CHANNELS.filter((c) => row.channels[c])
+    if (tpl) {
+      tpl.channels = NOTIFY_CHANNELS.filter((c) => row.channels[c])
+      // S6 (brief §6f): WhatsApp needs an approved template. Turning it on here sends a «ما يحتاج» template to
+      // WhatsApp review (pending, submitted today; SMS meanwhile); turning it off makes it «ما يحتاج».
+      const category = tpl.whatsapp?.category ?? (tpl.kind === 'marketing' ? 'marketing' : 'utility')
+      if (d.added.includes('whatsapp') && (!tpl.whatsapp || tpl.whatsapp.status === 'notNeeded')) tpl.whatsapp = { status: 'pending', submitted: DEMO_TODAY, approvedOn: null, category }
+      else if (d.removed.includes('whatsapp')) tpl.whatsapp = { status: 'notNeeded', submitted: null, approvedOn: null, category }
+    }
   }
-  const drawn = isDrawnMatrixChange(diff)
+  // The drawn AU-20896 (Lama, 5 Rajab 3:05 pm) only while that id is free; a repeat save is a new entry, now, by who.
+  const drawn = isDrawnMatrixChange(diff) && !(draft.data.audit ?? []).some((a) => a.id === MATRIX_DRAWN_CHANGE.id)
   const lama = drawn ? (draft.data.admins ?? []).find((a) => a.id === MATRIX_DRAWN_CHANGE.by) : null
   const sentence = matrixSentence(diff)
   const audit = addAudit(draft, {
@@ -480,7 +503,7 @@ export function applyTestSend(draft, { templateId = null, name, channel, text, w
   if (!who || !can(who.role, 'template.test')) return null
   if (!TEST_CHANNELS.includes(channel) || testChannelBlocked(channel, whatsappStatus)) return null
   draft.data.messages ??= []
-  const id = nextMessageId(draft)
+  const id = nextMessageId(draft, { test: true })
   const contact = channel === 'email' ? (who.email ?? '') : channel === 'app' ? '' : (who.mobile ?? '')
   draft.data.messages.unshift({
     id,
@@ -531,7 +554,7 @@ export function applyResend(draft, { messageId, channels } = {}) {
   if (!m || m.test) return null
   let sendBy = channels ?? [resendChannel(m)]
   if (!channels && sendBy[0] === 'app') sendBy = ['sms']
-  sendBy = NOTIFY_CHANNELS.filter((c) => sendBy.includes(c))
+  sendBy = RESEND_ORDER.filter((c) => sendBy.includes(c))
   if (resendError(m, sendBy)) return null
   const ids = []
   for (const channel of sendBy) {

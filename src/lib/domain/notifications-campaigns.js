@@ -13,7 +13,7 @@ import { AGGREGATES } from '@/data/seed'
 import { campaignCost, MESSAGE_RATES } from '@/components/portal/compositions/growth/rules'
 import { write, logEvent } from '@/lib/store/store'
 import { DEMO_NOW } from '@/lib/clock'
-import { DEMO_TODAY, addDays, formatHijri } from '@/lib/dates'
+import { DEMO_TODAY, addDays, formatHijri, toHijri } from '@/lib/dates'
 import { formatTime } from '@/lib/format'
 import { addAudit, nextId } from './audit'
 import { currentRole, currentUser } from './session'
@@ -101,7 +101,13 @@ const SEED_THIS_MONTH = (AGGREGATES.notifications?.campaigns ?? []).find((s) => 
  */
 export function campaignStats(state) {
   const agg = (k) => (AGGREGATES.notifications?.campaigns ?? []).find((s) => s.key === k)?.value ?? null
-  const added = list(state).filter((c) => c.demo && c.status !== 'draft' && c.status !== 'cancelled').length
+  const now = toHijri(DEMO_TODAY)
+  const inMonth = (at) => {
+    if (!at) return false
+    const h = toHijri(String(at).slice(0, 10))
+    return h.month === now.month && h.year === now.year
+  }
+  const added = list(state).filter((c) => c.demo && c.status !== 'draft' && c.status !== 'cancelled' && inMonth(c.sendAt)).length
   return { thisMonth: SEED_THIS_MONTH + added, scheduled: scheduledCount(state), reached: agg('reached'), openRate: agg('openRate') }
 }
 
@@ -364,7 +370,8 @@ export function applySaveCampaignDraft(draft, { form, draftId, step = 0 } = {}) 
   if (draftId && !existing) return false
   const u = currentUser(draft)
   const c = existing ?? { id: nextCampaignId(draft), createdBy: u?.id ?? null, createdAt: DEMO_NOW }
-  Object.assign(c, fromForm(form), { sendAt: null, status: 'draft', delivered: null, opened: null, step: Math.max(0, Math.min(3, step)), savedAt: DEMO_NOW })
+  // S7: a draft keeps the chosen send day + time (campaignForm resumes them); rows and stats skip drafts.
+  Object.assign(c, fromForm(form), { sendAt: sendAtOf(form), status: 'draft', delivered: null, opened: null, step: Math.max(0, Math.min(3, step)), savedAt: DEMO_NOW })
   if (!existing) draft.data.campaigns.unshift(c)
   logEvent(draft, { type: 'campaignDraftSaved', campaignId: c.id })
   return c.id

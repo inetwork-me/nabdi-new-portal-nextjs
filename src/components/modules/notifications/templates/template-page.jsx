@@ -38,13 +38,13 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { ResponsiveSelect } from '@/components/nabdi/responsive-select'
 import { Textarea } from '@/components/ui/textarea'
 import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
 import { ActionsRow } from '@/components/portal/page-top'
 import { matchDetail } from '@/components/modules/placeholder/routes'
 import { LoadingCard, RecordNotFound } from '@/components/modules/placeholder/placeholder-parts'
-import { Ltr, useNotifyAccess, useNotifyText, useSettled } from '../shared'
+import { useNotifyAccess, useNotifyText, useSettled } from '../shared'
 import { TestSendDialog } from './test-dialog'
 
 const TEMPLATES = '/notifications?tab=templates'
@@ -164,41 +164,37 @@ function Editor({ template }) {
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field data-invalid={show('event') || undefined}>
                   <FieldLabel htmlFor={`${uid}-event`}>{tg('details.event')}</FieldLabel>
-                  <Select value={draft.event || undefined} onValueChange={changeEvent} disabled={readOnly}>
-                    <SelectTrigger id={`${uid}-event`} className="w-full" aria-invalid={show('event') || undefined} data-testid="template-event">
-                      <SelectValue placeholder={t('eventPlaceholder')} />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {TEMPLATE_EVENTS.map((e) => (
-                        <SelectItem key={e} value={e}>
-                          {t(`events.${e}`)}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  <ResponsiveSelect
+                    id={`${uid}-event`}
+                    value={draft.event || undefined}
+                    onValueChange={changeEvent}
+                    options={TEMPLATE_EVENTS.map((e) => ({ value: e, label: t(`events.${e}`) }))}
+                    placeholder={t('eventPlaceholder')}
+                    title={tg('details.event')}
+                    invalid={Boolean(show('event'))}
+                    disabled={readOnly}
+                    className="w-full"
+                  />
                   {show('event') && <FieldError>{t('errors.event')}</FieldError>}
                 </Field>
                 <Field>
                   <FieldLabel htmlFor={`${uid}-recipient`}>{tg('details.recipient')}</FieldLabel>
-                  <Select value={draft.recipient} onValueChange={set('recipient')} disabled={readOnly}>
-                    <SelectTrigger id={`${uid}-recipient`} className="w-full">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {RECIPIENTS.map((r) => (
-                        <SelectItem key={r} value={r}>
-                          {t(`recipients.${r}`)}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  <ResponsiveSelect
+                    id={`${uid}-recipient`}
+                    value={draft.recipient}
+                    onValueChange={set('recipient')}
+                    options={RECIPIENTS.map((r) => ({ value: r, label: t(`recipients.${r}`) }))}
+                    title={tg('details.recipient')}
+                    disabled={readOnly}
+                    className="w-full"
+                  />
                 </Field>
               </div>
             </div>
           </GroupCard>
           <ArabicTextCard value={draft.ar} onChange={set('ar')} event={draft.event} sent={textAr} invalid={show('ar')} readOnly={readOnly} />
           <EnglishTextCard value={draft.en} onChange={set('en')} sent={textEn} invalid={show('en')} readOnly={readOnly} />
-          <TemplateChannelsCard channels={draft.channels} onChange={set('channels')} recipient={draft.recipient} className="shadow-none" />
+          <TemplateChannelsCard channels={draft.channels} onChange={set('channels')} recipient={draft.recipient} disabled={readOnly} className="shadow-none" />
           {show('channels') && <FieldError>{t('errors.channels')}</FieldError>}
         </div>
         <div className="flex min-w-0 flex-col gap-6 max-lg:gap-4">
@@ -295,7 +291,7 @@ function WhatsAppCard({ whatsapp, marketing }) {
     )
   const rows = [
     { key: 'status', label: t('status'), value },
-    whatsapp?.submitted && { key: 'submitted', label: t('submitted'), value: <Ltr>{formatHijri(whatsapp.submitted, x.locale).replace(/ʻ/g, '')}</Ltr> },
+    whatsapp?.submitted && { key: 'submitted', label: t('submitted'), value: formatHijri(whatsapp.submitted, x.locale).replace(/ʻ/g, '') }, // M2: Hijri not in an LTR isolate
     status !== 'notNeeded' && { key: 'usual', label: t('usual'), value: t('usualValue') },
     { key: 'segment', label: t('segment'), value: marketing || whatsapp?.category === 'marketing' ? tt('marketing') : t('utility') },
   ].filter(Boolean)

@@ -57,6 +57,15 @@ describe('matrix save (C 1011:4004, §17.2)', () => {
     expect(N.matrixSentence(diff).en).toBe('You added WhatsApp to “Order on the way”, removed Email from “New booking” and added SMS to “New booking”')
   })
 
+  it('S6: WhatsApp on «الطلب في الطريق» sends TP-030 to WhatsApp review (pending today); off → «ما يحتاج»', () => {
+    expect(tpl('TP-030').whatsapp?.status ?? 'notNeeded').toBe('notNeeded')
+    N.saveMatrix({ edited: { orderOnTheWay: { whatsapp: true } } })
+    expect(tpl('TP-030').whatsapp).toMatchObject({ status: 'pending', submitted: DEMO_TODAY })
+    expect(N.fallsBackToSms(tpl('TP-030'))).toBe(true)
+    N.saveMatrix({ edited: { orderOnTheWay: { whatsapp: false } } })
+    expect(tpl('TP-030').whatsapp.status).toBe('notNeeded')
+  })
+
   it('refuses a patient row without SMS and WhatsApp, an empty diff and roles without the right', () => {
     expect(N.saveMatrix({ edited: { orderOnTheWay: { sms: false } } })).toBeNull()
     expect(N.saveMatrix({ edited: {} })).toBeNull()
@@ -109,15 +118,21 @@ describe('template save (§5, §9.7, §15)', () => {
 })
 
 describe('test send (C 1010:4472)', () => {
-  it('to the admin only, lands in the log as MS-7731955; WhatsApp blocked while pending', () => {
+  it('to the admin only, lands in the log after the drawn resend id; WhatsApp blocked while pending', () => {
     const args = { templateId: 'TP-021', name: tpl('TP-021').name, text: { ar: 'x', en: 'x' }, whatsappStatus: 'pending' }
     expect(N.sendTest({ ...args, channel: 'whatsapp' })).toBeNull()
     const res = N.sendTest({ ...args, channel: 'sms' })
-    expect(res).toEqual({ id: 'MS-7731955', channel: 'sms' })
-    expect(msg('MS-7731955')).toMatchObject({ test: true, contact: '+966 50 ••• 0412', adminId: 'AD-01', status: 'delivered' })
+    expect(res).toEqual({ id: 'MS-7731956', channel: 'sms' })
+    expect(msg('MS-7731956')).toMatchObject({ test: true, contact: '+966 50 ••• 0412', adminId: 'AD-01', status: 'delivered' })
     expect(N.logCount(getState()).total).toBe(284311)
-    expect(N.sendTest({ ...args, channel: 'email' }).id).toBe('MS-7731956')
-    expect(msg('MS-7731956').contact).toBe('reem.h@nabdi.sa')
+    expect(N.sendTest({ ...args, channel: 'email' }).id).toBe('MS-7731957')
+    expect(msg('MS-7731957').contact).toBe('reem.h@nabdi.sa')
+  })
+
+  it('S2: a test send does not use up the drawn resend id MS-7731955', () => {
+    N.sendTest({ templateId: 'TP-021', name: tpl('TP-021').name, text: { ar: 'x', en: 'x' }, whatsappStatus: 'pending', channel: 'sms' })
+    expect(N.resendMessage({ messageId: 'MS-7731902' }).ids).toEqual(['MS-7731955'])
+    expect(N.resendMessage({ messageId: 'MS-7731902' }).ids).toEqual(['MS-7731957'])
   })
 })
 
@@ -136,11 +151,21 @@ describe('resend / another channel (C 1008:2477, §17.11)', () => {
     expect(N.resendError(msg('MS-7731902'), ['email'])).toBe('channels')
     expect(N.resendMessage({ messageId: 'MS-7731902', channels: ['app'] })).toBeNull()
     const res = N.resendMessage({ messageId: 'MS-7731902', channels: ['email', 'sms', 'app'] })
-    expect(res.channels).toEqual(['app', 'sms', 'email'])
+    expect(res.channels).toEqual(['sms', 'email', 'app'])
     expect(res.ids).toEqual(['MS-7731955', 'MS-7731956', 'MS-7731957'])
-    expect(msg('MS-7731957').contact).toMatch(/^k•••@/)
-    expect(N.channelsBy(res.channels)).toEqual({ ar: 'بالتطبيق، النصية والإيميل', en: 'in the app, by SMS and by email' })
+    expect(msg('MS-7731955').channel).toBe('sms')
+    expect(msg('MS-7731956').contact).toMatch(/^k•••@/)
+    expect(N.channelsBy(res.channels)).toEqual({ ar: 'بالنصية، الإيميل والتطبيق', en: 'by SMS, by email and in the app' })
+    expect(N.channelsBy(N.resentToastChannels(res.channels))).toEqual({ ar: 'بالنصية والإيميل', en: 'by SMS and by email' })
     expect(N.channelsBy(['sms'])).toEqual({ ar: 'بالنصية', en: 'by SMS' })
+  })
+
+  it('S1: the default SMS + app → MS-7731955 is the SMS and the toast reads «انرسلت بالنصية» (C 1010:4882)', () => {
+    const res = N.resendMessage({ messageId: 'MS-7731902', channels: ['app', 'sms'] })
+    expect(res.ids[0]).toBe('MS-7731955')
+    expect(msg('MS-7731955').channel).toBe('sms')
+    expect(msg('MS-7731956').channel).toBe('app')
+    expect(N.channelsBy(N.resentToastChannels(res.channels))).toEqual({ ar: 'بالنصية', en: 'by SMS' })
   })
 
   it('roles: support may resend, the auditor may not; test messages are not resent', () => {

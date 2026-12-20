@@ -88,23 +88,24 @@ function CompactPrimary({ action, tour }) {
   const { label, onClick, href, disabled, disabledReason } = action
   // compactIcon: the round button's icon when the full button has none (e.g. «احفظ التغييرات»).
   const icon = action.compactIcon ?? action.icon ?? 'add'
+  const variant = action.variant // e.g. the Destructive «ألغِ الحملة» (WAVE7 review M1); default otherwise
   if (disabledReason) {
     return (
       <Blocked reason={disabledReason} label={label} tour={tour}>
-        <Button size="icon" shape="round" disabled tabIndex={-1} aria-hidden="true">
+        <Button variant={variant} size="icon" shape="round" disabled tabIndex={-1} aria-hidden="true">
           <Icon name={icon} size={16} />
         </Button>
       </Blocked>
     )
   }
   const btn = href ? (
-    <Button size="icon" shape="round" aria-label={label} asChild>
+    <Button variant={variant} size="icon" shape="round" aria-label={label} asChild>
       <Link href={href} data-tour={tour}>
         <Icon name={icon} size={16} />
       </Link>
     </Button>
   ) : (
-    <Button size="icon" shape="round" aria-label={label} onClick={onClick} disabled={disabled} data-tour={tour}>
+    <Button variant={variant} size="icon" shape="round" aria-label={label} onClick={onClick} disabled={disabled} data-tour={tour}>
       <Icon name={icon} size={16} />
     </Button>
   )

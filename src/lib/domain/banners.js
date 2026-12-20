@@ -219,16 +219,18 @@ export function bannerForm(rec = null, today = DEMO_TODAY) {
 }
 
 /**
- * Field errors → { title, placements, target, dates, images: { app?, web? } } (only the failing keys). mode 'draft'
+ * Field errors → { title, placements, target, dates, end, images: { app?, web? } } (only the failing keys). mode 'draft'
  * needs the Arabic title only; 'publish' / 'save' need everything (images within their limits, a target, a place).
  */
-export function bannerFormErrors(form, mode = 'publish') {
+export function bannerFormErrors(form, mode = 'publish', today = DEMO_TODAY) {
   const out = {}
   if (!String(form?.content?.ar?.title ?? '').trim()) out.title = true
   if (mode === 'draft') return out
   if (!placesOf(form.placements).length) out.placements = true
   if (form.kind === 'link' ? !validLink(form.link) : !findTarget(form.kind, form.targetRef)) out.target = true
   if (!form.start || (form.end && form.end < form.start)) out.dates = true
+  // M3: a banner whose end date has passed can't be published / scheduled / saved live (it would land «نشط» in Ended).
+  if (form.end && form.end < today) out.end = true
   const img = bannerImageErrors(form.images, form.placements)
   if (Object.keys(img).length) out.images = img
   return out
@@ -397,12 +399,16 @@ export function applyEndBanner(draft, { id }) {
   return true
 }
 
-/** Duplicate («انسخه»): a draft copy with the next id, same copy, places, dates and images. → the new id or false. */
+/**
+ * Duplicate («انسخه»): a draft copy with the next id, same copy, places, dates and images. An ended source gets fresh
+ * dates (today → +14 days, WAVE7 review M3). The gold offer badge stays on BN-0214 only (S8). → the new id or false.
+ */
 export function applyDuplicateBanner(draft, { id }) {
   const src = findB(draft, id)
   if (!src || !may(draft, 'banner.duplicate')) return false
   const copy = JSON.parse(JSON.stringify(src))
-  for (const k of ['pausedAt', 'pausedBy', 'endedAt', 'endedBy', 'publishedAt', 'resumedAt', 'editedAt', 'editedBy']) delete copy[k]
+  for (const k of ['pausedAt', 'pausedBy', 'endedAt', 'endedBy', 'publishedAt', 'resumedAt', 'editedAt', 'editedBy', 'offerBadge']) delete copy[k]
+  if (src.status === 'ended' || endPassed(src)) Object.assign(copy, { start: DEMO_TODAY, end: addDays(DEMO_TODAY, 14) })
   const who = currentUser(draft)
   Object.assign(copy, { id: nextBannerId(draft), status: 'draft', order: null, ctr: null, copiedFrom: src.id, createdAt: DEMO_NOW, createdBy: who?.id ?? null })
   const at = list(draft).indexOf(src)

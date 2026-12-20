@@ -49,7 +49,7 @@ export function CancelCampaignAlert({ campaign, open, onOpenChange, onDone }) {
   const t = useTranslations('notifications.campaign')
   const confirm = () => {
     const ok = cancelCampaign({ campaignId: campaign?.id })
-    if (!ok) return
+    if (!ok) return notify.error(t('toasts.error'))
     notify.success(t('toasts.cancelled'), { description: campaign.id })
     onDone?.()
   }
@@ -74,7 +74,7 @@ export function CancelCampaignAlert({ campaign, open, onOpenChange, onDone }) {
 export function DeleteDraftAlert({ campaignId, open, onOpenChange, onDone }) {
   const t = useTranslations('notifications.campaign')
   const confirm = () => {
-    if (!deleteCampaignDraft({ campaignId })) return
+    if (!deleteCampaignDraft({ campaignId })) return notify.error(t('toasts.error'))
     notify.success(t('toasts.deleted'), { description: campaignId })
     onDone?.()
   }

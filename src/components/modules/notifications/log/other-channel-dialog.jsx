@@ -9,7 +9,7 @@ import { useTranslations } from 'next-intl'
 import { useRouter } from '@/i18n/navigation'
 import { useStore } from '@/lib/store/use-store'
 import { patientContacts } from '@/lib/domain/bookings'
-import { channelsBy, otherChannelBlocked, resendError, resendMessage } from '@/lib/domain/notifications'
+import { channelsBy, otherChannelBlocked, resentToastChannels, resendError, resendMessage } from '@/lib/domain/notifications'
 import { notify } from '@/components/nabdi/notify'
 import { Button } from '@/components/ui/button'
 import {
@@ -31,7 +31,7 @@ export function useResentToast() {
   const router = useRouter()
   return (res) => {
     if (!res) return notify.error(t('error'))
-    notify.success(t('toast', { channels: x.pick(channelsBy(res.channels)) }), { description: `${x.locale === 'ar' ? '‏' : ''}${res.ids[0]} · ${x.pick(res.recipient)}` })
+    notify.success(t('toast', { channels: x.pick(channelsBy(resentToastChannels(res.channels))) }), { description: `${x.locale === 'ar' ? '‏' : ''}${res.ids[0]} · ${x.pick(res.recipient)}` })
     router.push('/notifications?tab=log')
   }
 }

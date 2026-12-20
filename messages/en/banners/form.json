@@ -37,6 +37,7 @@
       "target": "Pick where the banner leads",
       "link": "Enter a link that starts with https://",
       "dates": "The end date must be after the start",
+      "endPassed": "The end date has passed. Change it before publishing",
       "appMissing": "Upload the app image before publishing.",
       "webMissing": "Upload the website image before publishing."
     },

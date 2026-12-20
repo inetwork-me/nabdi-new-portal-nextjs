@@ -125,8 +125,18 @@ describe('drafts', () => {
     const before = getState().data.audit.length
     expect(C.saveCampaignDraft({ form: C.blankCampaignForm(getState()) })).toBe(false)
     expect(C.saveCampaignDraft({ form: drawn(), step: 2 })).toBe('CP-0091')
-    expect(campaign('CP-0091')).toMatchObject({ status: 'draft', step: 2, sendAt: null })
+    expect(campaign('CP-0091')).toMatchObject({ status: 'draft', step: 2, sendAt: '2026-12-20T10:00:00+03:00' })
     expect(getState().data.audit.length).toBe(before)
+  })
+  it('S7: a draft keeps the chosen send day + time (14 Rajab 8:00 pm) and resumes with them; stats skip it', () => {
+    C.saveCampaignDraft({ form: { ...drawn(), sendDay: '2026-12-23', time: '20:00' }, step: 2 })
+    expect(C.campaignForm(getState(), campaign('CP-0091'))).toMatchObject({ sendDay: '2026-12-23', time: '20:00' })
+    expect(C.campaignStats(getState())).toMatchObject({ thisMonth: 6, scheduled: 1 })
+  })
+  it('nit 6: «حملات هالشهر» counts only demo campaigns sent in Rajab 1448', () => {
+    const res = C.scheduleCampaign({ form: { ...drawn(), sendDay: '2027-01-20' } })
+    expect(res).toMatchObject({ id: 'CP-0091' })
+    expect(C.campaignStats(getState())).toMatchObject({ thisMonth: 6, scheduled: 2 })
   })
   it('resume CP-0090 → schedule keeps its id (no CP-0091)', () => {
     const form = { ...C.campaignForm(getState(), campaign('CP-0090')), leadsTo: 'lab-tests' }

@@ -135,7 +135,7 @@ export function CampaignWizard({ initial, draftId = null, initialStep = 0 }) {
   const confirmSchedule = () => {
     const res = scheduleCampaign({ form, draftId })
     setDialog(null)
-    if (!res) return
+    if (!res) return notify.error(t('toasts.error'))
     notify.success(t('toasts.scheduled'), { description: t('toasts.scheduledWhen', { day: x.day(res.sendAt), time: x.clock(res.sendAt) }) })
     router.push(TAB_HREF)
   }

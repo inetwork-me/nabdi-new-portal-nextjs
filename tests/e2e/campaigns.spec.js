@@ -38,6 +38,7 @@ const COPY = {
     saveDraft: 'احفظ كمسودة',
     deny: 'التسويق والمشرف العام بس يجدولون الحملات',
     order: ['التالي', 'إلغاء', 'احفظ كمسودة'],
+    viewOrder: ['ألغِ الحملة', 'رجوع'],
     options: 'خيارات تذكير تطعيم الإنفلونزا',
   },
   en: {
@@ -66,6 +67,7 @@ const COPY = {
     saveDraft: 'Save as draft',
     deny: 'Only Marketing and the super admin can schedule campaigns',
     order: ['Cancel', 'Save as draft', 'Next'],
+    viewOrder: ['Back', 'Cancel campaign'],
     options: 'Options for Flu shot reminder',
   },
 }
@@ -160,7 +162,13 @@ for (const locale of ['ar', 'en']) {
     await expect(page.locator('[data-slot="campaign-view"]')).toHaveAttribute('data-status', 'scheduled')
     await expect(page.locator('[data-slot="campaign-scheduled-alert"]')).toBeVisible()
     await expect(page.locator('[data-slot="campaign-view"]')).toContainText(c.total)
-    await slot(page, 'after').click()
+    // M1: the Destructive cancel is the page primary (AR rightmost = first in DOM; EN last), «رجوع» secondary.
+    if ((page.viewportSize()?.width ?? 0) >= 1024) {
+      const labels = await page.locator('[data-slot="campaign-view"] [data-slot="page-actions"] :is(button, a):visible').allInnerTexts()
+      expect(labels.map((s) => s.trim())).toEqual(c.viewOrder)
+    }
+    await expect(slot(page, 'primary')).toHaveAttribute('data-variant', 'destructive')
+    await slot(page, 'primary').click()
     await page.getByTestId('campaign-cancel-confirm').click()
     await expect(toast(page, c.cancelledToast)).toBeVisible()
     await expect(page).toHaveURL(/\/notifications\/?\?tab=campaigns/)
@@ -172,7 +180,7 @@ for (const locale of ['ar', 'en']) {
   test(`${locale}: sent CP-0086 page shows its results`, async ({ page }) => {
     await page.goto(`${locale}/notifications/campaigns/CP-0086/`, { waitUntil: 'networkidle' })
     await expect(page.locator('[data-slot="campaign-results"] [data-stat="delivered"]')).toContainText('21,940')
-    await expect(slot(page, 'after')).toHaveCount(0)
+    await expect(slot(page, 'primary')).toHaveCount(0)
   })
 
   test(`${locale}: draft CP-0090 resumes at step 2; Save as draft → toast → the tab`, async ({ page }) => {
@@ -197,6 +205,6 @@ for (const locale of ['ar', 'en']) {
     await expect(slot(page, 'primary')).toHaveAttribute('aria-disabled', 'true')
     await expect(slot(page, 'primary')).toHaveAttribute('data-disabled-reason', c.deny)
     await page.goto(`${locale}/notifications/campaigns/CP-0088/?as=auditor`, { waitUntil: 'networkidle' })
-    await expect(slot(page, 'after')).toHaveAttribute('aria-disabled', 'true')
+    await expect(slot(page, 'primary')).toHaveAttribute('aria-disabled', 'true')
   })
 }

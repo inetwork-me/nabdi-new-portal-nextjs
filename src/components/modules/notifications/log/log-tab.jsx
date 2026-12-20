@@ -191,7 +191,7 @@ function LogCards({ rows }) {
   const t = useTranslations('notifications.tabs.log')
   const x = useNotifyText()
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:hidden" aria-label={t('caption')}>
+    <ul className="flex flex-col gap-4 lg:hidden" aria-label={t('caption')}>
       {rows.map((m) => (
         <li key={m.id} data-row={m.id}>
           <Card className="relative h-full gap-4 p-4 shadow-none hover:bg-muted/50 md:p-5">

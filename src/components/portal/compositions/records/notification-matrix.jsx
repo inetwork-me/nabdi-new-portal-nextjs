@@ -41,7 +41,8 @@ export const NOTIFICATION_EVENTS = [
 const GRID = 'grid grid-cols-[minmax(240px,438fr)_160px_repeat(4,110px)] items-center'
 
 /**
- * events: [{ key, recipient: 'patient'|'provider'|'supplier', recipientLabel?, name, sub, channels }] (default: Figma).
+ * events: [{ key, recipient: 'patient'|'provider'|'supplier', recipientLabel?, name, sub, note?, channels }] (default: Figma).
+ * note: an optional Warning caption under the sub (e.g. «بالنصية لين يعتمد واتساب القالب», WAVE7 review S5).
  * value / onChange: { [eventKey]: { app, sms, whatsapp, email } } overrides (controlled). readOnly: plain ticks.
  */
 export function NotificationMatrix({ events = NOTIFICATION_EVENTS, value, onChange, readOnly = false, className }) {
@@ -77,6 +78,11 @@ export function NotificationMatrix({ events = NOTIFICATION_EVENTS, value, onChan
               <span role="rowheader" className="flex min-w-0 flex-col py-3 pe-4">
                 <span className="type-label text-foreground">{name}</span>
                 {e.sub && <span className="type-caption text-muted-foreground">{pick(e.sub, locale)}</span>}
+                {e.note && (
+                  <span data-slot="matrix-row-note" className="type-caption text-warning-soft-foreground">
+                    {pick(e.note, locale)}
+                  </span>
+                )}
               </span>
               <span role="cell" className="type-body-sm text-foreground">
                 {pick(e.recipientLabel ?? RECIPIENT[e.recipient], locale)}

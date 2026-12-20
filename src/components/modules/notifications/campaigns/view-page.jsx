@@ -69,10 +69,10 @@ function View({ c }) {
   const template = (state.data.templates ?? []).find((tp) => tp.id === c.templateId)
   const pace = c.pace ? tw(`options.pace.${c.pace}`) : '—'
   const actions = {
-    secondary: { label: t('view.back'), href: TAB_HREF },
-    after: canCancelCampaign(c)
-      ? { label: t('menu.cancel'), icon: 'close-circle', variant: 'destructive', size: 'sm', onClick: () => setCancelling(true), disabledReason: access.reason('campaign.cancel') }
+    primary: canCancelCampaign(c)
+      ? { label: t('menu.cancel'), icon: 'close-circle', variant: 'destructive', onClick: () => setCancelling(true), disabledReason: access.reason('campaign.cancel') }
       : undefined,
+    secondary: { label: t('view.back'), href: TAB_HREF },
   }
   const reach = { ...c.reach, total: campaignTotal(c) }
   return (

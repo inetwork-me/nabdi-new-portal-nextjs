@@ -12,7 +12,7 @@ import { useTranslations } from 'next-intl'
 import { useRouter, Link } from '@/i18n/navigation'
 import { DEMO_TODAY, formatHijri } from '@/lib/dates'
 import { useHydrated, useStore } from '@/lib/store/use-store'
-import { matrixDiff, matrixSentence, saveMatrix } from '@/lib/domain/notifications'
+import { fallsBackToSms, matrixDiff, matrixSentence, saveMatrix } from '@/lib/domain/notifications'
 import { notify } from '@/components/nabdi/notify'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -30,6 +30,7 @@ import { MessageStats, NotifyError, NotifyLoading, useNotifyAccess, useNotifyTex
 import { NotificationsTabsRow, useNewCampaignAction } from '../shell/tabs-row'
 
 const selMatrix = (s) => s.data.notificationMatrix ?? []
+const selTemplates = (s) => s.data.templates ?? []
 
 /** forced: 'loading' | 'error' (?state=). */
 export function MatrixTab({ forced } = {}) {
@@ -40,6 +41,16 @@ export function MatrixTab({ forced } = {}) {
   const access = useNotifyAccess()
   const x = useNotifyText()
   const rows = useStore(selMatrix)
+  const templates = useStore(selTemplates)
+  // S5 (WAVE7_MAP §15): a row whose template's WhatsApp is under review goes by SMS meanwhile → Warning caption.
+  const events = React.useMemo(
+    () =>
+      rows.map((r) => {
+        const tpl = templates.find((tp) => tp.id === r.templateId)
+        return r.channels?.whatsapp && fallsBackToSms(tpl) ? { ...r, note: t('smsFallback') } : r
+      }),
+    [rows, templates, t],
+  )
   const [edited, setEdited] = React.useState({})
   const [confirming, setConfirming] = React.useState(false)
   const campaign = useNewCampaignAction()
@@ -78,7 +89,7 @@ export function MatrixTab({ forced } = {}) {
         </Alert>
         {!canEdit && <p className="type-caption text-muted-foreground">{t('readOnly')}</p>}
         <NotificationMatrix
-          events={rows}
+          events={events}
           value={edited}
           onChange={setEdited}
           readOnly={!canEdit}
@@ -98,7 +109,7 @@ export function MatrixTab({ forced } = {}) {
             <AlertDialogTitle>{t('save.title')}</AlertDialogTitle>
             <AlertDialogDescription>{t('save.body', { change: sentence, date: formatHijri(DEMO_TODAY, x.locale).replace(/ʻ/g, '') })}</AlertDialogDescription>
             <Button variant="link" size="sm" asChild className="self-start px-0">
-              <Link href="/settings/audit">{t('save.audit')}</Link>
+              <Link href="/settings/audit" target="_blank" rel="noopener noreferrer">{t('save.audit')}</Link>
             </Button>
           </AlertDialogHeader>
           <AlertDialogFooter>

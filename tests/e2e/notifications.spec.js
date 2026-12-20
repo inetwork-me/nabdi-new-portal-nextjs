@@ -26,6 +26,7 @@ const COPY = {
     cost: '18,420 ر.س',
     alert: 'رسائل المريض ما تطلع بالتطبيق لحاله: لازم معها رسالة نصية أو واتساب.',
     reminderEmail: 'تذكير قبل الموعد · الإيميل',
+    smsFallback: 'بالنصية لين يعتمد واتساب القالب',
     save: 'احفظ التغييرات',
     confirmTitle: 'تحفظ تغييرات المصفوفة؟',
     confirmBody: 'شلت الإيميل من «تذكير قبل الموعد». التغيير يطبّق على الرسائل الجديدة من اليوم 8 رجب 1448، وينحفظ في سجل التدقيق.',
@@ -65,6 +66,8 @@ const COPY = {
     other: 'أرسل بقناة ثانية',
     noWhatsapp: 'الرقم ما عنده واتساب',
     resentToast: 'انرسلت بالنصية',
+    otherSend: 'أرسلها',
+    appWord: 'التطبيق',
     deny: 'المدقق يشوف بس',
   },
   en: {
@@ -74,6 +77,7 @@ const COPY = {
     cost: 'SAR 18,420',
     alert: 'Patient messages never go by the app alone: SMS or WhatsApp always goes with them.',
     reminderEmail: 'Appointment reminder · Email',
+    smsFallback: 'By SMS until WhatsApp approves the template',
     save: 'Save changes',
     confirmTitle: 'Save the matrix changes?',
     confirmBody: 'You removed Email from “Appointment reminder”. The change applies to new messages from today 8 Rajab 1448 and is saved in the audit log.',
@@ -113,6 +117,8 @@ const COPY = {
     other: 'Send by another channel',
     noWhatsapp: 'The number has no WhatsApp',
     resentToast: 'Sent by SMS',
+    otherSend: 'Send it',
+    appWord: 'in the app',
     deny: 'Auditors can only view',
   },
 }
@@ -134,6 +140,9 @@ for (const locale of ['ar', 'en']) {
     await expect(root.locator('[data-stat="deliveryRate"]')).toContainText(c.delivery)
     await expect(root.locator('[data-stat="costThisMonth"]')).toContainText(c.cost)
     await expect(root).toContainText(c.alert)
+    // S5: TP-021 (Provider cancelled) is under WhatsApp review → its row goes by SMS meanwhile.
+    await expect(root.locator('[data-slot="matrix-row-note"]')).toHaveCount(1)
+    await expect(root.locator('[data-slot="matrix-row-note"]')).toHaveText(c.smsFallback)
 
     const email = root.getByRole('checkbox', { name: c.reminderEmail })
     await expect(email).toBeChecked()
@@ -194,6 +203,11 @@ for (const locale of ['ar', 'en']) {
     const ids = await root.locator('[data-row]:visible').evaluateAll((els) => els.map((e) => e.getAttribute('data-row')))
     expect(ids.slice(0, 5)).toEqual(['MS-7731902', 'MS-7731888', 'MS-7731840', 'MS-7731895', 'MS-7731891'])
     await expect(root).toContainText(c.khalid)
+    if ((page.viewportSize()?.width ?? 1440) < 1024) {
+      // S4: one column of cards at 768 (C 1010:3113).
+      const xs = await root.locator('li[data-row]:visible').evaluateAll((els) => els.slice(0, 2).map((e) => Math.round(e.getBoundingClientRect().left)))
+      expect(xs[0]).toBe(xs[1])
+    }
 
     const search = root.getByPlaceholder(c.search).first()
     if (await search.isVisible()) {
@@ -226,6 +240,24 @@ for (const locale of ['ar', 'en']) {
     expect(state.data.messages.find((m) => m.id === 'MS-7731955')).toMatchObject({ channel: 'sms', resendOf: 'MS-7731902' })
   })
 
+  test(`${locale}: a test send keeps MS-7731955 free; «أرسل بقناة ثانية» SMS + app → MS-7731955 = the SMS, toast «انرسلت بالنصية»`, async ({ page }) => {
+    await page.goto(`${locale}/notifications/templates/TP-021/`, { waitUntil: 'networkidle' })
+    await pageAction(page, 'secondary', c.sendTest)
+    const test = page.getByTestId('test-send')
+    await test.getByRole('button', { name: c.testSend }).click()
+    await expect(toast(page, c.testToast)).toBeVisible()
+    await page.goto(`${locale}/notifications/messages/MS-7731902/`, { waitUntil: 'networkidle' })
+    await pageAction(page, 'secondary', c.other)
+    const dialog = page.getByTestId('other-channel')
+    await dialog.getByRole('button', { name: c.otherSend, exact: true }).click()
+    const t = toast(page, c.resentToast)
+    await expect(t).toContainText('MS-7731955')
+    await expect(t).not.toContainText(c.appWord)
+    const state = await stored(page)
+    expect(state.data.messages.find((m) => m.id === 'MS-7731955')).toMatchObject({ channel: 'sms', resendOf: 'MS-7731902' })
+    expect(state.data.messages.find((m) => m.test)?.id).not.toBe('MS-7731955')
+  })
+
   test(`${locale}: ?as=auditor sees the matrix read-only and Save / New template / Resend disabled with the tooltip`, async ({ page }) => {
     await page.goto(`${locale}/notifications/?as=auditor`, { waitUntil: 'networkidle' })
     const root = page.locator('[data-slot="notify-matrix"]:visible').first()
@@ -234,6 +266,11 @@ for (const locale of ['ar', 'en']) {
     if (wide) await expect(page.locator('[data-tour="page-secondary"]:visible').first()).toHaveAttribute('data-disabled-reason', c.deny)
     await page.goto(`${locale}/notifications/?tab=templates&as=auditor`, { waitUntil: 'networkidle' })
     await expect(page.locator('[data-tour="page-primary"]:visible').first()).toHaveAttribute('data-disabled-reason', c.deny)
+    // S3: the read-only editor's channel checkboxes are disabled too.
+    await page.goto(`${locale}/notifications/templates/TP-021/?as=auditor`, { waitUntil: 'networkidle' })
+    const boxes = page.locator('[data-slot="template-page"]:visible [role="checkbox"]')
+    await expect(boxes).toHaveCount(4)
+    for (let i = 0; i < 4; i++) await expect(boxes.nth(i)).toBeDisabled()
     await page.goto(`${locale}/notifications/messages/MS-7731902/?as=auditor`, { waitUntil: 'networkidle' })
     await expect(page.locator('[data-tour="page-primary"]:visible').first()).toHaveAttribute('data-disabled-reason', c.deny)
   })
