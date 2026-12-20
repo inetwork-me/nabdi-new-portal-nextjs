@@ -1,0 +1,52 @@
+{
+  "title": "نوف",
+  "tabsLabel": "أقسام نوف",
+  "tabsShort": {
+    "conversations": "المحادثات",
+    "handed-over": "المحوّلة",
+    "follow-ups": "المتابعة",
+    "settings": "الإعدادات"
+  },
+  "actions": {
+    "export": "صدّر",
+    "takeOver": "خذ المحادثة",
+    "handBack": "رجّعها لنوف",
+    "createTicket": "سوّ تذكرة",
+    "send": "أرسل",
+    "addKnowledge": "أضف معلومة",
+    "saveSettings": "احفظ الإعدادات",
+    "edit": "عدّل",
+    "openTicket": "افتح التذكرة",
+    "viewConversations": "شوف المحادثات",
+    "viewAudit": "شوف سجل التدقيق",
+    "cancel": "إلغاء",
+    "back": "رجوع",
+    "options": "خيارات {name}"
+  },
+  "rules": {
+    "askPerson": "لو طلب المستخدم يكلم موظف",
+    "payment": "شكوى دفع أو استرداد",
+    "failTwice": "لو ما عرفت ترد مرتين",
+    "emergency": "أعراض طارئة"
+  },
+  "categories": {
+    "bookings": "الحجوزات",
+    "payments": "الدفع",
+    "shipping": "الشحن",
+    "services": "الخدمات",
+    "account": "الحساب"
+  },
+  "minutes": "{n, plural, =1 {دقيقة} =2 {دقيقتين} few {# دقائق} other {# دقيقة}}",
+  "with": "مع {name}",
+  "nobody": "ما أحد",
+  "time": {
+    "today": "اليوم · {time}",
+    "yesterday": "أمس · {time}",
+    "day": "{day} · {time}"
+  },
+  "meta": "{name} · {time}",
+  "export": {
+    "toast": "جهّزنا الملف",
+    "error": "ما قدرنا نجهّز الملف. جرّب مرة ثانية."
+  }
+}

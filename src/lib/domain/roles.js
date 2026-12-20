@@ -160,6 +160,20 @@ export const ACTIONS = {
   'shipping.fees': ['super', 'financeManager'],
   'noof.handle': ['super', 'operations', 'support'],
   'noof.settings': ['super', 'operations'],
+  // Wave 8 (flows 18–19, DESIGN_LOG "Flow → roles"; WAVE8_MAP §13, §15). Shipping: operations acts on shipments and
+  // settings, the finance manager on zone fees (edit / new); the auditor sees every button disabled. Noof: support and
+  // operations handle conversations (take over, reply, hand back, ticket); knowledge and handover rules = operations.
+  'shipping.notify': ['super', 'operations'],
+  'shipping.ticket': ['super', 'operations'],
+  'shipping.settings': ['super', 'operations'],
+  'zone.edit': ['super', 'financeManager'],
+  'zone.new': ['super', 'financeManager'],
+  'noof.takeOver': ['super', 'operations', 'support'],
+  'noof.reply': ['super', 'operations', 'support'],
+  'noof.handBack': ['super', 'operations', 'support'],
+  'noof.ticket': ['super', 'operations', 'support'],
+  'noof.knowledge': ['super', 'operations'],
+  'noof.rules': ['super', 'operations'],
   // 20–21 Supply
   'supplier.review': ['super', 'supply'],
   'supply.dispute': ['super', 'supply'],

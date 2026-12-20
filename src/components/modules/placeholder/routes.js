@@ -123,11 +123,13 @@ export const MODULES = {
     href: '/shipping',
     icon: 'truck-fast',
     tabs: ['shipments', 'late', 'zones', 'settings'],
-    // Shipments / Late: «صدّر» is the only action and it is the Primary (WAVE1_MAP §4.10).
+    // Shipments / Late: «صدّر» is the only action, Outline (WAVE8_MAP §2.1–2.2, §14.15: Figma wins over WAVE1_MAP §4.10's
+    // Primary). Zones: Primary «منطقة جديدة» `add`; Settings: Primary «احفظ الإعدادات» `tick-circle` (the Settings tab
+    // disables it until something changed). 768: no Export on Late (the Late tab hides it below md).
     actions: (tab) => {
-      if (tab === 'zones') return { primary: { label: 'shipping.actions.newZone', icon: 'add', action: 'shipping.fees' } }
-      if (tab === 'settings') return { primary: { label: 'shipping.actions.saveSettings', compactIcon: 'tick-circle', action: 'shipping.handle' } }
-      return { primary: { ...EXPORT } }
+      if (tab === 'zones') return { primary: { label: 'shipping.actions.newZone', icon: 'add', action: 'zone.new' } }
+      if (tab === 'settings') return { primary: { label: 'shipping.actions.saveSettings', icon: 'tick-circle', action: 'shipping.settings' } }
+      return { export: EXPORT }
     },
   },
   noof: {
@@ -135,12 +137,14 @@ export const MODULES = {
     href: '/noof',
     icon: 'magic-star',
     tabs: ['conversations', 'handed-over', 'follow-ups', 'settings'],
+    // WAVE8_MAP §4: Conversations Outline «صدّر» only; Handed over / Follow-ups no actions; Settings Outline «أضف معلومة»
+    // `add` + Primary «احفظ الإعدادات» `tick-circle` (Save disabled until a rule / hour changed).
     actions: (tab) => {
       if (tab === 'conversations') return { export: EXPORT }
       if (tab === 'settings')
         return {
-          secondary: { label: 'noof.actions.addKnowledge', action: 'noof.settings' },
-          primary: { label: 'noof.actions.saveSettings', compactIcon: 'tick-circle', action: 'noof.settings' },
+          secondary: { label: 'noof.actions.addKnowledge', icon: 'add', action: 'noof.knowledge' },
+          primary: { label: 'noof.actions.saveSettings', icon: 'tick-circle', action: 'noof.rules' },
         }
       return null
     },
@@ -202,7 +206,8 @@ export const sectionKeys = (module) => MODULES[module].sections.map((s) => s.key
 /**
  * Detail routes (src/lib/id-fallback.js DETAIL_ROUTES + /banners/new + /notifications/templates/new + /notifications/campaigns/new).
  * pattern: matched against the locale-less pathname; its groups are the ids. collection: state.data key of the record.
- * section: the side-nav section the record sits under (Supply / Settings). parent: the list the module crumb opens.
+ * section: the side-nav section the record sits under (Supply / Settings). parent: the list the module crumb opens
+ * (a string, or a function of the record — detailParent()). 
  * named: the last crumb is the record's name (else its id).
  */
 export const DETAILS = {
@@ -229,10 +234,19 @@ export const DETAILS = {
   templateNew: { module: 'notifications', pattern: /^\/notifications\/templates\/new\/?$/, title: 'notifications.actions.newTemplate', parent: '/notifications?tab=templates' },
   campaignNew: { module: 'notifications', pattern: /^\/notifications\/campaigns\/new\/?$/, title: 'notifications.actions.newCampaign', parent: '/notifications?tab=campaigns' },
   campaign: { module: 'notifications', pattern: /^\/notifications\/campaigns\/([^/]+)\/?$/, collection: 'campaigns', parent: '/notifications?tab=campaigns' },
-  shipment: { module: 'shipping', pattern: /^\/shipping\/([^/]+)\/?$/, collection: 'shipments' },
-  conversation: { module: 'noof', pattern: /^\/noof\/([^/]+)\/?$/, collection: 'conversations' },
+  // Wave 8 (WAVE8_MAP §14.14): the module crumb opens the owning tab — Late for a late shipment, Handed over for a
+  // conversation waiting / with staff — else Shipments / Conversations. parent may be a function of the record.
+  shipment: { module: 'shipping', pattern: /^\/shipping\/([^/]+)\/?$/, collection: 'shipments', parent: (r) => (r?.status === 'late' ? '/shipping?tab=late' : '/shipping?tab=shipments') },
+  conversation: { module: 'noof', pattern: /^\/noof\/([^/]+)\/?$/, collection: 'conversations', parent: (r) => (r?.handedOver ? '/noof?tab=handed-over' : '/noof?tab=conversations') },
   audit: { module: 'settings', section: 'audit', pattern: /^\/settings\/audit\/([^/]+)\/?$/, collection: 'audit' },
   admin: { module: 'settings', section: 'team', pattern: /^\/settings\/team\/([^/]+)\/?$/, collection: 'admins', named: true },
+}
+
+/** The list a detail's module crumb opens: DETAILS parent (string or (record) => href), else the module's href. */
+export function detailParent(kind, record) {
+  const def = DETAILS[kind]
+  const p = typeof def?.parent === 'function' ? def.parent(record) : def?.parent
+  return p ?? MODULES[def?.module]?.href ?? '/'
 }
 
 /** The ids in a pathname for a detail kind (decoded), or null. */

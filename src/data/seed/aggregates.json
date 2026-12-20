@@ -142,7 +142,7 @@
       { "key": "solvedByNoof", "value": 0.87, "unit": "percent", "caption": { "ar": "بدون موظف", "en": "Without staff" } },
       { "key": "replyTime", "value": 4, "unit": "seconds", "caption": { "ar": "آخر 30 يوم", "en": "Last 30 days" } }
     ],
-    "counts": { "conversationsToday": 3412 }
+    "counts": { "conversationsToday": 3412, "knowledge": 148 }
   },
   "alerts": {
     "last7Days": { "alerts": 46, "neededAction": 11, "done": 9 }

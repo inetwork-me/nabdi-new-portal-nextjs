@@ -1,0 +1,52 @@
+{
+  "title": "الشحن والتوصيل",
+  "tabsLabel": "أقسام الشحن",
+  "tabsShort": {
+    "shipments": "الشحنات",
+    "late": "المتأخرة",
+    "zones": "المناطق",
+    "settings": "الإعدادات"
+  },
+  "actions": {
+    "export": "صدّر",
+    "newZone": "منطقة جديدة",
+    "saveSettings": "احفظ الإعدادات",
+    "notify": "بلّغ المريض",
+    "openTicket": "افتح تذكرة",
+    "printWaybill": "اطبع البوليصة",
+    "viewShipments": "شوف الشحنات",
+    "editFees": "عدّل الرسوم",
+    "viewAudit": "شوف سجل التدقيق",
+    "cancel": "إلغاء",
+    "back": "رجوع",
+    "options": "خيارات {name}"
+  },
+  "late": "{days, plural, =0 {متأخرة} =1 {متأخرة يوم} =2 {متأخرة يومين} few {متأخرة # أيام} other {متأخرة # يوم}}",
+  "speed": {
+    "sameDay": "نفس اليوم",
+    "nextDay": "اليوم الثاني",
+    "nextDayOnly": "اليوم الثاني بس"
+  },
+  "zoneLine": "{zone} · {speed}",
+  "carrierRule": {
+    "cheapest": "الأرخص اللي يوصل في الوقت",
+    "fastest": "الأسرع دايم",
+    "fixed": "شركة ثابتة لكل منطقة"
+  },
+  "deliveryDays": {
+    "satThu": "السبت إلى الخميس",
+    "everyDay": "كل أيام الأسبوع",
+    "sunThu": "الأحد إلى الخميس"
+  },
+  "time": {
+    "today": "اليوم {time}",
+    "yesterday": "أمس {time}",
+    "tomorrow": "بكرة {time}",
+    "day": "{day} {time}"
+  },
+  "fee": "{amount} ر.س",
+  "export": {
+    "toast": "جهّزنا الملف",
+    "error": "ما قدرنا نجهّز الملف. جرّب مرة ثانية."
+  }
+}

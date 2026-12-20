@@ -70,6 +70,18 @@ export function defaultReassignTarget(state, t) {
 /** New ticket owner options: every active support / operations admin. */
 export const ownerOptions = (state) => reassignTargets(state, null)
 
+/**
+ * Ticket class → the team that owns it (Wave 8, WAVE8_MAP §13, §15): payment → finance, shipping → operations,
+ * provider / Noof → support. The Shipping and Noof «افتح تذكرة» / «سوّ تذكرة» dialogs default their «المسؤول» from it.
+ */
+export const TEAM_OF_CATEGORY = { payment: 'finance', shipping: 'operations', provider: 'support', noof: 'support' }
+export const OWNER_TEAMS = ['operations', 'support', 'finance']
+/** Team → the admin who takes its new tickets: operations → Fahad (AD-02), support → the lead (Nawal AD-03), finance → Majed (AD-04). */
+export function teamOwnerId(state, team) {
+  if (team === 'support') return supportLead(state)?.id ?? null
+  return (state.data.admins ?? []).find((a) => a.role === team && isActive(a))?.id ?? null
+}
+
 /** Next free ticket id (never a drawn one already in use: Figma's toast NB-T-2318 exists → NB-T-2327 with the seed). */
 export const nextTicketId = (state) => nextId('NB-T', state.data.tickets ?? [])
 
@@ -199,7 +211,7 @@ const findTicket = (draft, id) => (draft.data.tickets ?? []).find((t) => t.id ==
  * complaint (recorded by the signed-in admin). Linked record gets the ticket when it has none. The user is not messaged.
  * Returns { id, ownerId, slaHours } or null.
  */
-export function applyNewTicket(draft, { userId, bookingId = null, category, slaHours = DEFAULT_SLA, ownerId, description }) {
+export function applyNewTicket(draft, { userId, bookingId = null, category, slaHours = DEFAULT_SLA, ownerId, description, links = null }) {
   const who = handler(draft)
   if (!who || newTicketError({ userId, category, slaHours, ownerId, description })) return null
   const id = nextTicketId(draft)
@@ -220,6 +232,8 @@ export function applyNewTicket(draft, { userId, bookingId = null, category, slaH
     ownerId,
     category,
     source: 'portal',
+    // Wave 8: tickets opened from a shipment / a Noof conversation keep the link ({ shipmentId, conversationId, source }).
+    ...(links ?? {}),
     openedBy: who?.id ?? null,
     takenAt: DEMO_NOW,
     detail: {

@@ -1,0 +1,52 @@
+{
+  "title": "Shipping & delivery",
+  "tabsLabel": "Shipping sections",
+  "tabsShort": {
+    "shipments": "Shipments",
+    "late": "Late",
+    "zones": "Zones",
+    "settings": "Settings"
+  },
+  "actions": {
+    "export": "Export",
+    "newZone": "New zone",
+    "saveSettings": "Save settings",
+    "notify": "Notify the patient",
+    "openTicket": "Open a ticket",
+    "printWaybill": "Print waybill",
+    "viewShipments": "View shipments",
+    "editFees": "Edit fees",
+    "viewAudit": "View audit log",
+    "cancel": "Cancel",
+    "back": "Back",
+    "options": "Options for {name}"
+  },
+  "late": "{days, plural, =0 {Late} =1 {1 day late} other {# days late}}",
+  "speed": {
+    "sameDay": "same day",
+    "nextDay": "next day",
+    "nextDayOnly": "next day only"
+  },
+  "zoneLine": "{zone} · {speed}",
+  "carrierRule": {
+    "cheapest": "Cheapest that arrives on time",
+    "fastest": "Always the fastest",
+    "fixed": "A fixed carrier per zone"
+  },
+  "deliveryDays": {
+    "satThu": "Saturday to Thursday",
+    "everyDay": "Every day",
+    "sunThu": "Sunday to Thursday"
+  },
+  "time": {
+    "today": "Today {time}",
+    "yesterday": "Yesterday {time}",
+    "tomorrow": "Tomorrow {time}",
+    "day": "{day} {time}"
+  },
+  "fee": "SAR {amount}",
+  "export": {
+    "toast": "File ready",
+    "error": "We couldn’t prepare the file. Try again."
+  }
+}

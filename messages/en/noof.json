@@ -1,0 +1,52 @@
+{
+  "title": "Noof",
+  "tabsLabel": "Noof sections",
+  "tabsShort": {
+    "conversations": "Conversations",
+    "handed-over": "Handed over",
+    "follow-ups": "Follow-ups",
+    "settings": "Settings"
+  },
+  "actions": {
+    "export": "Export",
+    "takeOver": "Take over",
+    "handBack": "Hand back to Noof",
+    "createTicket": "Create a ticket",
+    "send": "Send",
+    "addKnowledge": "Add knowledge",
+    "saveSettings": "Save settings",
+    "edit": "Edit",
+    "openTicket": "Open ticket",
+    "viewConversations": "View conversations",
+    "viewAudit": "View audit log",
+    "cancel": "Cancel",
+    "back": "Back",
+    "options": "Options for {name}"
+  },
+  "rules": {
+    "askPerson": "When the user asks for a person",
+    "payment": "Payment or refund complaint",
+    "failTwice": "When Noof cannot answer twice",
+    "emergency": "Emergency symptoms"
+  },
+  "categories": {
+    "bookings": "Bookings",
+    "payments": "Payments",
+    "shipping": "Shipping",
+    "services": "Services",
+    "account": "Account"
+  },
+  "minutes": "{n, plural, =1 {1 min} other {# min}}",
+  "with": "With {name}",
+  "nobody": "No one",
+  "time": {
+    "today": "Today · {time}",
+    "yesterday": "Yesterday · {time}",
+    "day": "{day} · {time}"
+  },
+  "meta": "{name} · {time}",
+  "export": {
+    "toast": "File ready",
+    "error": "We couldn’t prepare the file. Try again."
+  }
+}

@@ -77,7 +77,7 @@ const OPENING = {
   'NB-T-2317': tx('نوف حجزت لي في فرع غير اللي طلبته.', 'Noof booked me at a different branch from the one I asked for.'),
   'NB-T-2318': tx('الدواء يحتاج تبريد ووصلني حار.', 'The medicine needs cooling and it arrived warm.'),
   'NB-T-2319': tx('الفاتورة فيها أشعة ما سوّيتها.', 'The invoice has an X-ray I never had.'),
-  'NB-T-2320': tx('انخصم المبلغ ومافيه حجز في حسابي.', 'I was charged but there’s no booking in my account.'),
+  'NB-T-2287': tx('انخصم مبلغ الحجز BK-48390 مرتين من بطاقتي. (المحادثة من نوف · NF-88213)', 'The amount for booking BK-48390 was charged twice on my card. (Noof conversation · NF-88213)'),
   'NB-T-2321': tx('المندوب اتصل مرة وحدة وبعدها ما يرد.', 'The courier called once and then stopped answering.'),
   'NB-T-2322': tx('كتبت اسم الدواء لنوف وما فهمته.', 'I typed the medicine name for Noof and she didn’t get it.'),
   'NB-T-2323': tx('العيادة قالت لازم أدفع كاش مع إني دافع بالتطبيق.', 'The clinic said I had to pay cash though I paid in the app.'),
@@ -99,6 +99,9 @@ const CLOSING = {
   'NB-T-2296': tx('هلا نورة، رفعنا طلب استرداد جزئي للمالية وبنبلغك أول ما ينعتمد.', 'Hi Noura, we sent a partial refund request to Finance and will tell you once it’s approved.'),
   'NB-T-2299': tx('هلا، تواصلنا مع العيادة وعدّلوا السعر حسب التطبيق.', 'Hi, we contacted the clinic and they matched the app price.'),
 }
+
+/** Tickets opened from a known channel (NB-T-2287 came from Noof on WhatsApp, NF-88213). */
+const VIA = { 'NB-T-2287': 'whatsapp' }
 
 /** Providers that open tickets themselves (name + initials for the bubble). */
 const PROVIDER_OPENERS = { 'PR-0146': { name: tx('مختبرات دقة الطبية', 'Diqqa Medical Labs'), initials: tx('دم', 'DL') } }
@@ -126,7 +129,7 @@ function generated(t, i) {
   const team = TEAM[role] ?? TEAM.support
   const cat = CAT[t.category] ?? CAT.provider
   const byProvider = !t.userId && t.providerId
-  const via = i % 2 === 0 ? 'app' : 'whatsapp'
+  const via = VIA[t.id] ?? (i % 2 === 0 ? 'app' : 'whatsapp')
   const opening = OPENING[t.id] ?? t.subject
   const first = byProvider
     ? { id: 'M1', kind: 'provider', authorId: t.providerId, ...(PROVIDER_OPENERS[t.providerId] ?? {}), at: t.createdAt, body: opening }

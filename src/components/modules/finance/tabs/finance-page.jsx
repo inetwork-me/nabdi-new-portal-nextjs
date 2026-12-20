@@ -4,6 +4,7 @@
 // Breadcrumb «الرئيسية › المالية والتسويات» / "Home › Finance & settlements" (no title block, brief §5b), then the tab's
 // own tabs row + content. The tab comes from ?tab= (default weekly); ?state=loading|error forces those states.
 // Rules: the tabs row (Tabs + «صدّر») is rendered here; its content is <RulesTab /> from the Rules builder.
+// ?report=<FU-id> (Wave 8: Noof › Follow-ups deep link) is passed to <RulesTab /> to open / highlight that report.
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
@@ -36,13 +37,13 @@ function FromQuery() {
   const forced = sp.get('state')
   if (tab === 'history') return <HistoryTab key={tab} forced={forced} />
   if (tab === 'refunds') return <RefundsTab key={tab} forced={forced} />
-  if (tab === 'rules') return <RulesTabPage key={tab} forced={forced} />
+  if (tab === 'rules') return <RulesTabPage key={tab} forced={forced} report={sp.get('report')} />
   return <WeeklyTab key={tab} forced={forced} />
 }
 
 const selRules = (s) => s.data.rules ?? null
 
-function RulesTabPage({ forced }) {
+function RulesTabPage({ forced, report }) {
   const t = useTranslations('finance.tabs.export.rules')
   const header = useExportHeader()
   const x = useFinanceText()
@@ -55,7 +56,7 @@ function RulesTabPage({ forced }) {
   return (
     <>
       <FinanceTabsRow tab="rules" exportTable={exportTable} />
-      <RulesTab forced={forced} />
+      <RulesTab forced={forced} report={report} />
     </>
   )
 }

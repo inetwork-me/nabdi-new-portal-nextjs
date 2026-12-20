@@ -135,18 +135,21 @@
       "preparing": "تتجهّز"
     },
     "zones": {
-      "active": "شغّالة"
+      "active": "شغّالة",
+      "scheduled": "تبدأ {date}"
     },
     "conversations": {
       "solved": "حلّتها نوف",
       "withStaff": "محوّلة لموظف",
       "movedToWhatsApp": "محوّلة لواتساب",
       "emergency": "طوارئ · 997",
-      "handedOver": "محوّلة"
+      "handedOver": "محوّلة",
+      "withNoof": "رجعت لنوف"
     },
     "handovers": {
       "waiting": "تنتظر",
-      "withStaff": "مع موظف"
+      "withStaff": "مع موظف",
+      "backWithNoof": "رجعت لنوف"
     },
     "followUps": {
       "paidOutside": "دفع برا نبضي",
@@ -211,7 +214,13 @@
     "abha": "أبها",
     "taif": "الطائف",
     "hail": "حائل",
-    "other": "مدن ثانية"
+    "other": "مدن ثانية",
+    "buraydah": "بريدة",
+    "unaizah": "عنيزة",
+    "arrass": "الرس",
+    "tabuk": "تبوك",
+    "jazan": "جازان",
+    "najran": "نجران"
   },
   "channel": {
     "app": "التطبيق",
@@ -293,5 +302,16 @@
     "repeatedCancellations": "إلغاءات متكررة",
     "repeatedNoShows": "ما يحضر مواعيده",
     "chargebackFraud": "اعتراض بنكي مو صحيح"
+  },
+  "ticketClassShort": {
+    "shipping": "شحن",
+    "payment": "دفع",
+    "provider": "مزود",
+    "noof": "نوف"
+  },
+  "ticketTeam": {
+    "operations": "فريق التشغيل",
+    "support": "فريق الدعم",
+    "finance": "فريق المالية"
   }
 }

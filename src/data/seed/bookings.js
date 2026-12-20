@@ -38,6 +38,9 @@ export const bookings = [
   // Wave 3: Khalid's second upcoming booking (Block dialog A 39:12238 «2 حجوزات جاية»), fictional. Wave 7: it is the dental
   // cleaning MS-7731902 / MS-7731888 remind him of (C 1008:2477 «الحجز BK-48213»; was BK-48219, internal medicine).
   { id: 'BK-48213', kind: 'booking', userId: 'U-17320', service: tx('تنظيف أسنان', 'Dental cleaning'), providerId: 'PR-0031', providerName: tx('عيادات نجد سمايل', 'Najd Smile Clinics'), at: ht(R, 11, '10:00'), status: 'confirmed', amount: sr(300) },
+  // Wave 8 (WAVE8_MAP §12.5): Munira's booking behind Noof chat NF-88213 — charged twice: one payment went through, the
+  // second is held by the bank (returns within 3 working days). Ticket NB-T-2287.
+  { id: 'BK-48390', kind: 'booking', userId: 'U-15207', service: tx('باطنية', 'Internal medicine'), providerId: 'PR-0009', providerName: TAIBA_SPEC, at: ht(R, 10, '18:00'), status: 'confirmed', amount: sr(350), ticketId: 'NB-T-2287', payments: [{ status: 'ok', amount: sr(350), at: ht(R, 8, '16:02') }, { status: 'held', amount: sr(350), at: ht(R, 8, '16:02') }] },
   { id: 'OR-11839', kind: 'pharmacy', userId: 'U-19530', service: tx('خمسة أصناف', '5 items'), items: 5, providerId: 'PR-0035', providerName: tx('صيدليات نخيل', 'Nakheel Pharmacies'), at: ht(R, 5, '12:30'), status: 'incomplete', amount: sr(312), ticketId: 'NB-T-2301' },
 ]
 
@@ -74,7 +77,9 @@ export const tickets = [
   t('NB-T-2318', tx('الدواء وصل بدون تبريد', 'Medicine arrived without cooling'), { userId: 'U-21118', ownerId: 'AD-02', category: 'shipping', opened: [R, 7, '23:50'] }),
   // ---- Extra, fictional: opened today (8 Rajab) — «8 منها جديدة اليوم»
   t('NB-T-2319', tx('الفاتورة فيها خدمة ما أخذتها', 'Invoice has a service I didn’t get'), { userId: 'U-20951', ownerId: 'AD-03', category: 'provider', opened: [R, 8, '07:45'] }),
-  t('NB-T-2320', tx('انخصم مني ومافيه حجز', 'Charged but no booking'), { userId: 'U-19866', ownerId: 'AD-04', category: 'payment', opened: [R, 8, '08:20'] }),
+  // Wave 8 (WAVE8_MAP §12.5, lead decision 3): was the fictional NB-T-2320; re-ided as Noof's payment ticket for NF-88213
+  // (Munira, BK-48390), opened by the handover at 4:19 pm today, so Wave 4's «23 · 8 جديدة اليوم» don't move.
+  t('NB-T-2287', tx('انخصم مبلغ الحجز مرتين', 'Booking charged twice'), { userId: 'U-15207', ownerId: 'AD-04', category: 'payment', bookingId: 'BK-48390', source: 'noof', conversationId: 'NF-88213', opened: [R, 8, '16:19'] }),
   t('NB-T-2321', tx('المندوب ما رد على الجوال', 'The courier didn’t answer the phone'), { userId: 'U-18066', ownerId: 'AD-02', category: 'shipping', opened: [R, 8, '09:05'] }),
   t('NB-T-2322', tx('نوف ما فهمت اسم الدواء', 'Noof didn’t get the medicine name'), { userId: 'U-20338', ownerId: 'AD-07', category: 'noof', opened: [R, 8, '09:40'] }),
   t('NB-T-2323', tx('العيادة طلبت أدفع كاش', 'The clinic asked me to pay cash'), { userId: 'U-19530', ownerId: 'AD-03', category: 'provider', opened: [R, 8, '10:30'] }),

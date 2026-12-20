@@ -1,7 +1,9 @@
 // Audit log (older entries only), My alerts and integrations.
 // Audit (brief §6a/§6b): AU-20871…AU-20931 are created by the demo flows, so the seed holds only older, fictional
 // entries (AU-20790…AU-20860, before 2 Rajab 1448) in the AU-20917 entry shape. The rest of Figma's «214» is
-// aggregates.audit.olderTotal (208).
+// aggregates.audit.olderTotal (208). One exception (Wave 8 lead decision 1, WAVE8_MAP §17): AU-20884, the Noof emergency
+// rule turned on 3 Rajab, is seeded as an older entry — Noof › Settings draws it as the last change, already live.
+// AU-20812 (Wave 8): the shipping cut-off 1:00 → 2:00 pm (Shipping › Settings «آخر تغيير», applies 1 Jumada II).
 // Alerts (A 50:8139): drawn rows, except «هند السالم غيّرت عمولة مستشفى طيبة» — that change (AU-20917) is made by
 // the commission flow, which should add its own alert. EN alert copy was not read from Figma (written here).
 // Integrations (Dashboard 58:10873): Tamara's key ends in 12 days (20 Rajab).
@@ -21,6 +23,14 @@ const HIND = by('AD-05', 'هند السالم', 'Hind Al-Salem', 'financeManager
 const step = (ar, en, when) => ({ text: tx(ar, en), at: when })
 
 export const audit = [
+  {
+    id: 'AU-20884', area: 'shipping', section: 'noof', kind: 'rule', action: 'noof.rules',
+    change: tx('شغّلنا قاعدة الأعراض الطارئة', 'Turned on the emergency rule'),
+    target: { type: 'rule', id: 'noof-handover', name: tx('قواعد تحويل نوف', 'Noof handover rules') },
+    before: tx('طافية', 'Off'), after: tx('شغّالة', 'On'), appliesFrom: hd(R, 3), appliesTo: tx('المحادثات الجديدة', 'New conversations'),
+    reason: null, by: REEM, at: ht(R, 3, '10:20'), device: WIN, ip: '10.0.•••.17',
+    timeline: [step('شغّلتها ريم الحربي', 'Turned on by Reem Al-Harbi', ht(R, 3, '10:20')), step('يبدأ التطبيق', 'Takes effect', ht(R, 3, '10:20'))],
+  },
   {
     id: 'AU-20860', area: 'refunds', section: 'finance', kind: 'limit', action: 'refund.ceiling',
     change: tx('سقف استرداد الدعم من 300 إلى 500 ر.س', 'Support refund ceiling from SAR 300 to 500'),
@@ -84,6 +94,14 @@ export const audit = [
     before: tx('6 شهور', '6 months'), after: tx('12 شهر', '12 months'), appliesFrom: hd(M.rabi2, 1), appliesTo: tx('النقاط الجديدة بس', 'New points only'),
     reason: tx('طلبات كثيرة من المستخدمين', 'Many user requests'), by: HIND, at: ht(M.rabi1, 22, '16:40'), device: WIN, ip: '10.0.•••.24',
     timeline: [step('غيّرتها هند السالم', 'Changed by Hind Al-Salem', ht(M.rabi1, 22, '16:40')), step('يبدأ التطبيق', 'Takes effect', at(hd(M.rabi2, 1), '00:00'))],
+  },
+  {
+    id: 'AU-20812', area: 'shipping', section: 'shipping', kind: 'rule', action: 'shipping.settings',
+    change: tx('آخر وقت من 1:00 م إلى 2:00 م', 'Cut-off from 1:00 pm to 2:00 pm'),
+    target: { type: 'settings', id: 'shipping-settings', name: tx('إعدادات الشحن', 'Shipping settings') },
+    before: tx('1:00 م', '1:00 pm'), after: tx('2:00 م', '2:00 pm'), appliesFrom: hd(J2, 1), appliesTo: tx('الطلبات الجديدة بس', 'New orders only'),
+    reason: null, by: REEM, at: ht(J1, 26, '11:30'), device: WIN, ip: '10.0.•••.17',
+    timeline: [step('غيّرتها ريم الحربي', 'Changed by Reem Al-Harbi', ht(J1, 26, '11:30')), step('يبدأ التطبيق', 'Takes effect', at(hd(J2, 1), '00:00'))],
   },
   {
     id: 'AU-20808', area: 'team', section: 'settings', kind: 'rule', action: 'invoice.prefix',

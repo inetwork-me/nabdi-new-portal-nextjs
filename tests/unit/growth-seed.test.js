@@ -18,8 +18,8 @@ const state = seedState()
 const R = (day) => fromHijri(1448, 7, day)
 
 describe('store', () => {
-  it('SCHEMA 8 with the notificationMatrix slice', () => {
-    expect(SCHEMA).toBe(8)
+  it('SCHEMA 8+ with the notificationMatrix slice (Wave 8 bumped it to 9)', () => {
+    expect(SCHEMA).toBeGreaterThanOrEqual(8)
     expect(state.data.notificationMatrix).toHaveLength(8)
   })
 })

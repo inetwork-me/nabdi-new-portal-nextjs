@@ -135,18 +135,21 @@
       "preparing": "Preparing"
     },
     "zones": {
-      "active": "Active"
+      "active": "Active",
+      "scheduled": "Starts {date}"
     },
     "conversations": {
       "solved": "Solved by Noof",
       "withStaff": "With staff",
       "movedToWhatsApp": "Moved to WhatsApp",
       "emergency": "Emergency · 997",
-      "handedOver": "Handed over"
+      "handedOver": "Handed over",
+      "withNoof": "Back with Noof"
     },
     "handovers": {
       "waiting": "Waiting",
-      "withStaff": "With staff"
+      "withStaff": "With staff",
+      "backWithNoof": "Back with Noof"
     },
     "followUps": {
       "paidOutside": "Paid outside Nabdi",
@@ -211,7 +214,13 @@
     "abha": "Abha",
     "taif": "Taif",
     "hail": "Hail",
-    "other": "Other cities"
+    "other": "Other cities",
+    "buraydah": "Buraydah",
+    "unaizah": "Unaizah",
+    "arrass": "Ar Rass",
+    "tabuk": "Tabuk",
+    "jazan": "Jazan",
+    "najran": "Najran"
   },
   "channel": {
     "app": "App",
@@ -293,5 +302,16 @@
     "repeatedCancellations": "Repeated cancellations",
     "repeatedNoShows": "Repeated no-shows",
     "chargebackFraud": "False bank chargeback"
+  },
+  "ticketClassShort": {
+    "shipping": "Shipping",
+    "payment": "Payment",
+    "provider": "Provider",
+    "noof": "Noof"
+  },
+  "ticketTeam": {
+    "operations": "Operations team",
+    "support": "Support team",
+    "finance": "Finance team"
   }
 }

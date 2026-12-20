@@ -107,6 +107,21 @@ export function profileOf(u) {
   }
 }
 
+/**
+ * The user's gender as stored data (Wave 8 lead decision 8): 'f' | 'm', or null when unknown (no profile) — never
+ * inferred from the name. Every seeded user carries it as `profile.sex` (user-profiles.js); an optional top-level
+ * `gender: 'f' | 'm'` wins when present. Arabic copy addressed to or about the person follows it («انبلّغت المريضة» /
+ * «انبلّغ المريض»); unknown → neutral wording. Admins use isShe() (providers.js).
+ */
+export function userGender(u) {
+  if (u?.gender === 'f' || u?.gender === 'm') return u.gender
+  const sex = u?.profile?.sex
+  return sex === 'female' ? 'f' : sex === 'male' ? 'm' : null
+}
+export const isFemaleUser = (u) => userGender(u) === 'f'
+/** ICU select value for gendered copy: 'female' | 'male' | 'other' (unknown → neutral branch). */
+export const userSexKey = (u) => ({ f: 'female', m: 'male' })[userGender(u)] ?? 'other'
+
 const UPCOMING = new Set(['confirmed', 'scheduled'])
 
 /** A user's bookings, home visits and pharmacy orders, newest first. */

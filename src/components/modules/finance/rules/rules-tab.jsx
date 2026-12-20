@@ -39,15 +39,33 @@ import { Ltr, useRulesAccess, useRulesText } from './text'
 const LRE = '‪'
 const PDF = '‬'
 
-/** forced: 'loading' | 'error' (?state=, from the Tabs page); Loading also until the browser document is in use. */
-export function RulesTab({ forced } = {}) {
+/**
+ * forced: 'loading' | 'error' (?state=, from the Tabs page); Loading also until the browser document is in use.
+ * report: ?report=<FU-id> (Wave 8, Noof › Follow-ups): that off-Nabdi report's row is highlighted and scrolled to, and
+ * its review dialog opens when it is still undecided and the role may decide (else the row stays highlighted only).
+ */
+export function RulesTab({ forced, report: reportParam = null } = {}) {
   const tr = useTranslations('finance.rules')
   const router = useRouter()
   const hydrated = useHydrated()
+  const access = useRulesAccess()
   const [editing, setEditing] = React.useState(null) // 'points' | 'commissions' | null
-  const [reviewing, setReviewing] = React.useState(null) // follow-up id
+  const [picked, setPicked] = React.useState(null) // follow-up id opened from a row
+  const [linkClosed, setLinkClosed] = React.useState(false) // the ?report= dialog was closed once
   const state = useStore()
+  const linked = hydrated && reportParam ? (offNabdiReports(state).find((f) => f.id === reportParam) ?? null) : null
+  const linkedId = linked?.id ?? null
+  // The linked report's dialog opens by itself while undecided and the role may decide, until it is closed once.
+  const reviewing = picked ?? (linked && !linkClosed && !isDecided(linked) && !access.decide ? linkedId : null)
+  const setReviewing = (id) => {
+    if (!id && reviewing === linkedId) setLinkClosed(true)
+    setPicked(id)
+  }
   const report = reviewing ? (offNabdiReports(state).find((f) => f.id === reviewing) ?? null) : null
+  React.useEffect(() => {
+    if (!linkedId) return
+    document.querySelector(`[data-slot="report-row"][data-report="${linkedId}"]`)?.scrollIntoView?.({ block: 'center' })
+  }, [linkedId])
   if (forced === 'loading' || !hydrated)
     return (
       <div data-slot="finance-rules" data-state="loading" className="flex min-w-0 flex-col gap-6 max-lg:gap-4">
@@ -69,7 +87,7 @@ export function RulesTab({ forced } = {}) {
         <CommissionsCard state={state} onEdit={() => setEditing('commissions')} />
       </div>
       <div className="grid min-w-0 items-stretch gap-6 max-lg:gap-4 lg:grid-cols-[minmax(0,1fr)_420px]">
-        <ReportsCard state={state} onReview={setReviewing} />
+        <ReportsCard state={state} onReview={setReviewing} highlight={linkedId} />
         <ChangeLogCard state={state} />
       </div>
       <RuleChangeFlow group="points" open={editing === 'points'} onOpenChange={(o) => !o && setEditing(null)} />
@@ -205,7 +223,7 @@ function monthsFrom(n, locale) {
 
 const DECISION_TONE = { charge: 'success', contactPatient: 'info', dismiss: 'secondary' }
 
-function ReportRow({ report, onReview }) {
+function ReportRow({ report, onReview, highlighted = false }) {
   const t = useTranslations('finance.rules.reports')
   const x = useRulesText()
   const access = useRulesAccess()
@@ -229,7 +247,13 @@ function ReportRow({ report, onReview }) {
   const decision = reportDecision(report)
   const badge = decision ? t(`decided.${decision.decision}`, { amount: x.money(decision.total ?? chargeOf(report).total) }) : null
   return (
-    <div data-slot="report-row" data-report={report.id} data-decision={decision?.decision} className="flex min-h-19.5 items-center gap-3 py-3 max-md:flex-wrap">
+    <div
+      data-slot="report-row"
+      data-report={report.id}
+      data-decision={decision?.decision}
+      data-highlighted={highlighted || undefined}
+      className={`flex min-h-19.5 items-center gap-3 py-3 max-md:flex-wrap ${highlighted ? '-mx-3 rounded-lg bg-accent px-3' : ''}`}
+    >
       <IconTile icon="message-text" />
       <div className="flex min-w-0 flex-1 flex-col">
         <span className="type-label text-foreground">{title}</span>
@@ -254,7 +278,7 @@ function ReportRow({ report, onReview }) {
   )
 }
 
-function ReportsCard({ state, onReview }) {
+function ReportsCard({ state, onReview, highlight = null }) {
   const t = useTranslations('finance.rules.reports')
   const reports = offNabdiReports(state)
   return (
@@ -264,7 +288,7 @@ function ReportsCard({ state, onReview }) {
         <div className="flex flex-col">
           <SeparatedList>
             {reports.map((f) => (
-              <ReportRow key={f.id} report={f} onReview={onReview} />
+              <ReportRow key={f.id} report={f} onReview={onReview} highlighted={f.id === highlight} />
             ))}
           </SeparatedList>
         </div>

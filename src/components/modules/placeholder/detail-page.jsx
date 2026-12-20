@@ -11,7 +11,7 @@ import { pick } from '@/lib/format'
 import { PLACEHOLDER } from '@/lib/id-fallback'
 import { useStore, useHydrated } from '@/lib/store/use-store'
 import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
-import { DETAILS, MODULES, matchDetail, sectionHref } from './routes'
+import { DETAILS, MODULES, detailParent, matchDetail, sectionHref } from './routes'
 import { LoadingCard, RecordNotFound, WaveEmpty } from './placeholder-parts'
 
 const nameOf = (rec, locale) => (rec ? pick(rec.name ?? rec.title, locale) : '')
@@ -42,7 +42,7 @@ export function DetailPage({ kind }) {
   const settled = useSettled(ids.includes(PLACEHOLDER), pathname)
 
   // Crumbs: Home › module › (section) › record (› provider for a statement).
-  const listHref = def.section ? sectionHref(def.module, def.section) : (def.parent ?? mod.href)
+  const listHref = def.section ? sectionHref(def.module, def.section) : detailParent(kind, record)
   const trail = [{ label: tc('home'), href: '/' }, { label: t(`${def.module}.title`), href: def.section ? mod.href : listHref }]
   if (def.section) trail.push({ label: t(`${def.module}.sections.${def.section}`), href: listHref })
 

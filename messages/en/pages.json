@@ -60,10 +60,19 @@
     },
     "shipping": {
       "fees": "Only the finance manager and the super admin can change zone fees",
-      "handle": "Only Operations and the super admin can change shipping settings"
+      "handle": "Only Operations and the super admin can change shipping settings",
+      "notify": "Only Operations and the super admin can notify patients about shipments",
+      "ticket": "Only Operations and the super admin can open shipping tickets",
+      "settings": "Only Operations and the super admin can change shipping settings"
     },
     "noof": {
-      "settings": "Only Operations and the super admin can change Noof settings"
+      "settings": "Only Operations and the super admin can change Noof settings",
+      "takeOver": "Only Support, Operations and the super admin can take over conversations",
+      "reply": "Only Support, Operations and the super admin can reply in conversations",
+      "handBack": "Only Support, Operations and the super admin can hand conversations back to Noof",
+      "ticket": "Only Support, Operations and the super admin can create tickets from Noof",
+      "knowledge": "Only Operations and the super admin can add knowledge for Noof",
+      "rules": "Only Operations and the super admin can change the handover rules"
     },
     "report": {
       "export": "Only Finance, the finance manager, auditors and the super admin can export reports",
@@ -78,6 +87,10 @@
     },
     "message": {
       "resend": "Only Marketing, Support and the super admin can resend messages"
+    },
+    "zone": {
+      "edit": "Only the finance manager and the super admin can change zone fees",
+      "new": "Only the finance manager and the super admin can add zones"
     }
   },
   "dashboard": {

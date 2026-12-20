@@ -11,8 +11,8 @@ import { bookings, tickets } from './bookings'
 import { refunds, settlements, rules } from './finance'
 import { suppliers, facilities, supplyOrders, disputes, catalogue, supplySettlements, supplyNoof } from './supply'
 import { banners, templates, notificationMatrix, campaigns, messages } from './growth'
-import { shipments, zones } from './shipping'
-import { conversations, followUps } from './noof'
+import { shipments, zones, shippingSettings } from './shipping'
+import { conversations, followUps, noofSettings, noofKnowledge } from './noof'
 import { audit, alerts, integrations } from './platform'
 import aggregates from './aggregates.json'
 // Wave 2 slices (one per builder): extra fields merged into the provider records by id.
@@ -59,8 +59,12 @@ export const SEED = {
     messages,
     shipments,
     zones,
+    // Wave 8: Shipping › Settings, Noof › Settings (rules, hours, WhatsApp) and Noof's answers & knowledge (KN-).
+    shippingSettings,
     conversations,
     followUps,
+    noofSettings,
+    noofKnowledge,
     audit,
     alerts,
     integrations,

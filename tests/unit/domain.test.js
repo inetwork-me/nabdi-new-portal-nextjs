@@ -96,7 +96,7 @@ describe('audit writer', () => {
 })
 
 describe('actions fit module access', () => {
-  const ACTION_MODULE = { provider: 'providers', charity: 'charities', user: 'users', booking: 'bookings', ticket: 'bookings', refund: 'bookings', settlement: 'finance', rules: 'finance', offNabdi: 'finance', banner: 'banners', template: 'notifications', campaign: 'notifications', notifications: 'notifications', message: ['notifications', 'users'], shipping: 'shipping', noof: 'noof', supplier: 'supply', supply: 'supply', admin: 'settings', platform: 'settings', report: 'reports' }
+  const ACTION_MODULE = { provider: 'providers', charity: 'charities', user: 'users', booking: 'bookings', ticket: 'bookings', refund: 'bookings', settlement: 'finance', rules: 'finance', offNabdi: 'finance', banner: 'banners', template: 'notifications', campaign: 'notifications', notifications: 'notifications', message: ['notifications', 'users'], shipping: 'shipping', zone: 'shipping', noof: 'noof', supplier: 'supply', supply: 'supply', admin: 'settings', platform: 'settings', report: 'reports' }
   it('every role allowed an action can open its module (or one of them)', async () => {
     const { ACTIONS, canOpen: open } = await import('@/lib/domain/roles')
     for (const [action, roles] of Object.entries(ACTIONS)) {
