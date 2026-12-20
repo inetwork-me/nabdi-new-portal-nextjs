@@ -84,7 +84,7 @@ for (const locale of ['ar', 'en']) {
 
     await tabsRow(page).getByRole('tab', { name: new RegExp(c.profileTabs[1]) }).click()
     await expect(page).toHaveURL(/tab=cases/)
-    if (desktop()) await expect(page.getByTestId('cases-count')).toHaveText(c.casesCount)
+    if (desktop()) await expect(page.getByTestId('cases-count').filter({ visible: true }).first()).toHaveText(c.casesCount)
     await expect(page.locator('[data-row="CH-0309"]:visible, tr:has-text("CH-0309"):visible').first()).toBeVisible()
 
     await tabsRow(page).getByRole('tab', { name: new RegExp(c.profileTabs[2]) }).click()

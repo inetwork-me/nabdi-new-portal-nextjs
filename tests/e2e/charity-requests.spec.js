@@ -83,7 +83,7 @@ for (const locale of ['ar', 'en']) {
     const viewer = page.locator('[data-slot="request-document-dialog"]')
     await expect(viewer).toBeVisible()
     await expect(viewer).toContainText(c.licenceNo)
-    await viewer.getByRole('button', { name: c.close, exact: true }).click()
+    await viewer.locator('[data-slot="dialog-close"]').filter({ hasText: c.close }).click() // the footer button, not the corner ×
     await expect(viewer).toBeHidden()
   })
 
