@@ -1,1 +1,302 @@
-{}
+{
+  "request": {
+    "actions": {
+      "reject": "ارفض الطلب",
+      "remind": "أرسل تذكير واتساب",
+      "issue": "أصدر العقد",
+      "approve": "اعتمد التوقيع والختم",
+      "activate": "فعّل المزود",
+      "openProfile": "افتح ملف المزود"
+    },
+    "deny": {
+      "review": "التشغيل والمشرف العام بس يراجعون طلبات المزودين",
+      "contract": "التشغيل والمشرف العام بس يصدرون العقود ويفعّلون المزودين",
+      "docs": "لازم تكتمل المستندات أول",
+      "commission": "العمولة فوق القالب يعتمدها المدير المالي"
+    },
+    "badge": {
+      "missingDocs": "مستندات ناقصة",
+      "inReview": "قيد المراجعة",
+      "readyForContract": "جاهز للعقد",
+      "awaitingSignature": "بانتظار التوقيع",
+      "awaitingStamp": "بانتظار الختم",
+      "readyToActivate": "جاهز للتفعيل",
+      "activatedToday": "مفعّل اليوم",
+      "active": "مفعّل",
+      "rejected": "مرفوض",
+      "suspended": "موقوف"
+    },
+    "alert": {
+      "docsMissing": "«أصدر العقد» يتفعّل لما تكتمل المستندات الست. ناقص {list}.",
+      "docsReview": "«أصدر العقد» يتفعّل لما تكتمل المستندات الست. باقي تراجع {list}.",
+      "ready": "المستندات الست كاملة ومطابقة. تقدر تصدر العقد الحين.",
+      "contractSent": "أرسلنا العقد ل{name} يوقّعه عبر نفاذ ويرفع النسخة المختومة. نبلغك أول ما يوصل.",
+      "awaitingStamp": "وقّع {name} العقد عبر نفاذ، وباقي يرفع النسخة المختومة. نبلغك أول ما توصل.",
+      "signed": "وقّع {name} العقد ورفع النسخة المختومة، وراجعناها. باقي التفعيل.",
+      "active": "فعّلنا {provider} {date}، ويظهر في التطبيق ويستقبل الطلبات.",
+      "rejected": "رفضنا الطلب {date}: {reason}. يقدر يقدّم طلب جديد من {reapply}."
+    },
+    "provider": {
+      "facts": {
+        "branches": "الفروع",
+        "clinics": "العيادات",
+        "pharmacist": "الصيدلي المسؤول",
+        "hours": "ساعات العمل",
+        "teams": "الفرق",
+        "tests": "الفحوصات",
+        "therapists": "الأخصائيين"
+      },
+      "chips": {
+        "specialties": "التخصصات",
+        "services": "الخدمات"
+      }
+    },
+    "docs": {
+      "title": "المستندات · {done} من {total}",
+      "names": {
+        "cr": "السجل التجاري",
+        "moh": "ترخيص وزارة الصحة",
+        "vat": "شهادة ضريبة القيمة المضافة",
+        "address": "العنوان الوطني",
+        "iban": "شهادة الآيبان",
+        "signatory": "هوية المفوّض بالتوقيع"
+      },
+      "inline": {
+        "cr": "السجل التجاري",
+        "moh": "ترخيص وزارة الصحة",
+        "vat": "شهادة ضريبة القيمة المضافة",
+        "address": "العنوان الوطني",
+        "iban": "شهادة الآيبان",
+        "signatory": "هوية المفوّض بالتوقيع"
+      },
+      "short": {
+        "cr": "السجل التجاري",
+        "moh": "ترخيص وزارة الصحة",
+        "vat": "شهادة الضريبة",
+        "address": "العنوان الوطني",
+        "iban": "شهادة الآيبان",
+        "signatory": "هوية المفوّض"
+      },
+      "missingMeta": "ما وصلت · طلبناها {date}",
+      "returnedMeta": "رجّعناه: {note}"
+    },
+    "applicant": {
+      "title": "مقدّم الطلب",
+      "name": "الاسم",
+      "role": "الصفة",
+      "mobile": "الجوال",
+      "email": "البريد"
+    },
+    "commission": {
+      "titleSuggested": "العمولة المقترحة",
+      "title": "العمولة",
+      "template": "قالب العقد",
+      "gateway": "رسوم بوابة الدفع",
+      "settlement": "التسوية",
+      "settlementValue": "أسبوعية · كل أحد",
+      "items": {
+        "bookings": "عمولة حجوزات نبضي",
+        "pharmacy": "عمولة طلبات الصيدلية"
+      }
+    },
+    "templates": {
+      "medicalComplexes": "مجمعات طبية · الإصدار 4",
+      "hospitals": "مستشفيات · الإصدار 5",
+      "centres": "مراكز علاجية · الإصدار 3",
+      "pharmacies": "صيدليات · الإصدار 3",
+      "homeCare": "رعاية منزلية · الإصدار 2",
+      "labs": "مختبرات · الإصدار 2"
+    },
+    "templateHint": {
+      "medicalComplexes": "من قالب المجمعات الطبية",
+      "hospitals": "من قالب المستشفيات",
+      "centres": "من قالب المراكز العلاجية",
+      "pharmacies": "من قالب الصيدليات",
+      "homeCare": "من قالب الرعاية المنزلية",
+      "labs": "من قالب المختبرات"
+    },
+    "contract": {
+      "title": "العقد",
+      "view": "شوف العقد",
+      "no": "رقم العقد",
+      "template": "القالب",
+      "starts": "يبدأ",
+      "term": "المدة",
+      "signatory": "المفوّض بالتوقيع",
+      "signing": "التوقيع",
+      "startsValue": {
+        "activation": "من يوم التفعيل",
+        "nextMonth": "من أول الشهر الهجري الجاي"
+      },
+      "termValue": {
+        "2y": "سنتين · يتجدد تلقائي",
+        "1y": "سنة · يتجدد تلقائي",
+        "3y": "3 سنين · يتجدد تلقائي"
+      },
+      "signingValue": {
+        "both": "إلكتروني عبر نفاذ + نسخة مختومة",
+        "nafath": "إلكتروني عبر نفاذ",
+        "stamped": "نسخة مختومة"
+      },
+      "badge": {
+        "awaitingSignature": "بانتظار التوقيع",
+        "awaitingStamp": "بانتظار الختم",
+        "signed": "موقّع ومختوم",
+        "active": "ساري"
+      }
+    },
+    "signature": {
+      "title": "التوقيع والختم",
+      "signed": "العقد الموقّع إلكترونيًا",
+      "signedMeta": "وقّعه {name} عبر نفاذ · {when}",
+      "stamped": "النسخة المختومة",
+      "stampedMeta": "ملف PDF · 4 صفحات · 1.8 ميجا",
+      "stampedMissing": "ما وصلت · بانتظار المزود"
+    },
+    "activity": {
+      "title": "السجل",
+      "when": "{date} · {time}",
+      "received": "وصل الطلب",
+      "receivedVia": "{when} · من موقع نبضي",
+      "crChecked": "تحقّقنا من السجل التجاري",
+      "automatic": "{when} · تلقائي",
+      "docVerified": "علّمنا {doc} مطابق",
+      "docReturned": "رجّعنا {doc} بملاحظة",
+      "docsComplete": "اكتملت المستندات",
+      "reviewedBy": "{when} · راجعها {by}",
+      "contractIssued": "أصدرنا العقد",
+      "eSigned": "وقّع عبر نفاذ",
+      "signed": "وقّع وختم المزود",
+      "viaNafath": "{when} · عبر نفاذ",
+      "activated": "فعّلنا المزود",
+      "rejected": "رفضنا الطلب",
+      "byWho": "{when} · {by}",
+      "waiting": "بانتظار {count, plural, one {مستند واحد} two {مستندين} few {{n} مستندات} other {{n} مستند}}",
+      "reminderSms": "أرسلنا تذكير برسالة نصية · {when}",
+      "reminderWhatsapp": "أرسلنا تذكير واتساب · {when}",
+      "noReminder": "ما ذكّرناه للحين",
+      "review": "راجع المستندات",
+      "waitingYou": "بانتظارك",
+      "issue": "إصدار العقد",
+      "signature": "التوقيع والختم",
+      "sentBy": "أرسلناه بالبريد وواتساب",
+      "stampLeft": "باقي النسخة المختومة",
+      "contractReminder": "ذكّرناه بواتساب · {when}",
+      "activation": "التفعيل"
+    },
+    "viewer": {
+      "uploaded": "{provider} · رفعه {name} {date}",
+      "close": "سكّر",
+      "contractDescription": "{no} · {provider}",
+      "signedDescription": "{provider} · {when}",
+      "fields": {
+        "crNumber": "رقم السجل",
+        "nameOnCr": "الاسم في السجل",
+        "validUntil": "ساري لين",
+        "autoCheck": "التحقّق التلقائي",
+        "licenceNo": "رقم الترخيص",
+        "facility": "اسم المنشأة",
+        "vatNo": "الرقم الضريبي",
+        "vatName": "الاسم الضريبي",
+        "shortAddress": "العنوان المختصر",
+        "district": "الحي والمدينة",
+        "iban": "الآيبان",
+        "bank": "البنك",
+        "holder": "صاحب الحساب",
+        "person": "الاسم",
+        "idExpiry": "تنتهي"
+      }
+    },
+    "returnDialog": {
+      "title": "ارجعه بملاحظة",
+      "description": "{doc} · {provider}",
+      "note": "ملاحظة للمزود",
+      "placeholder": "وش لازم يعدّل؟",
+      "hint": "نرسلها ل{name} بالبريد والرسائل النصية، ويرفعه من جديد من نفس الرابط.",
+      "error": "اكتب الملاحظة أول",
+      "back": "رجوع",
+      "submit": "ارجعه"
+    },
+    "reminder": {
+      "title": "أرسل تذكير واتساب",
+      "to": "ل{name}",
+      "message": "الرسالة",
+      "alsoEmail": "أرسل نفس الرسالة بالبريد كمان",
+      "cancel": "إلغاء",
+      "send": "أرسل التذكير",
+      "error": "اكتب الرسالة أول",
+      "docsText": "هلا {first}، باقي {count, plural, one {مستند واحد} two {مستندين} few {{n} مستندات} other {{n} مستند}} عشان نكمّل طلب {provider} في نبضي: {list}. {count, plural, one {ارفعه من الرابط نفسه، ونراجعه خلال يوم عمل.} other {ارفعها من الرابط نفسه، ونراجعها خلال يوم عمل.}}",
+      "contractText": "هلا {first}، أرسلنا لك عقد {provider} في نبضي. وقّعه عبر نفاذ وارفع النسخة المختومة من الرابط نفسه، وإذا عندك سؤال ردّ علينا هنا.",
+      "stampText": "هلا {first}، وصلنا توقيعك على عقد {provider} في نبضي، باقي ترفع النسخة المختومة من الرابط نفسه."
+    },
+    "reject": {
+      "title": "ترفض طلب {provider}؟",
+      "description": "نرسل له السبب بالبريد والرسائل النصية، ويقدر يقدّم طلب جديد بعد 30 يوم.",
+      "reason": "السبب",
+      "reasonPlaceholder": "اختر السبب",
+      "note": "ملاحظة للمزود",
+      "back": "رجوع",
+      "submit": "ارفض الطلب",
+      "errorReason": "اختر السبب",
+      "errorNote": "اكتب ملاحظة للمزود",
+      "reasons": {
+        "docsIncomplete": "المستندات ما اكتملت خلال 14 يوم",
+        "docsMismatch": "المستندات ما تطابق بيانات المنشأة",
+        "licence": "الترخيص منتهي أو مو ساري",
+        "notCovered": "التخصص أو المدينة خارج تغطية نبضي حاليًا",
+        "other": "سبب ثاني"
+      },
+      "noteDocs": "ذكّرناكم {times, plural, one {مرة} two {مرتين} few {{n} مرات} other {{n} مرة}} وما وصلت {list}. نرحّب بطلبكم من جديد لما تجهز."
+    },
+    "issue": {
+      "title": "أصدر العقد",
+      "terms": "بنود العقد",
+      "template": "القالب",
+      "starts": "يبدأ",
+      "term": "المدة",
+      "signing": "التوقيع",
+      "signatory": "المفوّض بالتوقيع",
+      "email": "البريد",
+      "nafath": "توقيع إلكتروني عبر نفاذ",
+      "stamped": "يرفع نسخة مختومة بختم المنشأة",
+      "above": "أعلى من نسبة القالب {pct}%، يعتمدها المدير المالي",
+      "cancel": "إلغاء",
+      "send": "أرسل العقد",
+      "errorCommission": "اكتب نسبة أكبر من 0 لين 100",
+      "errorSignatory": "اكتب اسم المفوّض بالتوقيع",
+      "errorEmail": "اكتب بريد صحيح",
+      "errorSigning": "اختر طريقة توقيع وحدة على الأقل"
+    },
+    "approve": {
+      "title": "تعتمد توقيع وختم {provider}؟",
+      "description": "تأكّد إن العقد موقّع عبر نفاذ وإن النسخة المختومة واضحة. بعدها يصير جاهز للتفعيل.",
+      "back": "رجوع",
+      "confirm": "اعتمد"
+    },
+    "activate": {
+      "title": "تفعّل {provider}؟",
+      "description": "يظهر في تطبيق نبضي وموقعه من اليوم ويستقبل الطلبات. أول تسوية له {date}.",
+      "back": "رجوع",
+      "confirm": "فعّل المزود"
+    },
+    "toast": {
+      "reminder": "أرسلنا التذكير ل{name}",
+      "reminderBoth": "بواتساب والبريد",
+      "reminderWhatsapp": "بواتساب",
+      "verified": "علّمنا {doc} مطابق",
+      "verifiedLeft": "{left, plural, =0 {كل المستندات مطابقة} one {باقي مستند واحد} two {باقي مستندين} few {باقي {n} مستندات} other {باقي {n} مستند}}",
+      "returned": "رجّعنا {doc} بملاحظة",
+      "returnedDesc": "أرسلناها ل{name} بالبريد والرسائل النصية",
+      "rejected": "رفضنا طلب {provider}",
+      "rejectedDesc": "أرسلنا له السبب بالبريد والرسائل النصية",
+      "contract": "أرسلنا العقد ل{name}",
+      "contractBoth": "يوقّعه عبر نفاذ ويرفع النسخة المختومة",
+      "contractNafath": "يوقّعه عبر نفاذ",
+      "contractStamped": "يرفع النسخة المختومة",
+      "approved": "اعتمدنا التوقيع والختم",
+      "approvedDesc": "{provider} جاهز للتفعيل",
+      "activated": "فعّلنا {provider}",
+      "activatedDesc": "يظهر في التطبيق الحين"
+    }
+  }
+}

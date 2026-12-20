@@ -32,6 +32,7 @@ const SECTIONS = {
 // Sidebar (nav-config) + the two pages outside it (bell → My alerts, user menu → Help).
 const SIDEBAR = ['', 'users', 'providers', 'charities', 'bookings', 'finance', 'banners', 'notifications', 'shipping', 'noof', 'supply', 'reports', 'settings', 'alerts', 'help']
 
+const BUILT = ['providers']
 const crumb = (page) => page.locator('[data-slot="breadcrumb-page"]').last()
 const lastCrumb = (locale, mod) => {
   const m = MSG[locale]
@@ -46,7 +47,8 @@ for (const locale of ['ar', 'en']) {
       for (const mod of SIDEBAR) {
         await page.goto(`${locale}/${mod ? `${mod}/` : ''}`)
         await expect(crumb(page)).toHaveText(lastCrumb(locale, mod))
-        await expect(page.locator('[data-slot="wave-placeholder"]')).toBeVisible()
+        // Real pages from Wave 2 on (Providers); the rest are still wave placeholders.
+        if (!BUILT.includes(mod)) await expect(page.locator('[data-slot="wave-placeholder"]')).toBeVisible()
       }
     })
 
@@ -125,9 +127,11 @@ test('role-only actions stay visible, disabled with the role tooltip', async ({ 
   await expect(blocked).toBeVisible()
 })
 
-test('auth placeholder enters the demo and goes to ?next=', async ({ page }) => {
+test('sign-in enters the demo and goes to ?next=', async ({ page }) => {
   await page.goto('en/sign-in/?next=/en/help/')
-  await page.getByRole('button', { name: MSG.en.auth.enter }).click()
-  await expect(page).toHaveURL(/\/en\/help\/?$/)
+  await page.getByRole('button', { name: 'Continue' }).click()
+  await page.locator('input#verify-code').fill('482916')
+  await page.getByRole('button', { name: 'Verify and sign in' }).click()
+  await expect(page).toHaveURL(/\/en\/help\/?$/, { timeout: 15000 })
   await expect(crumb(page)).toHaveText(MSG.en.help.title)
 })

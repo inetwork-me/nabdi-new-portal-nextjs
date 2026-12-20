@@ -26,7 +26,7 @@ export function DashboardPage() {
   const first = pick(user?.name, locale).split(' ')[0]
   const actions = resolve({
     secondary: { label: 'dashboard.actions.reports', href: '/reports', action: 'report.open' },
-    primary: { label: 'dashboard.actions.invite', icon: 'add', action: 'provider.invite', href: '/providers?tab=new' },
+    primary: { label: 'dashboard.actions.invite', icon: 'add', action: 'provider.invite', href: '/providers?invite=1' },
   })
   return (
     <div data-slot="module-page" data-module="dashboard" className="flex flex-col gap-6">

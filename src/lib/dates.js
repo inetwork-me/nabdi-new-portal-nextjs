@@ -63,9 +63,13 @@ export function hijriMonthName(month, locale = 'ar', style = 'long') {
   const iso = fromHijri(1448, month, 15)
   const name = fmt(`${locale}-u-ca-${CAL}-nu-latn`, { month: style }).format(parseISO(iso))
   // Figma spells 'Shaaban' (Main Portal A 25:11532 EN) and the last two months 'Dhu al-Qadah' / 'Dhu al-Hijjah'
-  // (ICU: 'Shaʻban', 'Dhuʻl-…').
+  // (ICU: 'Shaʻban', 'Dhuʻl-…'); every other ICU ʻ goes too ('Rabiʻ II' → 'Rabi II', Figma A 25:11532).
   return locale === 'en'
-    ? name.replace(/^Shaʻban$/, 'Shaaban').replace(/^Dhuʻl-Qiʻdah$/, 'Dhu al-Qadah').replace(/^Dhuʻl-Hijjah$/, 'Dhu al-Hijjah')
+    ? name
+        .replace(/^Shaʻban$/, 'Shaaban')
+        .replace(/^Dhuʻl-Qiʻdah$/, 'Dhu al-Qadah')
+        .replace(/^Dhuʻl-Hijjah$/, 'Dhu al-Hijjah')
+        .replace(/ʻ/g, '')
     : name
 }
 export function gregorianMonthName(month, locale = 'ar', style = 'long') {

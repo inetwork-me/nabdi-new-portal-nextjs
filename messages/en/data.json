@@ -1,6 +1,10 @@
 {
   "status": {
-    "admins": { "active": "Active", "invited": "Invite pending", "paused": "Paused" },
+    "admins": {
+      "active": "Active",
+      "invited": "Invite pending",
+      "paused": "Paused"
+    },
     "providers": {
       "missingDocs": "Missing docs",
       "inReview": "In review",
@@ -10,10 +14,20 @@
       "active": "Active",
       "activatedToday": "Activated today",
       "suspended": "Suspended",
-      "rejected": "Rejected"
+      "rejected": "Rejected",
+      "readyToActivate": "Ready to activate"
     },
-    "users": { "active": "Active", "new": "New", "blocked": "Blocked" },
-    "charities": { "readyToApprove": "Ready to approve", "approved": "Approved", "rejected": "Rejected", "suspended": "Suspended" },
+    "users": {
+      "active": "Active",
+      "new": "New",
+      "blocked": "Blocked"
+    },
+    "charities": {
+      "readyToApprove": "Ready to approve",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "suspended": "Suspended"
+    },
     "bookings": {
       "confirmed": "Confirmed",
       "attended": "Attended",
@@ -28,7 +42,11 @@
       "shipping": "Being shipped",
       "delivered": "Delivered"
     },
-    "tickets": { "open": "Open", "escalated": "Escalated", "resolved": "Resolved" },
+    "tickets": {
+      "open": "Open",
+      "escalated": "Escalated",
+      "resolved": "Resolved"
+    },
     "refunds": {
       "waitingFinance": "With finance",
       "waitingManager": "With manager",
@@ -39,31 +57,134 @@
       "auto": "Automatic",
       "declined": "Declined"
     },
-    "settlements": { "open": "Open", "transferred": "Transferred" },
-    "settlementLines": { "ready": "Ready", "onHold": "On hold", "disputed": "Disputed", "carriedOver": "Carried over" },
-    "suppliers": { "newRequest": "New request", "missingDocument": "Missing document", "approved": "Approved", "suspended": "Suspended", "returned": "Returned for changes", "rejected": "Rejected" },
-    "supplierSettlements": { "ready": "Ready" },
-    "facilities": { "active": "Active", "inDispute": "In dispute", "noOrders": "No orders this month" },
-    "supplyOrders": { "shipped": "Shipped", "delivered": "Delivered", "waitingSupplier": "Waiting for supplier", "disputed": "Disputed", "closed": "Closed" },
-    "disputes": { "open": "Open", "collecting": "Supplier collecting", "closed": "Closed" },
-    "catalogue": { "duplicate": "Duplicate", "unified": "Unified", "pendingReview": "Pending review" },
-    "banners": { "active": "Active", "scheduled": "Scheduled", "ended": "Ended", "paused": "Paused" },
-    "templates": { "approved": "Approved", "pending": "Pending WhatsApp", "notNeeded": "Not needed" },
-    "campaigns": { "draft": "Draft", "scheduled": "Scheduled", "sent": "Sent" },
-    "messages": { "failed": "Failed", "delivered": "Delivered", "read": "Read", "sending": "Sending" },
-    "shipments": { "onTheWay": "On the way", "delivered": "Delivered", "late": "Late", "lateDay": "1 day late", "preparing": "Preparing" },
-    "zones": { "active": "Active" },
-    "conversations": { "solved": "Solved by Noof", "withStaff": "With staff", "movedToWhatsApp": "Moved to WhatsApp", "emergency": "Emergency · 997", "handedOver": "Handed over" },
-    "handovers": { "waiting": "Waiting", "withStaff": "With staff" },
-    "followUps": { "paidOutside": "Paid outside Nabdi", "rated": "Rated {rating}", "shippingComplaint": "Shipping complaint", "noReply": "No reply" },
-    "integrations": { "connected": "Connected", "expiringSoon": "Key expires soon", "error": "Error" }
+    "settlements": {
+      "open": "Open",
+      "transferred": "Transferred"
+    },
+    "settlementLines": {
+      "ready": "Ready",
+      "onHold": "On hold",
+      "disputed": "Disputed",
+      "carriedOver": "Carried over"
+    },
+    "suppliers": {
+      "newRequest": "New request",
+      "missingDocument": "Missing document",
+      "approved": "Approved",
+      "suspended": "Suspended",
+      "returned": "Returned for changes",
+      "rejected": "Rejected"
+    },
+    "supplierSettlements": {
+      "ready": "Ready"
+    },
+    "facilities": {
+      "active": "Active",
+      "inDispute": "In dispute",
+      "noOrders": "No orders this month"
+    },
+    "supplyOrders": {
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "waitingSupplier": "Waiting for supplier",
+      "disputed": "Disputed",
+      "closed": "Closed"
+    },
+    "disputes": {
+      "open": "Open",
+      "collecting": "Supplier collecting",
+      "closed": "Closed"
+    },
+    "catalogue": {
+      "duplicate": "Duplicate",
+      "unified": "Unified",
+      "pendingReview": "Pending review"
+    },
+    "banners": {
+      "active": "Active",
+      "scheduled": "Scheduled",
+      "ended": "Ended",
+      "paused": "Paused"
+    },
+    "templates": {
+      "approved": "Approved",
+      "pending": "Pending WhatsApp",
+      "notNeeded": "Not needed"
+    },
+    "campaigns": {
+      "draft": "Draft",
+      "scheduled": "Scheduled",
+      "sent": "Sent"
+    },
+    "messages": {
+      "failed": "Failed",
+      "delivered": "Delivered",
+      "read": "Read",
+      "sending": "Sending"
+    },
+    "shipments": {
+      "onTheWay": "On the way",
+      "delivered": "Delivered",
+      "late": "Late",
+      "lateDay": "1 day late",
+      "preparing": "Preparing"
+    },
+    "zones": {
+      "active": "Active"
+    },
+    "conversations": {
+      "solved": "Solved by Noof",
+      "withStaff": "With staff",
+      "movedToWhatsApp": "Moved to WhatsApp",
+      "emergency": "Emergency · 997",
+      "handedOver": "Handed over"
+    },
+    "handovers": {
+      "waiting": "Waiting",
+      "withStaff": "With staff"
+    },
+    "followUps": {
+      "paidOutside": "Paid outside Nabdi",
+      "rated": "Rated {rating}",
+      "shippingComplaint": "Shipping complaint",
+      "noReply": "No reply"
+    },
+    "integrations": {
+      "connected": "Connected",
+      "expiringSoon": "Key expires soon",
+      "error": "Error"
+    }
   },
-  "disputeResolution": { "refund": "refunded", "discount": "discount", "replace": "replaced", "rejected": "rejected" },
-  "disputeKind": { "dispute": "Dispute", "return": "Return" },
-  "patientNotified": { "true": "Notified", "false": "Not notified" },
-  "refundLevel": { "0": "Automatic", "1": "Support", "2": "Finance", "3": "Finance manager" },
-  "chargedTo": { "provider": "Provider", "nabdi": "Nabdi" },
-  "ticketCategory": { "shipping": "Shipping", "provider": "Provider", "payment": "Payment", "noof": "Noof" },
+  "disputeResolution": {
+    "refund": "refunded",
+    "discount": "discount",
+    "replace": "replaced",
+    "rejected": "rejected"
+  },
+  "disputeKind": {
+    "dispute": "Dispute",
+    "return": "Return"
+  },
+  "patientNotified": {
+    "true": "Notified",
+    "false": "Not notified"
+  },
+  "refundLevel": {
+    "0": "Automatic",
+    "1": "Support",
+    "2": "Finance",
+    "3": "Finance manager"
+  },
+  "chargedTo": {
+    "provider": "Provider",
+    "nabdi": "Nabdi"
+  },
+  "ticketCategory": {
+    "shipping": "Shipping",
+    "provider": "Provider",
+    "payment": "Payment",
+    "noof": "Noof"
+  },
   "providerType": {
     "medicalComplex": "Medical complex",
     "pharmacy": "Pharmacy",
@@ -87,13 +208,50 @@
     "hail": "Hail",
     "other": "Other cities"
   },
-  "channel": { "app": "App", "sms": "SMS", "whatsapp": "WhatsApp", "email": "Email", "website": "Website" },
-  "carrier": { "smsa": "SMSA", "redbox": "Redbox", "aramex": "Aramex", "jnt": "J&T", "spl": "SPL" },
-  "speed": { "sameDay": "same day", "nextDay": "next day" },
-  "placement": { "appHome": "App · Home", "appAndWeb": "App and website", "store": "Store", "appAndStore": "App and store", "website": "Website", "app": "App" },
-  "bannerKind": { "offer": "Offer", "service": "Service", "provider": "Provider", "internal": "Internal page" },
-  "followUpKind": { "afterVisit": "after visit", "afterOrder": "after order" },
-  "auditKind": { "commission": "Commission", "fee": "Fee", "limit": "Limit", "rule": "Rule", "team": "Team", "status": "Status" },
+  "channel": {
+    "app": "App",
+    "sms": "SMS",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "website": "Website"
+  },
+  "carrier": {
+    "smsa": "SMSA",
+    "redbox": "Redbox",
+    "aramex": "Aramex",
+    "jnt": "J&T",
+    "spl": "SPL"
+  },
+  "speed": {
+    "sameDay": "same day",
+    "nextDay": "next day"
+  },
+  "placement": {
+    "appHome": "App · Home",
+    "appAndWeb": "App and website",
+    "store": "Store",
+    "appAndStore": "App and store",
+    "website": "Website",
+    "app": "App"
+  },
+  "bannerKind": {
+    "offer": "Offer",
+    "service": "Service",
+    "provider": "Provider",
+    "internal": "Internal page"
+  },
+  "followUpKind": {
+    "afterVisit": "after visit",
+    "afterOrder": "after order"
+  },
+  "auditKind": {
+    "commission": "Commission",
+    "fee": "Fee",
+    "limit": "Limit",
+    "rule": "Rule",
+    "team": "Team",
+    "status": "Status"
+  },
   "auditSection": {
     "providers": "Providers",
     "charities": "Charities",
@@ -115,7 +273,11 @@
     "audit": "Audit log",
     "team": "Admin team"
   },
-  "twoFactor": { "app": "On · authenticator app", "sms": "On · SMS", "off": "Not set up yet" },
+  "twoFactor": {
+    "app": "On · authenticator app",
+    "sms": "On · SMS",
+    "off": "Not set up yet"
+  },
   "blockReason": {
     "abuse": "Abuse towards providers or staff",
     "repeatedCancellations": "Repeated cancellations",

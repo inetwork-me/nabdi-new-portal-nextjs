@@ -1,1 +1,99 @@
-{}
+{
+  "actions": {
+    "invite": "Invite provider",
+    "export": "Export",
+    "message": "Message provider",
+    "suspend": "Suspend provider",
+    "reactivate": "Reactivate provider",
+    "editCommission": "Edit commission",
+    "viewProfile": "View profile",
+    "viewRequest": "View request",
+    "options": "Options for {name}"
+  },
+  "deny": {
+    "invite": "Only Operations and super admins invite providers",
+    "message": "Only Operations, Support and super admins message providers",
+    "suspend": "Only Operations and super admins suspend and reactivate providers",
+    "commission": "Only the finance manager and super admins change commissions"
+  },
+  "channels": { "sms": "SMS", "whatsapp": "WhatsApp", "email": "Email", "portal": "Provider portal" },
+  "via": { "sms": "SMS", "whatsapp": "WhatsApp", "email": "email", "portal": "in the provider portal" },
+  "items": { "bookings": "Nabdi bookings", "homeCare": "Home care", "lab": "Lab orders", "pharmacy": "Pharmacy orders", "gateway": "Payment gateway fees" },
+  "invite": {
+    "title": "Invite provider",
+    "description": "We send them a sign-up link, and they fill in their details and documents themselves.",
+    "type": "Provider type",
+    "city": "City",
+    "name": "Organisation name",
+    "email": "Email",
+    "mobile": "Contact mobile",
+    "typePlaceholder": "Choose a type",
+    "cityPlaceholder": "Choose a city",
+    "drawn": { "type": "hospital", "city": "taif", "name": "Al-Shifa Private Hospital", "email": "admin@alshifa-hosp.sa", "mobile": "0566 402 118" },
+    "channels": "Send the link by",
+    "hint": "The link is valid for 7 days, and we remind them automatically after 3 days if they haven’t signed up.",
+    "cancel": "Cancel",
+    "send": "Send invite",
+    "errors": {
+      "type": "Choose the provider type",
+      "city": "Choose the city",
+      "name": "Enter the organisation name",
+      "mobile": "Enter a valid Saudi mobile, e.g. 05XXXXXXXX",
+      "email": "Enter a valid email",
+      "channels": "Choose at least one channel so the link reaches them"
+    },
+    "reason": { "noMobile": "Enter the mobile first", "noEmail": "Enter the email first" },
+    "toast": "Invite sent to {to}"
+  },
+  "message": {
+    "title": "Message provider",
+    "subject": "Subject",
+    "body": "Message",
+    "subjectPlaceholder": "What is it about?",
+    "bodyPlaceholder": "Write your message to the provider",
+    "drawn": {
+      "subject": "Al Naseem branch temporary closure",
+      "body": "Hi Dr. Abdullah, we noticed Al Naseem branch is closed until 12 Rajab. We want to make sure its confirmed bookings moved to Al Aziziyah and that patients were contacted."
+    },
+    "channels": "Send by",
+    "cancel": "Cancel",
+    "send": "Send message",
+    "errors": { "subject": "Enter a subject", "body": "Write the message", "channels": "Choose at least one channel" },
+    "reason": { "noEmail": "We don’t have the provider’s email", "noMobile": "We don’t have the provider’s mobile" },
+    "toast": "Message sent to {to}"
+  },
+  "suspend": {
+    "title": "Suspend {name}?",
+    "description": "They disappear from the Nabdi app and stop receiving new bookings. Confirmed bookings ({count}) stay, and due settlements are paid on time.",
+    "reason": "Reason",
+    "reasonPlaceholder": "Choose a reason",
+    "reasons": {
+      "licenceExpired": "Ministry of Health licence expired",
+      "complaints": "Repeated patient complaints",
+      "contractBreach": "Breach of contract terms",
+      "providerRequest": "The provider asked to be suspended",
+      "other": "Another reason"
+    },
+    "note": "Note to the provider",
+    "notePlaceholder": "What should the provider do to get their account back?",
+    "drawnNote": "Upload the renewed licence from the provider portal and we’ll restore your account within one working day.",
+    "hint": "We notify them by email and SMS, and the suspension is logged in the audit log.",
+    "errors": { "reason": "Choose a reason", "note": "Write a note to the provider explaining the reason" },
+    "back": "Back",
+    "confirm": "Suspend provider",
+    "toast": "{name} suspended",
+    "toastBody": "We notified them by email and SMS"
+  },
+  "reactivate": {
+    "title": "Reactivate {name}?",
+    "description": "They show in the Nabdi app again and take new bookings from today. We notify them by email and SMS, and it’s logged in the audit log.",
+    "back": "Back",
+    "confirm": "Reactivate provider",
+    "toast": "{name} reactivated",
+    "toastBody": "They show in the app now. We notified them by email and SMS"
+  },
+  "export": {
+    "toast": "Providers file ready",
+    "cols": { "id": "ID", "name": "Provider", "type": "Type", "city": "City", "status": "Status", "commission": "Commission" }
+  }
+}

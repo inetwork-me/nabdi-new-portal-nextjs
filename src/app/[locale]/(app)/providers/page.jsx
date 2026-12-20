@@ -1,8 +1,8 @@
 import { setRequestLocale } from 'next-intl/server'
-import { ModulePage } from '@/components/modules/placeholder/module-page'
+import { ProvidersListPage } from '@/components/modules/providers/list/providers-list'
 
 export default async function Page({ params }) {
   const { locale } = await params
   setRequestLocale(locale)
-  return <ModulePage module="providers" />
+  return <ProvidersListPage />
 }

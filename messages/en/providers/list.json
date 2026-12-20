@@ -1,1 +1,72 @@
-{}
+{
+  "list": {
+    "title": "Providers",
+    "tabsLabel": "Provider status",
+    "tabs": { "new": "New requests", "waiting": "Waiting for contract", "active": "Activated", "suspended": "Suspended" },
+    "search": "Search by name or request no.",
+    "allCities": "All cities",
+    "allTypes": "All types",
+    "cityLabel": "City",
+    "typeLabel": "Type",
+    "count": {
+      "new": "{n, plural, one {# request} other {# requests}}",
+      "waiting": "{n, plural, one {# contract} other {# contracts}}",
+      "active": "{n, plural, one {# provider} other {# providers}}",
+      "suspended": "{n, plural, one {# provider} other {# providers}}"
+    },
+    "loading": "Loading…",
+    "stats": {
+      "label": "Provider numbers",
+      "new": "New requests",
+      "newCaption": "{n, plural, =0 {All requests have their documents} one {# missing documents} other {# missing documents}}",
+      "waiting": "Waiting for contract",
+      "waitingCaption": "Oldest sent {date}",
+      "waitingNone": "No contracts waiting for a signature",
+      "active": "Activated",
+      "suspended": "Suspended",
+      "suspendedNone": "Nobody is suspended now",
+      "suspendedCaption": "Last suspended {date}"
+    },
+    "cols": {
+      "provider": "Provider",
+      "documents": "Documents",
+      "requested": "Requested",
+      "status": "Status",
+      "suggested": "Suggested commission",
+      "contractNo": "Contract no.",
+      "contractSent": "Contract sent",
+      "commission": "Commission",
+      "branches": "Branches",
+      "activeSince": "Active since",
+      "reason": "Suspension reason",
+      "suspendedOn": "Suspended on",
+      "actions": "Actions"
+    },
+    "docsOf": "{done} of {total}",
+    "branches": "{n, plural, =0 {No branches} one {# branch} other {# branches}}",
+    "card": {
+      "documents": "Documents: {done} of {total}",
+      "requested": "Requested {date}",
+      "suggested": "Suggested commission {rate}",
+      "sent": "Sent {date}",
+      "commission": "Commission {rate}",
+      "suspendedOn": "Suspended {date}"
+    },
+    "showMore": "Show {n} more {n, plural, one {provider} other {providers}}",
+    "menu": {
+      "missingDocs": "Ask for missing documents",
+      "readyForContract": "Issue contract",
+      "inReview": "Review documents",
+      "awaitingSignature": "Follow up the signature",
+      "awaitingStamp": "Follow up the stamp"
+    },
+    "empty": {
+      "new": { "title": "No new requests", "body": "When a provider signs up from an invite link or the Nabdi website, their request shows here." },
+      "waiting": { "title": "No contracts waiting", "body": "When you issue a contract to a provider, it shows here until they sign and stamp it." },
+      "active": { "title": "No activated providers", "body": "When you activate a provider after they sign their contract, they show here." },
+      "suspended": { "title": "No suspended providers", "body": "When you suspend a provider, they show here with the reason and date, and you can reactivate them from here.", "action": "See activated providers" }
+    },
+    "noResults": { "title": "No provider matches your search", "body": "Try another name or number, or clear the filters.", "action": "Clear filters" },
+    "error": { "title": "We couldn’t load the providers list", "body": "There was a connection problem. Your data is safe. Try again in a moment.", "action": "Try again" }
+  }
+}

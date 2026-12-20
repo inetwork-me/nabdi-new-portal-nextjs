@@ -1,1 +1,72 @@
-{}
+{
+  "list": {
+    "title": "مزودو الخدمة",
+    "tabsLabel": "حالة المزودين",
+    "tabs": { "new": "طلبات جديدة", "waiting": "بانتظار العقد", "active": "مفعّلون", "suspended": "موقوفون" },
+    "search": "دوّر بالاسم أو رقم الطلب",
+    "allCities": "كل المدن",
+    "allTypes": "كل الأنواع",
+    "cityLabel": "المدينة",
+    "typeLabel": "النوع",
+    "count": {
+      "new": "{n, plural, zero {0 طلبات} one {طلب واحد} two {طلبين} few {# طلبات} many {# طلب} other {# طلب}}",
+      "waiting": "{n, plural, zero {0 عقود} one {عقد واحد} two {عقدين} few {# عقود} many {# عقد} other {# عقد}}",
+      "active": "{n, plural, zero {0 مزود} one {مزود واحد} two {مزودين} few {# مزودين} many {# مزود} other {# مزود}}",
+      "suspended": "{n, plural, zero {0 مزود} one {مزود واحد} two {مزودين} few {# مزودين} many {# مزود} other {# مزود}}"
+    },
+    "loading": "جاري التحميل…",
+    "stats": {
+      "label": "أرقام المزودين",
+      "new": "طلبات جديدة",
+      "newCaption": "{n, plural, zero {كل الطلبات مستنداتها كاملة} one {وحدة ناقصة مستندات} other {# ناقصة مستندات}}",
+      "waiting": "بانتظار العقد",
+      "waitingCaption": "أقدم عقد من {date}",
+      "waitingNone": "ما فيه عقود تنتظر التوقيع",
+      "active": "مفعّلون",
+      "suspended": "موقوفون",
+      "suspendedNone": "ما فيه أحد موقوف الحين",
+      "suspendedCaption": "آخر إيقاف {date}"
+    },
+    "cols": {
+      "provider": "المزود",
+      "documents": "المستندات",
+      "requested": "تاريخ الطلب",
+      "status": "الوضع",
+      "suggested": "العمولة المقترحة",
+      "contractNo": "رقم العقد",
+      "contractSent": "أُرسل العقد",
+      "commission": "العمولة",
+      "branches": "الفروع",
+      "activeSince": "مفعّل من",
+      "reason": "سبب الإيقاف",
+      "suspendedOn": "تاريخ الإيقاف",
+      "actions": "إجراءات"
+    },
+    "docsOf": "{done} من {total}",
+    "branches": "{n, plural, zero {ما فيه فروع} one {فرع واحد} two {فرعين} few {# فروع} many {# فرع} other {# فرع}}",
+    "card": {
+      "documents": "المستندات: {done} من {total}",
+      "requested": "طلب {date}",
+      "suggested": "العمولة المقترحة {rate}",
+      "sent": "أُرسل {date}",
+      "commission": "العمولة {rate}",
+      "suspendedOn": "أوقفناه {date}"
+    },
+    "showMore": "اعرض {n, plural, one {مزود واحد زيادة} two {مزودين زيادة} few {# مزودين زيادة} other {# مزود زيادة}}",
+    "menu": {
+      "missingDocs": "اطلب المستندات الناقصة",
+      "readyForContract": "أصدر العقد",
+      "inReview": "راجع المستندات",
+      "awaitingSignature": "تابع التوقيع",
+      "awaitingStamp": "تابع الختم"
+    },
+    "empty": {
+      "new": { "title": "ما فيه طلبات جديدة", "body": "لما يسجّل مزود من رابط الدعوة أو من موقع نبضي، يظهر طلبه هنا." },
+      "waiting": { "title": "ما فيه عقود تنتظر", "body": "لما تصدر عقد لمزود يظهر هنا لين يوقّعه ويختمه." },
+      "active": { "title": "ما فيه مزود مفعّل", "body": "لما تفعّل مزود بعد ما يوقّع عقده يظهر هنا." },
+      "suspended": { "title": "ما فيه مزود موقوف", "body": "لما توقف مزود يظهر هنا مع سبب الإيقاف وتاريخه، وتقدر ترجّعه من هنا.", "action": "شوف المفعّلين" }
+    },
+    "noResults": { "title": "ما لقينا مزود بهالبحث", "body": "جرّب اسم أو رقم ثاني، أو امسح الفلاتر.", "action": "مسح الفلاتر" },
+    "error": { "title": "ما قدرنا نحمّل قائمة المزودين", "body": "صار خلل في الاتصال. بياناتك سليمة، جرّب مرة ثانية بعد شوي.", "action": "جرّب مرة ثانية" }
+  }
+}

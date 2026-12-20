@@ -1,6 +1,10 @@
 {
   "status": {
-    "admins": { "active": "نشط", "invited": "دعوة معلّقة", "paused": "موقوف" },
+    "admins": {
+      "active": "نشط",
+      "invited": "دعوة معلّقة",
+      "paused": "موقوف"
+    },
     "providers": {
       "missingDocs": "مستندات ناقصة",
       "inReview": "قيد المراجعة",
@@ -10,10 +14,20 @@
       "active": "مفعّل",
       "activatedToday": "مفعّل اليوم",
       "suspended": "موقوف",
-      "rejected": "مرفوض"
+      "rejected": "مرفوض",
+      "readyToActivate": "جاهز للتفعيل"
     },
-    "users": { "active": "نشط", "new": "جديد", "blocked": "محظور" },
-    "charities": { "readyToApprove": "جاهزة للاعتماد", "approved": "معتمدة", "rejected": "مرفوضة", "suspended": "موقوفة" },
+    "users": {
+      "active": "نشط",
+      "new": "جديد",
+      "blocked": "محظور"
+    },
+    "charities": {
+      "readyToApprove": "جاهزة للاعتماد",
+      "approved": "معتمدة",
+      "rejected": "مرفوضة",
+      "suspended": "موقوفة"
+    },
     "bookings": {
       "confirmed": "مؤكد",
       "attended": "حضرت",
@@ -28,7 +42,11 @@
       "shipping": "في الشحن",
       "delivered": "وصل"
     },
-    "tickets": { "open": "مفتوحة", "escalated": "مصعّدة", "resolved": "انحلّت" },
+    "tickets": {
+      "open": "مفتوحة",
+      "escalated": "مصعّدة",
+      "resolved": "انحلّت"
+    },
     "refunds": {
       "waitingFinance": "بانتظار المالية",
       "waitingManager": "بانتظار المدير المالي",
@@ -39,31 +57,134 @@
       "auto": "تلقائي",
       "declined": "مرفوض"
     },
-    "settlements": { "open": "مفتوحة", "transferred": "حوّلناها" },
-    "settlementLines": { "ready": "جاهز", "onHold": "موقوف", "disputed": "عليه اعتراض", "carriedOver": "ينتقل للجاي" },
-    "suppliers": { "newRequest": "طلب جديد", "missingDocument": "مستند ناقص", "approved": "معتمد", "suspended": "موقوف", "returned": "رجّعناه للتعديل", "rejected": "مرفوض" },
-    "supplierSettlements": { "ready": "جاهزة" },
-    "facilities": { "active": "نشطة", "inDispute": "عليها نزاع", "noOrders": "ما طلبت هالشهر" },
-    "supplyOrders": { "shipped": "في الشحن", "delivered": "وصل", "waitingSupplier": "بانتظار المزوّد", "disputed": "فيه نزاع", "closed": "مقفل" },
-    "disputes": { "open": "مفتوح", "collecting": "المزوّد يستلمها", "closed": "انقفل" },
-    "catalogue": { "duplicate": "مكرر", "unified": "موحّد", "pendingReview": "بانتظار المراجعة" },
-    "banners": { "active": "نشط", "scheduled": "مجدول", "ended": "منتهي", "paused": "أوقفناه" },
-    "templates": { "approved": "معتمد", "pending": "بانتظار واتساب", "notNeeded": "ما يحتاج" },
-    "campaigns": { "draft": "مسودة", "scheduled": "مجدولة", "sent": "انرسلت" },
-    "messages": { "failed": "ما وصلت", "delivered": "وصلت", "read": "انقرت", "sending": "بالطريق" },
-    "shipments": { "onTheWay": "بالطريق", "delivered": "وصلت", "late": "متأخرة", "lateDay": "متأخرة يوم", "preparing": "تتجهّز" },
-    "zones": { "active": "شغّالة" },
-    "conversations": { "solved": "حلّتها نوف", "withStaff": "محوّلة لموظف", "movedToWhatsApp": "محوّلة لواتساب", "emergency": "طوارئ · 997", "handedOver": "محوّلة" },
-    "handovers": { "waiting": "تنتظر", "withStaff": "مع موظف" },
-    "followUps": { "paidOutside": "دفع برا نبضي", "rated": "تقييم {rating}", "shippingComplaint": "شكوى شحن", "noReply": "ما ردّ" },
-    "integrations": { "connected": "متصل", "expiringSoon": "المفتاح ينتهي قريب", "error": "فيه خلل" }
+    "settlements": {
+      "open": "مفتوحة",
+      "transferred": "حوّلناها"
+    },
+    "settlementLines": {
+      "ready": "جاهز",
+      "onHold": "موقوف",
+      "disputed": "عليه اعتراض",
+      "carriedOver": "ينتقل للجاي"
+    },
+    "suppliers": {
+      "newRequest": "طلب جديد",
+      "missingDocument": "مستند ناقص",
+      "approved": "معتمد",
+      "suspended": "موقوف",
+      "returned": "رجّعناه للتعديل",
+      "rejected": "مرفوض"
+    },
+    "supplierSettlements": {
+      "ready": "جاهزة"
+    },
+    "facilities": {
+      "active": "نشطة",
+      "inDispute": "عليها نزاع",
+      "noOrders": "ما طلبت هالشهر"
+    },
+    "supplyOrders": {
+      "shipped": "في الشحن",
+      "delivered": "وصل",
+      "waitingSupplier": "بانتظار المزوّد",
+      "disputed": "فيه نزاع",
+      "closed": "مقفل"
+    },
+    "disputes": {
+      "open": "مفتوح",
+      "collecting": "المزوّد يستلمها",
+      "closed": "انقفل"
+    },
+    "catalogue": {
+      "duplicate": "مكرر",
+      "unified": "موحّد",
+      "pendingReview": "بانتظار المراجعة"
+    },
+    "banners": {
+      "active": "نشط",
+      "scheduled": "مجدول",
+      "ended": "منتهي",
+      "paused": "أوقفناه"
+    },
+    "templates": {
+      "approved": "معتمد",
+      "pending": "بانتظار واتساب",
+      "notNeeded": "ما يحتاج"
+    },
+    "campaigns": {
+      "draft": "مسودة",
+      "scheduled": "مجدولة",
+      "sent": "انرسلت"
+    },
+    "messages": {
+      "failed": "ما وصلت",
+      "delivered": "وصلت",
+      "read": "انقرت",
+      "sending": "بالطريق"
+    },
+    "shipments": {
+      "onTheWay": "بالطريق",
+      "delivered": "وصلت",
+      "late": "متأخرة",
+      "lateDay": "متأخرة يوم",
+      "preparing": "تتجهّز"
+    },
+    "zones": {
+      "active": "شغّالة"
+    },
+    "conversations": {
+      "solved": "حلّتها نوف",
+      "withStaff": "محوّلة لموظف",
+      "movedToWhatsApp": "محوّلة لواتساب",
+      "emergency": "طوارئ · 997",
+      "handedOver": "محوّلة"
+    },
+    "handovers": {
+      "waiting": "تنتظر",
+      "withStaff": "مع موظف"
+    },
+    "followUps": {
+      "paidOutside": "دفع برا نبضي",
+      "rated": "تقييم {rating}",
+      "shippingComplaint": "شكوى شحن",
+      "noReply": "ما ردّ"
+    },
+    "integrations": {
+      "connected": "متصل",
+      "expiringSoon": "المفتاح ينتهي قريب",
+      "error": "فيه خلل"
+    }
   },
-  "disputeResolution": { "refund": "استرداد", "discount": "خصم", "replace": "استبدال", "rejected": "رفض" },
-  "disputeKind": { "dispute": "نزاع", "return": "مرتجع" },
-  "patientNotified": { "true": "انبلّغ", "false": "ما انبلّغ" },
-  "refundLevel": { "0": "تلقائي", "1": "الدعم", "2": "المالية", "3": "المدير المالي" },
-  "chargedTo": { "provider": "المزود", "nabdi": "نبضي" },
-  "ticketCategory": { "shipping": "الشحن", "provider": "المزود", "payment": "الدفع", "noof": "نوف" },
+  "disputeResolution": {
+    "refund": "استرداد",
+    "discount": "خصم",
+    "replace": "استبدال",
+    "rejected": "رفض"
+  },
+  "disputeKind": {
+    "dispute": "نزاع",
+    "return": "مرتجع"
+  },
+  "patientNotified": {
+    "true": "انبلّغ",
+    "false": "ما انبلّغ"
+  },
+  "refundLevel": {
+    "0": "تلقائي",
+    "1": "الدعم",
+    "2": "المالية",
+    "3": "المدير المالي"
+  },
+  "chargedTo": {
+    "provider": "المزود",
+    "nabdi": "نبضي"
+  },
+  "ticketCategory": {
+    "shipping": "الشحن",
+    "provider": "المزود",
+    "payment": "الدفع",
+    "noof": "نوف"
+  },
   "providerType": {
     "medicalComplex": "مجمع طبي",
     "pharmacy": "صيدلية",
@@ -87,13 +208,50 @@
     "hail": "حائل",
     "other": "مدن ثانية"
   },
-  "channel": { "app": "التطبيق", "sms": "رسالة نصية", "whatsapp": "واتساب", "email": "الإيميل", "website": "الموقع" },
-  "carrier": { "smsa": "سمسا", "redbox": "ريدبوكس", "aramex": "أرامكس", "jnt": "جي آند تي", "spl": "سبل" },
-  "speed": { "sameDay": "نفس اليوم", "nextDay": "اليوم الثاني" },
-  "placement": { "appHome": "التطبيق · الرئيسية", "appAndWeb": "التطبيق والموقع", "store": "المتجر", "appAndStore": "التطبيق والمتجر", "website": "الموقع", "app": "التطبيق" },
-  "bannerKind": { "offer": "عرض", "service": "خدمة", "provider": "مزود", "internal": "صفحة داخلية" },
-  "followUpKind": { "afterVisit": "بعد الزيارة", "afterOrder": "بعد الطلب" },
-  "auditKind": { "commission": "عمولة", "fee": "رسوم", "limit": "حد", "rule": "قاعدة", "team": "فريق", "status": "وضع" },
+  "channel": {
+    "app": "التطبيق",
+    "sms": "رسالة نصية",
+    "whatsapp": "واتساب",
+    "email": "الإيميل",
+    "website": "الموقع"
+  },
+  "carrier": {
+    "smsa": "سمسا",
+    "redbox": "ريدبوكس",
+    "aramex": "أرامكس",
+    "jnt": "جي آند تي",
+    "spl": "سبل"
+  },
+  "speed": {
+    "sameDay": "نفس اليوم",
+    "nextDay": "اليوم الثاني"
+  },
+  "placement": {
+    "appHome": "التطبيق · الرئيسية",
+    "appAndWeb": "التطبيق والموقع",
+    "store": "المتجر",
+    "appAndStore": "التطبيق والمتجر",
+    "website": "الموقع",
+    "app": "التطبيق"
+  },
+  "bannerKind": {
+    "offer": "عرض",
+    "service": "خدمة",
+    "provider": "مزود",
+    "internal": "صفحة داخلية"
+  },
+  "followUpKind": {
+    "afterVisit": "بعد الزيارة",
+    "afterOrder": "بعد الطلب"
+  },
+  "auditKind": {
+    "commission": "عمولة",
+    "fee": "رسوم",
+    "limit": "حد",
+    "rule": "قاعدة",
+    "team": "فريق",
+    "status": "وضع"
+  },
   "auditSection": {
     "providers": "المزودين",
     "charities": "الجمعيات",
@@ -115,7 +273,11 @@
     "audit": "سجل التدقيق",
     "team": "فريق الإدارة"
   },
-  "twoFactor": { "app": "مفعّل · تطبيق التحقق", "sms": "مفعّل · رسالة نصية", "off": "ما فعّله للحين" },
+  "twoFactor": {
+    "app": "مفعّل · تطبيق التحقق",
+    "sms": "مفعّل · رسالة نصية",
+    "off": "ما فعّله للحين"
+  },
   "blockReason": {
     "abuse": "إساءة للمزودين أو الفريق",
     "repeatedCancellations": "إلغاءات متكررة",

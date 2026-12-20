@@ -1,1 +1,302 @@
-{}
+{
+  "request": {
+    "actions": {
+      "reject": "Reject request",
+      "remind": "Send WhatsApp reminder",
+      "issue": "Issue contract",
+      "approve": "Approve signature & stamp",
+      "activate": "Activate provider",
+      "openProfile": "Open provider profile"
+    },
+    "deny": {
+      "review": "Only operations and super admins review provider requests",
+      "contract": "Only operations and super admins issue contracts and activate providers",
+      "docs": "All six documents need to be verified first",
+      "commission": "A commission above the template needs the finance manager"
+    },
+    "badge": {
+      "missingDocs": "Missing documents",
+      "inReview": "In review",
+      "readyForContract": "Ready for contract",
+      "awaitingSignature": "Awaiting signature",
+      "awaitingStamp": "Awaiting stamp",
+      "readyToActivate": "Ready to activate",
+      "activatedToday": "Activated today",
+      "active": "Active",
+      "rejected": "Rejected",
+      "suspended": "Suspended"
+    },
+    "alert": {
+      "docsMissing": "“Issue contract” turns on when all six documents are in. {list} {count, plural, one {is} other {are}} missing.",
+      "docsReview": "“Issue contract” turns on when all six documents are in. You still need to review {list}.",
+      "ready": "All six documents are in and verified. You can issue the contract now.",
+      "contractSent": "We sent the contract to {name} to sign through Nafath and upload the stamped copy. We’ll tell you once it’s in.",
+      "awaitingStamp": "{name} signed the contract through Nafath; only the stamped copy is left. We’ll tell you once it’s in.",
+      "signed": "{name} signed the contract and uploaded the stamped copy, and we checked it. Only activation is left.",
+      "active": "{provider} was activated on {date}. They show in the app and receive orders.",
+      "rejected": "Rejected on {date}: {reason}. They can apply again from {reapply}."
+    },
+    "provider": {
+      "facts": {
+        "branches": "Branches",
+        "clinics": "Clinics",
+        "pharmacist": "Pharmacist in charge",
+        "hours": "Working hours",
+        "teams": "Teams",
+        "tests": "Tests",
+        "therapists": "Therapists"
+      },
+      "chips": {
+        "specialties": "Specialties",
+        "services": "Services"
+      }
+    },
+    "docs": {
+      "title": "Documents · {done} of {total}",
+      "names": {
+        "cr": "Commercial registration",
+        "moh": "Ministry of Health licence",
+        "vat": "VAT certificate",
+        "address": "National address",
+        "iban": "IBAN certificate",
+        "signatory": "Signatory ID"
+      },
+      "inline": {
+        "cr": "the commercial registration",
+        "moh": "the Ministry of Health licence",
+        "vat": "the VAT certificate",
+        "address": "the national address",
+        "iban": "the IBAN certificate",
+        "signatory": "the signatory’s ID"
+      },
+      "short": {
+        "cr": "commercial registration",
+        "moh": "Ministry of Health licence",
+        "vat": "VAT certificate",
+        "address": "national address",
+        "iban": "IBAN certificate",
+        "signatory": "signatory ID"
+      },
+      "missingMeta": "Not received · requested {date}",
+      "returnedMeta": "Returned: {note}"
+    },
+    "applicant": {
+      "title": "Applicant",
+      "name": "Name",
+      "role": "Role",
+      "mobile": "Mobile",
+      "email": "Email"
+    },
+    "commission": {
+      "titleSuggested": "Suggested commission",
+      "title": "Commission",
+      "template": "Contract template",
+      "gateway": "Payment gateway fees",
+      "settlement": "Settlement",
+      "settlementValue": "Weekly · every Sunday",
+      "items": {
+        "bookings": "Nabdi bookings commission",
+        "pharmacy": "Pharmacy orders commission"
+      }
+    },
+    "templates": {
+      "medicalComplexes": "Medical complexes · v4",
+      "hospitals": "Hospitals · v5",
+      "centres": "Treatment centres · v3",
+      "pharmacies": "Pharmacies · v3",
+      "homeCare": "Home care · v2",
+      "labs": "Labs · v2"
+    },
+    "templateHint": {
+      "medicalComplexes": "From the medical complexes template",
+      "hospitals": "From the hospitals template",
+      "centres": "From the treatment centres template",
+      "pharmacies": "From the pharmacies template",
+      "homeCare": "From the home care template",
+      "labs": "From the labs template"
+    },
+    "contract": {
+      "title": "Contract",
+      "view": "View contract",
+      "no": "Contract no.",
+      "template": "Template",
+      "starts": "Starts",
+      "term": "Term",
+      "signatory": "Signatory",
+      "signing": "Signing",
+      "startsValue": {
+        "activation": "On activation day",
+        "nextMonth": "From the start of next Hijri month"
+      },
+      "termValue": {
+        "2y": "2 years · auto-renews",
+        "1y": "1 year · auto-renews",
+        "3y": "3 years · auto-renews"
+      },
+      "signingValue": {
+        "both": "Electronic through Nafath + stamped copy",
+        "nafath": "Electronic through Nafath",
+        "stamped": "Stamped copy"
+      },
+      "badge": {
+        "awaitingSignature": "Awaiting signature",
+        "awaitingStamp": "Awaiting stamp",
+        "signed": "Signed & stamped",
+        "active": "In force"
+      }
+    },
+    "signature": {
+      "title": "Signature & stamp",
+      "signed": "Electronically signed contract",
+      "signedMeta": "Signed by {name} through Nafath · {when}",
+      "stamped": "Stamped copy",
+      "stampedMeta": "PDF · 4 pages · 1.8 MB",
+      "stampedMissing": "Not received · waiting for the provider"
+    },
+    "activity": {
+      "title": "Activity",
+      "when": "{date} · {time}",
+      "received": "Request received",
+      "receivedVia": "{when} · from the Nabdi website",
+      "crChecked": "Commercial registration checked",
+      "automatic": "{when} · automatic",
+      "docVerified": "{doc} marked verified",
+      "docReturned": "{doc} returned with a note",
+      "docsComplete": "Documents complete",
+      "reviewedBy": "{when} · reviewed by {by}",
+      "contractIssued": "Contract issued",
+      "eSigned": "Signed through Nafath",
+      "signed": "Provider signed & stamped",
+      "viaNafath": "{when} · through Nafath",
+      "activated": "Provider activated",
+      "rejected": "Request rejected",
+      "byWho": "{when} · {by}",
+      "waiting": "Waiting for {count, plural, one {1 document} other {{n} documents}}",
+      "reminderSms": "SMS reminder sent · {when}",
+      "reminderWhatsapp": "WhatsApp reminder sent · {when}",
+      "noReminder": "No reminder sent yet",
+      "review": "Review the documents",
+      "waitingYou": "Waiting for you",
+      "issue": "Issue contract",
+      "signature": "Signature & stamp",
+      "sentBy": "Sent by email and WhatsApp",
+      "stampLeft": "Stamped copy still to come",
+      "contractReminder": "WhatsApp reminder sent · {when}",
+      "activation": "Activation"
+    },
+    "viewer": {
+      "uploaded": "{provider} · uploaded by {name} on {date}",
+      "close": "Close",
+      "contractDescription": "{no} · {provider}",
+      "signedDescription": "{provider} · {when}",
+      "fields": {
+        "crNumber": "CR number",
+        "nameOnCr": "Name on CR",
+        "validUntil": "Valid until",
+        "autoCheck": "Automatic check",
+        "licenceNo": "Licence no.",
+        "facility": "Facility name",
+        "vatNo": "VAT no.",
+        "vatName": "Registered name",
+        "shortAddress": "Short address",
+        "district": "District & city",
+        "iban": "IBAN",
+        "bank": "Bank",
+        "holder": "Account holder",
+        "person": "Name",
+        "idExpiry": "Expires"
+      }
+    },
+    "returnDialog": {
+      "title": "Return with a note",
+      "description": "{doc} · {provider}",
+      "note": "Note to the provider",
+      "placeholder": "What should they fix?",
+      "hint": "We send it to {name} by email and SMS, and they upload it again from the same link.",
+      "error": "Write the note first",
+      "back": "Back",
+      "submit": "Return it"
+    },
+    "reminder": {
+      "title": "Send WhatsApp reminder",
+      "to": "To {name}",
+      "message": "Message",
+      "alsoEmail": "Also send the same message by email",
+      "cancel": "Cancel",
+      "send": "Send reminder",
+      "error": "Write the message first",
+      "docsText": "Hi {first}, {count, plural, one {one document is} =2 {two documents are} other {{n} documents are}} left to complete {provider}’s request on Nabdi: {list}. Upload {count, plural, one {it} other {them}} from the same link, and we’ll review {count, plural, one {it} other {them}} within one working day.",
+      "contractText": "Hi {first}, we sent you {provider}’s contract on Nabdi. Sign it through Nafath and upload the stamped copy from the same link, and reply here if you have any questions.",
+      "stampText": "Hi {first}, we got your signature on {provider}’s contract on Nabdi. Only the stamped copy is left: upload it from the same link."
+    },
+    "reject": {
+      "title": "Reject {provider}’s request?",
+      "description": "We send the reason by email and SMS. They can apply again after 30 days.",
+      "reason": "Reason",
+      "reasonPlaceholder": "Choose a reason",
+      "note": "Note to the provider",
+      "back": "Back",
+      "submit": "Reject request",
+      "errorReason": "Choose a reason",
+      "errorNote": "Write a note to the provider",
+      "reasons": {
+        "docsIncomplete": "Documents not completed within 14 days",
+        "docsMismatch": "Documents don’t match the organisation’s details",
+        "licence": "Licence expired or not valid",
+        "notCovered": "Specialty or city not covered by Nabdi yet",
+        "other": "Another reason"
+      },
+      "noteDocs": "We reminded you {times, plural, one {once} =2 {twice} other {{n} times}} and the {list} didn’t arrive. You’re welcome to apply again when {count, plural, one {it’s} other {they’re}} ready."
+    },
+    "issue": {
+      "title": "Issue contract",
+      "terms": "Contract terms",
+      "template": "Template",
+      "starts": "Starts",
+      "term": "Term",
+      "signing": "Signing",
+      "signatory": "Signatory",
+      "email": "Email",
+      "nafath": "Electronic signature through Nafath",
+      "stamped": "Uploads a copy with the company stamp",
+      "above": "Above the template’s {pct}%: the finance manager approves it",
+      "cancel": "Cancel",
+      "send": "Send contract",
+      "errorCommission": "Enter a percentage above 0, up to 100",
+      "errorSignatory": "Enter the signatory’s name",
+      "errorEmail": "Enter a valid email",
+      "errorSigning": "Choose at least one way to sign"
+    },
+    "approve": {
+      "title": "Approve {provider}’s signature & stamp?",
+      "description": "Make sure the contract is signed through Nafath and the stamped copy is clear. After that it’s ready to activate.",
+      "back": "Back",
+      "confirm": "Approve"
+    },
+    "activate": {
+      "title": "Activate {provider}?",
+      "description": "They appear in the Nabdi app and website from today and start receiving orders. Their first settlement is {date}.",
+      "back": "Back",
+      "confirm": "Activate provider"
+    },
+    "toast": {
+      "reminder": "Reminder sent to {name}",
+      "reminderBoth": "By WhatsApp and email",
+      "reminderWhatsapp": "By WhatsApp",
+      "verified": "{doc} marked verified",
+      "verifiedLeft": "{left, plural, =0 {All documents verified} one {1 document left} other {{n} documents left}}",
+      "returned": "{doc} returned with a note",
+      "returnedDesc": "Sent to {name} by email and SMS",
+      "rejected": "{provider}’s request rejected",
+      "rejectedDesc": "We sent the reason by email and SMS",
+      "contract": "Contract sent to {name}",
+      "contractBoth": "They sign through Nafath and upload the stamped copy",
+      "contractNafath": "They sign through Nafath",
+      "contractStamped": "They upload the stamped copy",
+      "approved": "Signature & stamp approved",
+      "approvedDesc": "{provider} is ready to activate",
+      "activated": "{provider} activated",
+      "activatedDesc": "They show in the app now"
+    }
+  }
+}
