@@ -1,1 +1,225 @@
-{}
+{
+  "sections": {
+    "overview": {
+      "statsLabel": "Nabdi Supply figures",
+      "stats": {
+        "sales": "Supply sales (SAR)",
+        "ordersThisWeek": "Orders this week",
+        "buyingFacilities": "Buying facilities",
+        "approvedSuppliers": "Approved suppliers"
+      },
+      "captions": {
+        "shipping": "{num} being shipped",
+        "newRequests": "{n, plural, =0 {No new requests} =1 {1 new request} other {{num} new requests}}"
+      },
+      "attention": {
+        "title": "Needs your attention",
+        "empty": "Nothing needs your attention right now",
+        "supplier": {
+          "title": "{name} is waiting for approval",
+          "meta": "{done} of {total} documents verified",
+          "action": "Open request"
+        },
+        "dispute": {
+          "title": "Dispute over {issue}",
+          "drawn": {
+            "DR-0142": "Dispute over gloves that arrived damaged"
+          },
+          "left": "{days} left",
+          "lapsed": "Deadline passed",
+          "action": "Open dispute"
+        },
+        "duplicates": {
+          "title": "{n, plural, =1 {1 duplicate product in the catalogue} other {{num} duplicate products in the catalogue}}",
+          "meta": "{what} from {suppliers}",
+          "group": {
+            "nitrile-m": "Nitrile gloves size M"
+          },
+          "action": "Review"
+        }
+      },
+      "week": {
+        "title": "This week",
+        "sales": "Sales",
+        "commission": "Nabdi commission",
+        "average": "Average order",
+        "delivery": "Delivery time",
+        "deliveryValue": "{days} on average",
+        "openDisputes": "Open disputes"
+      },
+      "latest": {
+        "title": "Latest orders"
+      }
+    },
+    "orders": {
+      "statsLabel": "Order figures",
+      "stats": {
+        "ordersThisWeek": "Orders this week",
+        "waitingSupplier": "Waiting for supplier",
+        "inShipping": "Shipped"
+      },
+      "captions": {
+        "oldestYesterday": "Oldest since yesterday",
+        "oldestToday": "Oldest since today",
+        "oldestDays": "Oldest since {days} ago",
+        "noneWaiting": "No orders waiting"
+      },
+      "cols": {
+        "order": "Order",
+        "supplier": "Supplier",
+        "date": "Date",
+        "status": "Status",
+        "amount": "Amount",
+        "actions": "Options"
+      },
+      "filters": {
+        "search": "Search by order id, facility or supplier",
+        "status": "Status",
+        "supplier": "Supplier",
+        "allStatuses": "All statuses",
+        "allSuppliers": "All suppliers"
+      },
+      "count": "Showing {shown} of {total} orders",
+      "noResults": {
+        "title": "No orders match these filters",
+        "body": "Change the search or the filters and try again.",
+        "action": "Clear filters"
+      },
+      "showMore": "{n, plural, =1 {Show 1 more order} other {Show {num} more orders}}",
+      "caption": "Supply orders",
+      "export": {
+        "id": "Order id",
+        "facility": "Facility",
+        "supplier": "Supplier",
+        "at": "Date",
+        "items": "Items",
+        "status": "Status",
+        "itemsValue": "Item value (SAR)",
+        "vat": "VAT (SAR)",
+        "total": "Facility total (SAR)",
+        "commission": "Nabdi commission (SAR)",
+        "supplierNet": "Supplier net (SAR)"
+      }
+    },
+    "commissions": {
+      "statsLabel": "Commission and settlement figures",
+      "stats": {
+        "rate": "Nabdi commission",
+        "commissionThisMonth": "Commission this month",
+        "weekSettlement": "This week's settlement"
+      },
+      "captions": {
+        "fromSales": "From {sales} sales",
+        "suppliersOn": "{suppliers} · {day}",
+        "upcoming": "From {day}: {rate}"
+      },
+      "cols": {
+        "supplier": "Supplier",
+        "sales": "Sales",
+        "commission": "Commission",
+        "status": "Status",
+        "net": "Net"
+      },
+      "meta": {
+        "openDispute": "open dispute"
+      },
+      "caption": "Supplier settlement {id}",
+      "others": "Plus {suppliers} in this week's settlement: {orders}, {sales} in sales",
+      "alert": "The commission comes off the supplier amount before transfer; settlement runs every Sunday with Finance.",
+      "export": {
+        "supplierId": "Supplier id",
+        "supplier": "Supplier",
+        "orders": "Orders",
+        "sales": "Sales (SAR)",
+        "rate": "Commission",
+        "commission": "Commission (SAR)",
+        "held": "On hold (SAR)",
+        "net": "Net (SAR)",
+        "status": "Status"
+      },
+      "change": {
+        "title": "Change Nabdi commission",
+        "description": "The commission is now {rate} of item value before VAT.",
+        "rate": "New commission",
+        "rateHelp": "Between {min} and {max}",
+        "appliesFrom": "Starts on",
+        "scope": "Applies to new orders only",
+        "reason": "Reason for the change",
+        "reasonPlaceholder": "Pick a reason",
+        "note": "Note",
+        "notePlaceholder": "Add any detail that helps whoever reviews the log (optional)",
+        "alert": "Orders before {date} stay at {rate}. The change is saved in the audit log under your name.",
+        "audit": "View audit log",
+        "cancel": "Cancel",
+        "continue": "Continue",
+        "errors": {
+          "rate": "Enter a rate between {min} and {max}, with up to 2 decimals",
+          "appliesFrom": "Pick a date at least a week away (from {date})",
+          "reason": "Pick a reason for the change",
+          "unchanged": "The new commission is the same as now ({rate})"
+        },
+        "confirm": {
+          "title": "Change the commission?",
+          "body": "The new {rate} starts {date} on new orders only; we tell all {num} suppliers a week before.",
+          "back": "Go back",
+          "confirm": "Yes, change it"
+        },
+        "toast": {
+          "title": "New commission starts {day}",
+          "body": "Saved in the audit log",
+          "error": "We couldn’t save the change, try again"
+        }
+      }
+    },
+    "noof": {
+      "assistant": {
+        "title": "Stock assistant",
+        "refill": {
+          "title": "Noof suggests refill orders",
+          "desc": "When a facility runs low, Noof drafts an order and waits for their OK"
+        },
+        "expiry": {
+          "title": "Noof warns about expiry",
+          "desc": "{days} days before any batch expires"
+        },
+        "compare": {
+          "title": "Noof compares supplier prices",
+          "desc": "Shows the {n} cheapest offers for the same catalogue item"
+        },
+        "autoSend": {
+          "title": "Noof sends orders without approval",
+          "desc": "Off for every facility. A person at the facility must approve each order",
+          "locked": "Locked for every facility and no one can switch it on: Noof never buys on its own, and a person at the facility approves each order."
+        }
+      },
+      "limits": {
+        "title": "Noof limits",
+        "limit": "Highest order Noof can suggest",
+        "limitHelp": "Above this Noof asks the facility to review it themselves",
+        "frequency": "How often Noof checks stock",
+        "frequencies": {
+          "daily": "Daily at 6 am",
+          "twiceDaily": "Twice a day: 6 am and 6 pm",
+          "weekly": "Every Sunday at 6 am"
+        },
+        "language": "Language Noof uses with facilities",
+        "languages": {
+          "user": "The user's language",
+          "ar": "Arabic",
+          "en": "English"
+        },
+        "errors": {
+          "limit": "Enter an amount between SAR 1 and SAR 100,000"
+        }
+      },
+      "alert": "Noof never buys on its own: every order needs the facility's OK, and every suggestion is saved in the audit log.",
+      "toast": {
+        "title": "Noof settings saved",
+        "tomorrowMorning": "From tomorrow morning's check",
+        "thisEvening": "From this evening's 6 pm check",
+        "sundayMorning": "From Sunday morning's check",
+        "error": "We couldn’t save the settings, try again"
+      }
+    }
+  }
+}

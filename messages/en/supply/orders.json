@@ -1,1 +1,69 @@
-{}
+{
+  "orders": {
+    "items": {
+      "title": "Items · {n}",
+      "cols": {
+        "item": "Item",
+        "qty": "Qty",
+        "amount": "Amount"
+      },
+      "batch": "Batch",
+      "expires": "expires {year}",
+      "warranty": "{n, plural, =1 {1-year warranty} other {{n}-year warranty}}",
+      "more": "{num} more items · see all",
+      "other": "{num} more items",
+      "all": "All items · {items}"
+    },
+    "amounts": {
+      "title": "Amounts",
+      "items": "Items",
+      "vat": "VAT {rate}",
+      "total": "Facility total",
+      "commission": "Nabdi commission {rate} of items",
+      "net": "Supplier net"
+    },
+    "path": {
+      "title": "Order path",
+      "steps": {
+        "ordered": "Ordered",
+        "facilityApproved": "Facility approved",
+        "supplierAccepted": "Supplier accepted",
+        "preparing": "Preparing",
+        "shipped": "Shipped",
+        "delivered": "Delivered",
+        "closed": "Closed"
+      },
+      "shippedWith": "With {carrier} · arrives {day}",
+      "onTheWay": "On the way to the facility",
+      "waitingSupplier": "Waiting for the supplier",
+      "deliveredHint": "Branch confirms receipt",
+      "closedHint": "3 days after delivery"
+    },
+    "parties": {
+      "title": "Parties",
+      "facility": "Facility",
+      "branch": "Branch",
+      "supplier": "Supplier",
+      "noof": "Suggested by Noof",
+      "noofYes": "Yes · approved by {name}",
+      "noofNo": "No"
+    },
+    "case": {
+      "dispute": {
+        "open": "This order has an open dispute: {issue}",
+        "closed": "This order had a dispute, now resolved: {issue}",
+        "action": "Open dispute"
+      },
+      "return": {
+        "open": "This order has a return: {issue}",
+        "closed": "This order had a return, now closed: {issue}",
+        "action": "Open return"
+      }
+    },
+    "invoice": {
+      "title": "Supply order invoice {id}",
+      "footer": "Nabdi Supply · from the order data in the portal",
+      "toast": "Invoice ready"
+    }
+  }
+}

@@ -42,6 +42,7 @@ export const SEED = {
     settlements,
     rules,
     settlementCharges: [],
+    supplyCharges: [],
     suppliers,
     facilities,
     supplyOrders,

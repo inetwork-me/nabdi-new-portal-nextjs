@@ -1,1 +1,130 @@
-{}
+{
+  "title": "Nabdi Supply",
+  "nav": {
+    "label": "Nabdi Supply sections",
+    "overview": "Overview",
+    "facilities": "Facilities",
+    "suppliers": "Suppliers",
+    "orders": "Orders",
+    "disputes": "Disputes & returns",
+    "commissions": "Commissions",
+    "catalogue": "Unified catalogue",
+    "noof": "Noof for Supply"
+  },
+  "crumbs": {
+    "overview": "Overview",
+    "facilities": "Facilities",
+    "suppliers": "Suppliers",
+    "orders": "Orders",
+    "disputes": "Disputes & returns",
+    "commissions": "Commissions & settlements",
+    "catalogue": "Unified catalogue",
+    "noof": "Noof for Supply"
+  },
+  "actions": {
+    "export": "Export",
+    "inviteSupplier": "Invite supplier",
+    "changeCommission": "Change commission",
+    "addItem": "Add catalogue item",
+    "save": "Save",
+    "messageSupplier": "Message supplier",
+    "messageFacility": "Message facility",
+    "downloadInvoice": "Download invoice",
+    "options": "{name} options",
+    "open": "Open",
+    "openOrder": "Open order",
+    "openSupplier": "Open supplier",
+    "openFacility": "Open facility",
+    "showMore": "Show {num} more"
+  },
+  "deny": {
+    "auditor": "Auditors can only view",
+    "supplier": {
+      "review": "Only the Supply admin and super admin can review supplier requests",
+      "invite": "Only the Supply admin and super admin can invite suppliers",
+      "suspend": "Only the Supply admin and super admin can suspend suppliers"
+    },
+    "supply": {
+      "dispute": "Only the Supply admin and super admin can resolve disputes",
+      "commission": "Only the Supply admin and super admin can change the commission",
+      "catalogue": "Only the Supply admin and super admin can edit the catalogue",
+      "noof": "Only the Supply admin and super admin can change Noof for Supply settings",
+      "blockBuying": "Only the Supply admin and super admin can block buying",
+      "message": "Only the Supply admin and super admin can message suppliers and facilities",
+      "export": "Only roles that open Nabdi Supply can export its files"
+    }
+  },
+  "status": {
+    "facilities": {
+      "buyingBlocked": "Buying blocked"
+    },
+    "disputes": {
+      "closedWith": "Closed · {resolution}"
+    }
+  },
+  "facilityType": {
+    "pharmacy": "Pharmacy",
+    "hospital": "Hospital",
+    "medicalComplex": "Clinics complex",
+    "lab": "Lab",
+    "clinic": "Clinic"
+  },
+  "category": {
+    "consumables": "Consumables",
+    "devices": "Devices",
+    "sterilisation": "Sterilisation",
+    "lab": "Lab"
+  },
+  "count": {
+    "branches": "{n, plural, =1 {1 branch} other {{num} branches}}",
+    "items": "{n, plural, =1 {1 item} other {{num} items}}",
+    "orders": "{n, plural, =1 {1 order} other {{num} orders}}",
+    "days": "{n, plural, =1 {1 day} other {{num} days}}",
+    "suppliers": "{n, plural, =1 {1 supplier} other {{num} suppliers}}"
+  },
+  "dates": {
+    "dayTime": "{day} · {time}"
+  },
+  "score": {
+    "aria": "{value} out of 5",
+    "meta": "score {value}"
+  },
+  "channels": {
+    "portal": "Supply portal",
+    "email": "Email",
+    "sms": "SMS"
+  },
+  "via": {
+    "portal": "portal",
+    "email": "email",
+    "sms": "SMS",
+    "prefix": "By {list}"
+  },
+  "message": {
+    "titleSupplier": "Message supplier",
+    "titleFacility": "Message facility",
+    "body": "Message",
+    "placeholder": "Write your message…",
+    "channels": "Send by",
+    "cancel": "Cancel",
+    "send": "Send message",
+    "toast": "Message sent to {to}",
+    "error": "We couldn’t send the message, try again",
+    "errors": {
+      "body": "Write the message",
+      "channels": "Pick at least two channels, we never send by one alone"
+    }
+  },
+  "export": {
+    "toast": "File ready",
+    "error": "We couldn’t prepare the file, try again"
+  },
+  "states": {
+    "loading": "Loading…",
+    "error": {
+      "title": "We couldn’t load Nabdi Supply",
+      "body": "The connection dropped. Your data is safe, try again in a moment.",
+      "action": "Try again"
+    }
+  }
+}

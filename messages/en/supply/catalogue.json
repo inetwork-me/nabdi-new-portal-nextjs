@@ -1,1 +1,249 @@
-{}
+{
+  "disputes": {
+    "title": "Disputes & returns",
+    "stats": {
+      "open": "Open disputes",
+      "openCaption": "{n, plural, =0 {Its deadline is today} =1 {1 day left on its deadline} other {# days left on its deadline}}",
+      "openNone": "Nothing open",
+      "returns": "Returns this month",
+      "avg": "Average resolution"
+    },
+    "table": {
+      "caption": "Disputes & returns",
+      "case": "Case",
+      "supplier": "Supplier",
+      "type": "Type",
+      "status": "Status",
+      "amount": "Amount",
+      "meta": "{id} · {issue}"
+    },
+    "empty": {
+      "title": "No open disputes",
+      "body": "Every case is settled. New disputes land here with a notification.",
+      "action": "Open orders",
+      "others": "Show other cases · {n}"
+    },
+    "actions": {
+      "resolve": "Resolve dispute",
+      "askPhotos": "Ask for more photos"
+    },
+    "alert": {
+      "deadline": "{n, plural, =0 {Today is the last day to resolve. If not resolved, the held amount goes back to the facility automatically.} =1 {1 day left to resolve. If not resolved, the held amount goes back to the facility automatically.} other {# days left to resolve. If not resolved, the held amount goes back to the facility automatically.}}",
+      "replace": "Resolved by replacement: {supplier} replaces within {days}; the held amount is released on {day}.",
+      "refund": "Resolved by refund: {amount} goes back to {facility} and comes off {supplier}’s next settlement ({week}).",
+      "reject": "Resolved by rejection: {supplier} got the full amount.",
+      "lapsed": "The deadline lapsed with no decision, so the held amount went back to {facility}; it comes off {supplier}’s next settlement ({week}).",
+      "closed": "Case closed on {day}: {resolution}."
+    },
+    "claims": {
+      "title": "What happened"
+    },
+    "decision": {
+      "title": "Your decision",
+      "replaceBoxes": "Supplier replaces the 10 boxes",
+      "replace": "Supplier replaces the damaged items",
+      "replaceDesc": "Replacement within {days}; money released on receipt",
+      "refund": "Refund {amount} to the facility",
+      "refundDesc": "Taken from the supplier’s next settlement",
+      "reject": "Reject the dispute",
+      "rejectDesc": "The supplier gets the full amount"
+    },
+    "details": {
+      "title": "Case details",
+      "order": "Order",
+      "held": "Held amount",
+      "settlement": "Settlement",
+      "facility": "Facility",
+      "supplier": "Supplier",
+      "openedBy": "Opened by",
+      "opened": "Opened",
+      "deadline": "Deadline",
+      "amount": "Amount",
+      "decision": "Decision",
+      "decidedBy": "Resolved by",
+      "closed": "Closed",
+      "released": "Released"
+    },
+    "attachments": {
+      "title": "Attachments · {n}",
+      "photos": "Receiving photos · {n}",
+      "photosMeta": "Taken by {by}, {day}",
+      "report": "Receiving report",
+      "reportMeta": "PDF file · {size} KB",
+      "open": "Open",
+      "openLabel": "Open {name}",
+      "preview": "Demo preview: real files open once connected",
+      "file": "File",
+      "close": "Close"
+    },
+    "trail": {
+      "title": "Case path",
+      "delivered": "Order delivered to the facility",
+      "opened": "Facility opened the case",
+      "photosAsked": "We asked the facility for more photos",
+      "waiting": "Waiting for your decision",
+      "waitingDesc": "Deadline {day}",
+      "release": "Held amount released",
+      "releaseDesc": "After the decision",
+      "releaseOn": "Money released on receipt",
+      "decided": {
+        "replace": "Resolved by replacement",
+        "refund": "Resolved by refund",
+        "reject": "Resolved by rejection",
+        "lapsed": "Deadline lapsed · money back to the facility",
+        "discount": "Closed with a discount",
+        "closed": "Case closed"
+      },
+      "returnOpened": "Facility opened the return",
+      "returnCollecting": "Supplier collects the items",
+      "returnRefund": "Money goes back to the facility",
+      "returnClosed": {
+        "refund": "Closed · money back to the facility",
+        "discount": "Closed · discount",
+        "replace": "Closed · replaced",
+        "rejected": "Closed · rejected"
+      }
+    },
+    "confirm": {
+      "back": "Go back",
+      "replace": {
+        "title": "Resolve by replacement?",
+        "bodyBoxes": "{supplier} replaces {boxes} boxes within {days}; the held {amount} is released on receipt. We tell both sides and save the decision in the audit log.",
+        "body": "{supplier} replaces the damaged items within {days}; the held {amount} is released on receipt. We tell both sides and save the decision in the audit log.",
+        "confirm": "Resolve"
+      },
+      "refund": {
+        "title": "Resolve by refund?",
+        "body": "We refund {amount} to {facility} and take it from {supplier}’s next settlement ({day}). We tell both sides and save the decision in the audit log.",
+        "confirm": "Resolve"
+      },
+      "reject": {
+        "title": "Reject the dispute?",
+        "body": "The held {amount} goes to {supplier} in full with the {day} settlement. We tell both sides and save the decision in the audit log.",
+        "confirm": "Reject"
+      }
+    },
+    "names": {
+      "SP-0251": "Al Nukhba"
+    },
+    "toast": {
+      "title": "Dispute resolved",
+      "body": "We told the {kind} and the supplier",
+      "kind": {
+        "hospital": "hospital",
+        "pharmacy": "pharmacy",
+        "medicalComplex": "clinics",
+        "lab": "lab",
+        "other": "facility"
+      },
+      "error": "We couldn’t resolve the dispute. Try again"
+    },
+    "photos": {
+      "title": "Ask for more photos",
+      "body": "Could you send us clearer photos of the damaged items and the packing from more than one angle? We need them before we resolve dispute {id}."
+    },
+    "return": {
+      "collecting": "The supplier collects the items from the branch; the money goes back to the facility after collection.",
+      "closed": "Return closed on {day}: {resolution}.",
+      "title": "Return details",
+      "reason": "Reason",
+      "status": "Status"
+    }
+  },
+  "catalogue": {
+    "title": "Unified catalogue",
+    "stats": {
+      "total": "Catalogue items",
+      "duplicates": "Duplicates to merge",
+      "duplicatesCaption": "From different suppliers",
+      "pending": "Items to review",
+      "pendingCaption": "Added by suppliers this week"
+    },
+    "alert": "{n, plural, =1 {We found 1 item that looks like another product. Merge it so facilities compare prices in one place.} other {We found # items that look like the same product. Merge them so facilities compare prices in one place.}}",
+    "alertAction": "Merge",
+    "empty": {
+      "title": "No duplicate items",
+      "body": "Noof checks the catalogue every night and tells you if a barcode shows up under more than one supplier.",
+      "action": "Open catalogue"
+    },
+    "table": {
+      "caption": "Unified catalogue",
+      "product": "Product",
+      "supplier": "Supplier",
+      "category": "Category",
+      "status": "Status",
+      "price": "Price",
+      "meta": "{id} · {note}",
+      "added": "added {day}",
+      "noOffers": "no offers yet",
+      "priceFrom": "From {amount}",
+      "merge": "Merge duplicates"
+    },
+    "filters": {
+      "search": "Search by item name, number or barcode",
+      "status": "Status",
+      "category": "Category",
+      "listed": "In the catalogue",
+      "duplicate": "Duplicates",
+      "unified": "Unified",
+      "pendingReview": "Waiting for review",
+      "allCategories": "All categories",
+      "results": "{n, plural, =1 {1 item} other {# items}}"
+    },
+    "noResults": {
+      "title": "No items found",
+      "body": "Try another word or clear the filters.",
+      "clear": "Clear filters"
+    },
+    "merge": {
+      "title": "Merge {n} duplicate items",
+      "description": "Same barcode {barcode}. Pick the item that stays in the catalogue.",
+      "option": "{name} · {id}",
+      "optionDesc": "{supplier} · {price}",
+      "info": "All {n} suppliers stay; their prices show under one item.",
+      "keep": "Item that stays",
+      "cancel": "Cancel",
+      "confirm": "Merge",
+      "toast": "{n} items merged",
+      "toastBody": "Under {name}",
+      "error": "We couldn’t merge the items. Try again"
+    },
+    "add": {
+      "title": "Add catalogue item",
+      "description": "It joins the unified catalogue; suppliers then list their prices on it.",
+      "nameAr": "Name in Arabic",
+      "nameArPlaceholder": "مثلًا: قفازات لاتكس مقاس L",
+      "nameEn": "Name in English",
+      "nameEnPlaceholder": "e.g. Latex gloves L",
+      "category": "Category",
+      "categoryPlaceholder": "Choose a category",
+      "barcode": "Barcode",
+      "barcodeHint": "8, 12 or 13 digits; it tells us when items are duplicates",
+      "unit": "Unit",
+      "unitPlaceholder": "Choose a unit",
+      "units": {
+        "box": "Box",
+        "piece": "Piece",
+        "pack": "Pack",
+        "device": "Device"
+      },
+      "info": "Saved in the audit log under your name.",
+      "cancel": "Cancel",
+      "confirm": "Add item",
+      "errors": {
+        "nameAr": "Write the name in Arabic",
+        "nameEn": "Write the name in English",
+        "category": "Choose a category",
+        "unit": "Choose a unit",
+        "barcode": {
+          "required": "Write the barcode",
+          "format": "The barcode must be 8, 12 or 13 digits",
+          "taken": "This barcode is already in the catalogue on {id}"
+        }
+      },
+      "toast": "Item added to the catalogue",
+      "toastBody": "{id} · Saved in the audit log",
+      "error": "We couldn’t add the item. Try again"
+    }
+  }
+}

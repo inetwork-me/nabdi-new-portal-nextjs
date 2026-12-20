@@ -1,9 +1,9 @@
 import { setRequestLocale } from 'next-intl/server'
-import { SectionPage } from '@/components/modules/placeholder/module-page'
+import { SupplyPage } from '@/components/modules/supply/shell'
 
-// The sidebar's /supply shows the first section.
+// The sidebar's /supply shows Overview (= /supply/overview).
 export default async function Page({ params }) {
   const { locale } = await params
   setRequestLocale(locale)
-  return <SectionPage module="supply" />
+  return <SupplyPage section="overview" />
 }

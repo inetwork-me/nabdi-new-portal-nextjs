@@ -1,1 +1,456 @@
-{}
+{
+  "suppliers": {
+    "deny": {
+      "review": "Only Supply admins and super admins approve or reject supplier requests",
+      "suspend": "Only Supply admins and super admins suspend or reactivate suppliers",
+      "invite": "Only Supply admins and super admins invite suppliers",
+      "message": "Only Supply admins and super admins message suppliers and facilities",
+      "doc": "Check the {doc} first",
+      "returned": "Returned for changes; waiting for their reply"
+    },
+    "docName": {
+      "cr": "Commercial registration",
+      "vatCertificate": "VAT certificate",
+      "warehouseLicence": "Warehouse licence"
+    },
+    "docShort": {
+      "cr": "commercial registration",
+      "vatCertificate": "VAT certificate",
+      "warehouseLicence": "warehouse licence"
+    },
+    "categories": {
+      "consumables": "Consumables",
+      "sterilisation": "Sterilisation",
+      "devices": "Devices",
+      "lab": "Lab"
+    },
+    "list": {
+      "label": "Suppliers",
+      "stats": {
+        "label": "Supplier figures",
+        "approved": "Approved suppliers",
+        "requests": "Join requests",
+        "requestsCaption": "{n, plural, =0 {None waiting for a document} other {# waiting for a document}}",
+        "average": "Average supplier score",
+        "averageCaption": "Out of 5 · last 90 days"
+      },
+      "tabs": {
+        "label": "Supplier views",
+        "all": "All",
+        "requests": "Join requests",
+        "approved": "Approved",
+        "suspended": "Suspended"
+      },
+      "cols": {
+        "supplier": "Supplier",
+        "documents": "Documents",
+        "city": "City",
+        "status": "Status",
+        "sales": "Sales this month",
+        "actions": "Actions"
+      },
+      "docsOf": "{done} of {total}",
+      "meta": {
+        "requested": "applied {date}",
+        "score": "score {score}",
+        "noScore": "new",
+        "suspended": "since {date}",
+        "returned": "returned {date}",
+        "rejected": "rejected {date}"
+      },
+      "card": {
+        "docs": "{done} of {total} documents verified",
+        "missing": {
+          "cr": "CR missing",
+          "vatCertificate": "VAT certificate missing",
+          "warehouseLicence": "Warehouse licence missing"
+        },
+        "applied": "Applied {date}",
+        "sales": "Sales this month {amount}",
+        "score": "Score {score} of 5",
+        "noScore": "No score yet",
+        "suspended": "Suspended since {date} · {reason}",
+        "returned": "Returned for changes {date} · needs {missing}",
+        "rejected": "Rejected {date} · can apply again from {date2}"
+      },
+      "alert": "We approve a supplier after checking 3 documents: CR, VAT certificate and warehouse licence.",
+      "empty": {
+        "title": "No suppliers here",
+        "body": "When there are, you’ll find them in this list."
+      },
+      "menu": {
+        "options": "Options for {name}",
+        "request": "Open request",
+        "profile": "Open supplier page"
+      }
+    },
+    "invite": {
+      "action": "Invite supplier",
+      "title": "Invite supplier",
+      "description": "We send the sign-up link by SMS and email.",
+      "name": "Business name",
+      "mobile": "Mobile",
+      "email": "Email",
+      "drawn": {
+        "name": "Al Imdad Al Oula Supply Co.",
+        "mobile": "50 000 0000",
+        "email": "procurement@alimdad-supply.sa"
+      },
+      "errors": {
+        "name": "Enter the business name",
+        "mobileRequired": "We need a mobile number to send the SMS",
+        "mobileInvalid": "Enter a valid Saudi mobile number",
+        "emailRequired": "We need an email to send the invite",
+        "emailInvalid": "Enter a valid email"
+      },
+      "cancel": "Cancel",
+      "send": "Send invite",
+      "toast": "Invite sent",
+      "toastBody": "By SMS and email"
+    },
+    "request": {
+      "actions": {
+        "approve": "Approve supplier",
+        "return": "Return for changes",
+        "reject": "Reject",
+        "remind": "Remind them",
+        "openProfile": "Open supplier page"
+      },
+      "docs": {
+        "title": "Documents",
+        "titleCount": "Documents · {done} of {total}",
+        "validUntil": "valid until {date}",
+        "matchesName": "matches the business name",
+        "warehouseIn": "warehouse in {location}",
+        "missing": "Not received · requested {date}",
+        "missingNoDate": "Not received",
+        "returned": "Returned: {note}",
+        "expired": "Expired {date}",
+        "expiredBadge": "Expired"
+      },
+      "alert": {
+        "licence": "The warehouse licence is left. Open the file and check the address matches the CR before approving.",
+        "licenceShort": "The warehouse licence is left. Check the address matches the CR before approving.",
+        "pending": "The {doc} is left. Open the file and check it before approving.",
+        "missing": "We don’t have the {doc} yet. Ask them for it or return the request for changes.",
+        "ready": "All 3 documents check out. You can approve the supplier now.",
+        "returned": "Returned for changes on {date}: needs {missing}. We’ll tell you when they send it.",
+        "rejected": "Rejected on {date} · Reason: {reason}. They can apply again from {date2}.",
+        "approved": "Supplier approved on {date}.",
+        "suspended": "Supplier suspended since {date}.",
+        "openFile": "Open file"
+      },
+      "details": {
+        "title": "Supplier details",
+        "name": "Name",
+        "contact": "Contact",
+        "mobile": "Mobile",
+        "email": "Email",
+        "city": "City",
+        "categories": "Categories",
+        "iban": "Settlement IBAN"
+      },
+      "path": {
+        "title": "Request path",
+        "sent": "Request sent",
+        "crVat": "CR and VAT checked",
+        "licence": "Warehouse licence",
+        "approval": "Approval",
+        "rejectedStep": "Request rejected",
+        "waiting": "Waiting for a check",
+        "notReceived": "Not received",
+        "returnedDoc": "Returned for changes",
+        "whoCan": "Supply admin can approve",
+        "waitingSupplier": "Waiting for the supplier",
+        "dateWho": "{date} · {who}"
+      },
+      "viewer": {
+        "description": "{name} · uploaded {date}",
+        "number": "Number",
+        "validUntil": "Valid until",
+        "location": "Location",
+        "state": "Status",
+        "uploaded": "Waiting for a check"
+      },
+      "verify": {
+        "toast": "{doc} verified",
+        "complete": "All documents checked",
+        "left": "{n, plural, one {1 document} other {# documents}} left"
+      },
+      "approve": {
+        "title": "Approve {name}?",
+        "description": "They can list products for facilities from today, with a {pct} Nabdi commission. The approval is saved in the audit log.",
+        "back": "Go back",
+        "confirm": "Approve",
+        "toast": "{short} approved",
+        "toastBody": "We sent them an SMS and email"
+      },
+      "return": {
+        "title": "Return for changes",
+        "description": "We tell the supplier what is missing by SMS and email.",
+        "missing": "What is missing",
+        "missingPlaceholder": "Choose what is missing",
+        "note": "Your note to the supplier",
+        "notePlaceholder": "Tell them what to change",
+        "drawnNote": "The licence address does not match the CR. Please upload an updated licence.",
+        "errors": {
+          "missing": "Choose what is missing",
+          "note": "Write your note to the supplier"
+        },
+        "cancel": "Cancel",
+        "submit": "Return it",
+        "toast": "Request returned",
+        "toastBody": "We’ll tell you when they upload {what}",
+        "what": {
+          "warehouseLicence": "the licence",
+          "cr": "the CR",
+          "vatCertificate": "the certificate",
+          "iban": "the IBAN details",
+          "other": "the changes"
+        }
+      },
+      "remind": {
+        "toast": "Reminder sent to {short}",
+        "toastBody": "By SMS and email"
+      },
+      "reject": {
+        "title": "Reject {name}?",
+        "description": "They cannot apply again for 90 days. We tell them why, and the rejection is saved in the audit log.",
+        "reason": "Reason",
+        "reasonPlaceholder": "Choose a reason",
+        "note": "Note to the supplier (optional)",
+        "notePlaceholder": "You can explain the reason further",
+        "errors": {
+          "reason": "Choose a reason",
+          "note": "Write the reason"
+        },
+        "cancel": "Cancel",
+        "submit": "Reject",
+        "toast": "Request rejected",
+        "toastBody": "Saved in the audit log"
+      }
+    },
+    "profile": {
+      "actions": {
+        "message": "Message supplier",
+        "suspend": "Suspend supplier",
+        "unsuspend": "Reactivate supplier"
+      },
+      "stats": {
+        "label": "Supplier figures",
+        "sales": "Sales this month",
+        "orders": "{count, plural, =0 {No orders} one {# order} other {# orders}}",
+        "score": "Supplier score",
+        "scoreCaption": "Out of 5 · last 90 days",
+        "scoreNew": "New · no score yet",
+        "onTime": "On-time delivery",
+        "onTimeCaption": "{onTime} of {total} orders",
+        "onTimeNone": "No delivered orders yet"
+      },
+      "score": {
+        "title": "How the score is worked out",
+        "weight": "Weight {pct}",
+        "delivery": "Delivery on time",
+        "quality": "Product quality",
+        "accuracy": "Order accuracy",
+        "price": "Price vs market",
+        "response": "Response time",
+        "none": "We work out the score once the supplier delivers its first orders."
+      },
+      "details": {
+        "title": "Supplier details",
+        "id": "ID",
+        "approvedSince": "Approved since",
+        "city": "City",
+        "cr": "Commercial registration",
+        "licence": "Warehouse licence",
+        "licenceValid": "Valid until {date}",
+        "licenceExpired": "Expired {date}",
+        "licenceVerified": "Verified",
+        "commission": "Commission",
+        "commissionValue": "{pct} of each order",
+        "suspendedSince": "Suspended since",
+        "reason": "Reason"
+      },
+      "orders": {
+        "title": "Latest orders",
+        "order": "Order",
+        "facility": "Facility",
+        "status": "Status",
+        "amount": "Amount",
+        "empty": "No orders yet"
+      },
+      "week": {
+        "title": "This week’s settlement",
+        "orders": "Orders",
+        "sales": "Sales before VAT",
+        "commission": "Nabdi commission {pct}",
+        "held": "Part on hold",
+        "net": "Net to the supplier",
+        "transfer": "Transfer",
+        "none": "No orders in this week’s settlement"
+      },
+      "suspendedAlert": "Suspended since {date} · {reason}. Its open orders still get delivered; its products are hidden from the catalogue.",
+      "suspend": {
+        "title": "Suspend {short}?",
+        "description": "Their products leave the catalogue; open orders still get delivered.",
+        "reason": "Reason",
+        "reasonPlaceholder": "Choose a reason",
+        "info": "The suspension is saved in the audit log; we tell the supplier by SMS and email.",
+        "errors": {
+          "reason": "Choose a reason"
+        },
+        "cancel": "Cancel",
+        "confirm": "Suspend",
+        "toast": "{short} suspended",
+        "toastBody": "Saved in the audit log"
+      },
+      "unsuspend": {
+        "title": "Reactivate {short}?",
+        "description": "Their products go back in the catalogue and they can take new orders from today. We tell them by SMS and email, and the decision is saved in the audit log.",
+        "back": "Go back",
+        "confirm": "Reactivate",
+        "toast": "{short} reactivated",
+        "toastBody": "Saved in the audit log"
+      }
+    },
+    "message": {
+      "supplierTitle": "Message supplier",
+      "facilityTitle": "Message facility",
+      "body": "Message",
+      "placeholder": "Write your message…",
+      "channels": "Send it by",
+      "portal": {
+        "supplier": "Supplier portal",
+        "facility": "Facility portal"
+      },
+      "email": "Email",
+      "sms": "SMS",
+      "noEmail": "No email on file",
+      "noMobile": "No mobile on file",
+      "errors": {
+        "body": "Write the message",
+        "channels": "Pick at least two channels, one outside the portal"
+      },
+      "via": {
+        "portal": "in the portal",
+        "email": "by email",
+        "sms": "by SMS"
+      },
+      "cancel": "Cancel",
+      "send": "Send message",
+      "toast": "Message sent to {to}"
+    }
+  },
+  "facilities": {
+    "deny": {
+      "blockBuying": "Only Supply admins and super admins block or unblock buying",
+      "message": "Only Supply admins and super admins message suppliers and facilities"
+    },
+    "types": {
+      "pharmacy": "Pharmacy",
+      "hospital": "Hospital",
+      "medicalComplex": "Clinics complex",
+      "lab": "Lab"
+    },
+    "branches": "{n, plural, =0 {No branches} one {# branch} other {# branches}}",
+    "status": {
+      "buyingBlocked": "Buying blocked"
+    },
+    "list": {
+      "label": "Facilities",
+      "stats": {
+        "label": "Facility figures",
+        "registered": "Registered facilities",
+        "purchases": "Purchases this month",
+        "top": "Top facility"
+      },
+      "cols": {
+        "facility": "Facility",
+        "type": "Type",
+        "orders": "Orders this month",
+        "status": "Status",
+        "purchases": "Purchases",
+        "actions": "Actions"
+      },
+      "card": {
+        "orders": "{count, plural, =0 {No orders this month} one {# order this month} other {# orders this month}}",
+        "purchases": "Purchases this month {amount}"
+      },
+      "empty": {
+        "title": "No facilities yet",
+        "body": "When a facility buys through Nabdi Supply, you’ll find it here."
+      },
+      "menu": {
+        "options": "Options for {name}",
+        "profile": "Open facility page"
+      }
+    },
+    "profile": {
+      "actions": {
+        "message": "Message facility",
+        "block": "Block buying",
+        "unblock": "Unblock buying"
+      },
+      "stats": {
+        "label": "Facility figures",
+        "purchases": "Purchases this month",
+        "orders": "{count, plural, =0 {No orders} one {# order} other {# orders}}",
+        "suppliers": "Suppliers used",
+        "mostly": "Mostly {name}",
+        "noof": "Noof suggestions accepted",
+        "noofCaption": "{accepted} of {total} suggestions",
+        "none": "No data yet"
+      },
+      "orders": {
+        "title": "Latest orders",
+        "order": "Order",
+        "branch": "Branch",
+        "status": "Status",
+        "amount": "Amount",
+        "empty": "No orders yet"
+      },
+      "details": {
+        "title": "Facility details",
+        "id": "ID",
+        "type": "Type",
+        "contact": "Contact",
+        "mobile": "Mobile",
+        "email": "Email",
+        "cr": "Commercial registration",
+        "payment": "Payment",
+        "limit": "Monthly limit",
+        "city": "City"
+      },
+      "payment": {
+        "transfer": {
+          "net30": "Bank transfer, net 30"
+        }
+      },
+      "branchesCard": {
+        "title": "Branches",
+        "shown": "Showing {shown} of {total}"
+      },
+      "blockedAlert": "Buying is blocked for this facility since {date}. They can’t place new orders; open orders continue.",
+      "block": {
+        "title": "Block buying for {to}?",
+        "description": "They cannot place new orders; open orders continue. The decision is saved in the audit log.",
+        "cancel": "Cancel",
+        "confirm": "Block buying",
+        "toast": "Buying blocked for {to}",
+        "toastBody": "Saved in the audit log"
+      },
+      "unblock": {
+        "title": "Unblock buying for {to}?",
+        "description": "They can place new orders again from today. The decision is saved in the audit log.",
+        "cancel": "Cancel",
+        "confirm": "Unblock buying",
+        "toast": "Buying unblocked for {to}",
+        "toastBody": "Saved in the audit log"
+      },
+      "toastName": {
+        "FC-0112": "Al Rayhan"
+      }
+    }
+  }
+}

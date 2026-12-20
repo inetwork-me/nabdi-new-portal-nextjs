@@ -1,1 +1,69 @@
-{}
+{
+  "orders": {
+    "items": {
+      "title": "الأصناف · {n}",
+      "cols": {
+        "item": "الصنف",
+        "qty": "الكمية",
+        "amount": "المبلغ"
+      },
+      "batch": "تشغيلة",
+      "expires": "تنتهي {year}",
+      "warranty": "{n, plural, =1 {ضمان سنة} =2 {ضمان سنتين} few {ضمان {n} سنوات} other {ضمان {n} سنة}}",
+      "more": "فيه {items} ثاني · شوفها كلها",
+      "other": "{items} ثاني",
+      "all": "كل الأصناف · {items}"
+    },
+    "amounts": {
+      "title": "المبالغ",
+      "items": "قيمة الأصناف",
+      "vat": "ضريبة القيمة المضافة {rate}",
+      "total": "الإجمالي على المنشأة",
+      "commission": "عمولة نبضي {rate} من قيمة الأصناف",
+      "net": "صافي المزوّد"
+    },
+    "path": {
+      "title": "مسار الطلب",
+      "steps": {
+        "ordered": "انطلب",
+        "facilityApproved": "وافقت المنشأة",
+        "supplierAccepted": "قبله المزوّد",
+        "preparing": "يتجهّز",
+        "shipped": "في الشحن",
+        "delivered": "وصل",
+        "closed": "انقفل"
+      },
+      "shippedWith": "مع {carrier} · يوصل {day}",
+      "onTheWay": "في الطريق للمنشأة",
+      "waitingSupplier": "بانتظار رد المزوّد",
+      "deliveredHint": "تأكيد الاستلام من الفرع",
+      "closedHint": "بعد 3 أيام من الاستلام"
+    },
+    "parties": {
+      "title": "الأطراف",
+      "facility": "المنشأة",
+      "branch": "الفرع",
+      "supplier": "المزوّد",
+      "noof": "اقترحته نوف",
+      "noofYes": "إيه · وافقت عليه {name}",
+      "noofNo": "لا"
+    },
+    "case": {
+      "dispute": {
+        "open": "على هالطلب نزاع مفتوح: {issue}",
+        "closed": "كان على هالطلب نزاع وانحسم: {issue}",
+        "action": "افتح النزاع"
+      },
+      "return": {
+        "open": "على هالطلب مرتجع: {issue}",
+        "closed": "كان على هالطلب مرتجع وانقفل: {issue}",
+        "action": "افتح المرتجع"
+      }
+    },
+    "invoice": {
+      "title": "فاتورة طلب التوريد {id}",
+      "footer": "نبضي للتوريد · من بيانات الطلب في البوابة",
+      "toast": "جهّزنا الفاتورة"
+    }
+  }
+}

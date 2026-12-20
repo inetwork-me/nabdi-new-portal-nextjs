@@ -163,12 +163,28 @@ export function heldOn(state, weekId, supplierId) {
 export function supplyWeekLines(state, weekId) {
   const w = supplyWeek(state, weekId)
   if (!w) return []
-  return (w.lines ?? []).map((l) => {
+  const lines = (w.lines ?? []).map((l) => {
     const rate = l.rate ?? COMMISSION_RATES.supply
     const commission = percentOf(l.sales, rate)
     const { held, disputeIds } = heldOn(state, w.id, l.supplierId)
-    return { ...l, rate, commission, held, disputeIds, net: l.sales - commission - held, status: held > 0 ? 'partOnHold' : 'ready' }
+    const { charges, chargeIds } = supplyChargesOn(state, w.id, l.supplierId)
+    return { ...l, rate, commission, held, disputeIds, charges, chargeIds, net: l.sales - commission - held - charges, status: held > 0 ? 'partOnHold' : 'ready' }
   })
+  // A supplier charged on a week with no drawn line (e.g. a dispute refund landing on next week) gets a bare line.
+  const drawn = new Set(lines.map((l) => l.supplierId))
+  const charged = [...new Set((state.data.supplyCharges ?? []).filter((c) => c.weekId === w.id && c.status !== 'cancelled').map((c) => c.supplierId))]
+  for (const supplierId of charged) {
+    if (drawn.has(supplierId)) continue
+    const { charges, chargeIds } = supplyChargesOn(state, w.id, supplierId)
+    lines.push({ supplierId, orders: 0, sales: 0, rate: COMMISSION_RATES.supply, commission: 0, held: 0, disputeIds: [], charges, chargeIds, net: -charges, status: 'ready' })
+  }
+  return lines
+}
+
+/** Supplier charges (dispute refunds) taken from a week → { charges, chargeIds }. */
+export function supplyChargesOn(state, weekId, supplierId) {
+  const cs = (state.data.supplyCharges ?? []).filter((c) => c.weekId === weekId && c.supplierId === supplierId && c.status !== 'cancelled')
+  return { charges: sum(cs, (c) => c.amount ?? 0), chargeIds: cs.map((c) => c.id) }
 }
 
 /**
@@ -184,12 +200,14 @@ export function supplyWeekTotals(state, weekId) {
   const sales = sum(lines, (l) => l.sales) + (o.sales ?? 0)
   const commission = sum(lines, (l) => l.commission) + oCommission
   const held = sum(lines, (l) => l.held)
+  const charges = sum(lines, (l) => l.charges ?? 0)
   return {
     id: w.id,
     sales,
     commission,
     held,
-    transfer: sales - commission - held,
+    charges,
+    transfer: sales - commission - held - charges,
     suppliers: lines.length + (o.suppliers ?? 0),
     orders: sum(lines, (l) => l.orders ?? 0) + (o.orders ?? 0),
     transferOn: w.transferOn,

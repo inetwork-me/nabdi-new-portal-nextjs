@@ -9,6 +9,12 @@ const MSG = {
   ar: JSON.parse(readFileSync(join(process.cwd(), 'messages/ar/pages.json'), 'utf8')),
   en: JSON.parse(readFileSync(join(process.cwd(), 'messages/en/pages.json'), 'utf8')),
 }
+// Built section pages name themselves from their own namespace crumbs (Supply's EN crumb says «Commissions &
+// settlements» where the nav keeps «Commissions»); unbuilt sections fall back to pages.json.
+const SECTION_CRUMBS = {
+  ar: { supply: JSON.parse(readFileSync(join(process.cwd(), 'messages/ar/supply.json'), 'utf8')).crumbs },
+  en: { supply: JSON.parse(readFileSync(join(process.cwd(), 'messages/en/supply.json'), 'utf8')).crumbs },
+}
 
 // Mirrors src/components/modules/placeholder/routes.js (kept literal so a renamed tab fails here).
 const TABBED = {
@@ -32,7 +38,7 @@ const SECTIONS = {
 // Sidebar (nav-config) + the two pages outside it (bell → My alerts, user menu → Help).
 const SIDEBAR = ['', 'users', 'providers', 'charities', 'bookings', 'finance', 'banners', 'notifications', 'shipping', 'noof', 'supply', 'reports', 'settings', 'alerts', 'help']
 
-const BUILT = ['providers', 'users', 'charities', 'bookings', 'finance']
+const BUILT = ['providers', 'users', 'charities', 'bookings', 'finance', 'supply']
 const crumb = (page) => page.locator('[data-slot="breadcrumb-page"]').last()
 const lastCrumb = (locale, mod) => {
   const m = MSG[locale]
@@ -66,7 +72,7 @@ for (const locale of ['ar', 'en']) {
       for (const [mod, keys] of Object.entries(SECTIONS)) {
         for (const key of keys) {
           await page.goto(`${locale}/${mod}/${key}/`)
-          await expect(crumb(page)).toHaveText(MSG[locale][mod].sections[key])
+          await expect(crumb(page)).toHaveText(SECTION_CRUMBS[locale][mod]?.[key] ?? MSG[locale][mod].sections[key])
         }
       }
     })
