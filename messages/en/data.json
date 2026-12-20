@@ -40,7 +40,8 @@
       "completed": "Completed",
       "incomplete": "Arrived incomplete",
       "shipping": "Being shipped",
-      "delivered": "Delivered"
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
     },
     "tickets": {
       "open": "Open",

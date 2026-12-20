@@ -32,6 +32,11 @@ export const bookings = [
   // Extra, fictional
   { id: 'OR-11853', kind: 'pharmacy', userId: 'U-15207', service: tx('ثلاثة أصناف', '3 items'), items: 3, providerId: 'PR-0040', providerName: RAYHAN, at: ht(R, 7, '10:20'), status: 'late', amount: sr(154) },
   { id: 'OR-11855', kind: 'pharmacy', userId: 'U-18066', service: tx('صنفين', '2 items'), items: 2, providerId: 'PR-0079', providerName: tx('صيدلية ديم', 'Deem Pharmacy'), at: ht(R, 7, '19:45'), status: 'late', amount: sr(78) },
+  // Wave 3 (Noura's Bookings tab A 31:6926; WAVE3_MAP §2.4): her son's visit and a cancelled + refunded cleaning.
+  { id: 'BK-47930', kind: 'booking', userId: 'U-20417', service: tx('كشف أطفال', 'Paediatrics visit'), forFamily: 'son', providerId: 'PR-0017', providerName: tx('مستشفى رواء التخصصي', 'Rawa Specialist Hospital'), at: ht(M.jumada2, 20, '17:00'), status: 'completed', amount: sr(300) },
+  { id: 'BK-47512', kind: 'booking', userId: 'U-20417', service: tx('تنظيف أسنان', 'Dental cleaning'), providerId: 'PR-0031', providerName: tx('عيادات نجد سمايل', 'Najd Smile Clinics'), at: ht(M.jumada2, 9, '18:30'), status: 'cancelled', refunded: true, amount: sr(300), ticketId: 'NB-T-1988' },
+  // Wave 3: Khalid's second upcoming booking (Block dialog A 39:12238 «2 حجوزات جاية»), fictional.
+  { id: 'BK-48219', kind: 'booking', userId: 'U-17320', service: tx('باطنية', 'Internal medicine'), providerId: 'PR-0017', providerName: tx('مستشفى رواء التخصصي', 'Rawa Specialist Hospital'), at: ht(R, 12, '18:30'), status: 'confirmed', amount: sr(320) },
   { id: 'OR-11839', kind: 'pharmacy', userId: 'U-19530', service: tx('خمسة أصناف', '5 items'), items: 5, providerId: 'PR-0035', providerName: tx('صيدليات نخيل', 'Nakheel Pharmacies'), at: ht(R, 5, '12:30'), status: 'incomplete', amount: sr(312), ticketId: 'NB-T-2301' },
 ]
 
@@ -76,5 +81,8 @@ export const tickets = [
   t('NB-T-2326', tx('الحجز ما ظهر عند المزود', 'The booking didn’t show at the provider'), { userId: 'U-21003', ownerId: 'AD-07', category: 'provider', opened: [R, 8, '14:40'] }),
   // ---- Extra, fictional: resolved
   t('NB-T-2296', tx('ما وصلني رابط التتبع', 'Didn’t get the tracking link'), { userId: 'U-20417', ownerId: 'AD-02', category: 'shipping', status: 'resolved', resolvedAt: ht(R, 5, '12:40'), opened: [R, 4, '17:20'] }),
+  // Wave 3: Noura's closed complaints (Complaints tab A 32:7467; WAVE3_MAP §2.6). NB-T-2231 ended with 200 points.
+  t('NB-T-2231', tx('تأخر الموعد ساعة', 'Appointment an hour late'), { userId: 'U-20417', ownerId: 'AD-07', category: 'provider', status: 'resolved', resolvedAt: ht(M.jumada2, 22, '13:10'), resolution: tx('انحلّت بتعويض 200 نقطة', 'resolved with 200 points'), opened: [M.jumada2, 21, '19:30'] }),
+  t('NB-T-1988', tx('استرداد حجز ملغي', 'Refund for a cancelled booking'), { userId: 'U-20417', ownerId: 'AD-04', category: 'payment', bookingId: 'BK-47512', status: 'resolved', resolvedAt: ht(M.jumada2, 9, '15:45'), resolution: tx('رجع المبلغ كامل خلال يومين', 'full refund within two days'), opened: [M.jumada2, 9, '11:20'] }),
   t('NB-T-2299', tx('سعر الكشف يختلف عن التطبيق', 'Visit price differs from the app'), { userId: 'U-20338', ownerId: 'AD-07', category: 'provider', status: 'resolved', resolvedAt: ht(R, 6, '10:05'), opened: [R, 5, '20:10'] }),
 ]

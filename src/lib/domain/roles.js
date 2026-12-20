@@ -121,6 +121,7 @@ export const ACTIONS = {
   'charity.review': ['super', 'operations'],
   'charity.commission': ['super', 'financeManager'],
   'charity.suspend': ['super', 'operations'],
+  'charity.message': ['super', 'operations', 'support'],
   // 7–8 users
   'user.block': ['super', 'support'],
   'user.points': ['super', 'support'],

@@ -40,7 +40,8 @@
       "completed": "مكتملة",
       "incomplete": "وصل ناقص",
       "shipping": "في الشحن",
-      "delivered": "وصل"
+      "delivered": "وصل",
+      "cancelled": "ملغي"
     },
     "tickets": {
       "open": "مفتوحة",

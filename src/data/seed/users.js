@@ -8,7 +8,7 @@ const u = (p) => ({ status: 'active', cancelled: 0, blockedOn: null, blockReason
 
 export const users = [
   // ---- Drawn (Users list)
-  u({ id: 'U-20417', name: tx('نورة العتيبي', 'Noura Al-Otaibi'), initials: tx('نع', 'NA'), city: 'riyadh', mobile: '+966 50 ••• 2291', bookings: 12, lastActive: ht(M.rajab, 8, '10:40'), points: 1240, joinedOn: hd(M.safar, 4, 1447) }),
+  u({ id: 'U-20417', name: tx('نورة العتيبي', 'Noura Al-Otaibi'), initials: tx('نع', 'NA'), city: 'riyadh', mobile: '+966 50 ••• 2291', bookings: 12, lastActive: ht(M.rajab, 8, '10:40'), points: 1240, joinedOn: hd(M.shawwal, 3, 1446) }),
   u({ id: 'U-17320', name: tx('خالد المطيري', 'Khalid Al-Mutairi'), initials: tx('خم', 'KM'), city: 'riyadh', mobile: '+966 55 ••• 4417', bookings: 23, lastActive: ht(M.rajab, 8, '08:15'), points: 2980, joinedOn: hd(M.muharram, 18, 1447) }),
   u({ id: 'U-19866', name: tx('عبدالرحمن الزهراني', 'Abdulrahman Al-Zahrani'), initials: tx('عز', 'AZ'), city: 'jeddah', mobile: '+966 56 ••• 1934', bookings: 4, lastActive: ht(M.rajab, 7, '21:02'), points: 320, joinedOn: hd(M.rabi2, 11, 1447) }),
   u({ id: 'U-21003', name: tx('هيا القحطاني', 'Haya Al-Qahtani'), initials: tx('هق', 'HQ'), city: 'dammam', mobile: '+966 53 ••• 6650', bookings: 1, lastActive: ht(M.rajab, 6, '19:10'), points: 50, status: 'new', joinedOn: hd(M.rajab, 5) }),

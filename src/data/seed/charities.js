@@ -14,7 +14,7 @@ export const charities = [
     status: 'readyToApprove',
     docs: { done: 4, total: 4 },
     requestedOn: hd(M.rajab, 7),
-    licenceNo: 'NCNP-0000031',
+    licenceNo: '1447-NCNP-2218',
     settings: settings(),
   },
   { id: 'CHR-0007', name: tx('جمعية وصل الصحية', 'Wasl Health Charity'), city: 'riyadh', stage: 'approved', status: 'approved', activeCases: 14, approvedOn: hd(M.safar, 3, 1447), held: sr(312400), licenceNo: 'NCNP-0000007', settings: settings() },

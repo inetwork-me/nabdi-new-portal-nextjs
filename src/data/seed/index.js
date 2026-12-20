@@ -18,6 +18,10 @@ import aggregates from './aggregates.json'
 // Wave 2 slices (one per builder): extra fields merged into the provider records by id.
 import { PROVIDER_PROFILES } from './provider-profiles'
 import { PROVIDER_REQUESTS } from './provider-requests'
+// Wave 3 slices (one per builder).
+import { USER_PROFILES } from './user-profiles'
+import { CHARITY_PROFILES } from './charity-profiles'
+import { CHARITY_REQUESTS } from './charity-requests'
 
 const withSlices = (list, ...slices) => list.map((p) => Object.assign({}, p, ...slices.map((s) => s[p.id] ?? {})))
 
@@ -26,8 +30,8 @@ export const SEED = {
   data: {
     admins,
     providers: withSlices(providers, PROVIDER_PROFILES, PROVIDER_REQUESTS),
-    users,
-    charities,
+    users: withSlices(users, USER_PROFILES),
+    charities: withSlices(charities, CHARITY_PROFILES, CHARITY_REQUESTS),
     bookings,
     tickets,
     refunds,
