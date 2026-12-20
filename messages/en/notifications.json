@@ -14,9 +14,34 @@
     "cancelCampaign": "Cancel campaign",
     "next": "Next",
     "previous": "Previous",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "export": "Export",
+    "options": "Options for {name}"
   },
   "deny": {
-    "role": "Marketing and super admin only"
+    "role": "Marketing and super admin only",
+    "auditor": "Auditors can only view",
+    "resend": "Marketing, support and super admin only"
+  },
+  "channels": {
+    "app": "App",
+    "sms": "SMS",
+    "whatsapp": "WhatsApp",
+    "email": "Email"
+  },
+  "channelsShort": {
+    "app": "App",
+    "sms": "SMS",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "all": "All channels"
+  },
+  "time": {
+    "today": "Today · {time}",
+    "day": "{day} · {time}"
+  },
+  "export": {
+    "toast": "File ready",
+    "error": "We couldn’t prepare the file. Try again."
   }
 }

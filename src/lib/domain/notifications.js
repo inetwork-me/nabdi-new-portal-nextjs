@@ -16,7 +16,13 @@ import { AGGREGATES, SEED } from '@/data/seed'
 import { ht, M } from '@/data/seed/h'
 import { smsLength } from '@/components/portal/compositions/growth/rules'
 import { lockedTextChannel } from '@/components/portal/compositions/ops/channels'
-import { nextId } from './audit'
+import { write, logEvent } from '@/lib/store/store'
+import { DEMO_NOW } from '@/lib/clock'
+import { DEMO_TODAY } from '@/lib/dates'
+import { addAudit, nextId } from './audit'
+import { currentUser } from './session'
+import { accessLevel, can } from './roles'
+import { profileOf } from './users'
 
 export const NOTIFICATION_TABS = ['matrix', 'templates', 'campaigns', 'log']
 export const NOTIFY_CHANNELS = ['app', 'sms', 'whatsapp', 'email']
@@ -232,3 +238,383 @@ export function messageTimeline(m) {
 /** Error 131026 (no WhatsApp on the number): a resend goes straight to SMS (WAVE7 §17.11). */
 export const NO_WHATSAPP_CODE = '131026'
 export const resendChannel = (m) => (m?.channel === 'whatsapp' && m?.errorCode === NO_WHATSAPP_CODE ? 'sms' : (m?.channel ?? 'sms'))
+
+/* ================================================================== actions (Wave 7 builder B) */
+// Draft forms apply…(draft, args) (unit-tested) + store forms through the single write() (run()). Role guards
+// (roles.js): notifications.matrix · template.edit · template.test · message.resend; the log export is open to every
+// role that opens Notifications (area growth; the auditor exports only).
+
+const tx = (ar, en) => ({ ar, en })
+/** «k•••@mail.sa» (stored plain; the page wraps contacts LTR). */
+const maskedEmail = (email) => {
+  const [u, dom] = String(email ?? '').split('@')
+  return u && dom ? `${u[0]}•••@${dom}` : ''
+}
+
+/** Channel names inside a sentence: «شلت الإيميل من …» / "You removed Email from …". */
+export const CHANNEL_WORD = {
+  app: tx('التطبيق', 'App'),
+  sms: tx('الرسالة النصية', 'SMS'),
+  whatsapp: tx('الواتساب', 'WhatsApp'),
+  email: tx('الإيميل', 'Email'),
+}
+/** «بالنصية» / "by SMS" (toasts, timeline). */
+export const CHANNEL_BY = {
+  app: tx('بالتطبيق', 'in the app'),
+  sms: tx('بالنصية', 'by SMS'),
+  whatsapp: tx('بالواتساب', 'on WhatsApp'),
+  email: tx('بالإيميل', 'by email'),
+}
+const joinAr = (words) => (words.length < 2 ? (words[0] ?? '') : `${words.slice(0, -1).join('، ')} و${words.at(-1)}`)
+const joinEn = (words) => (words.length < 2 ? (words[0] ?? '') : `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`)
+
+/** «بالنصية والتطبيق» / "by SMS and in the app" (reading order of NOTIFY_CHANNELS). */
+export function channelsBy(channels = []) {
+  const keys = NOTIFY_CHANNELS.filter((c) => channels.includes(c))
+  const ar = keys.map((c, i) => (i === 0 ? CHANNEL_BY[c].ar : CHANNEL_BY[c].ar.replace(/^ب/, '')))
+  return tx(keys.length < 2 ? (ar[0] ?? '') : `${ar.slice(0, -1).join('، ')} و${ar.at(-1)}`, joinEn(keys.map((c) => CHANNEL_BY[c].en)))
+}
+
+/* ------------------------------------------------------------------ matrix save */
+
+/**
+ * The Save matrix sentence from the diff (C 1011:4004, WAVE7 §17.2): «شلت الإيميل من «تذكير قبل الموعد»» /
+ * "You removed Email from “Appointment reminder”"; added ticks «أضفت الرسالة النصية لـ«…»» / "You added SMS to “…”".
+ * Several rows / changes join with «، و» / ", and".
+ */
+export function matrixSentence(diff = []) {
+  const ar = []
+  const en = []
+  for (const r of diff) {
+    const name = r.name ?? tx(r.key, r.key)
+    if (r.removed.length) {
+      ar.push(`شلت ${joinAr(r.removed.map((c) => CHANNEL_WORD[c].ar))} من «${name.ar}»`)
+      en.push(`removed ${joinEn(r.removed.map((c) => CHANNEL_WORD[c].en))} from “${name.en}”`)
+    }
+    if (r.added.length) {
+      ar.push(`أضفت ${joinAr(r.added.map((c) => CHANNEL_WORD[c].ar))} لـ«${name.ar}»`)
+      en.push(`added ${joinEn(r.added.map((c) => CHANNEL_WORD[c].en))} to “${name.en}”`)
+    }
+  }
+  if (!ar.length) return tx('', '')
+  return tx(ar.join('، و'), `You ${joinEn(en)}`)
+}
+
+const ticks = (ch) => tx(joinAr(NOTIFY_CHANNELS.filter((c) => ch[c]).map((c) => CHANNEL_WORD[c].ar)) || '—', joinEn(NOTIFY_CHANNELS.filter((c) => ch[c]).map((c) => CHANNEL_WORD[c].en)) || '—')
+
+/**
+ * Save the matrix (role notifications.matrix). edited = { [key]: { app, sms, whatsapp, email } } (partial rows ok).
+ * Refuses a patient row without SMS and WhatsApp (never app-only) and an empty diff. Updates the rows, the event
+ * templates' stored channels (the matrix is the source), applies to new messages from today, writes ONE audit entry
+ * (area growth, action notifications.matrix, before / after per row). The drawn AU-20896 (Lama, 5 Rajab 3:05 pm) only
+ * when the save makes the reminder WhatsApp + SMS (isDrawnMatrixChange); otherwise DEMO_NOW + the next AU id.
+ * → { diff, auditId, appliesFrom } | null.
+ */
+export function applyMatrixSave(draft, { edited = {} } = {}) {
+  const who = currentUser(draft)
+  if (!who || !can(who.role, 'notifications.matrix')) return null
+  if (matrixRuleBreaks(draft, edited).length) return null
+  const diff = matrixDiff(draft, edited)
+  if (!diff.length) return null
+  for (const d of diff) {
+    const row = draft.data.notificationMatrix.find((r) => r.key === d.key)
+    row.channels = { ...d.after }
+    const tpl = (draft.data.templates ?? []).find((t) => t.id === row.templateId)
+    if (tpl) tpl.channels = NOTIFY_CHANNELS.filter((c) => row.channels[c])
+  }
+  const drawn = isDrawnMatrixChange(diff)
+  const lama = drawn ? (draft.data.admins ?? []).find((a) => a.id === MATRIX_DRAWN_CHANGE.by) : null
+  const sentence = matrixSentence(diff)
+  const audit = addAudit(draft, {
+    ...(drawn ? { id: MATRIX_DRAWN_CHANGE.id, at: MATRIX_DRAWN_CHANGE.at, ...(lama ? { by: { id: lama.id, name: lama.name, role: lama.role } } : {}) } : {}),
+    area: 'growth',
+    section: 'notifications',
+    kind: 'rule',
+    action: 'notifications.matrix',
+    change: drawn ? tx('مصفوفة الإشعارات: تذكير الموعد صار واتساب و SMS', 'Notification matrix: appointment reminder is now WhatsApp and SMS') : sentence,
+    target: { type: 'matrix', id: 'notificationMatrix', name: tx('مصفوفة الإشعارات', 'Notification matrix') },
+    before: tx(diff.map((r) => `${r.name.ar}: ${ticks(r.before).ar}`).join('، '), diff.map((r) => `${r.name.en}: ${ticks(r.before).en}`).join(', ')),
+    after: tx(diff.map((r) => `${r.name.ar}: ${ticks(r.after).ar}`).join('، '), diff.map((r) => `${r.name.en}: ${ticks(r.after).en}`).join(', ')),
+    changes: diff.map((r) => ({ key: r.key, before: r.before, after: r.after, added: r.added, removed: r.removed })),
+    appliesFrom: DEMO_TODAY,
+    appliesTo: tx('الرسائل الجديدة بس', 'New messages only'),
+    href: '/notifications?tab=matrix',
+  })
+  logEvent(draft, { type: 'matrixSave', changes: diff.map((r) => ({ key: r.key, added: r.added, removed: r.removed })), auditId: audit.id })
+  return { diff, auditId: audit.id, appliesFrom: DEMO_TODAY }
+}
+
+/* ------------------------------------------------------------------ templates: save / new */
+
+/** The Event Select of the editor: the 8 matrix events + «حملة / تسويق» (WAVE7 §15). */
+export const TEMPLATE_EVENTS = ['bookingConfirmed', 'reminder', 'providerCancelled', 'orderOnTheWay', 'refundApproved', 'newBooking', 'settlementTransferred', 'newSupplyOrder', 'campaign']
+/** Who an event goes to (the matrix row's recipient; campaigns go to patients / users). */
+export function eventRecipient(state, event) {
+  if (event === 'campaign') return 'patient'
+  return matrix(state).find((r) => r.key === event)?.recipient ?? 'patient'
+}
+
+export const templateById = (state, id) => templates(state).find((t) => t.id === id) ?? null
+export const messageById = (state, id) => (state?.data?.messages ?? []).find((m) => m.id === id) ?? null
+
+const EMPTY_CHANNELS = { app: false, sms: false, whatsapp: false, email: false }
+const asObj = (list = []) => ({ ...EMPTY_CHANNELS, ...Object.fromEntries(list.map((c) => [c, true])) })
+
+/** The editor's starting values: the stored template (channels from its matrix row) or a blank new one (Figma copy = placeholders). */
+export function templateDraft(state, tpl) {
+  if (!tpl) return { id: null, name: '', event: '', recipient: 'patient', ar: '', en: '', channels: { ...EMPTY_CHANNELS, app: true, sms: true }, whatsapp: null }
+  return {
+    id: tpl.id,
+    name: tpl.name?.ar ?? '',
+    nameEn: tpl.name?.en ?? '',
+    event: tpl.event ?? '',
+    recipient: tpl.recipient ?? eventRecipient(state, tpl.event),
+    ar: tpl.ar ?? '',
+    en: tpl.en ?? '',
+    channels: asObj(templateChannels(state, tpl)),
+    whatsapp: tpl.whatsapp ?? null,
+  }
+}
+
+/** Validation → { name?, event?, ar?, en?, channels? } (empty = ok). Patient templates never go by the app alone. */
+export function templateErrors(values = {}) {
+  const e = {}
+  if (!String(values.name ?? '').trim()) e.name = true
+  if (!values.event) e.event = true
+  if (!String(values.ar ?? '').trim()) e.ar = true
+  if (!String(values.en ?? '').trim()) e.en = true
+  const ch = values.channels ?? {}
+  if (!NOTIFY_CHANNELS.some((c) => ch[c])) e.channels = true
+  else if ((values.recipient ?? 'patient') === 'patient' && !ch.sms && !ch.whatsapp) e.channels = true
+  return e
+}
+
+/**
+ * Save a template (role template.edit). values = { id (null = new), name (Arabic name), nameEn?, event, recipient, ar,
+ * en, channels {app,sms,whatsapp,email} }. Rules (brief §6f): a text change on a WhatsApp template sends it (back) to
+ * WhatsApp review — status pending, submitted today — and its WhatsApp messages go by SMS until approved; a template
+ * without WhatsApp is «ما يحتاج». An event template's channels are its matrix row: a change there updates the row.
+ * New → TP-041 (nextTemplateId). One audit entry (area growth, action template.edit). Applies to new messages only.
+ * → { id, created, review: bool (sent to WhatsApp review), status } | null.
+ */
+export function applyTemplateSave(draft, values = {}) {
+  const who = currentUser(draft)
+  if (!who || !can(who.role, 'template.edit')) return null
+  if (Object.keys(templateErrors(values)).length) return null
+  draft.data.templates ??= []
+  const existing = values.id ? draft.data.templates.find((t) => t.id === values.id) : null
+  if (values.id && !existing) return null
+  const ch = { ...EMPTY_CHANNELS, ...values.channels }
+  const channels = NOTIFY_CHANNELS.filter((c) => ch[c])
+  const ar = String(values.ar).trim()
+  const en = String(values.en).trim()
+  const nameAr = String(values.name).trim()
+  const nameEn = String(values.nameEn ?? existing?.name?.en ?? nameAr).trim() || nameAr
+  const textChanged = !existing || existing.ar !== ar || existing.en !== en
+  const kind = values.event === 'campaign' ? 'marketing' : 'event'
+  const prevWa = existing?.whatsapp ?? null
+  let whatsapp
+  if (!ch.whatsapp) whatsapp = { status: 'notNeeded', submitted: null, approvedOn: null, category: kind === 'marketing' ? 'marketing' : 'utility' }
+  else if (textChanged || !prevWa || prevWa.status === 'notNeeded') whatsapp = { status: 'pending', submitted: DEMO_TODAY, approvedOn: null, category: kind === 'marketing' ? 'marketing' : 'utility' }
+  else whatsapp = prevWa
+  const review = whatsapp.status === 'pending' && prevWa?.status !== 'pending'
+  const tpl = existing ?? { id: nextTemplateId(draft), bilingual: true }
+  const before = existing ? { name: existing.name, ar: existing.ar, en: existing.en, channels: [...(existing.channels ?? [])], whatsapp: existing.whatsapp?.status ?? null } : null
+  Object.assign(tpl, {
+    name: tx(nameAr, nameEn),
+    kind,
+    event: values.event,
+    recipient: values.recipient ?? eventRecipient(draft, values.event),
+    ar,
+    en,
+    channels,
+    variables: templateTokens(ar).length,
+    editedOn: DEMO_TODAY,
+    editedBy: who.id,
+    whatsapp,
+  })
+  if (!existing) draft.data.templates.push(tpl)
+  // The matrix row of an event template follows the editor's channel ticks (one source). A new template takes a row
+  // only when the event has no template yet.
+  const rows = kind === 'event' ? (draft.data.notificationMatrix ?? []) : []
+  const row = rows.find((r) => r.templateId === tpl.id) ?? rows.find((r) => r.key === tpl.event && !r.templateId) ?? null
+  let rowChange = null
+  if (row) {
+    const after = { ...ch }
+    if (NOTIFY_CHANNELS.some((c) => !!row.channels[c] !== !!after[c])) rowChange = { key: row.key, before: { ...row.channels }, after }
+    row.channels = after
+    row.templateId = tpl.id
+  }
+  const audit = addAudit(draft, {
+    area: 'growth',
+    section: 'notifications',
+    kind: 'template',
+    action: 'template.edit',
+    change: existing ? tx(`عدّلت القالب «${nameAr}»`, `Edited the template “${nameEn}”`) : tx(`أضافت القالب «${nameAr}»`, `Added the template “${nameEn}”`),
+    target: { type: 'template', id: tpl.id, name: tpl.name },
+    before: before ? tx(`${before.channels.map((c) => CHANNEL_WORD[c].ar).join(' · ')}`, `${before.channels.map((c) => CHANNEL_WORD[c].en).join(' · ')}`) : null,
+    after: tx(channels.map((c) => CHANNEL_WORD[c].ar).join(' · '), channels.map((c) => CHANNEL_WORD[c].en).join(' · ')),
+    ...(rowChange ? { changes: [rowChange] } : {}),
+    whatsapp: whatsapp.status,
+    appliesFrom: DEMO_TODAY,
+    appliesTo: tx('الرسائل الجديدة بس', 'New messages only'),
+    href: `/notifications/templates/${tpl.id}`,
+  })
+  logEvent(draft, { type: existing ? 'templateSave' : 'templateNew', id: tpl.id, review, auditId: audit.id })
+  return { id: tpl.id, created: !existing, review: whatsapp.status === 'pending', status: whatsapp.status, auditId: audit.id }
+}
+
+/* ------------------------------------------------------------------ test send */
+
+/** Channels of the Test send Select (reading order) and the WhatsApp gate while the template is under review. */
+export const TEST_CHANNELS = ['whatsapp', 'sms', 'email', 'app']
+export const testChannelBlocked = (channel, whatsappStatus) => channel === 'whatsapp' && whatsappStatus !== 'approved'
+
+/**
+ * Send a test to the admin acting (role template.test): the message goes to them only, with sample data, and lands
+ * in the Send log (test: true). args = { templateId?, name {ar,en}, channel, text {ar,en}, whatsappStatus }.
+ * WhatsApp only once WhatsApp approved the template. → { id, channel } | null.
+ */
+export function applyTestSend(draft, { templateId = null, name, channel, text, whatsappStatus = null } = {}) {
+  const who = currentUser(draft)
+  if (!who || !can(who.role, 'template.test')) return null
+  if (!TEST_CHANNELS.includes(channel) || testChannelBlocked(channel, whatsappStatus)) return null
+  draft.data.messages ??= []
+  const id = nextMessageId(draft)
+  const contact = channel === 'email' ? (who.email ?? '') : channel === 'app' ? '' : (who.mobile ?? '')
+  draft.data.messages.unshift({
+    id,
+    recipient: who.name,
+    adminId: who.id,
+    contact,
+    templateId,
+    message: name ?? tx('', ''),
+    at: DEMO_NOW,
+    status: 'delivered',
+    channel,
+    test: true,
+    text: text ?? null,
+    appLanguage: 'ar',
+  })
+  logEvent(draft, { type: 'templateTest', templateId, channel, messageId: id })
+  return { id, channel }
+}
+
+/* ------------------------------------------------------------------ resend / another channel */
+
+/** The channels a failed message can go by instead (never the WhatsApp of a number without it). */
+export function otherChannelBlocked(m, channel) {
+  if (!m) return true
+  if (channel === 'whatsapp' && m.errorCode === NO_WHATSAPP_CODE) return true
+  return false
+}
+
+/** A resend's channels are valid when they keep SMS or WhatsApp for a user (never app-only) and skip blocked ones. */
+export function resendError(m, channels = []) {
+  if (!m) return 'missing'
+  if (!channels.length) return 'channels'
+  if (channels.some((c) => !NOTIFY_CHANNELS.includes(c) || otherChannelBlocked(m, c))) return 'channels'
+  if (m.userId && !channels.some((c) => c === 'sms' || c === 'whatsapp')) return 'channels'
+  return null
+}
+
+/**
+ * Resend a message (role message.resend = super · marketing · support, WAVE7 §17.11). channels omitted → «أعد الإرسال»
+ * on its own channel (resendChannel: error 131026 goes straight to SMS, an app-only message goes by SMS). channels given
+ * → «أرسل بقناة ثانية». Every channel gets a new Send-log row (status sending), the first is the drawn MS-7731955.
+ * The original keeps a `resent` step in its timeline. → { ids, channels, recipient } | null.
+ */
+export function applyResend(draft, { messageId, channels } = {}) {
+  const who = currentUser(draft)
+  if (!who || !can(who.role, 'message.resend')) return null
+  const m = (draft.data.messages ?? []).find((x) => x.id === messageId)
+  if (!m || m.test) return null
+  let sendBy = channels ?? [resendChannel(m)]
+  if (!channels && sendBy[0] === 'app') sendBy = ['sms']
+  sendBy = NOTIFY_CHANNELS.filter((c) => sendBy.includes(c))
+  if (resendError(m, sendBy)) return null
+  const ids = []
+  for (const channel of sendBy) {
+    const id = nextMessageId(draft)
+    ids.push(id)
+    const user = m.userId ? (draft.data.users ?? []).find((u) => u.id === m.userId) : null
+    const p = user ? profileOf(user) : null
+    const contact = channel === 'email' ? (m.channel === 'email' ? m.contact : maskedEmail(p?.email)) : channel === 'app' ? '' : m.channel === 'email' ? (user?.mobile ?? '') : m.contact
+    draft.data.messages.unshift({
+      id,
+      recipient: m.recipient,
+      ...(m.userId ? { userId: m.userId } : {}),
+      ...(m.providerId ? { providerId: m.providerId, providerName: m.providerName } : {}),
+      contact: contact ?? '',
+      templateId: m.templateId ?? null,
+      message: m.message,
+      at: DEMO_NOW,
+      status: 'sending',
+      channel,
+      resendOf: m.id,
+      by: who.id,
+      ...(m.bookingId ? { bookingId: m.bookingId } : {}),
+      ...(m.appLanguage ? { appLanguage: m.appLanguage } : {}),
+      ...(m.text ? { text: m.text } : {}),
+    })
+  }
+  const base = m.timeline?.length ? m.timeline : messageTimeline(m)
+  m.timeline = [...base, ...ids.map((id, i) => ({ key: 'resent', at: DEMO_NOW, messageId: id, channel: sendBy[i] }))]
+  m.resentAs = [...(m.resentAs ?? []), ...ids]
+  logEvent(draft, { type: channels ? 'messageOtherChannel' : 'messageResend', messageId: m.id, ids, channels: sendBy })
+  return { ids, channels: sendBy, recipient: m.recipient }
+}
+
+/* ------------------------------------------------------------------ send log export */
+
+/** «messages-1448-07-08.xlsx». */
+export function logExportFileName(hijri) {
+  const p = (n) => String(n).padStart(2, '0')
+  return `messages-${hijri.year}-${p(hijri.month)}-${p(hijri.day)}.xlsx`
+}
+
+/** Every role that opens Notifications may export the log (the auditor exports only). */
+export const canExportLog = (role) => accessLevel(role, 'growth') !== 'none'
+
+/**
+ * Export rows (privacy, WAVE7 §15): id · message name · channel · status · time · masked contact. No recipient name,
+ * no message text. rows = the filtered log rows.
+ */
+export const logExportRows = (rows = []) => rows.map((m) => ({ id: m.id, message: m.message, channel: m.channel, status: m.status, at: m.at, contact: m.contact ?? '' }))
+
+/** Log the export (audit area growth, action messages.export). → audit entry | null. */
+export function applyLogExport(draft, { file, rows = 0 } = {}) {
+  const who = currentUser(draft)
+  if (!who || !canExportLog(who.role)) return null
+  const n = Number(rows ?? 0)
+  logEvent(draft, { type: 'messagesExport', file, rows: n })
+  return addAudit(draft, {
+    area: 'growth',
+    section: 'notifications',
+    kind: 'export',
+    action: 'messages.export',
+    change: tx('صدّر ملف سجل الإرسال', 'Exported the send log file'),
+    target: { type: 'file', id: file, name: tx(file, file) },
+    before: null,
+    after: tx(`${file} · ${n.toLocaleString('en-US')} صف`, `${file} · ${n.toLocaleString('en-US')} ${n === 1 ? 'row' : 'rows'}`),
+    appliesTo: null,
+    file,
+    rows: n,
+    href: '/notifications?tab=log',
+  })
+}
+
+/* ------------------------------------------------------------------ store forms */
+
+const run = (fn) => (args) => {
+  let out = null
+  write((d) => {
+    out = fn(d, args)
+  })
+  return out
+}
+export const saveMatrix = run(applyMatrixSave)
+export const saveTemplate = run(applyTemplateSave)
+export const sendTest = run(applyTestSend)
+export const resendMessage = run(applyResend)
+export const logMessagesExport = run(applyLogExport)

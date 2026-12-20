@@ -1,3 +1,106 @@
 {
-  "detail": {}
+  "detail": {
+    "template": {
+      "new": "قالب جديد",
+      "namePlaceholder": "المزود ألغى الموعد",
+      "eventPlaceholder": "اختر الحدث",
+      "arPlaceholder": "هلا {اسم_المريض}، …",
+      "enPlaceholder": "Hi {patient_name}, …",
+      "events": {
+        "bookingConfirmed": "تأكيد الحجز",
+        "reminder": "تذكير قبل الموعد",
+        "providerCancelled": "إلغاء موعد من المزود",
+        "orderOnTheWay": "الطلب في الطريق",
+        "refundApproved": "اعتماد استرداد",
+        "newBooking": "حجز جديد للمزود",
+        "settlementTransferred": "تحويل التسوية",
+        "newSupplyOrder": "طلب توريد جديد",
+        "campaign": "حملة / تسويق"
+      },
+      "recipients": {
+        "patient": "المريض",
+        "provider": "المزود",
+        "supplier": "المزوّد"
+      },
+      "errors": {
+        "title": "كمّل القالب قبل الحفظ",
+        "name": "اكتب اسم للقالب",
+        "event": "اختر الحدث",
+        "ar": "اكتب النص بالعربي",
+        "en": "اكتب النص بالإنجليزي",
+        "channels": "اختر قناة وحدة على الأقل، ورسائل المريض لازم معها نصية أو واتساب"
+      },
+      "status": {
+        "notSent": "ما ينرسل للمراجعة لين تحفظ",
+        "notNeeded": "ما يحتاج",
+        "marketing": "تسويق · Marketing"
+      },
+      "time": "9:41 ص",
+      "toast": {
+        "review": "انحفظ القالب",
+        "reviewBody": "انرسل لواتساب يراجعونه",
+        "saved": "انحفظ القالب",
+        "savedBody": "يطبّق على الرسائل الجديدة",
+        "error": "ما انحفظ القالب. جرّب مرة ثانية."
+      }
+    },
+    "test": {
+      "title": "أرسل تجربة",
+      "body": "توصل الرسالة لك بس، ببيانات تجريبية.",
+      "channel": "القناة",
+      "mobile": "رقم الجوال",
+      "mobileHint": "رقمك المسجّل في نبضي",
+      "email": "الإيميل",
+      "emailHint": "إيميلك المسجّل في نبضي",
+      "appHint": "توصلك إشعار في تطبيق نبضي على جوالك",
+      "waPending": "واتساب ما اعتمد القالب للحين",
+      "cancel": "إلغاء",
+      "send": "أرسل التجربة",
+      "toast": "وصلتك التجربة",
+      "toastPhone": "شيّك جوالك",
+      "toastEmail": "شيّك إيميلك",
+      "error": "ما انرسلت التجربة. جرّب مرة ثانية."
+    },
+    "message": {
+      "alertFailed": "ما وصلت {channel}: {reason}.",
+      "alertFallback": "ما وصلت {channel}: {reason}. وصلت له نفس الرسالة بالنصية بعد دقيقة.",
+      "card": "الرسالة",
+      "template": "القالب",
+      "channel": "القناة",
+      "provider": "المزود",
+      "booking": "الحجز",
+      "errorCode": "رمز الخطأ",
+      "resendOf": "إعادة إرسال لـ",
+      "text": "النص اللي انرسل",
+      "timeline": "اللي صار",
+      "steps": {
+        "queued": "انطلبت الرسالة",
+        "failed": "ما وصلت {channel}",
+        "fallback": "انرسلت بالنصية تلقائي",
+        "delivered": "وصلت {channel}",
+        "read": "انقرت {channel}",
+        "sending": "بالطريق {channel}",
+        "resent": "أعدنا الإرسال {channel}"
+      },
+      "recipient": "المستلم",
+      "name": "الاسم",
+      "mobile": "الجوال",
+      "emailContact": "الإيميل",
+      "appLanguage": "لغة التطبيق",
+      "languages": {
+        "ar": "العربي",
+        "en": "الإنجليزي"
+      },
+      "lastDelivered": "آخر رسالة وصلت",
+      "toast": "انرسلت {channels}",
+      "error": "ما انرسلت الرسالة. جرّب مرة ثانية."
+    },
+    "other": {
+      "title": "أرسل بقناة ثانية",
+      "body": "نفس الرسالة توصل {name} بقناة ثانية.",
+      "noWhatsapp": "الرقم ما عنده واتساب",
+      "cancel": "إلغاء",
+      "send": "أرسلها"
+    }
+  }
 }

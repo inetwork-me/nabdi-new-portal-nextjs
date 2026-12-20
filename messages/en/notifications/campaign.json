@@ -1,3 +1,130 @@
 {
-  "campaign": {}
+  "campaign": {
+    "label": "Campaigns",
+    "stats": {
+      "label": "Campaign numbers",
+      "thisMonth": "Campaigns this month",
+      "scheduled": "{n, plural, =0 {None scheduled} other {# scheduled}}",
+      "reached": "Reached",
+      "openRate": "Open rate"
+    },
+    "cols": {
+      "campaign": "Campaign",
+      "audience": "Audience",
+      "sendTime": "Send time",
+      "status": "Status",
+      "delivered": "Delivered",
+      "actions": "Options"
+    },
+    "channels": {
+      "whatsapp": "WhatsApp",
+      "sms": "SMS",
+      "app": "app",
+      "email": "email",
+      "join": "{a} and {b}"
+    },
+    "menu": {
+      "options": "Options for {name}",
+      "view": "View campaign",
+      "resume": "Continue draft",
+      "cancel": "Cancel campaign"
+    },
+    "empty": {
+      "title": "No campaigns yet",
+      "body": "Create a campaign for users who agreed to offers and awareness messages."
+    },
+    "draftMeta": "Draft from {date}",
+    "wizard": {
+      "namePlaceholder": "Flu shot reminder",
+      "saveDraft": "Save as draft",
+      "deleteDraft": "Delete draft",
+      "draftOf": "Continuing draft {id}",
+      "channelsHint": "Channels are set for you: WhatsApp first, SMS for users without WhatsApp.",
+      "templateOption": "{id} · {name}",
+      "timeValue": "{time} Riyadh time",
+      "previewMeta": "Nabdi · {time}",
+      "ownText": "Campaign's own text",
+      "consentHint": "Campaigns only go to users who opted in. Tick the box to continue.",
+      "errors": {
+        "name": "Name the campaign",
+        "consent": "Campaigns only go to users who opted in. Tick the box to continue.",
+        "reach": "No one matches",
+        "template": "Pick a template",
+        "leadsTo": "Pick where it leads",
+        "sendAt": "Pick the send day and time",
+        "past": "Pick a time after now"
+      },
+      "draftMissing": "We couldn't find draft {id}. It may have been scheduled or deleted.",
+      "options": {
+        "segment": {
+          "families": "Families with children",
+          "all": "All users",
+          "bookedDental": "Booked dental in the last year",
+          "labTests": "Had lab tests in the last 6 months",
+          "over60": "Over 60",
+          "chronic": "Have a chronic condition"
+        },
+        "city": {
+          "all": "All cities"
+        },
+        "age": {
+          "6m-12y": "6 months to 12 years",
+          "0-5y": "Newborn to 5 years",
+          "6-12y": "6 to 12 years",
+          "any": "Any age"
+        },
+        "active": {
+          "1m": "Last month",
+          "3m": "Last 3 months",
+          "6m": "Last 6 months",
+          "12m": "Last year"
+        },
+        "pace": {
+          "hour": "In batches over an hour",
+          "twoHours": "In batches over 2 hours"
+        }
+      },
+      "timeHint": "Riyadh time"
+    },
+    "schedule": {
+      "title": "Schedule the campaign?",
+      "body": "It reaches {n} users on {day} at {time}. Expected cost {cost}. You can cancel it before then, and it is saved in the audit log.",
+      "back": "Back",
+      "confirm": "Schedule it"
+    },
+    "cancel": {
+      "title": "Cancel the scheduled campaign?",
+      "body": "{id} will not be sent. You can create a new one later.",
+      "back": "Back",
+      "confirm": "Cancel campaign"
+    },
+    "deleteDraft": {
+      "title": "Delete the draft?",
+      "body": "{id} is deleted for good.",
+      "back": "Back",
+      "confirm": "Delete it"
+    },
+    "toasts": {
+      "scheduled": "Campaign scheduled",
+      "scheduledWhen": "{day} · {time}",
+      "cancelled": "Campaign cancelled",
+      "draft": "Draft saved",
+      "draftBody": "Find it under Campaigns",
+      "deleted": "Draft deleted"
+    },
+    "view": {
+      "back": "Back",
+      "scheduledAlert": "It goes out on {day} at {time}, {pace}. You can cancel it before then.",
+      "cancelledAlert": "Cancelled on {date}. It was not sent to anyone.",
+      "results": {
+        "label": "Campaign results",
+        "delivered": "Delivered",
+        "deliveredCaption": "of {n} users",
+        "opened": "Opened",
+        "openedCaption": "users opened it",
+        "openRate": "Open rate",
+        "openRateCaption": "of those it reached"
+      }
+    }
+  }
 }

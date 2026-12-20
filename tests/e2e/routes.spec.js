@@ -38,7 +38,7 @@ const SECTIONS = {
 // Sidebar (nav-config) + the two pages outside it (bell → My alerts, user menu → Help).
 const SIDEBAR = ['', 'users', 'providers', 'charities', 'bookings', 'finance', 'banners', 'notifications', 'shipping', 'noof', 'supply', 'reports', 'settings', 'alerts', 'help']
 
-const BUILT = ['providers', 'users', 'charities', 'bookings', 'finance', 'supply']
+const BUILT = ['providers', 'users', 'charities', 'bookings', 'finance', 'supply', 'banners', 'notifications']
 const crumb = (page) => page.locator('[data-slot="breadcrumb-page"]').last()
 const lastCrumb = (locale, mod) => {
   const m = MSG[locale]
@@ -63,7 +63,7 @@ for (const locale of ['ar', 'en']) {
         for (const tab of tabs) {
           await page.goto(`${locale}/${mod}/?${PARAM[mod] ?? 'tab'}=${tab}`)
           await expect(crumb(page)).toHaveText(MSG[locale][mod].title)
-          await expect(page.locator('[role="tab"][data-state="active"]')).toHaveText(MSG[locale][mod].tabs[tab])
+          await expect(page.locator('[role="tab"][data-state="active"]')).toContainText(MSG[locale][mod].tabs[tab]) // a tab may also hold its short 768 label (hidden)
         }
       }
     })

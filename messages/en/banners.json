@@ -4,10 +4,112 @@
     "cancel": "Cancel",
     "publish": "Save & publish",
     "saveDraft": "Save draft",
-    "saveChanges": "Save changes"
+    "saveChanges": "Save changes",
+    "export": "Export",
+    "new": "New banner"
   },
   "count": "{count, plural, =0 {No banners} one {1 banner} other {# banners}}",
   "deny": {
     "role": "Marketing and super admin only"
+  },
+  "places": {
+    "app": "app",
+    "store": "store",
+    "website": "website"
+  },
+  "placesIn": {
+    "app": "in the app",
+    "store": "in the store",
+    "website": "on the website"
+  },
+  "and": " and ",
+  "allCitiesFor": "for all cities",
+  "summary": {
+    "withOrder": "It shows {places} {city} {dates}, {ordinal} on Home.",
+    "plain": "It shows {places} {city} {dates}.",
+    "sameMonth": "from {from} to {to} {month}",
+    "twoMonths": "from {from} to {to}",
+    "openEnded": "from {from}"
+  },
+  "dialogs": {
+    "publish": {
+      "title": "Publish the banner now?",
+      "back": "Go back",
+      "confirm": "Publish"
+    },
+    "schedule": {
+      "title": "Schedule the banner?",
+      "back": "Go back",
+      "confirm": "Schedule"
+    },
+    "pause": {
+      "title": "Pause the banner?",
+      "body": "It leaves {places}; you can bring it back before {date} in the same spot.",
+      "bodyOpen": "It leaves {places}; you can bring it back any time in the same spot.",
+      "back": "Cancel",
+      "confirm": "Pause"
+    },
+    "end": {
+      "title": "End the banner now?",
+      "body": "It moves to Ended for good. Its numbers stay in Reports.",
+      "back": "Cancel",
+      "confirm": "End it"
+    },
+    "deleteDraft": {
+      "title": "Delete the draft?",
+      "body": "You can't bring it back.",
+      "back": "Cancel",
+      "confirm": "Delete"
+    }
+  },
+  "toasts": {
+    "published": {
+      "title": "Banner published",
+      "body": "Live within minutes"
+    },
+    "scheduled": {
+      "title": "Banner scheduled",
+      "body": "Starts {date}"
+    },
+    "draft": {
+      "title": "Draft saved",
+      "body": "Find it under All"
+    },
+    "order": {
+      "title": "Order saved",
+      "body": "Home updates within minutes"
+    },
+    "paused": {
+      "title": "Banner paused",
+      "body": "Resume it from the menu"
+    },
+    "ended": {
+      "title": "Banner ended",
+      "body": "Moved to Ended"
+    },
+    "copied": {
+      "title": "Banner duplicated as a draft",
+      "body": "Change the dates before publishing"
+    },
+    "resumed": {
+      "title": "Banner resumed",
+      "body": "Back in spot {n} on Home"
+    },
+    "resumedOff": {
+      "title": "Banner resumed",
+      "body": "Showing {places} again"
+    },
+    "saved": {
+      "title": "Changes saved",
+      "body": "Live within minutes"
+    },
+    "deleted": {
+      "title": "Draft deleted",
+      "body": "{id}"
+    },
+    "exported": {
+      "title": "File ready"
+    },
+    "error": "We couldn't save the change. Try again."
   }
 }

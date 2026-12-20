@@ -1,3 +1,97 @@
 {
-  "tabs": {}
+  "tabs": {
+    "label": "Notifications sections",
+    "loading": "Loading notifications…",
+    "stats": {
+      "label": "Message figures",
+      "deliveryRate": "Delivery rate",
+      "messagesThisWeek": "Messages this week",
+      "failed": "Failed",
+      "costThisMonth": "Messaging cost this month"
+    },
+    "error": {
+      "title": "We couldn’t load the page",
+      "body": "Something went wrong on our side. Try again in a moment.",
+      "action": "Try again"
+    },
+    "matrix": {
+      "alert": "Patient messages never go by the app alone: SMS or WhatsApp always goes with them.",
+      "readOnly": "You can view the matrix only. Marketing and the super admin edit it.",
+      "save": {
+        "title": "Save the matrix changes?",
+        "body": "{change}. The change applies to new messages from today {date} and is saved in the audit log.",
+        "audit": "View audit log",
+        "back": "Back",
+        "confirm": "Save"
+      },
+      "toast": {
+        "title": "Matrix saved",
+        "body": "Applies to new messages",
+        "error": "The matrix wasn’t saved. Try again."
+      }
+    },
+    "templates": {
+      "cols": {
+        "template": "Template",
+        "channels": "Channels",
+        "edited": "Last edited",
+        "whatsapp": "WhatsApp",
+        "actions": "Options"
+      },
+      "caption": "Message templates",
+      "bilingual": "Arabic and English",
+      "arabicOnly": "Arabic only",
+      "variables": "{n, plural, =0 {no variables} one {1 variable} other {{num} variables}}",
+      "edited": "{date} · {name}",
+      "menu": {
+        "edit": "Edit template",
+        "view": "Open template"
+      },
+      "gate": {
+        "title": "Edit an approved template?",
+        "body": "Any text change sends the template back to WhatsApp review. Until approved, messages go by SMS. The change applies to new messages only.",
+        "cancel": "Cancel",
+        "confirm": "Edit template"
+      },
+      "empty": {
+        "title": "No templates yet",
+        "body": "Create the first template so event messages reach users."
+      }
+    },
+    "log": {
+      "search": "Search by mobile or message",
+      "allChannels": "All channels",
+      "allStatuses": "All statuses",
+      "channelLabel": "Channel",
+      "statusLabel": "Status",
+      "count": "{shown, plural, =0 {No messages} other {{num} of {total} messages}}",
+      "cols": {
+        "recipient": "Recipient",
+        "message": "Message",
+        "time": "Time",
+        "status": "Status",
+        "channel": "Channel",
+        "actions": "Options"
+      },
+      "caption": "Send log",
+      "test": "Test",
+      "menu": {
+        "view": "View message"
+      },
+      "noResults": {
+        "title": "No messages match this search",
+        "body": "Try another number or clear the filters.",
+        "action": "Clear filters"
+      },
+      "export": {
+        "id": "Message no.",
+        "message": "Message",
+        "channel": "Channel",
+        "status": "Status",
+        "time": "Time",
+        "contact": "Mobile or email (masked)",
+        "sheet": "Send log"
+      }
+    }
+  }
 }

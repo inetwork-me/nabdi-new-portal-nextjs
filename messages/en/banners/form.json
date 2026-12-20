@@ -1,3 +1,57 @@
 {
-  "form": {}
+  "form": {
+    "loading": "Loading the banner…",
+    "placeholders": {
+      "ar": {
+        "title": "خصم 25% على تنظيف الأسنان",
+        "subtitle": "عند نجد سمايل في الرياض لين 15 رجب",
+        "cta": "احجز الحين"
+      },
+      "en": {
+        "title": "25% off dental cleaning",
+        "subtitle": "At Najd Smile in Riyadh until 15 Rajab",
+        "cta": "Book now"
+      },
+      "offer": "Dental cleaning 25% off · Najd Smile",
+      "pick": "Pick one",
+      "link": "https://"
+    },
+    "target": {
+      "section": "Section",
+      "provider": "Provider",
+      "service": "Service",
+      "product": "Product",
+      "offer": "Offer",
+      "page": "Page",
+      "link": "Link"
+    },
+    "allCities": "All cities",
+    "audience": {
+      "all": "All users",
+      "new": "New users",
+      "returning": "Booked before"
+    },
+    "errors": {
+      "title": "Add a title",
+      "placements": "Pick at least one place",
+      "target": "Pick where the banner leads",
+      "link": "Enter a link that starts with https://",
+      "dates": "The end date must be after the start",
+      "appMissing": "Upload the app image before publishing.",
+      "webMissing": "Upload the website image before publishing."
+    },
+    "images": {
+      "upload": "Upload",
+      "appMissing": "Needed · 1080×480 under 300 KB",
+      "webMissing": "Needed · 2400×660 under 500 KB",
+      "notNeeded": "Not needed for these places"
+    },
+    "preview": {
+      "appRank": "Image 1080×480 · shows {ordinal} on Home",
+      "appOff": "Image 1080×480 · not on Home",
+      "store": "Image 1080×480 · shows in the store"
+    },
+    "endedAlert": "This banner has ended, so you can only view it. Duplicate it to run it again.",
+    "readOnlyAlert": "You can only view this banner. Marketing and the super admin edit banners."
+  }
 }

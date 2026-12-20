@@ -1,8 +1,8 @@
 import { setRequestLocale } from 'next-intl/server'
-import { DetailPage } from '@/components/modules/placeholder/detail-page'
+import { BannerFormPage } from '@/components/modules/banners'
 
 export default async function Page({ params }) {
   const { locale } = await params
   setRequestLocale(locale)
-  return <DetailPage kind="bannerNew" />
+  return <BannerFormPage mode="new" />
 }

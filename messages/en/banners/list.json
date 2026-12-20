@@ -1,3 +1,94 @@
 {
-  "list": {}
+  "list": {
+    "tabsLabel": "Banner status",
+    "loading": "Loading banners…",
+    "filters": {
+      "search": "Search by banner name or no.",
+      "allCities": "All cities",
+      "allPlacements": "All placements",
+      "cityLabel": "City",
+      "placementLabel": "Placement"
+    },
+    "stats": {
+      "label": "Banner numbers",
+      "active": "Active banners",
+      "activeCaption": "{n, plural, =0 {None scheduled} other {# scheduled}}",
+      "views": "Views this week",
+      "viewsValue": "{n}M",
+      "clicks": "Clicks this week",
+      "ctr": "Average CTR"
+    },
+    "cols": {
+      "banner": "Banner",
+      "placement": "Placement",
+      "schedule": "Schedule",
+      "status": "Status",
+      "ctr": "CTR",
+      "actions": "Options"
+    },
+    "schedule": {
+      "sameMonth": "{from}–{to} {month}",
+      "twoMonths": "{from} – {to}",
+      "from": "From {date}",
+      "starts": "Starts {date}",
+      "ended": "Ended {date}",
+      "none": "—"
+    },
+    "statusActive": "{status} · {n}",
+    "ctr": "CTR {value}",
+    "menu": {
+      "label": "Options for {name}",
+      "edit": "Edit banner",
+      "view": "View banner",
+      "duplicate": "Duplicate",
+      "pause": "Pause",
+      "resume": "Resume",
+      "end": "End now",
+      "publishNow": "Publish now",
+      "deleteDraft": "Delete draft"
+    },
+    "export": {
+      "sheet": "Banners",
+      "cols": {
+        "id": "Banner no.",
+        "title": "Banner",
+        "kind": "Type",
+        "owner": "Provider",
+        "placement": "Placement",
+        "city": "City",
+        "start": "Starts",
+        "end": "Ends",
+        "status": "Status",
+        "ctr": "CTR"
+      }
+    },
+    "empty": {
+      "all": {
+        "title": "No banners yet",
+        "body": "Create your first banner and it shows here."
+      },
+      "active": {
+        "title": "No active banners right now",
+        "body": "Publish a banner or resume a paused one and it shows here in order."
+      },
+      "scheduled": {
+        "title": "No scheduled banners",
+        "body": "Banners that start later show here."
+      },
+      "ended": {
+        "title": "No ended banners",
+        "body": "Banners that end show here, and their numbers stay."
+      }
+    },
+    "noResults": {
+      "title": "No banners match this search",
+      "body": "Try another name or clear the filters.",
+      "action": "Clear filters"
+    },
+    "error": {
+      "title": "We couldn't load the banners",
+      "body": "Something went wrong. Try again.",
+      "action": "Try again"
+    }
+  }
 }

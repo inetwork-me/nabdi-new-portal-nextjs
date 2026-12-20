@@ -1,3 +1,106 @@
 {
-  "detail": {}
+  "detail": {
+    "template": {
+      "new": "New template",
+      "namePlaceholder": "Provider cancelled",
+      "eventPlaceholder": "Pick the event",
+      "arPlaceholder": "هلا {اسم_المريض}، …",
+      "enPlaceholder": "Hi {patient_name}, …",
+      "events": {
+        "bookingConfirmed": "Booking confirmed",
+        "reminder": "Appointment reminder",
+        "providerCancelled": "Appointment cancelled by provider",
+        "orderOnTheWay": "Order on the way",
+        "refundApproved": "Refund approved",
+        "newBooking": "New booking for the provider",
+        "settlementTransferred": "Settlement transferred",
+        "newSupplyOrder": "New Supply order",
+        "campaign": "Campaign / marketing"
+      },
+      "recipients": {
+        "patient": "Patient",
+        "provider": "Provider",
+        "supplier": "Supplier"
+      },
+      "errors": {
+        "title": "Finish the template before saving",
+        "name": "Name the template",
+        "event": "Pick the event",
+        "ar": "Write the Arabic text",
+        "en": "Write the English text",
+        "channels": "Pick at least one channel; patient messages need SMS or WhatsApp"
+      },
+      "status": {
+        "notSent": "Not sent for review until you save",
+        "notNeeded": "Not needed",
+        "marketing": "Marketing"
+      },
+      "time": "9:41 am",
+      "toast": {
+        "review": "Template saved",
+        "reviewBody": "Sent to WhatsApp for review",
+        "saved": "Template saved",
+        "savedBody": "Applies to new messages",
+        "error": "The template wasn’t saved. Try again."
+      }
+    },
+    "test": {
+      "title": "Send a test",
+      "body": "The message goes to you only, with sample data.",
+      "channel": "Channel",
+      "mobile": "Mobile number",
+      "mobileHint": "Your number on Nabdi",
+      "email": "Email",
+      "emailHint": "Your email on Nabdi",
+      "appHint": "It reaches you as a notification in the Nabdi app",
+      "waPending": "WhatsApp hasn’t approved this template yet",
+      "cancel": "Cancel",
+      "send": "Send test",
+      "toast": "Test sent",
+      "toastPhone": "Check your phone",
+      "toastEmail": "Check your email",
+      "error": "The test wasn’t sent. Try again."
+    },
+    "message": {
+      "alertFailed": "Not delivered {channel}: {reason}.",
+      "alertFallback": "Not delivered {channel}: {reason}. The same message reached him by SMS a minute later.",
+      "card": "Message",
+      "template": "Template",
+      "channel": "Channel",
+      "provider": "Provider",
+      "booking": "Booking",
+      "errorCode": "Error code",
+      "resendOf": "Resend of",
+      "text": "Text sent",
+      "timeline": "What happened",
+      "steps": {
+        "queued": "Message queued",
+        "failed": "{name} failed",
+        "fallback": "Sent by SMS automatically",
+        "delivered": "Delivered {channel}",
+        "read": "Read {channel}",
+        "sending": "Sending {channel}",
+        "resent": "Resent {channel}"
+      },
+      "recipient": "Recipient",
+      "name": "Name",
+      "mobile": "Mobile",
+      "emailContact": "Email",
+      "appLanguage": "App language",
+      "languages": {
+        "ar": "Arabic",
+        "en": "English"
+      },
+      "lastDelivered": "Last delivered",
+      "toast": "Sent {channels}",
+      "error": "The message wasn’t sent. Try again."
+    },
+    "other": {
+      "title": "Send by another channel",
+      "body": "The same message reaches {name} by another channel.",
+      "noWhatsapp": "The number has no WhatsApp",
+      "cancel": "Cancel",
+      "send": "Send it"
+    }
+  }
 }
