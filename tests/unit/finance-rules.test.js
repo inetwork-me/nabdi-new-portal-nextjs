@@ -38,6 +38,7 @@ describe('points', () => {
     expect(pointsValue(1)).toBe(5)
     expect(R.valueText('points.pointValueHalalas', 5)).toEqual({ ar: '5 هللات', en: '5 halalas' })
     expect(R.valueText('points.pointValueHalalas', 1)).toEqual({ ar: '1 هللة', en: '1 halala' })
+    expect(R.valueText('points.pointValueHalalas', 2)).toEqual({ ar: 'هللتين', en: '2 halalas' })
     expect(R.valueText('points.pointValueHalalas', 12)).toEqual({ ar: '12 هللة', en: '12 halalas' })
     expect(R.changeLine({ rule: 'points.pointValueHalalas', before: 5, after: 6 })).toEqual({ ar: 'قيمة النقطة من 5 إلى 6 هللات', en: 'Point value 5 → 6 halalas' })
     expect(R.pointsLiability(getState())).toMatchObject({ points: 386240, halalas: SAR(19312), holders: 41280 })

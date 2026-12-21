@@ -19,6 +19,7 @@ import {
   RULE_LIMITS,
   changeRules,
   changesOf,
+  arHalalas,
   confirmTitle,
   halalasText,
   minAppliesFrom,
@@ -72,7 +73,8 @@ function cleanDecimal(raw) {
 function HalalasInput({ id, value, onChange, invalid, describedBy }) {
   const locale = useLocale()
   const n = Number(value)
-  const unit = halalasText(Number.isFinite(n) && value !== '' ? n : 5, locale).replace(/^\S+ /, '')
+  // the unit word only («هللات» / «هللة» / "halalas"); the dual «هللتين» has no number, so 2 keeps «هللة» after the digit
+  const unit = locale === 'ar' ? arHalalas(Number.isFinite(n) && value !== '' ? n : 5) : halalasText(Number.isFinite(n) && value !== '' ? n : 5, locale).replace(/^\S+ /, '')
   return (
     <InputGroup className="cursor-text justify-start gap-0" onClick={(e) => e.currentTarget.querySelector('input')?.focus()}>
       <InputGroupInput

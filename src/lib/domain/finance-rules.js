@@ -168,8 +168,8 @@ export const ratePercent = (rate, locale = 'ar') => (locale === 'ar' ? `${LRE}${
 export const arMonths = (n) => (n >= 3 && n <= 10 ? 'شهور' : 'شهر')
 /** Arabic halalas word, same rule as months: 3–10 «هللات», otherwise «هللة» (drawn «5 هللات»). */
 export const arHalalas = (n) => (n >= 3 && n <= 10 ? 'هللات' : 'هللة')
-/** «5 هللات» / "5 halalas" (Finance › Points & commissions, Edit points; B 1017:2544 / 1022:6987 patched 2026-12-21). */
-export const halalasText = (n, locale = 'ar') => (locale === 'ar' ? `${n} ${arHalalas(n)}` : `${n} ${n === 1 ? 'halala' : 'halalas'}`)
+/** «5 هللات» / "5 halalas" (Finance › Points & commissions, Edit points; B 1017:2544 / 1022:6987 patched 2026-12-21); 2 = the dual «هللتين». */
+export const halalasText = (n, locale = 'ar') => (locale === 'ar' ? (n === 2 ? 'هللتين' : `${n} ${arHalalas(n)}`) : `${n} ${n === 1 ? 'halala' : 'halalas'}`)
 
 /** A rule value → { ar, en } in full («‪5%‬», «12 شهر», «5 هللات»). */
 export function valueText(rule, v) {
