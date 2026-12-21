@@ -47,7 +47,7 @@ const COPY = {
   },
   en: {
     liability: '386,240 points',
-    liabilitySar: 'Worth SAR 19,312',
+    liabilitySar: 'SAR 19,312 · 41,280 users', // B EN I1024:9500;42:370 (shortened 2026-12-21)
     commission: 'SAR 151,860',
     pointValue: '1 point = 5 halalas',
     points: 'Loyalty points',

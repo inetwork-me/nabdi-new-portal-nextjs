@@ -4,7 +4,7 @@
     "stats": {
       "liability": "Points liability",
       "liabilityValue": "{points} points",
-      "liabilityCaption": "Worth {sar} · held by {holders} users",
+      "liabilityCaption": "{sar} · {holders} users",
       "redeemed": "Points redeemed this month",
       "redeemedCaption": "Since 1 Rajab",
       "commission": "Commission this week",
