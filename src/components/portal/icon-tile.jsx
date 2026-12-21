@@ -8,10 +8,12 @@ import { Icon } from '@/components/icons'
  */
 const TONES = {
   primary: 'bg-primary-soft text-primary',
-  success: 'bg-success-soft text-success',
-  warning: 'bg-warning-soft text-warning',
-  destructive: 'bg-destructive-soft text-destructive',
-  info: 'bg-info-soft text-info',
+  // Status tones draw the glyph in the soft-foreground shade (Figma A 58:10873 warning #B45309, B 1034:5598 success /
+  // info / destructive soft pairs; WAVE10_REVIEW m5): the bright status colours read gold and lack contrast on -soft.
+  success: 'bg-success-soft text-success-soft-foreground',
+  warning: 'bg-warning-soft text-warning-soft-foreground',
+  destructive: 'bg-destructive-soft text-destructive-soft-foreground',
+  info: 'bg-info-soft text-info-soft-foreground',
   secondary: 'bg-muted text-muted-foreground',
 }
 

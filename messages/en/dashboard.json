@@ -23,7 +23,7 @@
     "title": "Needs attention",
     "providers": {
       "title": "{count, plural, one {# provider is waiting for approval} other {# providers are waiting for approval}}",
-      "missing": "{count} missing documents",
+      "missing": "{count, plural, one {# is missing documents} other {# missing documents}}",
       "ready": "{count} ready for contract",
       "join": ", ",
       "inReview": "All under review.",
@@ -78,7 +78,6 @@
     "today": "today {time}",
     "yesterday": "yesterday {time}",
     "open": "Open the audit log",
-    "deny": "Only the super admin, the finance manager and the auditor open the audit log",
     "locked": {
       "title": "Sensitive changes live in the audit log",
       "body": "Only the super admin, the finance manager and the auditor open it."
@@ -90,9 +89,18 @@
   },
   "firstVisit": {
     "title": "A quick tour of the Dashboard",
-    "body": "We walk you through it step by step: what needs your attention, the integrations and the recent sensitive changes. It only takes a few minutes.",
+    "body": "We walk you through it step by step: {parts}. It only takes a few minutes.",
     "start": "Start the tour",
-    "later": "Not now"
+    "later": "Not now",
+    "parts": {
+      "numbers": "today’s numbers",
+      "attention": "what needs your attention",
+      "integrations": "the integrations",
+      "trend": "bookings activity",
+      "changes": "the recent sensitive changes"
+    },
+    "sep": ", ",
+    "and": " and "
   },
   "loading": {
     "label": "Getting the Dashboard ready…"

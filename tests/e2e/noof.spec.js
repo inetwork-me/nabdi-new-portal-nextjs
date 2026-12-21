@@ -51,7 +51,7 @@ const COPY = {
     handBackTitle: 'ترجّعين المحادثة لنوف؟',
     handBackConfirm: 'رجّعها',
     handedBackToast: 'رجعت المحادثة لنوف',
-    deny: 'المدقق يشوف بس',
+    deny: 'التشغيل والدعم والمشرف العام بس يمسكون المحادثات',
     takeOverBody: 'نوف بتوقف ويوصل لمنيرة: «معك ريم من فريق نبضي». تقدرين ترجّعينها لنوف بعدين.',
   },
   en: {
@@ -85,7 +85,7 @@ const COPY = {
     handBackTitle: 'Hand the conversation back to Noof?',
     handBackConfirm: 'Hand back',
     handedBackToast: 'Back with Noof',
-    deny: 'Auditors can only view',
+    deny: 'Only operations, support and the super admin can take over conversations',
     takeOverBody: 'Noof pauses and Munira gets: “This is Reem from the Nabdi team.” You can hand it back to Noof later.',
   },
 }

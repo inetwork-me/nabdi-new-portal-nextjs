@@ -134,7 +134,7 @@ test('a fixed route renders: new banner', async ({ page }) => {
 
 test('role-only actions stay visible, disabled with the role tooltip', async ({ page }) => {
   await page.goto('ar/settings/team/?as=auditor')
-  const blocked = page.locator(`[data-disabled-reason="${MSG.ar.roleTips.auditor}"]`).filter({ visible: true })
+  const blocked = page.locator('[data-disabled-reason="المشرف العام بس يدعو مشرفين"]').filter({ visible: true })
   await expect(blocked).toBeVisible()
 })
 
@@ -145,4 +145,22 @@ test('sign-in enters the demo and goes to ?next=', async ({ page }) => {
   await page.getByRole('button', { name: 'Verify and sign in' }).click()
   await expect(page).toHaveURL(/\/en\/help\/?$/, { timeout: 15000 })
   await expect(crumb(page)).toHaveText(MSG.en.help.title)
+})
+
+// WAVE10_REVIEW M2: the file C list trails drop «الرئيسية» below 1024 (C 1022:2671 «نوف › المحوّلة»); A/B keep their full trail.
+test('768 crumbs: file C lists = module › tab, no Home; A/B lists keep Home', async ({ page }, info) => {
+  test.skip(info.project.name !== 'tablet', '768 only')
+  const trailText = async () => (await page.locator('[data-slot="dashboard-header"] [data-slot="breadcrumb"]').innerText()).replace(/\s+/g, ' ')
+  for (const [url, trail] of [
+    ['ar/noof/?tab=handed-over', ['نوف', 'المحوّلة']],
+    ['ar/banners/', ['البانرات والعروض', 'الكل']],
+  ]) {
+    await page.goto(url, { waitUntil: 'networkidle' })
+    await expect(crumb(page)).toHaveText(trail[1])
+    const text = await trailText()
+    expect(text, url).not.toContain('الرئيسية')
+    expect(text, url).toContain(trail[0])
+  }
+  await page.goto('ar/providers/', { waitUntil: 'networkidle' })
+  expect(await trailText()).toContain('الرئيسية')
 })

@@ -29,11 +29,14 @@
     "blockedNote": "This button is locked for your role right now (hover it to see why), but this is what it does. Press Next to carry on.",
     "restoreNote": "An earlier tour changed the demo data. Restore it and the tour starts again.",
     "restore": "Restore demo data",
-    "explainedDone": "Some steps were only explained, because their data wasn't there during the tour.",
     "keysHint": "Press → for the next step.",
     "again": "Take it again",
     "allTours": "All tours",
-    "doneTitle": "Nice! Tour finished"
+    "doneTitle": "Nice! Tour finished",
+    "explainedData": "Some steps were only explained, because their data wasn’t there during the tour.",
+    "explainedRole": "Some buttons are locked for your role, so we explained them instead.",
+    "doneRead": "You walked through the steps and saw where everything is. The buttons for other roles were only explained, and nothing changed.",
+    "donePart": "You did the part that’s yours; the rest was only explained."
   },
   "card": {
     "title": "Tours of the portal",

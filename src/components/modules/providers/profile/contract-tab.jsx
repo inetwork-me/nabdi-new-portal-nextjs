@@ -13,6 +13,8 @@ import { arTo } from '@/lib/format'
 import { DEMO_TODAY, fromHijri } from '@/lib/dates'
 import { changeCommission, COMMISSION_ITEMS, commissionHistory, commissionRate, percent, profileOf } from '@/lib/domain/providers'
 import { notify } from '@/components/nabdi/notify'
+import { rememberTrigger } from '@/lib/focus-return'
+import { auditTargetHref } from '@/lib/domain/audit-log'
 import {
   ResponsiveDialog,
   ResponsiveDialogBody,
@@ -42,7 +44,13 @@ export function ContractTab({ provider }) {
     <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
       <div className="flex min-w-0 flex-col gap-6">
         <ContractCard provider={provider} onView={() => setViewing(true)} />
-        <CommissionCard provider={provider} onEdit={() => setEditing(true)} />
+        <CommissionCard
+          provider={provider}
+          onEdit={() => {
+            rememberTrigger('provider-edit-commission') // focus finds the button again if it remounts (WAVE10 m6)
+            setEditing(true)
+          }}
+        />
         <HistoryCard provider={provider} />
       </div>
       <div className="flex min-w-0 flex-col gap-4 max-lg:gap-6">
@@ -138,7 +146,7 @@ function HistoryCard({ provider }) {
     <ChangeHistoryCard
       title={t('history')}
       rows={rows}
-      auditHref={`/settings/audit?q=${encodeURIComponent(provider.id)}`}
+      auditHref={auditTargetHref(provider.id, 'providers')}
       data-slot="commission-history"
       data-tour="commission-history"
     />
@@ -215,7 +223,7 @@ function EditCommission({ provider, open, onOpenChange }) {
           })
         },
       }}
-      auditHref={`/settings/audit?q=${encodeURIComponent(provider.id)}`}
+      auditHref={auditTargetHref(provider.id, 'providers')}
       onConfirm={(s) => {
         const to = Number(s.value) / 100
         const done = changeCommission({ providerId: provider.id, item: s.item || main, to, appliesFrom: s.appliesFrom, reason: String(s.reason ?? '').trim() })

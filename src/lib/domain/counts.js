@@ -9,10 +9,17 @@ export const FIGMA_COUNTS = { providers: 4, charities: 1, bookings: 3, finance: 
 const HOUR = 3600 * 1000
 const len = (a, f) => (a ?? []).filter(f).length
 
-export function ticketsCloseToSla(state, now = DEMO_NOW) {
+/** Open tickets due within the next 6 h (not past due): the Bookings badge and the Dashboard row share this one list. */
+export function ticketsCloseToSlaList(state, now = DEMO_NOW) {
   const t = new Date(now).getTime()
-  return len(state.data.tickets, (x) => x.status !== 'resolved' && x.dueAt && new Date(x.dueAt).getTime() - t > 0 && new Date(x.dueAt).getTime() - t < 6 * HOUR)
+  return (state.data.tickets ?? []).filter((x) => {
+    if (x.status === 'resolved' || !x.dueAt) return false
+    const left = new Date(x.dueAt).getTime() - t
+    return left > 0 && left < 6 * HOUR
+  })
 }
+
+export const ticketsCloseToSla = (state, now = DEMO_NOW) => ticketsCloseToSlaList(state, now).length
 
 /**
  * Providers badge = join requests still in the admin's review: stage new, plus a request whose contract the admin issued

@@ -115,7 +115,7 @@ export function useAuditExport(rows) {
   return { label: t('actions.export'), icon: 'export', size: 'sm', onClick: run, disabledReason: access.reason('audit.export') }
 }
 
-/** Deep link filter (brief §5d «شوف سجل التدقيق», WAVE10 §3.1 #15): `?q=` / `?id=` / `?section=`, applied once per value. */
+/** Deep link filter (brief §5d «شوف سجل التدقيق», WAVE10 §3.1 #15): `?q=` / `?id=` / `?target=` / `?section=`, applied once per value. */
 function AuditQuery({ onApply }) {
   const params = useSearchParams()
   const key = JSON.stringify(auditQueryFilters(params))
@@ -137,7 +137,13 @@ export function AuditSection({ section = 'audit', sections = [], forced } = {}) 
   const [filters, setFilters] = React.useState(AUDIT_DEFAULT_FILTERS)
   const result = React.useMemo(() => auditRows({ data: { audit } }, filters), [audit, filters])
   const exportAction = useAuditExport(result.rows)
-  const set = (k) => (v) => setFilters((f) => ({ ...f, [k]: v?.target ? v.target.value : v }))
+  // Typing in the search box drops a deep link's exact target filter (`?target=`, WAVE10 m9): the box shows what filters.
+  const set = (k) => (v) =>
+    setFilters((f) => {
+      const next = { ...f, [k]: v?.target ? v.target.value : v }
+      if (k === 'q') delete next.target
+      return next
+    })
   const clear = () => setFilters(AUDIT_DEFAULT_FILTERS)
   const changed = (filters.q.trim() ? 1 : 0) + (filters.section !== ALL ? 1 : 0) + (filters.period !== AUDIT_DEFAULT_FILTERS.period ? 1 : 0)
 

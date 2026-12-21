@@ -12,7 +12,7 @@ import { DEMO_TODAY } from '@/lib/dates'
 import { daysBetween } from '@/lib/format'
 import { write } from '@/lib/store/store'
 import { byNewest } from './audit-log'
-import { inProviderReview, navCounts, ticketsCloseToSla } from './counts'
+import { inProviderReview, navCounts, ticketsCloseToSlaList } from './counts'
 import { exceptionsOf } from './finance-tabs'
 import { runStatus, settlementHref, weeklySettlement, weekTotals } from './finance'
 import { handoverSummary } from './noof'
@@ -53,15 +53,6 @@ export const visibleKpis = (kpis, role, matrix) => kpis.filter((k) => (KPI_MODUL
 
 /* ------------------------------------------------------------------ needs attention */
 
-const closeToSla = (state, now) => {
-  const t = new Date(now).getTime()
-  return (state.data.tickets ?? []).filter((x) => {
-    if (x.status === 'resolved' || !x.dueAt) return false
-    const left = new Date(x.dueAt).getTime() - t
-    return left > 0 && left < 6 * HOUR
-  })
-}
-
 /** Row 1 · providers waiting for approval (= the Providers badge). */
 export function providersRow(state, today = DEMO_TODAY) {
   const rows = (state.data.providers ?? []).filter(inProviderReview)
@@ -81,7 +72,7 @@ export function providersRow(state, today = DEMO_TODAY) {
 
 /** Row 2 · «شكاوى مفتوحة» = the Bookings badge (tickets due within 6 h, lead decision 2). */
 export function ticketsRow(state, now = DEMO_NOW) {
-  const list = closeToSla(state, now)
+  const list = ticketsCloseToSlaList(state, now)
   const mins = list.map((x) => minutesLeft(x.dueAt, now))
   return {
     key: 'bookings',
@@ -89,7 +80,7 @@ export function ticketsRow(state, now = DEMO_NOW) {
     icon: 'message-text',
     tone: 'warning',
     href: '/bookings?tab=tickets',
-    count: ticketsCloseToSla(state, now),
+    count: list.length,
     escalated: list.filter((x) => x.status === 'escalated').length,
     nearestMin: mins.length ? Math.min(...mins) : null,
   }
@@ -178,6 +169,20 @@ export function integrationRows(state, role = 'super', matrix = ADMIN_ROLE_CELLS
 export const SENSITIVE_KINDS = new Set(['fee', 'commission', 'limit', 'rule', 'key', 'settings'])
 
 export const canSeeAudit = (role, matrix) => canOpenSettingsSection(role, 'audit', matrix)
+
+/**
+ * What the first-visit Alert promises (WAVE10_REVIEW m7): only the cards this role sees, in page order —
+ * numbers (stat cards) · attention (needs-attention rows) · integrations · trend · changes (recent-changes rows).
+ */
+export function firstVisitParts(state, role = 'super', matrix = ADMIN_ROLE_CELLS) {
+  return [
+    visibleKpis(dashboardKpis(state), role, matrix).length > 0 && 'numbers',
+    needsAttention(state, role, matrix).length > 0 && 'attention',
+    'integrations',
+    'trend',
+    canSeeAudit(role, matrix) && 'changes',
+  ].filter(Boolean)
+}
 
 /** The newest n sensitive audit entries (the Wave 2/3/8 flows put theirs on top when run). */
 export function recentChanges(state, n = 3) {

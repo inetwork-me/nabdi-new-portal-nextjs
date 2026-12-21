@@ -61,7 +61,8 @@ const COPY = {
     savedToast: 'حفظنا التعديلات',
     endedAlert: 'البانر انتهى، تقدر تشوفه بس.',
     exportToast: 'جهّزنا الملف',
-    role: 'المدقق يشوف بس', // the auditor's role tooltip (WAVE10 §3.3e)
+    denyEdit: 'التسويق والمشرف العام بس يسوّون البانرات ويعدّلونها',
+    denyReorder: 'التسويق والمشرف العام بس يرتّبون البانرات',
     previewNote: 'يظهر رابع في ترتيب الرئيسية',
   },
   en: {
@@ -109,7 +110,8 @@ const COPY = {
     savedToast: 'Changes saved',
     endedAlert: 'This banner has ended, so you can only view it.',
     exportToast: 'File ready',
-    role: 'Auditors can only view',
+    denyEdit: 'Only marketing and the super admin can create and edit banners',
+    denyReorder: 'Only marketing and the super admin can reorder banners',
     previewNote: 'shows fourth on Home',
   },
 }
@@ -289,16 +291,16 @@ for (const locale of ['ar', 'en']) {
 
   test(`${locale}: the auditor sees every action disabled with the role reason`, async ({ page }) => {
     await page.goto(`${locale}/banners/?as=auditor`, { waitUntil: 'networkidle' })
-    await expect(slot(page, 'primary')).toHaveAttribute('data-disabled-reason', c.role)
+    await expect(slot(page, 'primary')).toHaveAttribute('data-disabled-reason', c.denyEdit)
     await row(page, 'BN-0214').locator('button[aria-label]:visible').last().click()
     await expect(page.getByRole('menuitem', { name: new RegExp(c.pause) })).toBeDisabled()
     await page.keyboard.press('Escape')
     await page.goto(`${locale}/banners/?tab=active&as=auditor`, { waitUntil: 'networkidle' })
-    await expect(slot(page, 'primary')).toHaveAttribute('data-disabled-reason', c.role)
+    await expect(slot(page, 'primary')).toHaveAttribute('data-disabled-reason', c.denyReorder)
     await expect(page.getByRole('button', { name: new RegExp(c.handle) })).toBeDisabled()
     await page.goto(`${locale}/banners/BN-0214/edit/?as=auditor`, { waitUntil: 'networkidle' })
     await expect(page.getByLabel(c.title, { exact: true })).toBeDisabled()
-    await expect(slot(page, 'primary')).toHaveAttribute('data-disabled-reason', c.role)
+    await expect(slot(page, 'primary')).toHaveAttribute('data-disabled-reason', c.denyEdit)
   })
 }
 

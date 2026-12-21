@@ -13,9 +13,6 @@
     "cancel": "إلغاء",
     "back": "رجوع"
   },
-  "deny": {
-    "auditor": "المدقق يشوف بس"
-  },
   "lineStatus": {
     "ready": "جاهز",
     "onHold": "موقوف",

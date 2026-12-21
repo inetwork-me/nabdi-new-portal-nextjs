@@ -40,7 +40,9 @@ const COPY = {
     mergeToast: 'دمجنا 3 منتجات',
     mergeToastBody: 'تحت قفازات نيتريل M',
     noDuplicates: 'ما فيه منتجات مكررة',
-    auditor: 'المدقق يشوف بس',
+    denyDispute: 'إدارة التوريد والمشرف العام بس يقررون في النزاعات',
+    denyMessage: 'إدارة التوريد والمشرف العام بس يراسلون المزوّدين',
+    denyCatalogue: 'إدارة التوريد والمشرف العام بس يضيفون منتجات للكتالوج',
     notFound: 'ما لقينا هالسجل',
   },
   en: {
@@ -69,7 +71,9 @@ const COPY = {
     mergeToast: '3 items merged',
     mergeToastBody: 'Under Nitrile gloves M',
     noDuplicates: 'No duplicate items',
-    auditor: 'Auditors can only view',
+    denyDispute: 'Only supply admins and the super admin can decide disputes',
+    denyMessage: 'Only supply admins and the super admin can message suppliers',
+    denyCatalogue: 'Only supply admins and the super admin can add catalogue items',
     notFound: 'find this record',
   },
 }
@@ -163,15 +167,15 @@ for (const locale of ['ar', 'en']) {
   test(`${locale}: the auditor sees every action disabled with the role tooltip`, async ({ page }) => {
     await page.goto(`${locale}/supply/disputes/DR-0142/?as=auditor`, { waitUntil: 'networkidle' })
     await expect(primary(page)).toHaveAttribute('aria-disabled', 'true')
-    await expect(primary(page)).toHaveAttribute('data-disabled-reason', c.auditor)
-    if (desktop()) await expect(page.locator('[data-tour="page-secondary"]:visible').first()).toHaveAttribute('data-disabled-reason', c.auditor)
+    await expect(primary(page)).toHaveAttribute('data-disabled-reason', c.denyDispute)
+    if (desktop()) await expect(page.locator('[data-tour="page-secondary"]:visible').first()).toHaveAttribute('data-disabled-reason', c.denyMessage)
     await expect(page.getByTestId('dispute-decision').getByRole('radio').first()).toBeDisabled()
 
     await page.goto(`${locale}/supply/catalogue/?as=auditor`, { waitUntil: 'networkidle' })
-    await expect(primary(page)).toHaveAttribute('data-disabled-reason', c.auditor)
+    await expect(primary(page)).toHaveAttribute('data-disabled-reason', c.denyCatalogue)
     await page.getByTestId('catalogue-duplicates-alert').getByRole('button', { name: c.merge }).click()
     const dialog = page.getByTestId('merge-items-dialog')
-    await expect(dialog.locator('[data-disabled-reason]')).toHaveAttribute('data-disabled-reason', c.auditor)
+    await expect(dialog.locator('[data-disabled-reason]')).toHaveAttribute('data-disabled-reason', c.denyCatalogue)
     await expect(dialog.getByTestId('merge-items-submit')).toHaveCount(0)
   })
 }

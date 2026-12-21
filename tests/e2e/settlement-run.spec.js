@@ -162,7 +162,7 @@ test('ar: ?as=finance prepares, sends for approval, then sees Approve disabled �
 test('ar: ?as=auditor reads only', async ({ page }) => {
   await page.goto(`ar/${RUN}?as=auditor`, { waitUntil: 'networkidle' })
   await expect(primary(page)).toHaveAttribute('aria-disabled', 'true')
-  await expect(primary(page)).toHaveAttribute('data-disabled-reason', 'المدقق يشوف بس')
+  await expect(primary(page)).toHaveAttribute('data-disabled-reason', 'المالية والمدير المالي والمشرف العام بس يجهّزون التسوية')
 })
 
 test('ar: ?fail=wafeq → «ما رحّلنا» → «جرّب مرة ثانية» → posted', async ({ page }) => {

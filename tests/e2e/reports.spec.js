@@ -32,7 +32,7 @@ const COPY = {
     exportedToast: 'جهّزنا التقرير',
     exportedBody: 'بدأ تنزيل تقرير الإيرادات والعمولات لسنة 1448، ووصلتك نسخة على إيميلك.',
     downloadToast: 'بدأ التنزيل',
-    deny: 'هذا الإجراء للمالية والمدير المالي والمدقق والمشرف العام بس',
+    deny: 'المالية والمدير المالي والمدقق والمشرف العام بس يصدّرون التقارير',
   },
   en: {
     tabs: ['1448 so far', '1447', 'Custom period'],
@@ -54,7 +54,7 @@ const COPY = {
     exportedToast: 'Report ready',
     exportedBody: 'The 1448 revenue and commission report is downloading, and a copy is in your email.',
     downloadToast: 'Download started',
-    deny: 'Only finance, the finance manager, auditors and the super admin can do this',
+    deny: 'Only finance, the finance manager, auditors and the super admin can export reports',
   },
 }
 

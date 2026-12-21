@@ -12,6 +12,7 @@
 // - Restore / Cancel invite (Alert 440, §15 gaps) → toast + audit.
 // Every Alert closes on Escape (onEscapeKeyDown, the DS AlertDialog blocks it). Bottom Sheets below md.
 import * as React from 'react'
+import { useFlowFocusReturn } from '@/lib/focus-return'
 import { useTranslations } from 'next-intl'
 import { Link, useRouter } from '@/i18n/navigation'
 import { useStore } from '@/lib/store/use-store'
@@ -176,6 +177,7 @@ export function ChangeRoleFlow({ admin, open, onOpenChange }) {
     return { role: '', reason: '' }
   }, [admin, x.locale])
   const [step, setStep] = React.useState('edit')
+  useFlowFocusReturn(open) // edit → confirm: focus goes back to the opener when the flow closes (WAVE10 m6)
   const [form, setForm] = React.useState(initial)
   const [tried, setTried] = React.useState(false)
   useOpenReset(open, () => {

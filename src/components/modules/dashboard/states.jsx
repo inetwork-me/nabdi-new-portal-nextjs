@@ -9,6 +9,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { primaryRightmost } from '@/lib/reading-order'
 import { endTour } from '@/lib/domain/tour-actions'
 import { seenTour, tourAccess } from '@/lib/domain/tours'
+import { firstVisitParts } from '@/lib/domain/dashboard'
 import { useStore } from '@/lib/store/use-store'
 import { useCurrentUser, useRoleMatrix } from '@/lib/domain/session'
 import { useTourStart } from '@/components/portal/tours/use-tour-start'
@@ -63,6 +64,9 @@ export function DashboardSkeleton() {
 
 const selSeen = (s) => seenTour(s, 'dashboard')
 
+/** «أ، ب، وج» / "a, b and c". */
+const listText = (items, sep, and) => (items.length < 2 ? (items[0] ?? '') : `${items.slice(0, -1).join(sep)}${and}${items[items.length - 1]}`)
+
 /** «ابدأ الجولة» Alert: while this admin (and ?as= view) hasn't finished or dismissed the Dashboard tour. */
 export function FirstVisitAlert() {
   const t = useTranslations('dashboard.firstVisit')
@@ -72,6 +76,7 @@ export function FirstVisitAlert() {
   const matrix = useRoleMatrix()
   const start = useTourStart()
   const tours = useTours()
+  const parts = useStore((st) => firstVisitParts(st, user?.role, matrix).join(','))
   if (seen || !start || !user || tours?.active) return null
   if (tourAccess(user, 'dashboard', matrix) === 'none') return null
   const buttons = primaryRightmost(
@@ -88,7 +93,7 @@ export function FirstVisitAlert() {
   return (
     <Alert variant="info" icon="routing-2" data-slot="dashboard-first-visit">
       <AlertTitle>{t('title')}</AlertTitle>
-      <AlertDescription>{t('body')}</AlertDescription>
+      <AlertDescription>{t('body', { parts: listText(parts.split(',').map((p) => t(`parts.${p}`)), t('sep'), t('and')) })}</AlertDescription>
       <div className="mt-2 flex flex-wrap items-center gap-2">{buttons}</div>
     </Alert>
   )

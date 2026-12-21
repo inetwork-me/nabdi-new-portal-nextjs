@@ -101,8 +101,10 @@ const COPY = {
     linkedShipment: 'الشحنة المرتبطة',
     vat: 'الرسوم شاملة الضريبة · نفس اليوم 19.13 + 2.87 ضريبة · اليوم الثاني 17.39 + 2.61 ضريبة',
     oto: 'اليوم · 9:41 ص',
-    deny: 'المدقق يشوف بس',
-    denyZone: 'هذا الإجراء للمدير المالي والمشرف العام بس',
+    denyNewZone: 'المدير المالي والمشرف العام بس يضيفون مناطق',
+    denySettings: 'التشغيل والمشرف العام بس يعدّلون إعدادات الشحن',
+    denyNotify: 'التشغيل والمشرف العام بس يبلّغون المرضى عن الشحنات',
+    denyZone: 'المدير المالي والمشرف العام بس يضيفون مناطق',
   },
   en: {
     tabs: ['Shipments', 'Late', 'Zones & fees', 'Settings'],
@@ -179,8 +181,10 @@ const COPY = {
     linkedShipment: 'Linked shipment',
     vat: 'Fees include VAT · Same day SAR 19.13 + 2.87 VAT · Next day SAR 17.39 + 2.61 VAT',
     oto: 'Today · 9:41 am',
-    deny: 'Auditors can only view',
-    denyZone: 'Only the finance manager and the super admin can do this',
+    denyNewZone: 'Only the finance manager and the super admin can add zones',
+    denySettings: 'Only operations and the super admin can change shipping settings',
+    denyNotify: 'Only operations and the super admin can notify patients about shipments',
+    denyZone: 'Only the finance manager and the super admin can add zones',
   },
 }
 
@@ -406,11 +410,11 @@ for (const locale of ['ar', 'en']) {
 
   test(`${locale}: ?as=auditor — export open; New zone, Save, Notify disabled with the tooltip`, async ({ page }) => {
     await page.goto(`${locale}/shipping/?tab=zones&as=auditor`, { waitUntil: 'networkidle' })
-    await expect(page.locator('[data-tour="page-primary"]:visible').first()).toHaveAttribute('data-disabled-reason', c.deny)
+    await expect(page.locator('[data-tour="page-primary"]:visible').first()).toHaveAttribute('data-disabled-reason', c.denyNewZone)
     await page.goto(`${locale}/shipping/?tab=settings&as=auditor`, { waitUntil: 'networkidle' })
-    await expect(page.locator('[data-tour="page-primary"]:visible').first()).toHaveAttribute('data-disabled-reason', c.deny)
+    await expect(page.locator('[data-tour="page-primary"]:visible').first()).toHaveAttribute('data-disabled-reason', c.denySettings)
     await page.goto(`${locale}/shipping/SH-90377/?as=auditor`, { waitUntil: 'networkidle' })
-    await expect(page.locator('[data-tour="page-primary"]:visible').first()).toHaveAttribute('data-disabled-reason', c.deny)
+    await expect(page.locator('[data-tour="page-primary"]:visible').first()).toHaveAttribute('data-disabled-reason', c.denyNotify)
     if (isWide(page)) {
       await page.goto(`${locale}/shipping/?as=auditor`, { waitUntil: 'networkidle' })
       const exp = page.locator('[data-tour="page-export"]:visible').first()

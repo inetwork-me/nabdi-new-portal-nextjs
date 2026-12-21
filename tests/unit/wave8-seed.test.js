@@ -323,12 +323,12 @@ describe('roles (flows 18–19)', () => {
     }
     expect(can('finance', 'noof.takeOver')).toBe(false)
   })
-  it('every new action has an AR + EN deny tooltip', () => {
+  it('every new action has an AR + EN tooltip verb', () => {
     const keys = ['shipping.notify', 'shipping.ticket', 'shipping.settings', 'zone.edit', 'zone.new', 'noof.takeOver', 'noof.reply', 'noof.handBack', 'noof.ticket', 'noof.knowledge', 'noof.rules']
     const get = (o, k) => k.split('.').reduce((v, p) => v?.[p], o)
     for (const k of keys) {
-      expect(typeof get(arPages.deny, k), `ar ${k}`).toBe('string')
-      expect(typeof get(enPages.deny, k), `en ${k}`).toBe('string')
+      expect(typeof get(arPages.roleTips.verbs, k), `ar ${k}`).toBe('string')
+      expect(typeof get(enPages.roleTips.verbs, k), `en ${k}`).toBe('string')
     }
   })
 })

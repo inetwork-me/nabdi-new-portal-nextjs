@@ -158,7 +158,9 @@ function RunView({ st }) {
   const reason = (action) => {
     const key = denyOf(role, st, action)
     if (!key) return undefined
-    if (key === 'role') return fa.reason('settlement.prepare') ?? t('deny.role')
+    // Role reasons (auditor, off the prepare roles) → the shared who-can sentence; «يعتمدها المدير المالي» (B 1019:4059)
+    // (the drawn approval tooltip), step and state reasons stay the run's own (WAVE10_REVIEW M1 / m4).
+    if (key === 'role' || key === 'auditor') return fa.reason(action === 'approveTransfer' ? 'settlement.approve' : 'settlement.prepare') ?? undefined
     return t(`deny.${key}`, { to, sex: x.sex(manager) })
   }
 

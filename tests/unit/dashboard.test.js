@@ -205,3 +205,18 @@ describe('Loading after sign-in (lead decision 8)', () => {
     expect(D.justSignedIn(getState())).toBe(false)
   })
 })
+
+describe('first-visit Alert promises only what the role sees (WAVE10_REVIEW m7)', () => {
+  it('parts per role at seed', () => {
+    const s = seedState()
+    const parts = Object.fromEntries(['super', 'operations', 'support', 'finance', 'financeManager', 'marketing', 'supply', 'auditor'].map((r) => [r, D.firstVisitParts(s, r, ADMIN_ROLE_CELLS)]))
+    expect(parts.super).toEqual(['numbers', 'attention', 'integrations', 'trend', 'changes'])
+    expect(parts.marketing).toEqual(['integrations', 'trend'])
+    expect(parts.supply).toEqual(['integrations', 'trend'])
+    for (const l of ['ar', 'en']) for (const k of ['numbers', 'attention', 'integrations', 'trend', 'changes']) expect(json(`${l}/dashboard.json`).firstVisit.parts[k]).toBeTruthy()
+  })
+  it('the escalation line and the count share one list (counts.ticketsCloseToSlaList)', () => {
+    const s = seedState()
+    expect(D.ticketsRow(s).count).toBe(navCounts(s).bookings)
+  })
+})

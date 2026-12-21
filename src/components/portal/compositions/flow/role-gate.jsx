@@ -21,7 +21,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
  * tooltipOpen: controlled and pinned open (Radix closes uncontrolled tooltips when another one opens, so defaultOpen
  * never showed on /ds); it unpins on the first pointer leave, blur, Escape or outside press, then works on hover/focus.
  */
-export function RoleBlocked({ reason, label, tooltipOpen = false, side = 'top', tour, children }) {
+export function RoleBlocked({ reason, label, tooltipOpen = false, side = 'top', tour, className, children, ...rest }) {
   const [open, setOpen] = React.useState(tooltipOpen)
   const [pinned, setPinned] = React.useState(tooltipOpen)
   const unpin = () => {
@@ -41,7 +41,8 @@ export function RoleBlocked({ reason, label, tooltipOpen = false, side = 'top', 
           data-tour={tour}
           onPointerLeave={unpin}
           onBlur={unpin}
-          className="inline-flex rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          {...rest}
+          className={cn('inline-flex rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50', className)}
         >
           {children}
         </span>

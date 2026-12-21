@@ -4,16 +4,14 @@
 // (notifications.matrix), template edit / new (template.edit), test send (template.test), new campaign (campaign.send)
 // = super + marketing; resend / another channel (message.resend) = super + marketing + support. The log export is open
 // to every role that opens Notifications. Never hidden: a role without the right sees the action disabled with the
-// reason as a tooltip; the auditor reads «المدقق يشوف بس».
-import { useTranslations } from 'next-intl'
+// reason as a tooltip; the auditor reads the same who-can sentence (role-tooltips.js).
 import { useAccess } from '@/lib/domain/session'
 import { canExportLog } from '@/lib/domain/notifications'
 
 /** → { role, isAuditor, allowed(key), reason(key) }. key = a roles.js action or 'messages.export'. */
 export function useNotifyAccess() {
-  const t = useTranslations('notifications.deny')
   const { role, can, deny } = useAccess()
   const allowed = (key) => (key === 'messages.export' ? canExportLog(role) : can(key))
-  const reason = (key) => (allowed(key) ? null : (deny(key) ?? t('auditor')))
+  const reason = (key) => (allowed(key) ? null : (deny(key) ?? null))
   return { role, isAuditor: role === 'auditor', allowed, reason }
 }

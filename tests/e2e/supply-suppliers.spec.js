@@ -46,7 +46,11 @@ const COPY = {
     unblock: 'رجّع الشراء',
     unblockedToast: 'رجّعنا الشراء لصيدليات الريحان',
     inviteName: 'شركة الإمداد الأولى للتوريد',
-    auditorGate: 'المدقق يشوف بس',
+    denyReview: 'إدارة التوريد والمشرف العام بس يعتمدون طلبات المزوّدين أو يرفضونها',
+    denySuspend: 'إدارة التوريد والمشرف العام بس يوقفون المزوّدين',
+    denyMessage: 'إدارة التوريد والمشرف العام بس يراسلون المزوّدين',
+    denyBlock: 'إدارة التوريد والمشرف العام بس يوقفون الشراء',
+    denyInvite: 'إدارة التوريد والمشرف العام بس يدعون مزوّدين',
     exportLabel: 'صدّر',
     exportToast: 'جهّزنا الملف',
     otherReason: 'سبب ثاني',
@@ -60,7 +64,11 @@ const COPY = {
     invitedToast: 'أرسلنا الدعوة',
   },
   en: {
-    auditorGate: 'Auditors can only view',
+    denyReview: 'Only supply admins and the super admin can approve or reject supplier requests',
+    denySuspend: 'Only supply admins and the super admin can suspend suppliers',
+    denyMessage: 'Only supply admins and the super admin can message suppliers',
+    denyBlock: 'Only supply admins and the super admin can block buying',
+    denyInvite: 'Only supply admins and the super admin can invite suppliers',
     exportLabel: 'Export',
     exportToast: 'File ready',
     otherReason: 'Another reason',
@@ -316,30 +324,30 @@ for (const locale of ['ar', 'en']) {
   test(`${locale}: ?as=auditor acts on nothing (request, profile, facility, invite)`, async ({ page }) => {
     await page.goto(`${locale}/supply/suppliers/requests/SP-0318/?as=auditor`, { waitUntil: 'networkidle' })
     await expect(slot(page, 'primary')).toHaveAttribute('aria-disabled', 'true')
-    await expect(slot(page, 'primary')).toHaveAttribute('data-disabled-reason', c.auditorGate)
+    await expect(slot(page, 'primary')).toHaveAttribute('data-disabled-reason', c.denyReview)
     // Role-only actions stay visible: the RoleBlocked wrapper (role=button) carries aria-disabled + the reason.
     const verify = docRows(page).nth(2).getByRole('button', { name: c.verify })
     await expect(verify).toHaveAttribute('aria-disabled', 'true')
-    await expect(verify).toHaveAttribute('data-disabled-reason', c.auditorGate)
+    await expect(verify).toHaveAttribute('data-disabled-reason', c.denyReview)
     if (desktop()) await expect(slot(page, 'after')).toHaveAttribute('aria-disabled', 'true')
 
     await page.goto(`${locale}/supply/suppliers/SP-0274/?as=auditor`, { waitUntil: 'networkidle' })
     const suspend = await foldedAction(page, 'after', c.suspend)
     await expect(suspend).toHaveAttribute('aria-disabled', 'true')
     if (desktop()) {
-      await expect(slot(page, 'after')).toHaveAttribute('data-disabled-reason', c.auditorGate)
-      await expect(slot(page, 'secondary')).toHaveAttribute('data-disabled-reason', c.auditorGate)
+      await expect(slot(page, 'after')).toHaveAttribute('data-disabled-reason', c.denySuspend)
+      await expect(slot(page, 'secondary')).toHaveAttribute('data-disabled-reason', c.denyMessage)
     } else await page.keyboard.press('Escape')
 
     await page.goto(`${locale}/supply/facilities/FC-0112/?as=auditor`, { waitUntil: 'networkidle' })
     const block = await foldedAction(page, 'after', c.block)
     await expect(block).toHaveAttribute('aria-disabled', 'true')
-    if (desktop()) await expect(slot(page, 'after')).toHaveAttribute('data-disabled-reason', c.auditorGate)
+    if (desktop()) await expect(slot(page, 'after')).toHaveAttribute('data-disabled-reason', c.denyBlock)
     else await page.keyboard.press('Escape')
 
     await page.goto(`${locale}/supply/suppliers/?as=auditor`, { waitUntil: 'networkidle' })
     await expect(slot(page, 'primary')).toHaveAttribute('aria-disabled', 'true')
-    await expect(slot(page, 'primary')).toHaveAttribute('data-disabled-reason', c.auditorGate)
+    await expect(slot(page, 'primary')).toHaveAttribute('data-disabled-reason', c.denyInvite)
   })
 }
 

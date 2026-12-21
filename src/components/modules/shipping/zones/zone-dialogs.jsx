@@ -12,6 +12,7 @@
 //   (empty = none) + next day Inputs, «يبدأ من» Date Field → ZN-05 → toast «انضافت منطقة القصيم · ZN-05 · تبدأ 15 رجب».
 // Fees are typed in riyals (whole or .50), stored in halalas, VAT-inclusive. Bottom Sheets below md.
 import * as React from 'react'
+import { useFlowFocusReturn } from '@/lib/focus-return'
 import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { addDays, DEMO_TODAY } from '@/lib/dates'
@@ -83,6 +84,7 @@ export function EditZoneFlow({ zone, open, onOpenChange }) {
     }
   }, [zone])
   const [step, setStep] = React.useState('edit')
+  useFlowFocusReturn(open) // edit → confirm: focus goes back to the opener when the flow closes (WAVE10 m6)
   const [form, setForm] = React.useState(initial)
   const [tried, setTried] = React.useState(false)
   const [wasOpen, setWasOpen] = React.useState(false)

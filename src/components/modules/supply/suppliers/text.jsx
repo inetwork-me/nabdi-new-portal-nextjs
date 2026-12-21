@@ -1,7 +1,7 @@
 'use client'
 
 // Display helpers for the Supply suppliers + facilities pages (Wave 6): thin text / badge helpers. Role checks use the
-// one shared hook (`supply/shared/access.js` useSupplyAccess, roles.js keys, «المدقق يشوف بس» for the auditor).
+// one shared hook (`supply/shared/access.js` useSupplyAccess, roles.js keys, the who-can sentence for the auditor too).
 // Dates Hijri as Figma writes them («6 رجب», «12 صفر 1447»); money with ".00" dropped (formatMoney decimals 'auto');
 // ids, %, CR / VAT / IBAN / phones LTR via <Ltr>.
 import * as React from 'react'

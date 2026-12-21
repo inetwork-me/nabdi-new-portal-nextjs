@@ -188,7 +188,7 @@ describe('tours: roles', () => {
       const expected = TOUR_FLOWS.filter((f) => f.roles.includes(role)).map((f) => f.key)
       expect(keys(role), role).toEqual(expected)
     }
-    expect(keys('auditor')).toEqual(['sign-in', 'provider-commission', 'team', 'reports', 'alerts-help', 'dashboard'])
+    expect(keys('auditor')).toEqual(['sign-in', 'team', 'reports', 'alerts-help', 'dashboard']) // flow 4 = finance manager, super (WAVE10_REVIEW m8)
     expect(keys('marketing')).toEqual(['sign-in', 'banner', 'template', 'campaign', 'alerts-help', 'dashboard'])
   })
 
@@ -207,7 +207,6 @@ describe('tours: roles', () => {
 
   it('read roles walk through: no confirm (gone) steps and nothing they can’t do', () => {
     const reads = [
-      ['auditor', 'provider-commission'],
       ['auditor', 'team'],
       ['operations', 'user'],
       ['finance', 'settlement-approve'],
@@ -218,6 +217,8 @@ describe('tours: roles', () => {
       const plan = planTour(TOUR_BY_KEY[key], u, tourTokens(s, u), s.data.roleMatrix)
       expect(plan.filter((p) => p.advanceOn === 'gone').map((p) => p.key), `${role} ${key}`).toEqual([])
       for (const p of plan) if (p.needs && !p.needs.startsWith('!')) expect(can(role, p.needs, s.data.roleMatrix), `${role} ${key}.${p.key}`).toBe(true)
+      // Never «اضغط» on a locked control: a read walk-through has no click steps on role-gated controls (m8).
+      expect(plan.filter((p) => p.advanceOn === 'click' && p.key !== 'row').map((p) => p.key), `${role} ${key}`).toEqual([])
     }
   })
 
@@ -234,6 +235,12 @@ describe('tours: roles', () => {
     expect(plan('finance', 'refund')).toContain('approveConfirm')
     expect(plan('auditor', 'dashboard')).toContain('changes')
     expect(plan('marketing', 'dashboard')).toContain('changesLocked')
+    // m7: no stat cards / rows for marketing → the tour starts at the (empty) Needs attention card.
+    expect(plan('marketing', 'dashboard').slice(0, 2)).toEqual(['attentionEmpty', 'integrations'])
+    expect(plan('marketing', 'dashboard')).toContain('inviteRead')
+    expect(plan('super', 'dashboard').slice(0, 4)).toEqual(['stats', 'attention', 'row', 'back'])
+    expect(plan('support', 'refund')).toContain('approveRead')
+    expect(plan('auditor', 'team')).toEqual(expect.arrayContaining(['inviteRead', 'roleRead', 'matrixRead']))
   })
 
   it('a role switched with ?as= sees its own list', () => {
@@ -273,8 +280,8 @@ describe('tours: Help card and «جولة سريعة»', () => {
     const s2 = seed()
     s2.session.asRole = 'auditor'
     const aud = tourCard(s2)
-    expect(aud.total).toBe(6)
-    expect(aud.groups.flatMap((g) => g.tours.map((r) => r.key))).toEqual(['sign-in', 'provider-commission', 'team', 'reports', 'alerts-help', 'dashboard'])
+    expect(aud.total).toBe(5)
+    expect(aud.groups.flatMap((g) => g.tours.map((r) => r.key))).toEqual(['sign-in', 'team', 'reports', 'alerts-help', 'dashboard'])
     expect(aud.groups.flatMap((g) => g.tours).find((r) => r.key === 'team').steps).toBeLessThan(team.steps)
   })
 

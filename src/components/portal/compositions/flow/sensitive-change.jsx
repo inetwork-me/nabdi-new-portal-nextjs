@@ -14,6 +14,7 @@ import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { formatGregorian } from '@/lib/dates'
 import { cn } from '@/lib/utils'
+import { useFlowFocusReturn } from '@/lib/focus-return'
 import { Link } from '@/i18n/navigation'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import {
@@ -130,6 +131,8 @@ export function SensitiveChange({
   const [reasonValue, setReasonValue] = React.useState(reason.initialOption ?? '')
   const [text, setText] = React.useState(reason.initial ?? '')
   const [tried, setTried] = React.useState(false)
+  // Edit → confirm are two overlays: focus goes back to the control that opened the flow when it closes (WAVE10 m6).
+  useFlowFocusReturn(open)
 
   // Reset to the first step (and the initial values) whenever the flow opens.
   const [wasOpen, setWasOpen] = React.useState(open)

@@ -4,17 +4,15 @@
 // finance manager), settlement.approve (finance manager only: «يعتمدها المدير المالي»), settlement.message (super ·
 // finance · finance manager), rules.edit (super · finance manager), offNabdi.decide (super · finance · finance manager),
 // report.export (+ auditor). Never hidden: a role without the right sees the action disabled with the reason as a
-// tooltip. The auditor acts on nothing (export only) and reads «المدقق يشوف بس» / "Auditors can only view".
-import { useTranslations } from 'next-intl'
+// tooltip. The auditor acts on nothing (export only) and reads the same who-can sentence (role-tooltips.js).
 import { useAccess } from '@/lib/domain/session'
 
 export const FINANCE_ACTIONS = ['settlement.prepare', 'settlement.approve', 'settlement.message', 'rules.edit', 'offNabdi.decide', 'report.export']
 
 /** → { role, isAuditor, allowed(key), reason(key) }. key = a roles.js action. reason = null when allowed. */
 export function useFinanceAccess() {
-  const t = useTranslations('finance.deny')
   const { role, can, deny } = useAccess()
   const allowed = (key) => can(key)
-  const reason = (key) => (allowed(key) ? null : (deny(key) ?? t('auditor')))
+  const reason = (key) => (allowed(key) ? null : (deny(key) ?? null))
   return { role, isAuditor: role === 'auditor', allowed, reason }
 }

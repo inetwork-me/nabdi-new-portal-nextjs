@@ -68,7 +68,9 @@ const COPY = {
     resentToast: 'انرسلت بالنصية',
     otherSend: 'أرسلها',
     appWord: 'التطبيق',
-    deny: 'المدقق يشوف بس',
+    denyMatrix: 'التسويق والمشرف العام بس يعدّلون مصفوفة الإشعارات',
+    denyTemplate: 'التسويق والمشرف العام بس يعدّلون القوالب',
+    denyResend: 'الدعم والتسويق والمشرف العام بس يعيدون إرسال الرسائل',
   },
   en: {
     tabs: ['Matrix', 'Templates', 'Campaigns', 'Send log'],
@@ -119,7 +121,9 @@ const COPY = {
     resentToast: 'Sent by SMS',
     otherSend: 'Send it',
     appWord: 'in the app',
-    deny: 'Auditors can only view',
+    denyMatrix: 'Only marketing and the super admin can change the notification matrix',
+    denyTemplate: 'Only marketing and the super admin can edit templates',
+    denyResend: 'Only support, marketing and the super admin can resend messages',
   },
 }
 
@@ -263,15 +267,15 @@ for (const locale of ['ar', 'en']) {
     const root = page.locator('[data-slot="notify-matrix"]:visible').first()
     await expect(root.getByRole('checkbox', { name: c.reminderEmail })).toBeDisabled()
     const wide = (page.viewportSize()?.width ?? 1440) >= 1024
-    if (wide) await expect(page.locator('[data-tour="page-secondary"]:visible').first()).toHaveAttribute('data-disabled-reason', c.deny)
+    if (wide) await expect(page.locator('[data-tour="page-secondary"]:visible').first()).toHaveAttribute('data-disabled-reason', c.denyMatrix)
     await page.goto(`${locale}/notifications/?tab=templates&as=auditor`, { waitUntil: 'networkidle' })
-    await expect(page.locator('[data-tour="page-primary"]:visible').first()).toHaveAttribute('data-disabled-reason', c.deny)
+    await expect(page.locator('[data-tour="page-primary"]:visible').first()).toHaveAttribute('data-disabled-reason', c.denyTemplate)
     // S3: the read-only editor's channel checkboxes are disabled too.
     await page.goto(`${locale}/notifications/templates/TP-021/?as=auditor`, { waitUntil: 'networkidle' })
     const boxes = page.locator('[data-slot="template-page"]:visible [role="checkbox"]')
     await expect(boxes).toHaveCount(4)
     for (let i = 0; i < 4; i++) await expect(boxes.nth(i)).toBeDisabled()
     await page.goto(`${locale}/notifications/messages/MS-7731902/?as=auditor`, { waitUntil: 'networkidle' })
-    await expect(page.locator('[data-tour="page-primary"]:visible').first()).toHaveAttribute('data-disabled-reason', c.deny)
+    await expect(page.locator('[data-tour="page-primary"]:visible').first()).toHaveAttribute('data-disabled-reason', c.denyResend)
   })
 }

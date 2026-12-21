@@ -52,7 +52,7 @@ const COPY = {
     declinedToastBody: 'We told Sara Al-Anazi to reply to Noura',
     declineReason: 'The visit was completed per the team’s report',
     deny: 'Finance approves this: the amount is above SAR 500',
-    denyRole: 'Only Finance, the finance manager and the super admin approve refunds',
+    denyRole: 'Only finance, the finance manager and the super admin can approve this refund',
     faultTitleOff: 'Charge it to Nabdi?',
     faultConfirmOff: 'Charge Nabdi',
     faultToastOff: 'Now charged to Nabdi',

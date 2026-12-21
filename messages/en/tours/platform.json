@@ -53,7 +53,8 @@
         "title": "Shipping settings",
         "text": "This is the order cut-off for same-day delivery and the carrier rules. Any change is saved with Save settings. Press Next."
       }
-    }
+    },
+    "donePart": "You changed a zone fee; it’s in the audit log. Shipment notices and shipping settings are for operations and the super admin."
   },
   "noof": {
     "title": "Take over a chat from Noof",
@@ -203,7 +204,8 @@
         "title": "Noof for Supply",
         "text": "These are the stock assistant settings: when Noof suggests a refill, the near-expiry alert and the price comparison. Press Next."
       }
-    }
+    },
+    "donePart": "You saw the disputes and the supplier settlement. Deciding, changing the commission and the catalogue are for supply admins and the super admin; you follow the transfer with the finance settlements."
   },
   "team": {
     "title": "Manage the admin team",
@@ -262,8 +264,17 @@
         "title": "Change details",
         "text": "Open any row to see before and after, who made the change and when.",
         "missing": "Nothing matches that search. Clear it to see every change."
+      },
+      "inviteRead": {
+        "title": "Inviting an admin",
+        "text": "This is where the super admin invites new admins. It’s locked for your role; hover it to see why. Press Next."
+      },
+      "roleRead": {
+        "title": "Changing the role",
+        "text": "This is an admin’s page. This is where the super admin changes their role and writes the reason; the change lands in the audit log. It’s locked for your role. Press Next."
       }
-    }
+    },
+    "doneRead": "You walked through the team, permissions and the audit log. Inviting and changing roles and permissions are for the super admin; nothing changed."
   },
   "platform": {
     "title": "Set up the platform",
@@ -406,11 +417,19 @@
       },
       "invite": {
         "title": "Invite a provider",
-        "text": "Invite a new provider from here. If your role can’t invite providers, the button is locked; hover it to see why. Press Next."
+        "text": "Invite a new provider from here. Press Next."
       },
       "menu": {
         "title": "Your menu",
         "text": "Your menu opens your profile, Settings and Help, and signs you out. In the demo, “View as…” shows you the portal as another role."
+      },
+      "attentionEmpty": {
+        "title": "Needs your attention",
+        "text": "What’s waiting on you shows here, most important first. Nothing is waiting for you right now. Press Next."
+      },
+      "inviteRead": {
+        "title": "Invite a provider",
+        "text": "This is where operations and the super admin invite new providers. It’s locked for your role; hover it to see why. Press Next."
       }
     }
   }

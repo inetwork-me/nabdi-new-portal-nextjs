@@ -37,9 +37,6 @@
     "openFacility": "Open facility",
     "showMore": "Show {num} more"
   },
-  "deny": {
-    "auditor": "Auditors can only view"
-  },
   "status": {
     "facilities": {
       "buyingBlocked": "Buying blocked"

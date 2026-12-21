@@ -10,6 +10,8 @@
 // The shared SensitiveChange has no switch rows, so this dialog pair is composed here from the same DS parts (Dialog +
 // Choice Row switches + Currency inputs + Hijri Date Field + Textarea + Info alert; AlertDialog with «شوف سجل التدقيق»).
 import * as React from 'react'
+import { useFlowFocusReturn } from '@/lib/focus-return'
+import { auditTargetHref } from '@/lib/domain/audit-log'
 import { useLocale, useTranslations } from 'next-intl'
 import { arTo } from '@/lib/format'
 import { DEMO_TODAY, formatGregorian, fromHijri } from '@/lib/dates'
@@ -104,7 +106,7 @@ function ChangeLogCard({ charity }) {
     <Card data-slot="settings-log" className={`${FLOW_CARD} h-full`}>
       <FlowCardHead
         title={t('log.title')}
-        action={<FlowAction action={{ label: t('log.audit'), icon: 'clipboard-text', variant: 'outline', size: 'sm', href: `/settings/audit?q=${encodeURIComponent(charity.id)}` }} />}
+        action={<FlowAction action={{ label: t('log.audit'), icon: 'clipboard-text', variant: 'outline', size: 'sm', href: auditTargetHref(charity.id, 'charities') }} />}
       />
       {rows.length ? (
         <div className="overflow-hidden rounded-lg border border-border">
@@ -172,6 +174,7 @@ function EditSettings({ charity, open, onOpenChange }) {
     [current.commission, current.hold, current.caseLimit, drawn, t],
   )
   const [step, setStep] = React.useState('edit')
+  useFlowFocusReturn(open) // edit → confirm: focus goes back to the opener when the flow closes (WAVE10 m6)
   const [form, setForm] = React.useState(initial)
   const [tried, setTried] = React.useState(false)
   const [wasOpen, setWasOpen] = React.useState(open)
@@ -294,7 +297,7 @@ function EditSettings({ charity, open, onOpenChange }) {
             <AlertDialogTitle>{t('confirmTitle')}</AlertDialogTitle>
             <AlertDialogDescription>{body}</AlertDialogDescription>
             <Button variant="link" size="sm" asChild className="self-start px-0">
-              <Link href={`/settings/audit?q=${encodeURIComponent(charity.id)}`}>{tf('auditLink')}</Link>
+              <Link href={auditTargetHref(charity.id, 'charities')}>{tf('auditLink')}</Link>
             </Button>
           </AlertDialogHeader>
           <AlertDialogFooter>

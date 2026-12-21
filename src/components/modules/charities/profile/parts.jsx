@@ -7,6 +7,7 @@
 // Charity Portal, so the Sheet has no link out and no actions; no ⋯ menu either (its content is not drawn).
 // Beneficiaries show as «مستفيد 4471», never a name.
 import * as React from 'react'
+import { firstVisible, openerTargets, restoreFocus } from '@/lib/focus-return'
 import { useTranslations } from 'next-intl'
 import { CASE_TONE, settingsAt } from '@/lib/domain/charities'
 import { Icon } from '@/components/icons'
@@ -105,7 +106,7 @@ export function CaseCards({ rows, label, className, onOpen }) {
                   // The whole card opens the case Sheet (stretched button, 44 px+ target, focus ring on the card).
                   <button
                     type="button"
-                    onClick={() => onOpen(k)}
+                    onClick={(e) => onOpen(k, e.currentTarget)}
                     aria-label={t('sheet.open', { id: k.id, title: x.pick(k.title) })}
                     aria-haspopup="dialog"
                     className="text-start type-label text-foreground outline-none after:absolute after:inset-0 after:rounded-xl after:content-[''] focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50"
@@ -138,7 +139,7 @@ export function CaseCards({ rows, label, className, onOpen }) {
  * Case summary Sheet (read-only; WAVE10 §3.1 #9). DS Sheet at the end side ≥ 768, Bottom Sheet below (ResponsiveDialog).
  * item = a case row { id, title, beneficiary, provider, city, on, status, amount }; charity = the profile's charity.
  */
-export function CaseSheet({ item, charity, open, onOpenChange }) {
+export function CaseSheet({ item, charity, open, onOpenChange, onCloseAutoFocus }) {
   const t = useTranslations('charities.profile.cases')
   const x = useCharityText()
   const k = item
@@ -156,7 +157,7 @@ export function CaseSheet({ item, charity, open, onOpenChange }) {
     : []
   return (
     <ResponsiveDialog kind="sheet" open={open && Boolean(k)} onOpenChange={onOpenChange}>
-      <ResponsiveDialogContent data-slot="case-sheet" data-case={k?.id}>
+      <ResponsiveDialogContent data-slot="case-sheet" data-case={k?.id} onCloseAutoFocus={onCloseAutoFocus}>
         <ResponsiveDialogHeader>
           <ResponsiveDialogTitle>{k ? x.pick(k.title) : ''}</ResponsiveDialogTitle>
           <ResponsiveDialogDescription>{k ? <CaseMeta item={k} /> : null}</ResponsiveDialogDescription>
@@ -179,11 +180,22 @@ export function CaseSheet({ item, charity, open, onOpenChange }) {
 export function useCaseSheet(charity) {
   const [item, setItem] = React.useState(null)
   const [open, setOpen] = React.useState(false)
-  const show = React.useCallback((k) => {
+  // The row / card that opened the Sheet gets focus back when it closes (WAVE10 m6): the element focused at open (the
+  // focusable table row or the card's button), else its twin by data-row if the list re-rendered.
+  const opener = React.useRef([])
+  const show = React.useCallback((k, el) => {
+    opener.current = [el, ...openerTargets(), `[data-row="${CSS.escape(k.id)}"][tabindex]`, `[data-row="${CSS.escape(k.id)}"] button`]
     setItem(k)
     setOpen(true)
   }, [])
-  return { open: show, sheet: <CaseSheet item={item} charity={charity} open={open} onOpenChange={setOpen} /> }
+  const onCloseAutoFocus = React.useCallback((e) => {
+    e.preventDefault()
+    const targets = opener.current
+    opener.current = []
+    firstVisible(targets)?.focus({ preventScroll: true })
+    restoreFocus(targets) // again after the Sheet's exit settles, if focus fell to <body>
+  }, [])
+  return { open: show, sheet: <CaseSheet item={item} charity={charity} open={open} onOpenChange={setOpen} onCloseAutoFocus={onCloseAutoFocus} /> }
 }
 
 /** «العمولة والحجز» (4 rows, values in force today). action: the card-head button (Commission tab only). */

@@ -44,7 +44,9 @@ const COPY = {
     noofLocked: 'مقفلة لكل المنشآت وما يقدر أحد يشغّلها',
     noofToast: 'حفظنا إعدادات نوف',
     noofToastBody: 'تبدأ من فحص بكرة الصبح',
-    auditor: 'المدقق يشوف بس',
+    denyCommission: 'إدارة التوريد والمشرف العام بس يغيّرون عمولة التوريد',
+    denyNoof: 'إدارة التوريد والمشرف العام بس يغيّرون إعدادات نوف للتوريد',
+    denyMessage: 'إدارة التوريد والمشرف العام بس يراسلون المزوّدين',
   },
   en: {
     section: 'Section',
@@ -75,7 +77,9 @@ const COPY = {
     noofLocked: 'Locked for every facility and no one can switch it on',
     noofToast: 'Noof settings saved',
     noofToastBody: "From tomorrow morning's check",
-    auditor: 'Auditors can only view',
+    denyCommission: 'Only supply admins and the super admin can change the Supply commission',
+    denyNoof: 'Only supply admins and the super admin can change Noof for Supply settings',
+    denyMessage: 'Only supply admins and the super admin can message suppliers',
   },
 }
 
@@ -207,15 +211,15 @@ for (const locale of ['ar', 'en']) {
     expect(state.data.audit.find((a) => a.id === state.data.supplyNoof.auditId)?.action).toBe('supply.noof')
   })
 
-  test(`${locale}: ?as=auditor reads Supply: actions disabled with «المدقق يشوف بس», export stays open`, async ({ page }) => {
+  test(`${locale}: ?as=auditor reads Supply: actions disabled with the who-can tooltip, export stays open`, async ({ page }) => {
     await page.goto(`${locale}/supply/commissions/?as=auditor`, { waitUntil: 'networkidle' })
     await expect(primary(page)).toHaveAttribute('aria-disabled', 'true')
-    await expect(primary(page)).toHaveAttribute('data-disabled-reason', c.auditor)
+    await expect(primary(page)).toHaveAttribute('data-disabled-reason', c.denyCommission)
     if (isDesktop()) await expect(exportBtn(page)).not.toHaveAttribute('aria-disabled', 'true')
     await page.goto(`${locale}/supply/noof/?as=auditor`, { waitUntil: 'networkidle' })
-    await expect(primary(page)).toHaveAttribute('data-disabled-reason', c.auditor)
+    await expect(primary(page)).toHaveAttribute('data-disabled-reason', c.denyNoof)
     await expect(page.locator('[data-setting="refillSuggestions"]:visible').getByRole('switch')).toBeDisabled()
     await page.goto(`${locale}/supply/orders/SO-20488/?as=auditor`, { waitUntil: 'networkidle' })
-    await expect(page.locator('[data-tour="page-secondary"]:visible').first()).toHaveAttribute('data-disabled-reason', c.auditor)
+    await expect(page.locator('[data-tour="page-secondary"]:visible').first()).toHaveAttribute('data-disabled-reason', c.denyMessage)
   })
 }

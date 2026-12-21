@@ -136,7 +136,8 @@
         "title": "Suggested commission",
         "text": "This is the provider’s suggested commission. If it needs to be above the template rate, your approval is what lets the contract go out. Press Next."
       }
-    }
+    },
+    "donePart": "You saw where the contract and its commission are issued. A commission above the template is yours to allow; the rest is for operations and the super admin."
   },
   "provider-commission": {
     "title": "Change a provider’s commission",
@@ -151,10 +152,6 @@
       "edit": {
         "title": "Edit commission",
         "text": "Press “Edit commission”."
-      },
-      "editRead": {
-        "title": "Editing the commission",
-        "text": "Only the finance manager and super admins can use this button. Hover it to see why. Press Next."
       },
       "rate": {
         "title": "New rate",
@@ -216,7 +213,8 @@
         "title": "Confirm",
         "text": "Press “Reactivate provider”. They show on Nabdi again right away."
       }
-    }
+    },
+    "donePart": "You messaged the provider and saw where they’re suspended and reactivated. Suspending is for operations and the super admin."
   },
   "charity": {
     "title": "Approve a charity and edit its settings",
@@ -282,7 +280,8 @@
         "title": "Suspending a charity",
         "text": "If you need to, “Suspend charity” asks for a reason, and its cases pause until you reactivate it. Press Next."
       }
-    }
+    },
+    "donePart": "You scheduled the charity’s commission and settings change; it’s in the audit log. Inviting and approving are for operations and the super admin."
   },
   "user": {
     "title": "Handle a user account",
@@ -334,8 +333,18 @@
       "unblockConfirm": {
         "title": "Confirm",
         "text": "Press Lift block in the confirmation. They can book again right away."
+      },
+      "adjustRead": {
+        "title": "Adjusting points",
+        "text": "This is where support and the super admin add or take off points. It’s locked for your role; hover it to see why. Press Next."
+      },
+      "blockRead": {
+        "title": "Blocking a user",
+        "text": "This is where support and the super admin block a user; a block cancels their upcoming bookings. It’s locked for your role. Press Next.",
+        "missing": "On smaller screens Block user is under ⋯."
       }
-    }
+    },
+    "doneRead": "You walked through a user’s profile and points. Adjusting points and blocking are for support and the super admin; nothing changed."
   },
   "user-message": {
     "title": "Message a user or a group",
@@ -396,7 +405,7 @@
       },
       "message": {
         "title": "Message the patient",
-        "text": "Click Message patient.",
+        "text": "Press Message patient. On small screens, open ⋯ and pick Message patient from it.",
         "missing": "On smaller screens it's under ⋯."
       },
       "channels": {
@@ -501,12 +510,17 @@
       },
       "approve": {
         "title": "Approve refund",
-        "text": "Click Approve refund. If it's locked for you, hover it to see who approves this amount."
+        "text": "Press Approve refund."
       },
       "approveConfirm": {
         "title": "Confirm",
         "text": "Press Approve refund in the confirmation. The money goes back and the approval is written to the audit log."
+      },
+      "approveRead": {
+        "title": "Approving the refund",
+        "text": "This amount is above your limit, so the approve button is locked for you. Hover it to see who approves it. Press Next."
       }
-    }
+    },
+    "donePart": "You requested a refund and saw the approval ladder. Support approves up to SAR 500, Finance up to SAR 2,000, and the finance manager above."
   }
 }

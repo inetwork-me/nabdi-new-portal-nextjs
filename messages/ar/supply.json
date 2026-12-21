@@ -37,9 +37,6 @@
     "openFacility": "افتح المنشأة",
     "showMore": "اعرض {num} زيادة"
   },
-  "deny": {
-    "auditor": "المدقق يشوف بس"
-  },
   "status": {
     "facilities": {
       "buyingBlocked": "موقوف الشراء"

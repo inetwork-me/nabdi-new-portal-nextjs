@@ -1,7 +1,7 @@
 'use client'
 
 // Display + access helpers for the Points & commissions tab. Ltr and the role reasons come from finance/shared
-// (useFinanceAccess: finance.deny.rules.edit / offNabdi.decide, «المدقق يشوف بس» for the auditor); the text helpers
+// (useFinanceAccess: finance.deny.rules.edit / offNabdi.decide, the who-can sentence for the auditor too); the text helpers
 // below add what this tab needs (Hijri with weekday, months words, «ل» + name).
 // Hijri first («6 رجب», «18 رجب 1448»), Gregorian twin («27 ديسمبر 2026» / "27 Dec 2026"), money in halalas, Latin
 // digits, percents and amounts LTR (<bdi dir="ltr">) inside Arabic.

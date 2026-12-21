@@ -80,7 +80,17 @@ function ReportsBody({ tab, range, forced }) {
   const { t } = x
   const access = useAccess()
   const ready = useFirstLoad()
-  const [chooseOpen, setChooseOpen] = React.useState(false)
+  const [chooseOpen, setChooseOpenState] = React.useState(false)
+  // Closing Choose period returns focus to «فترة مخصّصة», and Radix Tabs activate a tab on focus: without this guard
+  // that focus reopened the dialog at once, so Esc and Cancel looked dead (WAVE10_REVIEW m2).
+  const closedAt = React.useRef(0)
+  const setChooseOpen = React.useCallback((v) => {
+    if (!v) closedAt.current = Date.now()
+    setChooseOpenState(v)
+  }, [])
+  const openChoose = React.useCallback(() => {
+    if (Date.now() - closedAt.current > 400) setChooseOpenState(true)
+  }, [])
   const [exportOpen, setExportOpen] = React.useState(false)
   const [retried, setRetried] = React.useState(false)
   const period = React.useMemo(() => reportPeriod(tab, range ?? {}), [tab, range])
@@ -98,7 +108,7 @@ function ReportsBody({ tab, range, forced }) {
   const state = forced === 'error' && !retried ? 'error' : forced === 'loading' || !ready ? 'loading' : report.empty ? 'empty' : 'ready'
   return (
     <>
-      <TabsRowWithCustom tabs={tabs} value={tab} label={t('tabsLabel')} actions={actions} onCustom={() => setChooseOpen(true)} />
+      <TabsRowWithCustom tabs={tabs} value={tab} label={t('tabsLabel')} actions={actions} onCustom={openChoose} />
       {state === 'loading' ? (
         <ReportsLoading />
       ) : (
@@ -129,7 +139,16 @@ function TabsRowWithCustom({ tabs, value, label, actions, onCustom }) {
     if (v === 'custom') return onCustom()
     router.push(`/reports?period=${v}`)
   }
-  return <TabsRow tabs={tabs} value={value} label={label} actions={actions} onValueChange={change} />
+  // Pressing «فترة مخصّصة» while it is already the active tab opens Choose period again (Radix calls onValueChange only on
+  // a change), so a closed dialog is never a dead end (tours step back here on Esc: WAVE10_REVIEW B1 / m2).
+  const again = (e) => {
+    if (value === 'custom' && e.target instanceof Element && e.target.closest('[data-tour="tab-custom"]')) onCustom()
+  }
+  return (
+    <div className="contents" onClick={again}>
+      <TabsRow tabs={tabs} value={value} label={label} actions={actions} onValueChange={change} />
+    </div>
+  )
 }
 
 /* ------------------------------------------------------------------ states */

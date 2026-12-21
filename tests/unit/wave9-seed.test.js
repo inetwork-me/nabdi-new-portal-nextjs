@@ -441,7 +441,7 @@ describe('namespaces and routes', () => {
     }
     expect(keys(json('en/settings.json'))).toEqual(keys(json('ar/settings.json')))
     // Role tooltips moved to one group (WAVE10 §3.3e): pages.roleTips; settings.deny keeps the state reasons.
-    expect(json('ar/pages.json').roleTips.only).toBe('هذا الإجراء {roles} بس')
+    expect(json('ar/pages.json').roleTips.only).toBe('{roles} بس {verb}')
     expect(json('en/settings.json').deny.lastSuper).toBeTypeOf('string')
     expect(json('ar/data.json').city.khamis).toBe('خميس مشيط')
     expect(keys(json('en/data.json').region)).toEqual(keys(json('ar/data.json').region))
@@ -459,7 +459,7 @@ describe('namespaces and routes', () => {
     expect(detailParent('admin')).toBe('/settings/team')
     expect(DETAILS.admin.named).toBe(true)
     const pages = json('ar/pages.json')
-    for (const k of ['roles.matrix', 'city.edit', 'invoice.edit', 'audit.export', 'admin.invite']) expect(k.split('.').reduce((o, p) => o?.[p], pages.deny), k).toBeTruthy()
+    for (const k of ['roles.matrix', 'city.edit', 'invoice.edit', 'audit.export', 'admin.invite']) expect(k.split('.').reduce((o, p) => o?.[p], pages.roleTips.verbs), k).toBeTruthy()
     expect(ROUTE_IDS.audit()).toContain('AU-20871')
     expect(ROUTE_IDS.admins()).toHaveLength(10)
   })

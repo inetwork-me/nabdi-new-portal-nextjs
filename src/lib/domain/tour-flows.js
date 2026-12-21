@@ -44,8 +44,7 @@ export const TOUR_FLOWS = [
     routes: ['/providers/requests/:id'],
     seed: true,
   }),
-  F(4, 'provider-commission', 'providers', 'providers', ['financeManager', 'super', 'auditor'], {
-    scopes: { auditor: 'read' },
+  F(4, 'provider-commission', 'providers', 'providers', ['financeManager', 'super'], {
     abilities: ['provider.commission'],
     routes: ['/providers/:id?tab=contract'],
     seed: true,

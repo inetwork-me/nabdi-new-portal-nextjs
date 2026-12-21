@@ -1,7 +1,7 @@
 // Wave 1 route map (brief §5c, WAVE1_MAP §4–5): every module's page top (tabs / side sections + page actions) and every
 // detail route, as placeholders until the module's own wave (brief §8). Labels live in messages/<locale>/pages.json.
-// Action spec: { label (pages key), icon, compactIcon, href, action (roles.js ACTIONS key) | roles + deny }.
-//   action / roles → a role without the right sees the button disabled with the tooltip pages.deny.<action|deny>
+// Action spec: { label (pages key), icon, compactIcon, href, action (roles.js ACTIONS key) }.
+//   action / roles → a role without the right sees the button disabled with the role tooltip (role-tooltips.js)
 //   (brief §6b: never hidden). No href → a "coming soon" toast until the module's wave wires it.
 
 const EXPORT = { label: 'common.export', icon: 'export' }

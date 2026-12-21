@@ -18,9 +18,6 @@
     "export": "Export",
     "options": "Options for {name}"
   },
-  "deny": {
-    "auditor": "Auditors can only view"
-  },
   "channels": {
     "app": "App",
     "sms": "SMS",

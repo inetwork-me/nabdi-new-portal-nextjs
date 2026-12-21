@@ -24,7 +24,7 @@ import { primaryRightmost } from '@/lib/reading-order'
 import { pick } from '@/lib/format'
 import { ROLE_LABELS } from '@/lib/domain/roles'
 import { currentUser, roleMatrix } from '@/lib/domain/session'
-import { TOURS, TOUR_BY_KEY, activeTour, tourKeysFor, tourRoles, tourUserKey } from '@/lib/domain/tours'
+import { TOURS, TOUR_BY_KEY, activeTour, tourAccess, tourKeysFor, tourRoles, tourUserKey } from '@/lib/domain/tours'
 import { endTour, restoreDemo, startTour, stepTour } from '@/lib/domain/tour-actions'
 import { useStore, useHydrated } from '@/lib/store/use-store'
 import { IconTile } from '@/components/portal/icon-tile'
@@ -71,6 +71,9 @@ export function useTourText(key) {
     summary: t.has(`${key}.summary`) ? t(`${key}.summary`) : null,
     title: t(`${key}.title`),
     done: t.has(`${key}.done`) ? t(`${key}.done`) : t('ui.finished.body'),
+    // What the role actually did (WAVE10_REVIEW m1): a read walk-through / a part run never claims the full task's writes.
+    doneRead: t.has(`${key}.doneRead`) ? t(`${key}.doneRead`) : t('ui.doneRead'),
+    donePart: t.has(`${key}.donePart`) ? t(`${key}.donePart`) : t('ui.donePart'),
     step: (k) => ({
       title: t.has(`${key}.steps.${k}.title`) ? t(`${key}.steps.${k}.title`) : t(`${key}.title`),
       text: t.has(`${key}.steps.${k}.text`) ? t(`${key}.steps.${k}.text`) : '',
@@ -422,6 +425,7 @@ function TourRunner({ run, set, end, start, restore, noteAt }) {
   const router = useRouter()
   const steps = run.steps
   const step = steps[run.i]
+  const access = useStore((st) => tourAccess(currentUser(st), run.key, roleMatrix(st)))
   const [rect, setRect] = React.useState(null)
   // On the way to the step's page: the card waits (hidden, no «التالي») until the page is there.
   const [moving, setMoving] = React.useState(false)
@@ -538,6 +542,10 @@ function TourRunner({ run, set, end, start, restore, noteAt }) {
     let lastKeep = ''
     let lastFrame = ''
     let sideScroll = 0
+    // The target sat in a dialog / sheet: when that overlay closes (Esc, Cancel) with the step not done, the tour steps
+    // back to the step that opened it (WAVE10_REVIEW m2). `gone` steps have their own rule below.
+    let inLayer = false
+    let closedTicks = 0
     const next = steps[run.i + 1]
     const avoidSel = step.avoid ? targetSelector(step.avoid) : null
     const tick = () => {
@@ -591,6 +599,11 @@ function TourRunner({ run, set, end, start, restore, noteAt }) {
       }
       setModal(el?.closest?.('[aria-modal="true"]') ?? null)
       if (!el) {
+        if (step.advanceOn !== 'gone' && inLayer && ++closedTicks >= 3 && !openLayers(null).length) {
+          inLayer = false
+          const back = lastShown(steps, run.i)
+          if (back !== null) return set({ ...live.current.run, i: back, status: 'active', explain: null, quick: false })
+        }
         if (step.advanceOn === 'gone' && seen && ++goneTicks >= 2) {
           if (pressed) return go(1)
           // Closed some other way (Cancel, Esc): nothing was saved. Back to the step that opened it.
@@ -608,6 +621,8 @@ function TourRunner({ run, set, end, start, restore, noteAt }) {
       }
       if (!seen) noteAt(run.i, live.current.pathname + window.location.search)
       seen = true
+      inLayer = !!el.closest(DIALOGS)
+      closedTicks = 0
       // A save that didn't close its dialog (an error, a field to fix): the button is usable again, so the press didn't
       // count; closing with Cancel after it is not a save.
       if (pressed && step.advanceOn === 'gone' && Date.now() - pressedAt > 1500 && !isOff(el)) pressed = false
@@ -619,7 +634,9 @@ function TourRunner({ run, set, end, start, restore, noteAt }) {
       if (!off) wasOn = true
       const blocked = step.advanceOn === 'click' && off && !wasOn
       const cur = live.current.run
-      if (blocked && cur.explain !== cur.i && (step.optional || Date.now() - started > wait)) return set({ ...onMissing(cur), blockedAt: cur.i })
+      // Explained because the ROLE is blocked (not because data is missing): the done card says which (m1).
+      if (blocked && cur.explain !== cur.i && (step.optional || Date.now() - started > wait))
+        return set({ ...onMissing(cur), partial: cur.partial, roleExplained: !step.optional || cur.roleExplained, blockedAt: cur.i })
       // The real thing is here: back to doing the step (ring, waiting for the click). A step with no live row stays explained.
       if (!blocked && !step.noRow && (cur.quick || cur.explain === cur.i)) set({ ...cur, quick: false, explain: null })
       if (!scrolled) {
@@ -877,9 +894,10 @@ function TourRunner({ run, set, end, start, restore, noteAt }) {
           </div>
         </div>
         <p id={bodyId} className="type-body-sm text-muted-foreground">
-          {text.done}
+          {access === 'read' ? text.doneRead : access === 'part' ? text.donePart : text.done}
         </p>
-        {run.partial && <p className="type-caption text-muted-foreground">{t('explainedDone')}</p>}
+        {run.partial && <p className="type-caption text-muted-foreground">{t('explainedData')}</p>}
+        {run.roleExplained && access === 'full' && <p className="type-caption text-muted-foreground">{t('explainedRole')}</p>}
         {row([
           <Button key="close" variant="outline" size="sm" className={btn} onClick={() => end('close')}>
             {t('close')}

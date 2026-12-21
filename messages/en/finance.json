@@ -13,9 +13,6 @@
     "cancel": "Cancel",
     "back": "Back"
   },
-  "deny": {
-    "auditor": "Auditors can only view"
-  },
   "lineStatus": {
     "ready": "Ready",
     "onHold": "On hold",

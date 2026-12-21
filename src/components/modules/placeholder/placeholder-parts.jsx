@@ -27,7 +27,7 @@ export function useResolveActions() {
       if (!specs) return null
       const one = (spec) => {
         if (!spec) return undefined
-        const allowed = spec.action ? can(role, spec.action, matrix) : spec.roles ? spec.roles.includes(role) : true
+        const allowed = spec.action ? can(role, spec.action, matrix) : true
         return {
           label: t(spec.label),
           icon: spec.icon,
@@ -35,7 +35,7 @@ export function useResolveActions() {
           href: allowed ? spec.href : undefined,
           // The flow behind the button arrives with its module wave.
           onClick: allowed && !spec.href ? () => notify.info(tc('comingSoon')) : undefined,
-          disabledReason: allowed ? undefined : spec.action ? roleTooltipText(spec.action, role, matrix, tip, locale) : t(`deny.${spec.deny}`),
+          disabledReason: allowed ? undefined : roleTooltipText(spec.action, role, matrix, tip, locale),
         }
       }
       return { export: one(specs.export), secondary: one(specs.secondary), primary: one(specs.primary) }

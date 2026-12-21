@@ -21,6 +21,7 @@ import { REFUND_LEVELS, SUPPORT_CEILING, FINANCE_CEILING } from '@/lib/domain/re
 import {
   REFUND_TONE,
   adminById,
+  approversOf,
   bookingOf,
   canDecide,
   denyKey,
@@ -100,13 +101,14 @@ function RefundView({ refund }) {
   const t = useTranslations('bookings.refunds')
   const td = useTranslations('data.status.refunds')
   const x = useRefundText()
-  const { role } = useAccess()
+  const { role, denyFor } = useAccess()
   const [dialog, setDialog] = React.useState(null) // approve | decline
   const user = useStore((s) => userOf(s, refund))
   const requester = useStore((s) => adminById(s, refund.requestedBy))
   const pending = isPending(refund)
   const deny = denyKey(role, refund)
-  const reason = deny ? t(`deny.${deny}`) : undefined
+  // Amount-ladder reasons stay the module's; a role off the ladder reads the shared who-can sentence (WAVE10_REVIEW m4).
+  const reason = deny === 'role' ? denyFor(approversOf(refund), 'refund.approve') : deny ? t(`deny.${deny}`) : undefined
   const settlement = useStore((s) => settlementOf(s, refund))
   const title = useStore((s) => refundTitle(s, refund))
 
@@ -233,6 +235,7 @@ function Details({ refund }) {
 
 function WhoPays({ refund, role }) {
   const t = useTranslations('bookings.refunds.fault')
+  const { denyFor } = useAccess()
   const td = useTranslations('bookings.refunds.deny')
   const x = useRefundText()
   const uid = React.useId()
@@ -241,7 +244,7 @@ function WhoPays({ refund, role }) {
   const fault = refund.chargedTo === 'provider'
   const can = canDecide(role, refund)
   const deny = denyKey(role, refund)
-  const blocked = can ? null : deny ? td(deny) : t('decided')
+  const blocked = can ? null : deny === 'role' ? denyFor(approversOf(refund), 'refund.approve') : deny ? td(deny) : t('decided')
   const provider = x.pick(refund.providerName)
   const description = !fault ? t('off') : settlement ? t('on', { provider, day: x.weekday(settlement.transferOn) }) : t('onNoSettlement')
   const row = <ChoiceRow id={`${uid}-fault`} control="switch" label={t('label')} description={description} checked={fault} onCheckedChange={(v) => setAsking(Boolean(v))} disabled={!can} />

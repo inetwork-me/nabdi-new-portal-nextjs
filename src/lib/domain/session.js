@@ -3,7 +3,7 @@
 // («سارة العنزي · الدعم»), so the user card, greeting, sidebar and role-only actions all follow it.
 import { useLocale, useTranslations } from 'next-intl'
 import { useStore } from '@/lib/store/use-store'
-import { roleTooltipText } from './role-tooltips'
+import { roleTooltipText, rolesTooltipText } from './role-tooltips'
 import { ROLES, ROLE_LABELS, ADMIN_ROLE_CELLS, hiddenModulesFor, canOpen, can, settingsSectionsFor, canOpenSettingsSection } from './roles'
 
 /** The seeded admin who stands for a role: the first active one, else any. */
@@ -50,6 +50,8 @@ export function useAccess() {
     can: (a) => can(role, a, matrix),
     /** The role tooltip for a role-only action (role-tooltips.js), undefined when the role can do it (WAVE10 §3.3e). */
     deny: (a) => roleTooltipText(a, role, matrix, tip, locale),
+    /** The same sentence for a per-record role list (e.g. a refund's approvers) and a pages.roleTips.verbs key. */
+    denyFor: (roles, verb) => rolesTooltipText(roles, verb, tip, locale),
     canOpen: (m) => canOpen(role, m, matrix),
     canOpenSection: (s) => canOpenSettingsSection(role, s, matrix),
     sections: settingsSectionsFor(role, matrix),

@@ -23,10 +23,11 @@ export function CrumbsProvider({ children }) {
  * crumb links there when the tab follows it. Files A/B pages pass their full trail as is.
  */
 export function compactTrail(items, { keep = 2, tab, href } = {}) {
-  const list = items.map((c, i) => (i < items.length - keep ? { ...c, wide: true } : c))
-  if (!tab) return list
-  const last = list.length - 1
-  return [...list.map((c, i) => (i === last && href ? { ...c, href } : c)), { label: tab, narrow: true }]
+  // The tab crumb counts in the narrow trail, so the keep logic runs after it is appended: a 2-item list trail
+  // (Home, module) + tab drops Home below 1024 («نوف › المحوّلة», C 1022:2671; WAVE10_REVIEW M2).
+  const last = items.length - 1
+  const full = tab ? [...items.map((c, i) => (i === last && href ? { ...c, href } : c)), { label: tab, narrow: true }] : items
+  return full.map((c, i) => (i < full.length - keep ? { ...c, wide: true } : c))
 }
 
 /** The crumbs the current page declared (null = use the route fallback). */

@@ -174,15 +174,31 @@ export function auditLogHref(q, section) {
 }
 
 /**
- * The list filters a deep link asks for: `?id=AU-…` or `?q=…` (search) and/or `?section=<key>`; null without any.
- * Over «كل السجل», since the entry or the record's history may be older than the default 30 days.
+ * A record's own audit history (WAVE10 m9): the entries whose `target.id` IS `target` (exact, not a text search — `?q=
+ * supply` also matched a team invite), optionally in one section. History cards («سجل التدقيق» on a commission / settings
+ * history) link here, so the list holds exactly the entries that record's writes made (provider PR-… / charity CHR-…
+ * under their section, Supply commission = target `supply` under `supply`).
+ */
+export function auditTargetHref(target, section) {
+  const params = new URLSearchParams()
+  if (section && AUDIT_SECTIONS.some((s) => s.key === section)) params.set('section', section)
+  if (target) params.set('target', target)
+  const qs = params.toString()
+  return qs ? `/settings/audit?${qs}` : '/settings/audit'
+}
+
+/**
+ * The list filters a deep link asks for: `?id=AU-…` or `?q=…` (search), `?target=<target.id>` (exact) and/or
+ * `?section=<key>`; null without any. Over «كل السجل», since the entry or the record's history may be older than the
+ * default 30 days. A target shows in the search box too (q), so the filter is visible; typing there drops it.
  */
 export function auditQueryFilters(params) {
   const get = (k) => String(params?.get?.(k) ?? '').trim()
-  const q = (get('id') || get('q')).slice(0, 80)
+  const target = get('target').slice(0, 80)
+  const q = (get('id') || get('q') || target).slice(0, 80)
   const section = AUDIT_SECTIONS.some((s) => s.key === get('section')) ? get('section') : 'all'
   if (!q && section === 'all') return null
-  return { ...AUDIT_DEFAULT_FILTERS, q, section, period: 'all' }
+  return { ...AUDIT_DEFAULT_FILTERS, q, section, period: 'all', ...(target && !get('id') && !get('q') ? { target } : {}) }
 }
 
 /* ------------------------------------------------------------------ filters */
@@ -227,10 +243,11 @@ export function matchesQuery(entry, q) {
 /** Newest first (time, then id). */
 export const byNewest = (a, b) => String(b.at ?? '').localeCompare(String(a.at ?? '')) || idNum(b.id) - idNum(a.id)
 
-/** Rows for the filters { q, section ('all' | key), period }. */
-export function filterAudit(list = [], { q = '', section = 'all', period = 'last30' } = {}, today = DEMO_TODAY) {
+/** Rows for the filters { q, section ('all' | key), period, target? (exact target.id) }. */
+export function filterAudit(list = [], { q = '', section = 'all', period = 'last30', target = '' } = {}, today = DEMO_TODAY) {
   const since = periodSince(period, today)
   return list
+    .filter((e) => (target ? e.target?.id === target : true))
     .filter((e) => (section && section !== 'all' ? auditSection(e) === section : true))
     .filter((e) => (since ? dayOf(e.at) >= since : true))
     .filter((e) => matchesQuery(e, q))

@@ -1,5 +1,159 @@
 {
-  "roleTips": { "only": "Only {roles} can do this", "auditor": "Auditors can only view", "nobody": "No role can do this with the current permissions", "names": { "super": "the super admin", "operations": "operations", "support": "support", "finance": "finance", "financeManager": "the finance manager", "marketing": "marketing", "supply": "supply admins", "auditor": "auditors" } },
+  "roleTips": {
+    "only": "Only {roles} can {verb}",
+    "nobody": "No role can do this with the current permissions",
+    "names": {
+      "super": "the super admin",
+      "operations": "operations",
+      "support": "support",
+      "finance": "finance",
+      "financeManager": "the finance manager",
+      "marketing": "marketing",
+      "supply": "supply admins",
+      "auditor": "auditors"
+    },
+    "verbs": {
+      "provider": {
+        "invite": "invite providers",
+        "review": "review provider requests",
+        "contract": "issue contracts",
+        "commission": "change provider commissions",
+        "message": "message providers",
+        "suspend": "suspend providers"
+      },
+      "charity": {
+        "invite": "invite charities",
+        "review": "review charity requests",
+        "commission": "change charity commissions",
+        "suspend": "suspend charities",
+        "message": "message charities"
+      },
+      "user": {
+        "block": "block users",
+        "points": "adjust points",
+        "message": "message users"
+      },
+      "booking": {
+        "message": "message patients about bookings"
+      },
+      "ticket": {
+        "handle": "open tickets"
+      },
+      "refund": {
+        "request": "request refunds",
+        "approve": "approve this refund"
+      },
+      "settlement": {
+        "prepare": "prepare the settlement",
+        "approve": "approve the settlement",
+        "message": "message providers about the settlement"
+      },
+      "rules": {
+        "edit": "change the finance rules"
+      },
+      "offNabdi": {
+        "decide": "decide on off-Nabdi payments"
+      },
+      "banner": {
+        "edit": "create and edit banners",
+        "publish": "publish banners",
+        "pause": "pause banners",
+        "end": "end banners",
+        "duplicate": "duplicate banners",
+        "reorder": "reorder banners"
+      },
+      "template": {
+        "edit": "edit templates",
+        "test": "send a test"
+      },
+      "campaign": {
+        "send": "create campaigns",
+        "schedule": "schedule campaigns",
+        "cancel": "cancel campaigns"
+      },
+      "notifications": {
+        "matrix": "change the notification matrix"
+      },
+      "message": {
+        "resend": "resend messages"
+      },
+      "shipping": {
+        "handle": "handle shipments",
+        "fees": "change shipping fees",
+        "notify": "notify patients about shipments",
+        "ticket": "open shipping tickets",
+        "settings": "change shipping settings"
+      },
+      "noof": {
+        "handle": "handle Noof conversations",
+        "settings": "change Noof settings",
+        "takeOver": "take over conversations",
+        "reply": "reply in conversations",
+        "handBack": "hand conversations back to Noof",
+        "ticket": "create tickets from Noof",
+        "knowledge": "add knowledge for Noof",
+        "rules": "change the handover rules"
+      },
+      "zone": {
+        "edit": "change zone fees",
+        "new": "add zones"
+      },
+      "supplier": {
+        "review": "approve or reject supplier requests",
+        "invite": "invite suppliers",
+        "suspend": "suspend suppliers"
+      },
+      "supply": {
+        "dispute": "decide disputes",
+        "commission": "change the Supply commission",
+        "catalogue": "add catalogue items",
+        "noof": "change Noof for Supply settings",
+        "blockBuying": "block buying",
+        "message": "message suppliers"
+      },
+      "admin": {
+        "invite": "invite admins",
+        "resend": "resend invites",
+        "cancelInvite": "cancel invites",
+        "role": "change roles",
+        "pause": "pause admin accounts",
+        "resume": "resume admin accounts",
+        "password": "reset passwords",
+        "signOut": "sign admins out of their devices"
+      },
+      "roles": {
+        "matrix": "change permissions"
+      },
+      "platform": {
+        "edit": "change platform settings"
+      },
+      "city": {
+        "edit": "change cities"
+      },
+      "invoice": {
+        "edit": "change invoice settings"
+      },
+      "integration": {
+        "test": "test integrations",
+        "key": "renew keys"
+      },
+      "audit": {
+        "export": "export the log",
+        "open": "open the audit log"
+      },
+      "alerts": {
+        "read": "read alerts",
+        "prefs": "change alert settings"
+      },
+      "help": {
+        "contact": "contact support"
+      },
+      "report": {
+        "export": "export reports",
+        "open": "open reports"
+      }
+    }
+  },
   "wave": "Coming in Wave {n}",
   "common": {
     "export": "Export"
@@ -14,97 +168,6 @@
     "verify": "Verification code",
     "forgot": "Forgot password",
     "enter": "Enter the demo"
-  },
-  "deny": {
-    "provider": {
-      "invite": "Only Operations and the super admin can invite providers"
-    },
-    "charity": {
-      "invite": "Only Operations and the super admin can invite charities"
-    },
-    "user": {
-      "message": "Only Support and the super admin can message users"
-    },
-    "ticket": {
-      "handle": "Only Support, Operations and the super admin can open tickets"
-    },
-    "settlement": {
-      "prepare": "Only Finance, the finance manager and the super admin can prepare the settlement"
-    },
-    "supplier": {
-      "review": "Only Supply admins and the super admin can invite suppliers"
-    },
-    "supply": {
-      "commission": "Only Supply admins and the super admin can change the commission",
-      "catalogue": "Only Supply admins and the super admin can add catalogue items",
-      "noof": "Only Supply admins and the super admin can change Noof for Supply settings"
-    },
-    "banner": {
-      "edit": "Only Marketing and the super admin can create banners",
-      "publish": "Only Marketing and the super admin can publish banners",
-      "pause": "Only Marketing and the super admin can pause banners",
-      "end": "Only Marketing and the super admin can end banners",
-      "duplicate": "Only Marketing and the super admin can duplicate banners",
-      "reorder": "Only Marketing and the super admin can reorder banners"
-    },
-    "template": {
-      "edit": "Only Marketing and the super admin can edit templates",
-      "test": "Only Marketing and the super admin can send a test"
-    },
-    "campaign": {
-      "send": "Only Marketing and the super admin can create campaigns",
-      "schedule": "Only Marketing and the super admin can schedule campaigns",
-      "cancel": "Only Marketing and the super admin can cancel campaigns"
-    },
-    "notifications": {
-      "matrix": "Only Marketing and the super admin can change the notification matrix"
-    },
-    "shipping": {
-      "fees": "Only the finance manager and the super admin can change zone fees",
-      "handle": "Only Operations and the super admin can change shipping settings",
-      "notify": "Only Operations and the super admin can notify patients about shipments",
-      "ticket": "Only Operations and the super admin can open shipping tickets",
-      "settings": "Only Operations and the super admin can change shipping settings"
-    },
-    "noof": {
-      "settings": "Only Operations and the super admin can change Noof settings",
-      "takeOver": "Only Support, Operations and the super admin can take over conversations",
-      "reply": "Only Support, Operations and the super admin can reply in conversations",
-      "handBack": "Only Support, Operations and the super admin can hand conversations back to Noof",
-      "ticket": "Only Support, Operations and the super admin can create tickets from Noof",
-      "knowledge": "Only Operations and the super admin can add knowledge for Noof",
-      "rules": "Only Operations and the super admin can change the handover rules"
-    },
-    "report": {
-      "export": "Only Finance, the finance manager, auditors and the super admin can export reports",
-      "open": "Only Finance, the finance manager, auditors and the super admin can open reports"
-    },
-    "admin": {
-      "invite": "Only the super admin can invite admins",
-      "role": "Only the super admin can change roles and permissions"
-    },
-    "platform": {
-      "edit": "Only the super admin can change platform settings"
-    },
-    "message": {
-      "resend": "Only Marketing, Support and the super admin can resend messages"
-    },
-    "zone": {
-      "edit": "Only the finance manager and the super admin can change zone fees",
-      "new": "Only the finance manager and the super admin can add zones"
-    },
-    "roles": {
-      "matrix": "Only the super admin can change permissions"
-    },
-    "city": {
-      "edit": "Only the super admin can change platform settings"
-    },
-    "invoice": {
-      "edit": "Only the super admin can change platform settings"
-    },
-    "audit": {
-      "export": "Only the super admin, the finance manager and auditors can export the log"
-    }
   },
   "dashboard": {
     "title": "Dashboard",
@@ -250,8 +313,8 @@
   "reports": {
     "title": "Reports",
     "tabs": {
-      "1448": "1448 so far",
       "1447": "1447",
+      "1448": "1448 so far",
       "custom": "Custom period"
     },
     "actions": {

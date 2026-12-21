@@ -37,7 +37,7 @@ const COPY = {
     waiting: 'اثنين عند المالية وواحد عند المدير المالي',
     run: 'جهّز التسوية',
     view: 'شوف التسوية',
-    auditor: 'المدقق يشوف بس',
+    auditor: 'المالية والمدير المالي والمشرف العام بس يراسلون المزودين عن التسوية',
   },
   en: {
     tabs: ['Weekly settlement', 'Settlement history', 'Refunds', 'Points & commissions'],
@@ -64,7 +64,7 @@ const COPY = {
     waiting: '2 with finance, 1 with the finance manager',
     run: 'Run settlement',
     view: 'View settlement',
-    auditor: 'Auditors can only view',
+    auditor: 'Only finance, the finance manager and the super admin can message providers about the settlement',
   },
 }
 

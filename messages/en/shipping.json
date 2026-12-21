@@ -49,9 +49,6 @@
     "toast": "File ready",
     "error": "We couldn’t prepare the file. Try again."
   },
-  "deny": {
-    "auditor": "Auditors can only view"
-  },
   "cityShort": {
     "riyadh": "Riyadh",
     "jeddah": "Jeddah",

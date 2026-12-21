@@ -29,7 +29,7 @@ const COPY = {
     firstSettlement: 'الأحد 18 رجب 1448',
     activatedToast: 'فعّلنا صيدلية دار الدواء',
     name: 'صيدلية دار الدواء',
-    roleGate: 'هذا الإجراء للعمليات والمشرف العام بس',
+    roleGate: 'التشغيل والمشرف العام بس يصدرون العقود',
   },
   en: {
     issue: 'Issue contract',
@@ -51,7 +51,7 @@ const COPY = {
     firstSettlement: 'Sunday 18 Rajab 1448',
     activatedToast: 'Dar Al-Dawa Pharmacy activated',
     name: 'Dar Al-Dawa Pharmacy',
-    roleGate: 'Only operations and the super admin can do this',
+    roleGate: 'Only operations and the super admin can issue contracts',
   },
 }
 

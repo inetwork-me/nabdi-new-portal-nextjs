@@ -17,8 +17,6 @@
     },
     "deny": {
       "manager": "The finance manager approves this",
-      "auditor": "Auditors can only view",
-      "role": "Only Finance, the finance manager and the super admin can prepare the settlement",
       "bankFileFirst": "Export the bank file first",
       "statementsFirst": "Send the statements first",
       "order": "Finish the step before this one first",

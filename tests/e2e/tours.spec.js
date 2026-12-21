@@ -69,11 +69,12 @@ test.describe('Help › tours card', () => {
     await page.keyboard.press('Escape')
 
     await page.goto('ar/help/?as=auditor', { waitUntil: 'networkidle' })
-    await expect(help.getByTestId('help-all-tours')).toHaveText(/كل الجولات \(6\)/)
+    await expect(help.getByTestId('help-all-tours')).toHaveText(/كل الجولات \(5\)/)
     await expect(help.locator('[data-tour-row="provider-request"]')).toHaveCount(0)
     await expect(help.locator('[data-tour-row="reports"]')).toBeVisible()
     await help.getByTestId('help-all-tours').click()
-    await expect(page.getByRole('dialog').locator('[data-tour-row]')).toHaveCount(6)
+    await expect(page.getByRole('dialog').locator('[data-tour-row]')).toHaveCount(5)
+    await expect(page.getByRole('dialog').locator('[data-tour-row="provider-commission"]')).toHaveCount(0) // flow 4: finance manager, super
     await expect(page.getByRole('dialog').locator('[data-tour-row="team"]')).toBeVisible()
     expect(errors).toEqual([])
   })
@@ -227,11 +228,55 @@ test('T13 as finance: a read walk-through (approve is the finance manager’s)',
   await startFromHelp(page, 'settlement-approve', { as: 'finance' })
   await atStep(page, 'settlement-approve', 'open')
   await next(page)
-  await atStep(page, 'settlement-approve', 'approve')
-  // Not sent for approval yet: the step is explained (no button to press), Next carries on.
-  await expect(page.locator('[data-tour-explain]')).toBeVisible({ timeout: 15000 })
+  // Read walk-through: the locked approve button is explained (approveRead), never «اضغط» (WAVE10_REVIEW m8). Not sent for
+  // approval yet, so the step explains where the button shows; Next carries on.
+  await atStep(page, 'settlement-approve', 'approveRead')
+  await expect(card(page)).not.toContainText('راجع المبلغ وعدد المزودين، واضغط')
   await next(page)
   await atStep(page, 'settlement-approve', 'waiting')
   await card(page).getByRole('button', { name: UI.ar.finish, exact: true }).click()
+  // The done card says what a read run did (m1), not «اعتمدت التسوية».
+  const done = page.locator('[data-tour-card="done"]')
+  await expect(done).toContainText('مشيت على خطوات التسوية')
+  await expect(done).not.toContainText('اعتمدت التسوية')
   await finish(page, 'settlement-approve')
+})
+
+test('T24 reports (auditor): year, custom period (never stuck), Esc steps back, export (AR 1440 · EN 768)', async ({ page }, info) => {
+  test.setTimeout(90000)
+  const loc = desktop(info) ? 'ar' : 'en'
+  const errors = watchErrors(page)
+  await startFromHelp(page, 'reports', { loc, as: 'auditor' })
+  await atStep(page, 'reports', 'period')
+  await next(page, loc)
+  await atStep(page, 'reports', 'year')
+  await vis(page, '[data-tour="tab-1447"]').click()
+  await expect(page).toHaveURL(/period=1447/)
+  await atStep(page, 'reports', 'custom')
+  await vis(page, '[data-tour="tab-custom"]').click()
+  // B1: the dialog opening completes the step (Radix tabs activate on mousedown; no click lands on the tab).
+  await expect(page.getByTestId('reports-choose')).toBeVisible()
+  await atStep(page, 'reports', 'dates')
+  // m2: Esc inside the dialog steps the tour back to the step that opened it; pressing the active tab reopens it.
+  await page.keyboard.press('Escape')
+  await expect(page.getByTestId('reports-choose')).toHaveCount(0)
+  await atStep(page, 'reports', 'custom')
+  await vis(page, '[data-tour="tab-custom"]').click()
+  await expect(page.getByTestId('reports-choose')).toBeVisible()
+  await atStep(page, 'reports', 'dates')
+  await next(page, loc)
+  await atStep(page, 'reports', 'show')
+  await page.getByTestId('reports-choose').locator('[data-tour="dialog-confirm"]').click()
+  await atStep(page, 'reports', 'export')
+  // The drawn sample range (Muharram–Safar 1446) is before launch, so the export dialog would refuse it; pick 1447 first.
+  await vis(page, '[data-tour="tab-1447"]').click()
+  await expect(page).toHaveURL(/period=1447/)
+  await atStep(page, 'reports', 'export')
+  await vis(page, '[data-tour="page-primary"]').click()
+  await atStep(page, 'reports', 'format')
+  await next(page, loc)
+  await atStep(page, 'reports', 'download')
+  await page.getByTestId('reports-export').locator('[data-tour="dialog-confirm"]').click()
+  await finish(page, 'reports', loc)
+  expect(errors).toEqual([])
 })

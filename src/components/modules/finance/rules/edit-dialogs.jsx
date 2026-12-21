@@ -8,6 +8,7 @@
 // Primary «كمّل». Confirm: AlertDialog 440, title lists every changed field, «شوف سجل التدقيق» link, «رجوع» +
 // «اعتمد التغيير». changeRules() schedules the change, prepends the history rows and writes the audit entry.
 import * as React from 'react'
+import { useFlowFocusReturn } from '@/lib/focus-return'
 import { useLocale, useTranslations } from 'next-intl'
 import { formatGregorian } from '@/lib/dates'
 import { useStore } from '@/lib/store/use-store'
@@ -147,6 +148,7 @@ export function RuleChangeFlow({ group, open, onOpenChange }) {
   }, [cfg.fields, current, group, minDate, pending])
 
   const [step, setStep] = React.useState('edit')
+  useFlowFocusReturn(open) // edit → confirm: focus goes back to the opener when the flow closes (WAVE10 m6)
   const [form, setForm] = React.useState(initial)
   const [tried, setTried] = React.useState(false)
   const [wasOpen, setWasOpen] = React.useState(open)

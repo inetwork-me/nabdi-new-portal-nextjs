@@ -335,6 +335,9 @@ export function supplyCommissionErrors(state, { rate, appliesFrom, reason } = {}
   return errors
 }
 
+/** The Supply commission's audit target id (the seeded AU-20790 and every new change): its history link filters on it. */
+export const SUPPLY_COMMISSION_TARGET = 'supply-commission'
+
 /**
  * Change the Supply commission (role supply.commission). Adds one `rules.scheduled` record (group 'supply'), one
  * `rules.history` row and one audit entry (area supply, action supply.commission, before / after, appliesFrom,
@@ -364,7 +367,7 @@ export function applySupplyCommission(draft, { rate, appliesFrom, reason, note =
     kind: 'rule',
     action: 'supply.commission',
     change: tx(`عمولة نبضي للتوريد من ${b.ar} إلى ${a.ar}`, `Nabdi Supply commission ${b.en} → ${a.en}`),
-    target: { type: 'rules', id: 'supply', name: tx('عمولة نبضي للتوريد', 'Nabdi Supply commission') },
+    target: { type: 'rule', id: SUPPLY_COMMISSION_TARGET, name: tx('عمولة نبضي للتوريد', 'Nabdi Supply commission') },
     before: b,
     after: a,
     changes: [{ rule: SUPPLY_RULE, before, after }],

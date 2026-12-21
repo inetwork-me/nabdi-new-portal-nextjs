@@ -116,8 +116,14 @@
       "waiting": {
         "title": "Who approves",
         "text": "After Send for approval the settlement waits for the finance manager here in the log, and you hear when it is transferred. Press Next."
+      },
+      "approveRead": {
+        "title": "Approve & transfer",
+        "text": "This is where the finance manager approves and transfers the settlement. It’s locked for your role; hover it to see why. Press Next.",
+        "missing": "“Approve & transfer” shows here once the settlement reaches approval after the statements. Press Next to carry on."
       }
-    }
+    },
+    "doneRead": "You walked through the settlement steps and saw where it waits for approval. Approve & transfer is the finance manager’s; nothing changed."
   },
   "rules": {
     "title": "Change points and commissions",
@@ -165,7 +171,8 @@
         "title": "Save the decision",
         "text": "Press Save decision."
       }
-    }
+    },
+    "donePart": "You reviewed an off-Nabdi report and saved your decision. Editing the rules is for the finance manager and the super admin."
   },
   "reports": {
     "title": "Read and export reports",

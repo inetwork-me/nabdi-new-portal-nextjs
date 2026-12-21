@@ -10,18 +10,19 @@ import { DEMO_NOW } from '@/lib/clock'
 import { formatMoney } from '@/lib/money'
 import { hijriMonthName, toHijri } from '@/lib/dates'
 import { recordHref } from '@/lib/domain/record-href'
+import { useAccess } from '@/lib/domain/session'
 import { dayWord, trendFoot } from '@/lib/domain/dashboard'
 import { Link } from '@/i18n/navigation'
 import { Icon } from '@/components/icons'
 import { StatCard } from '@/components/nabdi/stat-card'
 import { IconTile } from '@/components/portal/icon-tile'
+import { RoleBlocked } from '@/components/portal/compositions/flow/role-gate'
 import { TrendBars } from '@/components/portal/compositions/growth/charts'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardTitle } from '@/components/ui/card'
 import { Empty } from '@/components/ui/empty'
 import { Separator } from '@/components/ui/separator'
-import { SimpleTooltip } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
 import { useDashText } from './use-dash-text'
 
@@ -290,31 +291,36 @@ export function TrendCard({ days }) {
 
 /* ------------------------------------------------------------------ recent sensitive changes */
 
+/** Name · applies from · when — each part kept on one line («12 جمادى الآخرة» never splits, WAVE10_REVIEW nit 2). */
 function changeMeta(e, x) {
   const parts = [x.pick(e.by?.name)]
   if (e.appliesFrom) parts.push(x.t('changes.applies', { date: x.hijri(e.appliesFrom) }))
   const w = dayWord(e.at, DEMO_NOW)
   parts.push(w ? x.t(`changes.${w}`, { time: x.clock(e.at) }) : x.hijri(e.at.slice(0, 10), { year: false }))
-  return parts.filter(Boolean).join(' · ')
+  return parts.filter(Boolean).map((p, i) => (
+    <React.Fragment key={i}>
+      {i > 0 && ' · '}
+      <span className="whitespace-nowrap">{p}</span>
+    </React.Fragment>
+  ))
 }
 
-/** «افتح سجل التدقيق» disabled with the role tooltip (focusable wrapper: a disabled button gets no events). */
+/** «افتح سجل التدقيق» disabled with the role tooltip: the shared RoleBlocked wrapper (focus + aria in one place). */
 function BlockedButton({ label, reason }) {
   return (
-    <SimpleTooltip label={reason}>
-      <span tabIndex={0} role="button" aria-disabled="true" aria-label={`${label}. ${reason}`} data-disabled-reason={reason} data-slot="audit-link" className="flex w-full rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
-        <Button variant="outline" disabled tabIndex={-1} aria-hidden="true" className="w-full">
-          <Icon name="shield-tick" size={16} />
-          {label}
-        </Button>
-      </span>
-    </SimpleTooltip>
+    <RoleBlocked reason={reason} label={label} data-slot="audit-link" className="flex w-full">
+      <Button variant="outline" disabled tabIndex={-1} aria-hidden="true" className="w-full">
+        <Icon name="shield-tick" size={16} />
+        {label}
+      </Button>
+    </RoleBlocked>
   )
 }
 
 export function ChangesCard({ entries, allowed }) {
   const x = useDashText()
   const { t } = x
+  const { deny } = useAccess()
   return (
     <Card data-slot="dashboard-changes" data-tour="dashboard-changes" className={CARD}>
       <Head title={t('changes.title')} />
@@ -350,7 +356,7 @@ export function ChangesCard({ entries, allowed }) {
             </Link>
           </Button>
         ) : (
-          <BlockedButton label={t('changes.open')} reason={t('changes.deny')} />
+          <BlockedButton label={t('changes.open')} reason={deny('audit.open')} />
         )}
       </div>
     </Card>

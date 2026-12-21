@@ -1,8 +1,5 @@
 {
   "settings": {
-    "deny": {
-      "auditor": "Auditors can only view"
-    },
     "followUps": {
       "label": "Follow-ups",
       "alert": "Noof asks a question after every visit or order. If the patient says they paid outside Nabdi, the report goes to Finance automatically.",

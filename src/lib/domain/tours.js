@@ -27,6 +27,7 @@ import { openDisputes, duplicateGroups } from './supply'
 import { supplierPhase } from './supply-suppliers'
 import { adminStatus } from './settings-team'
 import { integrationByKey, keyExpiringSoon } from './settings-platform'
+import { dashboardKpis, needsAttention, visibleKpis } from './dashboard'
 
 /**
  * @typedef {'click'|'input'|'route'|'open'|'gone'|'manual'} AdvanceOn
@@ -75,7 +76,8 @@ export const TOUR_STEPS = {
     S('submit', 'route', { target: 'sign-in-submit', path: '/sign-in/verify' }),
     S('code', 'input', { target: 'verify-code-otp', match: '^\\d{6}$' }),
     S('verify', 'route', { target: 'verify-submit', path: '/', waitFor: 10000 }),
-    S('dashboard', 'manual', { route: '/', target: 'dashboard-stats', waitFor: 8000 }),
+    // needs-attention: every role has it (stat cards are hidden for marketing / supply, WAVE10_REVIEW m7).
+    S('dashboard', 'manual', { route: '/', target: 'needs-attention', waitFor: 8000 }),
     S('session', 'manual', { target: 'user-menu' }),
   ],
   'provider-request': [
@@ -110,10 +112,9 @@ export const TOUR_STEPS = {
     S('commissionRead', 'manual', { target: '[data-slot="request-commission"]', needs: '!provider.contract' }),
   ],
   'provider-commission': [
-    // Tour 4 · provider-commission (financeManager, super; auditor = read). Token: taiba (PR-0009). seed.
+    // Tour 4 · provider-commission (finance manager, super: DESIGN_LOG flow 4 word for word). Token: taiba (PR-0009). seed.
     S('contract', 'manual', { route: '/providers/:taiba?tab=contract', target: 'tab-contract' }),
     S('edit', 'click', { target: 'provider-edit-commission', needs: 'provider.commission' }),
-    S('editRead', 'manual', { target: 'provider-edit-commission', needs: '!provider.commission' }),
     S('rate', 'input', { target: 'commission-new-rate', needs: 'provider.commission' }),
     S('review', 'click', { target: 'change-continue', needs: 'provider.commission' }),
     S('confirm', 'gone', { target: ALERT_OK, needs: 'provider.commission' }),
@@ -159,12 +160,14 @@ export const TOUR_STEPS = {
     S('search', 'input', { route: '/users', target: 'users-search' }),
     S('open', 'route', { target: '[data-row=":noura"]', path: '/users/:noura' }),
     S('points', 'route', { route: '/users/:noura', target: 'tab-points', path: '/users/:noura?tab=points' }),
-    // Disabled for operations (role tooltip) → blockedNote; the dialog steps below are dropped for them.
-    S('adjust', 'click', { target: 'user-adjust-points' }),
+    // Operations (read): the disabled buttons are explained (…Read), never «اضغط» on a locked control (WAVE10_REVIEW m8).
+    S('adjust', 'click', { target: 'user-adjust-points', needs: 'user.points' }),
+    S('adjustRead', 'manual', { target: 'user-adjust-points', needs: '!user.points' }),
     S('amount', 'open', { target: 'points-amount', selector: '[data-testid="confirm-points-dialog"]', needs: 'user.points' }),
     S('confirmPoints', 'gone', { target: ALERT_OK, needs: 'user.points' }),
     // Profile Outline «احظر المستخدم» (page-secondary; below 1024 it sits in ⋯ page-more). Disabled for operations.
-    S('block', 'click', { target: 'page-secondary' }),
+    S('block', 'click', { target: 'page-secondary', needs: 'user.block' }),
+    S('blockRead', 'manual', { target: 'page-secondary', needs: '!user.block' }),
     S('blockReason', 'input', { target: 'block-reason', needs: 'user.block', waitFor: 15000 }),
     S('blockConfirm', 'gone', { target: 'dialog-confirm', needs: 'user.block' }),
     S('unblock', 'click', { target: 'page-secondary', needs: 'user.block' }),
@@ -216,8 +219,10 @@ export const TOUR_STEPS = {
     S('send', 'gone', { target: 'dialog-confirm' }),
     S('ladder', 'manual', { route: '/bookings/refunds/:refund', target: 'refund-ladder' }),
     S('decline', 'manual', { target: 'page-export' }),
-    // «وافق على الاسترداد»: disabled with the ladder tooltip for a role below the refund's level (support on RF-0912) → blockedNote.
-    S('approve', 'click', { target: 'page-primary' }),
+    // «وافق على الاسترداد»: disabled with the ladder tooltip for a role below the refund's level (support on RF-0912) →
+    // explained (approveRead), never «اضغط» on a locked button.
+    S('approve', 'click', { target: 'page-primary', when: 'canApproveRefund' }),
+    S('approveRead', 'manual', { target: 'page-primary', when: '!canApproveRefund' }),
     S('approveConfirm', 'gone', { target: ALERT_OK, when: 'canApproveRefund' }),
   ],
   'settlement-prepare': [
@@ -252,7 +257,8 @@ export const TOUR_STEPS = {
     S('bankConfirm', 'gone', { target: 'dialog-confirm', needs: 'settlement.approve', when: 'runNeedsBankFile' }),
     S('statements', 'click', { target: 'run-statements', needs: 'settlement.approve', when: 'runNeedsStatements' }),
     S('statementsConfirm', 'gone', { target: 'dialog-confirm', needs: 'settlement.approve', when: 'runNeedsStatements' }),
-    S('approve', 'click', { target: 'run-approve' }),
+    S('approve', 'click', { target: 'run-approve', needs: 'settlement.approve' }),
+    S('approveRead', 'manual', { target: 'run-approve', needs: '!settlement.approve' }),
     S('confirm', 'gone', { target: 'dialog-confirm', needs: 'settlement.approve' }),
     S('transferred', 'manual', { target: 'run-transferred', needs: 'settlement.approve' }),
     S('waiting', 'manual', { target: '[data-testid="settlement-activity"]', needs: '!settlement.approve' }),
@@ -373,10 +379,13 @@ export const TOUR_STEPS = {
     S('noof', 'manual', { route: '/supply/noof', target: '[data-slot=supply-noof-assistant]' }),
   ],
   'team': [
-    S('invite', 'click', { route: '/settings/team', target: 'page-primary' }),
+    // 22 · team — super; auditor = audit read (DESIGN_LOG): the invite / role / matrix controls are explained (…Read).
+    S('invite', 'click', { route: '/settings/team', target: 'page-primary', needs: 'admin.invite' }),
+    S('inviteRead', 'manual', { route: '/settings/team', target: 'page-primary', needs: '!admin.invite' }),
     S('send', 'gone', { target: 'dialog-confirm', needs: 'admin.invite' }),
     S('row', 'manual', { target: 'admin-row' }),
-    S('role', 'click', { route: '/settings/team/:admin', target: 'page-primary' }),
+    S('role', 'click', { route: '/settings/team/:admin', target: 'page-primary', needs: 'admin.role' }),
+    S('roleRead', 'manual', { route: '/settings/team/:admin', target: 'page-primary', needs: '!admin.role' }),
     S('reason', 'open', { target: '[data-testid="change-role"]', selector: '[data-testid="confirm-role"]', needs: 'admin.role' }),
     S('confirmRole', 'gone', { target: ALERT_OK, needs: 'admin.role' }),
     S('matrix', 'click', { route: '/settings/roles', target: 'roles-matrix-cell', needs: 'roles.matrix' }),
@@ -403,7 +412,9 @@ export const TOUR_STEPS = {
     // 24 · reports — super, finance, finance manager, auditor (all have report.export).
     S('period', 'manual', { route: '/reports', target: '[data-slot="report-period"]' }),
     S('year', 'route', { target: 'tab-1447', path: '/reports?period=1447' }),
-    S('custom', 'click', { target: 'tab-custom' }),
+    // Radix Tabs activate on mousedown and the dialog's overlay takes the mouseup, so no click lands on the tab: the step
+    // is done when Choose period opens (WAVE10_REVIEW B1).
+    S('custom', 'open', { target: 'tab-custom', selector: '[data-testid="reports-choose"]' }),
     S('dates', 'manual', { target: 'period-from' }),
     S('show', 'gone', { target: 'dialog-confirm' }),
     S('export', 'click', { target: 'page-primary', needs: 'report.export' }),
@@ -424,15 +435,19 @@ export const TOUR_STEPS = {
     S('tours', 'manual', { target: 'help-tour' }),
   ],
   'dashboard': [
-    S('stats', 'manual', { route: '/', target: 'dashboard-stats', waitFor: 8000 }),
-    S('attention', 'manual', { target: 'needs-attention' }),
-    S('row', 'click', { target: 'attention-first' }),
-    S('back', 'route', { target: 'nav-dashboard', path: '/' }),
+    // Steps on cards the role doesn't have are dropped (WAVE10_REVIEW m7): no stat cards for marketing / supply, no row
+    // to open when nothing waits. Each of the first two carries the route, so the tour starts at the first visible card.
+    S('stats', 'manual', { route: '/', target: 'dashboard-stats', waitFor: 8000, when: 'hasKpis' }),
+    S('attention', 'manual', { route: '/', target: 'needs-attention', when: 'hasAttention' }),
+    S('attentionEmpty', 'manual', { route: '/', target: 'needs-attention', when: '!hasAttention' }),
+    S('row', 'click', { target: 'attention-first', when: 'hasAttention' }),
+    S('back', 'route', { target: 'nav-dashboard', path: '/', when: 'hasAttention' }),
     S('integrations', 'manual', { target: 'dashboard-integrations' }),
     S('trend', 'manual', { target: 'dashboard-trend' }),
     S('changes', 'manual', { target: 'dashboard-changes', when: 'hasAuditSection' }),
     S('changesLocked', 'manual', { target: 'dashboard-changes', when: '!hasAuditSection' }),
-    S('invite', 'manual', { target: 'greeting-primary' }),
+    S('invite', 'manual', { target: 'greeting-primary', needs: 'provider.invite' }),
+    S('inviteRead', 'manual', { target: 'greeting-primary', needs: '!provider.invite' }),
     S('menu', 'manual', { target: 'user-menu' }),
   ],
 }
@@ -620,6 +635,9 @@ export function tourTokens(state, user = currentUser(state)) {
       tamaraSoon: Boolean(keyExpiringSoon(integrationByKey(state, 'tamara'))),
       // 26 · the role opens Settings › Audit log (the Recent changes rows).
       hasAuditSection: !!role && canOpenSettingsSection(role, 'audit', roleMatrix(state)),
+      // 26 · the role has stat cards / needs-attention rows (marketing and supply have neither: lead decision 5).
+      hasKpis: !!role && visibleKpis(dashboardKpis(state), role, roleMatrix(state)).length > 0,
+      hasAttention: !!role && needsAttention(state, role, roleMatrix(state)).length > 0,
     },
   }
 }

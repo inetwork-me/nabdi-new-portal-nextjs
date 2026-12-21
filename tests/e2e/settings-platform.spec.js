@@ -67,8 +67,10 @@ const COPY = {
     renewToast: 'تجدّد المفتاح',
     renewBody: 'تمارا · الاتصال شغّال',
     // The auditor's role tooltip everywhere (WAVE10 §3.3e).
-    denyPlatform: 'المدقق يشوف بس',
-    denyKeys: 'المدقق يشوف بس',
+    denyCity: 'المشرف العام بس يغيّر المدن',
+    denyVat: 'المشرف العام بس يغيّر إعدادات الفواتير',
+    denyTest: 'المشرف العام بس يجرّب الربط',
+    denyKeys: 'المشرف العام بس يجدّد المفاتيح',
   },
   en: {
     live14: '14 cities live',
@@ -119,8 +121,10 @@ const COPY = {
     keyError: 'Enter the new key',
     renewToast: 'Key renewed',
     renewBody: 'Tamara · connection OK',
-    denyPlatform: 'Auditors can only view',
-    denyKeys: 'Auditors can only view',
+    denyCity: 'Only the super admin can change cities',
+    denyVat: 'Only the super admin can change invoice settings',
+    denyTest: 'Only the super admin can test integrations',
+    denyKeys: 'Only the super admin can renew keys',
   },
 }
 
@@ -254,12 +258,12 @@ for (const locale of ['ar', 'en']) {
 
   test(`${locale}: ?as=auditor — Add city, Save, Test, Renew disabled with the settings tooltip`, async ({ page }) => {
     await page.goto(`${locale}/settings/cities/?as=auditor`, { waitUntil: 'networkidle' })
-    await expect(primary(page)).toHaveAttribute('data-disabled-reason', c.denyPlatform)
+    await expect(primary(page)).toHaveAttribute('data-disabled-reason', c.denyCity)
     await expect(page.locator('[data-slot="cities-card"]:visible [data-city="hail"] [role="switch"]')).toBeDisabled()
     await page.goto(`${locale}/settings/vat/?as=auditor`, { waitUntil: 'networkidle' })
-    await expect(primary(page)).toHaveAttribute('data-disabled-reason', c.denyPlatform)
+    await expect(primary(page)).toHaveAttribute('data-disabled-reason', c.denyVat)
     await page.goto(`${locale}/settings/integrations/?as=auditor`, { waitUntil: 'networkidle' })
-    await expect(page.locator('[data-tour="test-myfatoorah"]:visible').first()).toHaveAttribute('data-disabled-reason', c.denyKeys)
+    await expect(page.locator('[data-tour="test-myfatoorah"]:visible').first()).toHaveAttribute('data-disabled-reason', c.denyTest)
     await expect(page.locator('[data-tour="renew-tamara"]:visible').first()).toHaveAttribute('data-disabled-reason', c.denyKeys)
   })
 

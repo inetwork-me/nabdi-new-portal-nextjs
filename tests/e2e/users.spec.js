@@ -27,9 +27,9 @@ const COPY = {
     unblock: 'ارفع الحظر',
     unblockedToast: 'رفعنا الحظر عن خالد المطيري',
     // ?as=auditor: the auditor's role tooltip on every action (WAVE10 §3.3e).
-    denyPoints: 'المدقق يشوف بس',
-    denyMessage: 'المدقق يشوف بس',
-    denyBlock: 'المدقق يشوف بس',
+    denyPoints: 'الدعم والمشرف العام بس يعدّلون النقاط',
+    denyMessage: 'الدعم والمشرف العام بس يراسلون المستخدمين',
+    denyBlock: 'الدعم والمشرف العام بس يحظرون المستخدمين',
   },
   en: {
     tabs: ['All', 'Active', 'Blocked'],
@@ -47,9 +47,9 @@ const COPY = {
     blockedToastBody: 'We cancelled their 2 bookings and refunded them',
     unblock: 'Lift block',
     unblockedToast: 'Block lifted for Khalid Al-Mutairi',
-    denyPoints: 'Auditors can only view',
-    denyMessage: 'Auditors can only view',
-    denyBlock: 'Auditors can only view',
+    denyPoints: 'Only support and the super admin can adjust points',
+    denyMessage: 'Only support and the super admin can message users',
+    denyBlock: 'Only support and the super admin can block users',
   },
 }
 

@@ -16,12 +16,13 @@ const COPY = {
     date: 'الخميس 8 رجب 1448 · 17 ديسمبر 2026',
     reports: 'التقارير',
     invite: 'ادعُ مزود',
-    inviteDeny: 'المدقق يشوف بس',
+    inviteDeny: 'التشغيل والمشرف العام بس يدعون مزودين',
+    auditDeny: 'المدير المالي والمدقق والمشرف العام بس يفتحون سجل التدقيق',
     stats: ['612', '1,638,900 ر.س', '186', '4.7 من 5'],
     cities: 'في 14 مدينة',
     attention: 'يحتاج انتباهك',
     rows: {
-      providers: ['4 مزودين ينتظرون الاعتماد', '2 منها ناقصها مستندات، و1 جاهز للعقد.', 'أقدم طلب من يومين', 'راجع الطلبات'],
+      providers: ['4 مزودين ينتظرون الاعتماد', 'ثنين منها ناقصهم مستندات، وواحد جاهز للعقد.', 'أقدم طلب من يومين', 'راجع الطلبات'],
       bookings: ['3 شكاوى مفتوحة', 'أقرب موعد بعد 3 س 32 د', 'افتح الشكاوى'],
       noof: ['12 محادثة نوف محوّلة لواتساب', '8 منها تنتظر موظف يرد عليها.', 'أقدمها من 18 دقيقة', 'افتح المحوّلة'],
       finance: ['التسوية الأسبوعية', 'ST-1448-28', 'تقفل السبت، والتحويل الأحد لـ 24 مزود.', '1,378,462.57 ر.س', 'فيها 3 استثناءات', 'جهّز التسوية'],
@@ -33,9 +34,10 @@ const COPY = {
     changes: 'آخر التغييرات الحساسة',
     change: 'شغّلنا قاعدة الأعراض الطارئة',
     audit: 'افتح سجل التدقيق',
-    auditDeny: 'المشرف العام والمدير المالي والمدقق بس يفتحون سجل التدقيق',
     empty: 'ما فيه شي ينتظرك الحين',
     later: 'مو الحين',
+    firstVisitSuper: 'نمشي معك خطوة بخطوة: أرقام اليوم، وش يحتاج انتباهك، حالة الربط، حركة الحجوزات، وآخر التغييرات الحساسة. تاخذ دقايق بس.',
+    firstVisitMarketing: 'نمشي معك خطوة بخطوة: حالة الربط، وحركة الحجوزات. تاخذ دقايق بس.',
     start: 'ابدأ الجولة',
   },
   en: {
@@ -61,9 +63,12 @@ const COPY = {
     changes: 'Recent sensitive changes',
     change: 'Turned on the emergency rule',
     audit: 'Open the audit log',
-    auditDeny: 'Only the super admin, the finance manager and the auditor open the audit log',
+    inviteDeny: 'Only operations and the super admin can invite providers',
+    auditDeny: 'Only the finance manager, auditors and the super admin can open the audit log',
     empty: 'Nothing waiting for you right now',
     later: 'Not now',
+    firstVisitSuper: 'We walk you through it step by step: today’s numbers, what needs your attention, the integrations, bookings activity and the recent sensitive changes. It only takes a few minutes.',
+    firstVisitMarketing: 'We walk you through it step by step: the integrations and bookings activity. It only takes a few minutes.',
     start: 'Start the tour',
   },
 }
@@ -198,6 +203,8 @@ for (const locale of ['ar', 'en']) {
     await expect(link).toHaveAttribute('aria-disabled', 'true')
     await expect(link).toHaveAttribute('data-disabled-reason', c.auditDeny)
     await expect(page.locator('[data-tour="dashboard-integrations"] a')).toHaveCount(0)
+    // m7: the first-visit Alert promises only what marketing sees (no stat cards, no rows, no recent-changes rows).
+    await expect(page.locator('[data-slot="dashboard-first-visit"]')).toContainText(c.firstVisitMarketing)
   })
 
   test(`${locale}: Loading — 1.5 s right after sign-in, then the page; a plain reload goes straight in`, async ({ page }) => {
@@ -221,6 +228,7 @@ for (const locale of ['ar', 'en']) {
     await ready(page)
     const alert = page.locator('[data-slot="dashboard-first-visit"]')
     await expect(alert).toBeVisible()
+    await expect(alert).toContainText(c.firstVisitSuper)
     await expect(alert.getByRole('button', { name: c.start })).toBeVisible()
     await alert.getByRole('button', { name: c.later }).click()
     await expect(alert).toHaveCount(0)

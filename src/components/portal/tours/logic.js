@@ -165,7 +165,9 @@ export function restoreRun(saved, available) {
     userId: saved.userId ?? null,
     explain,
     quick: !!saved.quick || explain === i,
-    partial: !!saved.partial || explain === i,
+    partial: !!saved.partial || (explain === i && saved.blockedAt !== i),
+    roleExplained: !!saved.roleExplained,
+    blockedAt: typeof saved.blockedAt === 'number' ? saved.blockedAt : null,
     asleep: !!saved.asleep,
   }
 }
