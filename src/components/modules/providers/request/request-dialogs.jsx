@@ -83,7 +83,7 @@ export function DocumentDialog({ open, onOpenChange, title, description, rows, p
           {mode === 'review' ? (
             <>
               <FlowAction action={{ key: 'return', label: t('returnWithNote'), variant: 'outline', onClick: onReturn, disabledReason: denyReason }} />
-              <FlowAction action={{ key: 'verify', label: t('verified'), onClick: onVerify, disabledReason: denyReason }} />
+              <FlowAction action={{ key: 'verify', label: t('verified'), onClick: onVerify, disabledReason: denyReason, tour: 'doc-verify' }} />
             </>
           ) : (
             <ResponsiveDialogClose asChild>
@@ -174,7 +174,7 @@ export function ReminderDialog({ open, onOpenChange, to, initialText, onSubmit }
           <ResponsiveDialogClose asChild>
             <Button variant="outline">{t('cancel')}</Button>
           </ResponsiveDialogClose>
-          <Button onClick={submit}>{t('send')}</Button>
+          <Button onClick={submit} data-tour="dialog-confirm">{t('send')}</Button>
         </ResponsiveDialogFooter>
       </ResponsiveDialogContent>
     </ResponsiveDialog>
@@ -328,7 +328,7 @@ export function IssueContractDialog({ open, onOpenChange, providerName, provider
                 <FieldLabel htmlFor={`${id}-tpl`}>{t('issue.template')}</FieldLabel>
                 <ResponsiveSelect id={`${id}-tpl`} value={f.template} onValueChange={changeTemplate} options={opt(TEMPLATE_KEYS, 'templates')} title={t('issue.template')} className="w-full" />
               </Field>
-              <Field data-invalid={err('percent') || undefined}>
+              <Field data-invalid={err('percent') || undefined} data-tour="contract-commission">
                 <FieldLabel htmlFor={`${id}-pct`}>{t(`commission.items.${tpl.item}`)}</FieldLabel>
                 <PercentInput id={`${id}-pct`} value={f.percent} onChange={set('percent')} invalid={err('percent') || above} describedBy={`${id}-pct-hint`} />
                 {err('percent') ? (
@@ -376,7 +376,7 @@ export function IssueContractDialog({ open, onOpenChange, providerName, provider
           <ResponsiveDialogClose asChild>
             <Button variant="outline">{t('issue.cancel')}</Button>
           </ResponsiveDialogClose>
-          <FlowAction action={{ label: t('issue.send'), onClick: submit, disabledReason: blocked ? t('deny.commission') : undefined }} />
+          <FlowAction action={{ label: t('issue.send'), onClick: submit, disabledReason: blocked ? t('deny.commission') : undefined, tour: 'dialog-confirm' }} />
         </ResponsiveDialogFooter>
       </ResponsiveDialogContent>
     </ResponsiveDialog>
@@ -387,7 +387,7 @@ export function IssueContractDialog({ open, onOpenChange, providerName, provider
 export function ConfirmAlert({ open, onOpenChange, title, description, back, confirm, onConfirm, slot }) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent data-slot={slot}>
+      <AlertDialogContent data-slot={slot} onEscapeKeyDown={() => onOpenChange(false)}>
         <AlertDialogHeader>
           <AlertDialogTitle>{title}</AlertDialogTitle>
           <AlertDialogDescription>{description}</AlertDialogDescription>

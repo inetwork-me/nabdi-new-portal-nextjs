@@ -185,8 +185,8 @@ export function RequestBody({ p, crumbs, locale }) {
   }
 
   // ---- page actions (WAVE2_MAP §4.1, §5.3–§5.5): [reject (tab end)] · [secondary] · primary
-  const reject = openReq && { label: t('actions.reject'), icon: 'close-circle', onClick: open('reject'), disabledReason: reviewDeny }
-  const remind = { label: t('actions.remind'), icon: 'message', onClick: open('remind'), disabledReason: reviewDeny }
+  const reject = openReq && { label: t('actions.reject'), icon: 'close-circle', onClick: open('reject'), disabledReason: reviewDeny, tour: 'request-reject' }
+  const remind = { label: t('actions.remind'), icon: 'message', onClick: open('remind'), disabledReason: reviewDeny, tour: 'request-reminder' }
   let actions = null
   if (phase === 'docs' || phase === 'ready') {
     actions = {
@@ -197,6 +197,7 @@ export function RequestBody({ p, crumbs, locale }) {
         icon: 'document-text',
         onClick: open('issue'),
         disabledReason: contractDeny ?? (canIssueContract(p) ? undefined : t('deny.docs')),
+        tour: 'request-issue-contract',
       },
     }
   } else if (phase === 'contract') {
@@ -226,8 +227,9 @@ export function RequestBody({ p, crumbs, locale }) {
   }
 
   // ---- documents card (19:13151 / 20:7378). «4 من 6» counts the documents in (as the list does).
+  const firstUnverified = (p.documents ?? []).find((d) => d.state === 'received')
   const docs = (p.documents ?? []).map((d) => {
-    const base = { key: d.key, name: docName(d.key) }
+    const base = { key: d.key, name: docName(d.key), 'data-tour': d === firstUnverified ? 'request-doc' : undefined }
     if (d.state === 'missing') {
       return {
         ...base,
@@ -265,7 +267,7 @@ export function RequestBody({ p, crumbs, locale }) {
       {actions && <ActionsRow actions={actions} />}
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22.5rem]">
         <div className="flex min-w-0 flex-col gap-6">
-          <RequestStepper kind="provider" current={stepOf(p)} />
+          <RequestStepper kind="provider" current={stepOf(p)} data-tour="request-stepper" />
           {alert && (
             <Alert variant={ALERT[phase] ?? 'info'} data-slot="request-alert">
               <AlertDescription>{alert}</AlertDescription>

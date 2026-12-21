@@ -99,6 +99,7 @@ export function TemplatesTab({ forced } = {}) {
           <DataTable
             columns={columns}
             rows={rows}
+            rowTour="template-row"
             rowHref={(r) => (needsApprovedGate(r) && access.allowed('template.edit') ? null : href(r))}
             onRowClick={open}
             rowLabel={(r) => `${x.pick(r.name)} ${r.id}`}
@@ -115,7 +116,7 @@ export function TemplatesTab({ forced } = {}) {
       <NotificationsTabsRow tab="templates" actions={actions} />
       {body}
       <AlertDialog open={Boolean(gate)} onOpenChange={(o) => !o && setGate(null)}>
-        <AlertDialogContent size="confirm" data-testid="template-gate">
+        <AlertDialogContent size="confirm" data-testid="template-gate" onEscapeKeyDown={() => setGate(null)}>
           <AlertDialogHeader>
             <AlertDialogTitle>{t('gate.title')}</AlertDialogTitle>
             <AlertDialogDescription>{t('gate.body')}</AlertDialogDescription>

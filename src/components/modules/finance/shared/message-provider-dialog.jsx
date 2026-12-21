@@ -90,7 +90,7 @@ export function MessageProviderDialog({ settlementId, providerId, name, kind, am
           <ResponsiveDialogClose asChild>
             <Button variant="outline">{t('cancel')}</Button>
           </ResponsiveDialogClose>
-          <Button onClick={send}>{t('send')}</Button>
+          <Button onClick={send} data-tour="dialog-confirm">{t('send')}</Button>
         </ResponsiveDialogFooter>
       </ResponsiveDialogContent>
     </ResponsiveDialog>

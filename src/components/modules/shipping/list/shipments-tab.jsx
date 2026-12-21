@@ -124,7 +124,7 @@ export function ShipmentsTab({ forced } = {}) {
 }
 
 /** The ⋯ menu of a shipment row: «شوف الشحنة» (+ «بلّغ المريض» on a late one). */
-export function ShipmentMenu({ s, withNotify = isLate(s) }) {
+export function ShipmentMenu({ s, withNotify = isLate(s), tour }) {
   const t = useTranslations('shipping.list')
   const ts = useTranslations('shipping.actions')
   const router = useRouter()
@@ -138,7 +138,7 @@ export function ShipmentMenu({ s, withNotify = isLate(s) }) {
   ].filter(Boolean)
   return (
     <>
-      <ResponsiveMenu title={label} trigger={<RowMenuTrigger label={label} data-testid={`menu-${s.id}`} />} items={items} />
+      <ResponsiveMenu title={label} trigger={<RowMenuTrigger label={label} data-testid={`menu-${s.id}`} data-tour={tour} />} items={items} />
       {acts.dialogs}
     </>
   )

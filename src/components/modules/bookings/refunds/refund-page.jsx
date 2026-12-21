@@ -175,7 +175,7 @@ function Ladder({ refund }) {
     const value = k === 'auto' ? t('values.auto') : t(`values.${k}`, { amount: x.money(CEILING[k]) })
     return { key: k, label: t(`rows.${k}`), value: here === i ? t('here', { value }) : value }
   })
-  return <RefundLadderCard data-testid="refund-ladder-card" level={current} rows={rows} compactLabels />
+  return <RefundLadderCard data-testid="refund-ladder-card" data-tour="refund-ladder" level={current} rows={rows} compactLabels />
 }
 
 /* ------------------------------------------------------------------ details */
@@ -323,7 +323,7 @@ function FaultConfirm({ refund, on: asked, onOpenChange }) {
   }
   return (
     <AlertDialog open={asked !== null} onOpenChange={onOpenChange}>
-      <AlertDialogContent size="confirm" data-testid="refund-fault-confirm">
+      <AlertDialogContent size="confirm" data-testid="refund-fault-confirm" onEscapeKeyDown={() => onOpenChange(false)}>
         <AlertDialogHeader>
           <AlertDialogTitle>{on ? t('confirm.titleOn', { provider }) : t('confirm.titleOff')}</AlertDialogTitle>
           <AlertDialogDescription>{body}</AlertDialogDescription>

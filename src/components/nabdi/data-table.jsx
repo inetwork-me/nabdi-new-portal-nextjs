@@ -22,6 +22,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableCap
  *   care Visits / Practitioners 768 draw no header). cellClassName → extra classes on every body cell (e.g. row height).
  * footer → node drawn as the last row INSIDE the table card (top border; e.g. «يعرض 9 من 32 خدمة» + Pager). Below md
  *   it sits under the stacked cards.
+ * rowTour → a guided-tour anchor (`data-tour`) on the FIRST row only, same id on the table row and the stacked card.
  */
 export function TwoLine({ value, caption, className }) {
   return (
@@ -89,6 +90,7 @@ export function DataTable({
   caption,
   empty,
   footer,
+  rowTour,
   className,
 }) {
   const { keyOf, isSel } = useKeyHelpers({ getRowKey, selectedKeys })
@@ -121,13 +123,14 @@ export function DataTable({
             </TableRow>
           </TableHeader>
           <TableBody>
-            {rows.map((r) => {
+            {rows.map((r, i) => {
               const href = rowHref?.(r)
               const cp = !href ? clickProps(onRowClick, r) : {}
               return (
                 <TableRow
                   key={keyOf(r)}
                   data-row={keyOf(r)}
+                  data-tour={i === 0 ? rowTour : undefined}
                   data-state={isSel(r) ? 'selected' : undefined}
                   aria-selected={selectedKeys ? isSel(r) : undefined}
                   {...cp}
@@ -157,7 +160,7 @@ export function DataTable({
 
       {/* below md: stacked list cards */}
       <ul className="flex flex-col gap-3 md:hidden" aria-label={caption}>
-        {rows.map((r) => {
+        {rows.map((r, i) => {
           const href = rowHref?.(r)
           const cp = !href ? clickProps(onRowClick, r) : {}
           const cell = (c) => (c.cell ? c.cell(r) : r[c.key])
@@ -165,6 +168,7 @@ export function DataTable({
             <li
               key={keyOf(r)}
               data-row={keyOf(r)}
+              data-tour={i === 0 ? rowTour : undefined}
               data-state={isSel(r) ? 'selected' : undefined}
               {...cp}
               className={cn(

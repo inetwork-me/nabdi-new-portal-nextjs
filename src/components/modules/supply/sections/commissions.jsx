@@ -45,7 +45,7 @@ export function CommissionsSection() {
   }
   const actions = {
     export: { label: ts('actions.export'), icon: 'export', onClick: () => doExport('commissions', exportTable()), disabledReason: access.reason('supply.export') ?? undefined },
-    primary: { label: ts('actions.changeCommission'), icon: 'percentage-square', compactIcon: 'percentage-square', onClick: () => setOpen(true), disabledReason: access.reason('supply.commission') ?? undefined },
+    primary: { tour: 'supply-commission-edit', label: ts('actions.changeCommission'), icon: 'percentage-square', compactIcon: 'percentage-square', onClick: () => setOpen(true), disabledReason: access.reason('supply.commission') ?? undefined },
   }
 
   const statValue = (s) => (s.unit === 'percent' ? <Ltr>{x.pct(s.value)}</Ltr> : x.money(s.value))

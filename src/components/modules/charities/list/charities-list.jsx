@@ -297,6 +297,7 @@ function CharitiesTable({ tab, rows, onDialog }) {
       actionsHeader={t('cols.actions')}
       rowActions={menu}
       caption={t(`tabs.${tab}`)}
+      rowTour="charity-row"
     />
   )
 }
@@ -334,8 +335,8 @@ function CharityCards({ tab, rows }) {
   }
   return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:hidden" aria-label={t(`tabs.${tab}`)}>
-      {rows.map((c) => (
-        <li key={c.id} data-row={c.id}>
+      {rows.map((c, i) => (
+        <li key={c.id} data-row={c.id} data-tour={i === 0 ? 'charity-row' : undefined}>
           <Card className="relative h-full gap-4 p-4 shadow-none hover:bg-muted/50 md:p-5">
             <div className="flex items-start gap-3">
               <IconTile icon="lovely" />

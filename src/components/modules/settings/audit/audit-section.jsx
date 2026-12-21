@@ -142,7 +142,7 @@ export function AuditSection({ section = 'audit', sections = [], forced } = {}) 
       <>
         <FilterBar
           breakpoint="lg"
-          search={{ value: filters.q, onChange: set('q'), placeholder: t('filters.search') }}
+          search={{ value: filters.q, onChange: set('q'), placeholder: t('filters.search'), tour: 'audit-filter' }}
           controls={[
             <FilterSelect key="section" testId="audit-section-filter" label={t('filters.section')} value={filters.section} onValueChange={set('section')} options={sectionOptions} />,
             <FilterSelect key="period" testId="audit-period-filter" label={t('filters.period')} value={filters.period} onValueChange={set('period')} options={periods} />,

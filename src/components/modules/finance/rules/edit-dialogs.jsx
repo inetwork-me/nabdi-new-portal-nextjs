@@ -296,13 +296,13 @@ export function RuleChangeFlow({ group, open, onOpenChange }) {
             <Button variant="outline" onClick={close}>
               {t('form.cancel')}
             </Button>
-            <Button onClick={review}>{t('form.continue')}</Button>
+            <Button onClick={review} data-tour="change-continue">{t('form.continue')}</Button>
           </ResponsiveDialogFooter>
         </ResponsiveDialogContent>
       </ResponsiveDialog>
 
       <AlertDialog open={open && step === 'confirm'} onOpenChange={(o) => !o && close()}>
-        <AlertDialogContent size="confirm" data-testid="rules-confirm">
+        <AlertDialogContent size="confirm" data-testid="rules-confirm" onEscapeKeyDown={() => setStep('edit')}>
           <AlertDialogHeader>
             <AlertDialogTitle>{x.pick(title)}</AlertDialogTitle>
             <AlertDialogDescription>{t(`confirm.${group}`, { date, gregorian: x.gregorian(form.appliesFrom) })}</AlertDialogDescription>

@@ -20,7 +20,7 @@ export function ProviderMenuItem({ label, reason }) {
 
 /**
  * label: the trigger's aria-label / tooltip («خيارات مستشفى طيبة»). items: [{ key, label, icon, href, onSelect,
- * disabledReason, variant: 'destructive', separatorBefore }].
+ * disabledReason, variant: 'destructive', separatorBefore, tour (guided-tour anchor, passed on as the item's `tour`) }].
  */
 export function ProviderRowMenu({ label, items }) {
   const router = useRouter()
@@ -28,6 +28,7 @@ export function ProviderRowMenu({ label, items }) {
     key: it.key,
     icon: it.icon,
     separatorBefore: it.separatorBefore,
+    tour: it.tour,
     variant: it.disabledReason ? undefined : it.variant,
     disabled: Boolean(it.disabledReason),
     label: <ProviderMenuItem label={it.label} reason={it.disabledReason} />,

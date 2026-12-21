@@ -155,7 +155,7 @@ export function CampaignWizard({ initial, draftId = null, initialStep = 0 }) {
     after: { label: t('wizard.saveDraft'), icon: 'document-text', onClick: saveDraft, disabledReason: access.reason('campaign.send') },
     primary:
       step < 3
-        ? { label: tg('next'), onClick: next }
+        ? { tour: 'wizard-next', label: tg('next'), onClick: next }
         : { label: tg('schedule'), icon: 'send-2', onClick: schedule, disabledReason: access.reason('campaign.schedule') },
   }
 

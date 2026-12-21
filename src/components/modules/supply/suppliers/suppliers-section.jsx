@@ -162,6 +162,7 @@ function SuppliersTable({ rows }) {
         columns={columns}
         rows={rows}
         rowHref={supplierHref}
+        rowTour="supplier-row"
         rowLabel={(s) => x.name(s)}
         actionsHeader={t('cols.actions')}
         rowActions={menu}
@@ -239,8 +240,8 @@ function SupplierCards({ rows }) {
   }
   return (
     <ul data-slot="supply-suppliers-cards" className="grid gap-4 lg:hidden" aria-label={t('label')}>
-      {rows.map((s) => (
-        <li key={s.id} data-row={s.id}>
+      {rows.map((s, i) => (
+        <li key={s.id} data-row={s.id} data-tour={i === 0 ? 'supplier-row' : undefined}>
           <Card className="relative h-full gap-4 p-4 shadow-none hover:bg-muted/50 md:p-5">
             <div className="flex items-start gap-3">
               <IconTile icon="box" />

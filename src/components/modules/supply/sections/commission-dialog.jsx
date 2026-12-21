@@ -193,7 +193,7 @@ export function CommissionChangeFlow({ open, onOpenChange }) {
       </ResponsiveDialog>
 
       <AlertDialog open={open && step === 'confirm'} onOpenChange={(o) => !o && close()}>
-        <AlertDialogContent size="confirm" data-testid="supply-commission-confirm">
+        <AlertDialogContent size="confirm" data-testid="supply-commission-confirm" onEscapeKeyDown={() => setStep('edit')}>
           <AlertDialogHeader>
             <AlertDialogTitle>{t('confirm.title')}</AlertDialogTitle>
             <AlertDialogDescription>{t('confirm.body', { rate: newRate, date, n: suppliers, num: x.num(suppliers) })}</AlertDialogDescription>

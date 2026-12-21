@@ -156,7 +156,7 @@ export function RequestRefundDialog({ open, onOpenChange, bookingId, ticketId = 
   }
 
   const primary = (
-    <Button onClick={submit} disabled={none || undefined} data-testid="request-refund-submit">
+    <Button onClick={submit} disabled={none || undefined} data-testid="request-refund-submit" data-tour="dialog-confirm">
       {t(`submit.${levelKey}`)}
     </Button>
   )
@@ -182,6 +182,7 @@ export function RequestRefundDialog({ open, onOpenChange, bookingId, ticketId = 
                 disabled={none}
                 aria-invalid={Boolean(amountMsg) || undefined}
                 aria-describedby={`${uid}-amount-hint`}
+                data-tour="refund-amount"
               />
               <FieldDescription id={`${uid}-amount-hint`}>
                 {refunded > 0 ? t('maxRefunded', { amount: x.money(max), refunded: x.money(refunded) }) : t('max', { amount: x.money(max) })}
@@ -262,7 +263,7 @@ export function ApproveRefundDialog({ refund, open, onOpenChange, onDone }) {
   }
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent size="confirm" data-testid="approve-refund-dialog">
+      <AlertDialogContent size="confirm" data-testid="approve-refund-dialog" onEscapeKeyDown={() => onOpenChange(false)}>
         <AlertDialogHeader>
           <AlertDialogTitle>{t('title', { amount })}</AlertDialogTitle>
           <AlertDialogDescription>{body}</AlertDialogDescription>

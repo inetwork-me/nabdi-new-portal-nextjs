@@ -194,7 +194,7 @@ function Decision({ dispute, value, onChange, disabled }) {
     reject: { label: t('reject'), description: t('rejectDesc') },
   }
   return (
-    <Card data-testid="dispute-decision" className={FLOW_CARD}>
+    <Card data-testid="dispute-decision" data-tour="dispute-decision" className={FLOW_CARD}>
       <FlowCardHead title={t('title')} />
       <RadioGroup value={value} onValueChange={onChange} disabled={disabled} aria-label={t('title')} className="gap-3">
         {DISPUTE_DECISIONS.map((k) => (

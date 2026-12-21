@@ -34,10 +34,10 @@ import { ResponsiveMenu } from '@/components/nabdi/responsive-dialog'
  * Disabled with a reason: the tooltip sits on a focusable wrapper (disabled buttons get no events). The wrapper is the
  * one control screen readers meet (role=button, aria-disabled, label + reason); the visual Button inside is aria-hidden.
  */
-function Blocked({ reason, label, tour, children }) {
+function Blocked({ reason, label, tour, fallback, children }) {
   return (
     <SimpleTooltip label={reason}>
-      <span tabIndex={0} role="button" aria-disabled="true" aria-label={`${label}. ${reason}`} data-disabled-reason={reason} data-tour={tour} className="inline-flex rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
+      <span tabIndex={0} role="button" aria-disabled="true" aria-label={`${label}. ${reason}`} data-disabled-reason={reason} data-tour={tour} data-tour-fallback={fallback} className="inline-flex rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
         {children}
       </span>
     </SimpleTooltip>
@@ -47,9 +47,11 @@ function Blocked({ reason, label, tour, children }) {
 /**
  * One action: { label, icon, compactIcon, onClick, href, disabled, disabledReason, loading, variant?, size? }.
  * The action's own `variant` ('destructive', …) / `size` ('sm') win over the slot's (used by the `after` slot).
+ * action.tour = a guided-tour id of its own («run-approve»): set as `data-tour-fallback`, so the slot id (page-primary…)
+ * stays and tours can target either (logic.js targetSelectors).
  */
 function ActionButton({ action, variant: slotVariant, tour }) {
-  const { label, icon, onClick, href, disabled, disabledReason, loading } = action
+  const { label, icon, onClick, href, disabled, disabledReason, loading, tour: own } = action
   const variant = action.variant ?? slotVariant
   const size = action.size
   const content = (
@@ -60,7 +62,7 @@ function ActionButton({ action, variant: slotVariant, tour }) {
   )
   if (disabledReason) {
     return (
-      <Blocked reason={disabledReason} label={label} tour={tour}>
+      <Blocked reason={disabledReason} label={label} tour={tour} fallback={own}>
         <Button variant={variant} size={size} disabled tabIndex={-1} aria-hidden="true">
           {content}
         </Button>
@@ -70,14 +72,14 @@ function ActionButton({ action, variant: slotVariant, tour }) {
   if (href) {
     return (
       <Button variant={variant} size={size} asChild>
-        <Link href={href} data-tour={tour}>
+        <Link href={href} data-tour={tour} data-tour-fallback={own}>
           {content}
         </Link>
       </Button>
     )
   }
   return (
-    <Button variant={variant} size={size} onClick={onClick} disabled={disabled} loading={loading} data-tour={tour}>
+    <Button variant={variant} size={size} onClick={onClick} disabled={disabled} loading={loading} data-tour={tour} data-tour-fallback={own}>
       {content}
     </Button>
   )
@@ -91,7 +93,7 @@ function CompactPrimary({ action, tour }) {
   const variant = action.variant // e.g. the Destructive «ألغِ الحملة» (WAVE7 review M1); default otherwise
   if (disabledReason) {
     return (
-      <Blocked reason={disabledReason} label={label} tour={tour}>
+      <Blocked reason={disabledReason} label={label} tour={tour} fallback={action.tour}>
         <Button variant={variant} size="icon" shape="round" disabled tabIndex={-1} aria-hidden="true">
           <Icon name={icon} size={16} />
         </Button>
@@ -100,12 +102,12 @@ function CompactPrimary({ action, tour }) {
   }
   const btn = href ? (
     <Button variant={variant} size="icon" shape="round" aria-label={label} asChild>
-      <Link href={href} data-tour={tour}>
+      <Link href={href} data-tour={tour} data-tour-fallback={action.tour}>
         <Icon name={icon} size={16} />
       </Link>
     </Button>
   ) : (
-    <Button variant={variant} size="icon" shape="round" aria-label={label} onClick={onClick} disabled={disabled} data-tour={tour}>
+    <Button variant={variant} size="icon" shape="round" aria-label={label} onClick={onClick} disabled={disabled} data-tour={tour} data-tour-fallback={action.tour}>
       <Icon name={icon} size={16} />
     </Button>
   )
@@ -146,6 +148,7 @@ function MoreMenu({ items, tour }) {
     return {
       key: it.key,
       icon: it.icon,
+      tour: it.tour,
       label: blocked ? <MenuReason label={it.label} reason={it.disabledReason} /> : it.label,
       variant: blocked ? undefined : it.variant,
       disabled: blocked || Boolean(it.disabled),

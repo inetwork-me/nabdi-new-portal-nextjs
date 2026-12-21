@@ -87,8 +87,8 @@ function Profile({ user, tab }) {
   const tabs = PROFILE_TABS.map((v) => ({ value: v, label: t(`tabs.${v}`), href: `${base}?tab=${v}` }))
   const actions = {
     secondary: blocked
-      ? { label: tu('actions.unblock'), icon: 'unlock', onClick: () => setDialog('unblock'), disabledReason: access.reason('block') ?? undefined }
-      : { label: tu('actions.block'), icon: 'lock', onClick: () => setDialog('block'), disabledReason: access.reason('block') ?? undefined },
+      ? { label: tu('actions.unblock'), icon: 'unlock', onClick: () => setDialog('unblock'), disabledReason: access.reason('block') ?? undefined, tour: 'menu-unblock' }
+      : { label: tu('actions.block'), icon: 'lock', onClick: () => setDialog('block'), disabledReason: access.reason('block') ?? undefined, tour: 'menu-block' },
     primary: { label: tu('actions.message'), icon: 'sms', onClick: () => setDialog('message'), disabledReason: access.reason('message') ?? undefined },
   }
   const close = (o) => !o && setDialog(null)

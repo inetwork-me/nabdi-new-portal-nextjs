@@ -195,7 +195,7 @@ function Filters({ filters, onChange, results }) {
   return (
     <FilterBar
       breakpoint="lg"
-      search={{ value: filters.q, onChange: set('q'), placeholder: t('search'), shortcut: 'hint' }}
+      search={{ value: filters.q, onChange: set('q'), placeholder: t('search'), shortcut: 'hint', tour: 'users-search' }}
       controls={[
         <FilterSelect key="city" label={t('cityLabel')} value={filters.city} onValueChange={set('city')} options={cities} />,
         <FilterSelect key="status" label={t('statusLabel')} value={filters.status} onValueChange={set('status')} options={statuses} />,
@@ -244,8 +244,8 @@ function useRowMenu(onDialog) {
       { key: 'view', label: tu('actions.viewProfile'), icon: 'eye', href: userHref(u) },
       { key: 'message', label: tu('actions.message'), icon: 'sms', onSelect: () => onDialog({ kind: 'message', user: u }), disabledReason: access.reason('message') },
       blocked
-        ? { key: 'unblock', label: tu('actions.unblock'), icon: 'unlock', separatorBefore: true, onSelect: () => onDialog({ kind: 'unblock', user: u }), disabledReason: access.reason('block') }
-        : { key: 'block', label: tu('actions.block'), icon: 'lock', variant: 'destructive', separatorBefore: true, onSelect: () => onDialog({ kind: 'block', user: u }), disabledReason: access.reason('block') },
+        ? { key: 'unblock', label: tu('actions.unblock'), icon: 'unlock', separatorBefore: true, onSelect: () => onDialog({ kind: 'unblock', user: u }), disabledReason: access.reason('block'), tour: 'menu-unblock' }
+        : { key: 'block', label: tu('actions.block'), icon: 'lock', variant: 'destructive', separatorBefore: true, onSelect: () => onDialog({ kind: 'block', user: u }), disabledReason: access.reason('block'), tour: 'menu-block' },
     ]
     return <ProviderRowMenu label={label} items={items} />
   }
@@ -291,6 +291,7 @@ function UsersTable({ tab, rows, onDialog }) {
       actionsHeader={t('cols.actions')}
       rowActions={menu}
       caption={t(`tabs.${tab}`)}
+      rowTour="user-row"
     />
   )
 }
@@ -311,8 +312,8 @@ function UserCards({ tab, rows }) {
   const x = useUserText()
   return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:hidden" aria-label={t(`tabs.${tab}`)}>
-      {rows.map((u) => (
-        <li key={u.id} data-row={u.id}>
+      {rows.map((u, i) => (
+        <li key={u.id} data-row={u.id} data-tour={i === 0 ? 'user-row' : undefined}>
           <Card className="relative h-full gap-4 p-4 shadow-none hover:bg-muted/50 md:p-5">
             <div className="flex items-start gap-3">
               <IconTile icon="user" />

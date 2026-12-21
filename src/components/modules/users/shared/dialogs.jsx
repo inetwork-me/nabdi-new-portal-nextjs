@@ -141,7 +141,7 @@ export function BlockUserDialog({ user, open, onOpenChange, onDone }) {
           </ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="flex flex-col gap-4">
-          <Field data-invalid={Boolean(show('reason')) || undefined}>
+          <Field data-invalid={Boolean(show('reason')) || undefined} data-tour="block-reason">
             <FieldLabel htmlFor={`${uid}-reason`}>{t('block.reason')}</FieldLabel>
             <ResponsiveSelect id={`${uid}-reason`} value={form.reason} onValueChange={set('reason')} options={options} placeholder={t('block.reasonPlaceholder')} title={t('block.reason')} invalid={Boolean(show('reason'))} />
             {show('reason') && <FieldError>{show('reason')}</FieldError>}
@@ -157,7 +157,7 @@ export function BlockUserDialog({ user, open, onOpenChange, onDone }) {
           <ResponsiveDialogClose asChild>
             <Button variant="outline">{t('block.back')}</Button>
           </ResponsiveDialogClose>
-          <Button variant="destructive" onClick={confirm}>
+          <Button variant="destructive" onClick={confirm} data-tour="dialog-confirm">
             {t('block.confirm')}
           </Button>
         </ResponsiveDialogFooter>
@@ -180,7 +180,7 @@ export function UnblockUserDialog({ user, open, onOpenChange, onDone }) {
   const sex = x.sex(user)
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent size="confirm" data-testid="unblock-user-dialog">
+      <AlertDialogContent size="confirm" data-testid="unblock-user-dialog" onEscapeKeyDown={() => onOpenChange(false)}>
         <AlertDialogHeader>
           <AlertDialogTitle>{t('unblock.title', { name })}</AlertDialogTitle>
           <AlertDialogDescription>{t('unblock.body', { sex })}</AlertDialogDescription>
@@ -262,7 +262,7 @@ export function MessageUserDialog({ user, open, onOpenChange }) {
           <ResponsiveDialogClose asChild>
             <Button variant="outline">{t('message.cancel')}</Button>
           </ResponsiveDialogClose>
-          <Button onClick={send}>{t('message.send')}</Button>
+          <Button onClick={send} data-tour="dialog-confirm">{t('message.send')}</Button>
         </ResponsiveDialogFooter>
       </ResponsiveDialogContent>
     </ResponsiveDialog>
@@ -308,7 +308,7 @@ export function MessageGroupDialog({ open, onOpenChange }) {
           <ResponsiveDialogDescription>{t('group.description')}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="flex flex-col gap-4">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2" data-tour="group-audience">
             <Field>
               <FieldLabel htmlFor={`${uid}-group`}>{t('group.group')}</FieldLabel>
               <ResponsiveSelect id={`${uid}-group`} value={form.group} onValueChange={set('group')} options={groups} title={t('group.group')} />
@@ -341,7 +341,7 @@ export function MessageGroupDialog({ open, onOpenChange }) {
           <ResponsiveDialogClose asChild>
             <Button variant="outline">{t('group.cancel')}</Button>
           </ResponsiveDialogClose>
-          <Button onClick={send}>{t('group.send')}</Button>
+          <Button onClick={send} data-tour="dialog-confirm">{t('group.send')}</Button>
         </ResponsiveDialogFooter>
       </ResponsiveDialogContent>
     </ResponsiveDialog>
@@ -407,14 +407,14 @@ export function AdjustPointsDialog({ user, open, onOpenChange }) {
               </Field>
               <Field data-invalid={Boolean(amountError) || undefined}>
                 <FieldLabel htmlFor={`${uid}-amount`}>{t('points.amount')}</FieldLabel>
-                <Input id={`${uid}-amount`} dir="ltr" inputMode="numeric" value={form.amount} onChange={set('amount')} aria-invalid={Boolean(amountError) || undefined} className="text-start rtl:text-end" />
+                <Input id={`${uid}-amount`} dir="ltr" inputMode="numeric" value={form.amount} onChange={set('amount')} data-tour="points-amount" aria-invalid={Boolean(amountError) || undefined} className="text-start rtl:text-end" />
                 <FieldDescription data-slot="points-worth">{t('points.worth', { amount: x.money(pointsWorth(amount)) })}</FieldDescription>
                 {amountError && <FieldError>{amountError}</FieldError>}
               </Field>
             </div>
             <Field data-invalid={Boolean(show('reason')) || undefined}>
               <FieldLabel htmlFor={`${uid}-reason`}>{t('points.reason')}</FieldLabel>
-              <Textarea id={`${uid}-reason`} value={form.reason} onChange={set('reason')} placeholder={t('points.reasonPlaceholder')} aria-invalid={Boolean(show('reason')) || undefined} className="min-h-24" />
+              <Textarea id={`${uid}-reason`} value={form.reason} onChange={set('reason')} placeholder={t('points.reasonPlaceholder')} data-tour="points-reason" aria-invalid={Boolean(show('reason')) || undefined} className="min-h-24" />
               {show('reason') && <FieldError>{show('reason')}</FieldError>}
             </Field>
             <Alert variant="info">
@@ -430,7 +430,7 @@ export function AdjustPointsDialog({ user, open, onOpenChange }) {
         </ResponsiveDialogContent>
       </ResponsiveDialog>
       <AlertDialog open={open && confirming} onOpenChange={(o) => !o && setConfirming(false)}>
-        <AlertDialogContent size="confirm" data-testid="confirm-points-dialog">
+        <AlertDialogContent size="confirm" data-testid="confirm-points-dialog" onEscapeKeyDown={() => setConfirming(false)}>
           <AlertDialogHeader>
             <AlertDialogTitle>{t('points.confirm.title')}</AlertDialogTitle>
             <AlertDialogDescription>

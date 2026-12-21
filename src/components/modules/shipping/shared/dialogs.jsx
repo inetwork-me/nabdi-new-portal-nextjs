@@ -99,7 +99,7 @@ export function NotifyDialog({ shipment, open, onOpenChange }) {
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             {t('cancel')}
           </Button>
-          <Button onClick={send}>{t('send')}</Button>
+          <Button data-tour="dialog-confirm" onClick={send}>{t('send')}</Button>
         </ResponsiveDialogFooter>
       </ResponsiveDialogContent>
     </ResponsiveDialog>

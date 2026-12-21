@@ -195,7 +195,7 @@ export function SensitiveChange({
                 <FieldLabel htmlFor={`${uid}-current`}>{values.currentLabel}</FieldLabel>
                 <ValueInput id={`${uid}-current`} value={current} unit={values.unit} disabled />
               </Field>
-              <Field>
+              <Field data-tour="commission-new-rate">
                 <FieldLabel htmlFor={`${uid}-new`}>{values.newLabel}</FieldLabel>
                 <ValueInput id={`${uid}-new`} value={value} onChange={setValue} unit={values.unit} invalid={tried && missing.value} />
               </Field>
@@ -247,13 +247,15 @@ export function SensitiveChange({
             <Button variant="outline" onClick={close}>
               {t('cancel')}
             </Button>
-            <Button onClick={review}>{t('review')}</Button>
+            <Button onClick={review} data-tour="change-continue">
+              {t('review')}
+            </Button>
           </ResponsiveDialogFooter>
         </ResponsiveDialogContent>
       </ResponsiveDialog>
 
       <AlertDialog open={open && step === 'confirm'} onOpenChange={(o) => !o && close()}>
-        <AlertDialogContent size="confirm">
+        <AlertDialogContent size="confirm" onEscapeKeyDown={() => setStep('edit')}>
           <AlertDialogHeader>
             <AlertDialogTitle>{confirm.title}</AlertDialogTitle>
             {description && <AlertDialogDescription>{description}</AlertDialogDescription>}

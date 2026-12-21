@@ -140,7 +140,7 @@ function SettingsForm({ form, set, disabled }) {
   const uid = React.useId()
   return (
     <>
-      <GroupCard title={t('cutoffCard')} className="shadow-none">
+      <GroupCard title={t('cutoffCard')} className="shadow-none" data-tour="shipping-cutoff">
         <div className="grid gap-4 sm:grid-cols-2">
           <Field>
             <FieldLabel htmlFor={`${uid}-cutoff`}>{t('cutoff')}</FieldLabel>

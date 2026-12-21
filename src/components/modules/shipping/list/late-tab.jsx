@@ -97,7 +97,7 @@ function LateTable({ rows }) {
       rows={rows}
       rowHref={shipmentHref}
       rowLabel={(s) => `${name(s)} · ${s.id}`}
-      rowActions={(s) => <ShipmentMenu s={s} withNotify />}
+      rowActions={(s) => <ShipmentMenu s={s} withNotify tour={s === rows[0] ? 'late-notify' : undefined} />}
       actionsHeader={t('cols.actions')}
       caption={t('caption.late')}
     />

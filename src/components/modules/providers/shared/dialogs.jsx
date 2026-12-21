@@ -55,10 +55,10 @@ const toName = (name, locale) => (locale === 'ar' ? arTo(name) : name)
  * Channel Choice Rows in one row (3 columns from sm). channels: [{ key, label, reason }] — a reason disables the row
  * and shows under its label (brief §6g: never hidden). value: ticked keys (unavailable ones are ignored).
  */
-export function ProviderChannelRows({ legend, channels, value, onChange, error }) {
+export function ProviderChannelRows({ legend, channels, value, onChange, error, tour }) {
   const id = React.useId()
   return (
-    <fieldset className="flex flex-col gap-3" aria-describedby={error ? `${id}-err` : undefined}>
+    <fieldset className="flex flex-col gap-3" aria-describedby={error ? `${id}-err` : undefined} data-tour={tour}>
       <legend className="mb-3 type-label-sm text-foreground">{legend}</legend>
       <div className="grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-3">
         {channels.map((c) => (
@@ -169,14 +169,14 @@ export function InviteProviderDialog({ open, onOpenChange }) {
               {show('email') && <FieldError>{show('email')}</FieldError>}
             </Field>
           </div>
-          <ProviderChannelRows legend={t('invite.channels')} channels={channels} value={form.channels} onChange={set('channels')} error={show('channels')} />
+          <ProviderChannelRows legend={t('invite.channels')} channels={channels} value={form.channels} onChange={set('channels')} error={show('channels')} tour="provider-invite-channels" />
           <p className="type-caption text-muted-foreground">{t('invite.hint')}</p>
         </ResponsiveDialogBody>
         <ResponsiveDialogFooter>
           <ResponsiveDialogClose asChild>
             <Button variant="outline">{t('invite.cancel')}</Button>
           </ResponsiveDialogClose>
-          <Button onClick={send}>{t('invite.send')}</Button>
+          <Button onClick={send} data-tour="dialog-confirm">{t('invite.send')}</Button>
         </ResponsiveDialogFooter>
       </ResponsiveDialogContent>
     </ResponsiveDialog>
@@ -261,13 +261,13 @@ export function MessageProviderDialog({ provider, open, onOpenChange }) {
             <Textarea id={`${uid}-body`} value={form.body} onChange={set('body')} placeholder={t('message.bodyPlaceholder')} aria-invalid={Boolean(show('body')) || undefined} className="min-h-28" />
             {show('body') && <FieldError>{show('body')}</FieldError>}
           </Field>
-          <ProviderChannelRows legend={t('message.channels')} channels={channels} value={form.channels} onChange={set('channels')} error={show('channels')} />
+          <ProviderChannelRows legend={t('message.channels')} channels={channels} value={form.channels} onChange={set('channels')} error={show('channels')} tour="message-channels" />
         </ResponsiveDialogBody>
         <ResponsiveDialogFooter>
           <ResponsiveDialogClose asChild>
             <Button variant="outline">{t('message.cancel')}</Button>
           </ResponsiveDialogClose>
-          <Button onClick={send}>{t('message.send')}</Button>
+          <Button onClick={send} data-tour="dialog-confirm">{t('message.send')}</Button>
         </ResponsiveDialogFooter>
       </ResponsiveDialogContent>
     </ResponsiveDialog>
@@ -323,7 +323,7 @@ export function SuspendProviderDialog({ provider, open, onOpenChange, onDone }) 
           <ResponsiveDialogDescription>{t('suspend.description', { count: profileOf(provider).confirmedBookings ?? 0 })}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="flex flex-col gap-4">
-          <Field data-invalid={Boolean(show('reason')) || undefined}>
+          <Field data-invalid={Boolean(show('reason')) || undefined} data-tour="suspend-reason">
             <FieldLabel htmlFor={`${uid}-reason`}>{t('suspend.reason')}</FieldLabel>
             <ResponsiveSelect id={`${uid}-reason`} value={form.reason} onValueChange={(v) => setForm((f) => ({ ...f, reason: v }))} options={options} placeholder={t('suspend.reasonPlaceholder')} title={t('suspend.reason')} invalid={Boolean(show('reason'))} />
             {show('reason') && <FieldError>{show('reason')}</FieldError>}
@@ -339,7 +339,7 @@ export function SuspendProviderDialog({ provider, open, onOpenChange, onDone }) 
           <ResponsiveDialogClose asChild>
             <Button variant="outline">{t('suspend.back')}</Button>
           </ResponsiveDialogClose>
-          <Button variant="destructive" onClick={confirm}>
+          <Button variant="destructive" onClick={confirm} data-tour="dialog-confirm">
             {t('suspend.confirm')}
           </Button>
         </ResponsiveDialogFooter>
@@ -369,7 +369,7 @@ export function ReactivateProviderDialog({ provider, open, onOpenChange, onDone 
   const name = x.name(provider)
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent size="confirm" data-testid="reactivate-provider-dialog">
+      <AlertDialogContent size="confirm" data-testid="reactivate-provider-dialog" onEscapeKeyDown={() => onOpenChange(false)}>
         <AlertDialogHeader>
           <AlertDialogTitle>{t('reactivate.title', { name })}</AlertDialogTitle>
           <AlertDialogDescription>{t('reactivate.description')}</AlertDialogDescription>

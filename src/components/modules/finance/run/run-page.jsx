@@ -162,8 +162,9 @@ function RunView({ st }) {
     return t(`deny.${key}`, { to, sex: x.sex(manager) })
   }
 
-  const approveAction = { label: t('actions.approve'), icon: 'tick-circle', onClick: () => setDialog('approve'), disabledReason: reason('approveTransfer') }
+  const approveAction = { tour: 'run-approve', label: t('actions.approve'), icon: 'tick-circle', onClick: () => setDialog('approve'), disabledReason: reason('approveTransfer') }
   const sendAction = {
+    tour: 'run-send-approval',
     label: t('actions.sendForApproval'),
     icon: 'send-2',
     disabledReason: reason('sendForApproval'),
@@ -175,7 +176,7 @@ function RunView({ st }) {
   }
   let primary = null
   if (step === 'exceptions') primary = { label: t('actions.start'), icon: 'arrow-swap-horizontal', disabledReason: reason('startRun'), onClick: () => (startRun({ settlementId: st.id }) ? undefined : notify.error(tt('error'))) }
-  else if (step === 'wafeq') primary = failed ? { label: t('actions.retry'), icon: 'refresh', disabledReason: reason('postWafeq'), onClick: () => setDialog('posting') } : { label: t('actions.post'), icon: 'arrow-swap-horizontal', disabledReason: reason('postWafeq'), onClick: () => setDialog('post') }
+  else if (step === 'wafeq') primary = failed ? { label: t('actions.retry'), icon: 'refresh', disabledReason: reason('postWafeq'), onClick: () => setDialog('posting') } : { tour: 'run-post-wafeq', label: t('actions.post'), icon: 'arrow-swap-horizontal', disabledReason: reason('postWafeq'), onClick: () => setDialog('post') }
   else if (step === 'bankFile' || step === 'statements') primary = role === 'financeManager' ? approveAction : sendAction
   else if (step === 'approve') primary = role === 'financeManager' || sent || role === 'auditor' ? approveAction : sendAction
   if (primary) primary.compactIcon = primary.icon
@@ -213,7 +214,7 @@ function RunView({ st }) {
             </Alert>
           )}
           {step === 'transferred' && (
-            <Alert variant="success" data-testid="run-done-alert">
+            <Alert variant="success" data-testid="run-done-alert" data-tour="run-transferred">
               <AlertDescription>
                 {t.rich('alert.transferred', {
                   amount: x.money(totals.transfer),

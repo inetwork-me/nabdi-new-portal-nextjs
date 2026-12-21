@@ -110,6 +110,7 @@ function HandoverTable({ rows, state, onTakeOver }) {
       className="max-lg:hidden"
       columns={columns}
       rows={rows}
+      rowTour="handover-row"
       rowHref={conversationHref}
       rowLabel={(c) => `${x.pick(userOf(c)?.name)} · ${x.pick(c.handover?.reason)} · ${c.id}`}
       rowActions={menu}
@@ -137,10 +138,10 @@ function HandoverCards({ rows, state }) {
   const withName = useWithName()
   return (
     <ul className="grid grid-cols-1 gap-4 lg:hidden" aria-label={t('caption')}>
-      {rows.map((c) => {
+      {rows.map((c, i) => {
         const held = c.handover?.state === 'withStaff'
         return (
-          <li key={c.id} data-row={c.id}>
+          <li key={c.id} data-row={c.id} data-tour={i === 0 ? 'handover-row' : undefined}>
             <Card className="relative h-full gap-4 p-4 shadow-none hover:bg-muted/50 md:p-5">
               <div className="flex items-start gap-3">
                 <IconTile icon="message-text" />

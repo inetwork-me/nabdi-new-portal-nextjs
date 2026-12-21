@@ -74,6 +74,8 @@ export function RolesMatrix({
     onChange?.(next)
   }
   const label = (v) => (isLevel(v) ? (v === 'none' ? t('noAccess') : t(v)) : pick(v, locale))
+  // Guided tours (flow 22): the first editable cell of the first area is `roles-matrix-cell`.
+  const tourRole = roles.find((r) => !r.locked)
   const noteText = note === undefined ? t('note') : note
   const legendText = legend === undefined ? t('legend') : legend
 
@@ -132,6 +134,7 @@ export function RolesMatrix({
                         <DropdownMenuTrigger asChild>
                           <button
                             type="button"
+                            data-tour={a === areas[0] && r === tourRole ? 'roles-matrix-cell' : undefined}
                             aria-label={t('cell', { area: pick(a.label, locale), role: pick(r.label, locale), value: label(v) })}
                             className="inline-flex min-h-9 w-full items-center justify-center rounded-md px-1 outline-none transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 max-lg:min-h-11"
                           >

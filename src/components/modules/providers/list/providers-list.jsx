@@ -266,12 +266,12 @@ function useRowMenu(onDialog) {
       items = [
         { key: 'view', label: tp('actions.viewProfile'), icon: 'eye', href },
         { key: 'message', label: tp('actions.message'), icon: 'sms', onSelect: () => onDialog({ kind: 'message', provider: p }), disabledReason: access.reason('message') },
-        { key: 'suspend', label: tp('actions.suspend'), icon: 'lock', variant: 'destructive', separatorBefore: true, onSelect: () => onDialog({ kind: 'suspend', provider: p }), disabledReason: access.reason('suspend') },
+        { key: 'suspend', label: tp('actions.suspend'), icon: 'lock', variant: 'destructive', separatorBefore: true, onSelect: () => onDialog({ kind: 'suspend', provider: p }), disabledReason: access.reason('suspend'), tour: 'menu-suspend' },
       ]
     } else if (p.stage === 'suspended') {
       items = [
         { key: 'view', label: tp('actions.viewProfile'), icon: 'eye', href },
-        { key: 'reactivate', label: tp('actions.reactivate'), icon: 'unlock', onSelect: () => onDialog({ kind: 'reactivate', provider: p }), disabledReason: access.reason('suspend') },
+        { key: 'reactivate', label: tp('actions.reactivate'), icon: 'unlock', onSelect: () => onDialog({ kind: 'reactivate', provider: p }), disabledReason: access.reason('suspend'), tour: 'menu-reactivate' },
       ]
     } else {
       const main = t.has(`menu.${p.status}`) ? { key: 'main', label: t(`menu.${p.status}`), icon: 'task-square', href } : null
@@ -333,6 +333,7 @@ function ProvidersTable({ tab, rows, onDialog }) {
       actionsHeader={t('cols.actions')}
       rowActions={menu}
       caption={t(`tabs.${tab}`)}
+      rowTour="provider-row"
     />
   )
 }
@@ -379,8 +380,8 @@ function ProviderCards({ tab, rows }) {
   }
   return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:hidden" aria-label={t(`tabs.${tab}`)}>
-      {rows.map((p) => (
-        <li key={p.id} data-row={p.id}>
+      {rows.map((p, i) => (
+        <li key={p.id} data-row={p.id} data-tour={i === 0 ? 'provider-row' : undefined}>
           <Card className="relative h-full gap-4 p-4 shadow-none hover:bg-muted/50 md:p-5">
             <div className="flex items-start gap-3">
               <IconTile icon={typeIcon(p)} />

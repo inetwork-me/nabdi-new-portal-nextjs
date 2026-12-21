@@ -55,12 +55,12 @@ function useOpenReset(open, init) {
 function Primary({ allowed, reason, label, onClick, testId }) {
   if (allowed)
     return (
-      <Button onClick={onClick} data-testid={testId}>
+      <Button onClick={onClick} data-testid={testId} data-tour="dialog-confirm">
         {label}
       </Button>
     )
   return (
-    <RoleBlocked reason={reason} label={label}>
+    <RoleBlocked reason={reason} label={label} tour="dialog-confirm">
       <Button disabled tabIndex={-1} aria-hidden="true">
         {label}
       </Button>

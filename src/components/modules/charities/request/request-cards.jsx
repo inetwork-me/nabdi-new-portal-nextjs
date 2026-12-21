@@ -60,6 +60,7 @@ export function SettingsCard({ settings, editable, onChange, denyReason }) {
       <InfoCard
         data-slot="request-settings"
         data-mode="readonly"
+        data-tour="charity-request-settings"
         title={t('title')}
         rows={[
           { key: 'commission', label: t('rows.commission'), value: settings.commission ? t('rows.commissionOn', { pct: rate }) : t('rows.commissionOff') },
@@ -72,7 +73,7 @@ export function SettingsCard({ settings, editable, onChange, denyReason }) {
   }
   const locked = Boolean(denyReason)
   return (
-    <Card data-slot="request-settings" data-mode="edit" className={FLOW_CARD}>
+    <Card data-slot="request-settings" data-mode="edit" data-tour="charity-request-settings" className={FLOW_CARD}>
       <div className="flex flex-col gap-1">
         <FlowCardHead title={t('title')} />
         {locked && (

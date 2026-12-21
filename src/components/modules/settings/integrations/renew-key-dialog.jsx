@@ -95,7 +95,7 @@ export function RenewKeyDialog({ integrationKey, open, onOpenChange }) {
           <Button variant="outline" onClick={close}>
             {t('cancel')}
           </Button>
-          <Button onClick={submit} disabled={!allowed}>
+          <Button data-tour="dialog-confirm" onClick={submit} disabled={!allowed}>
             {t('confirm')}
           </Button>
         </ResponsiveDialogFooter>

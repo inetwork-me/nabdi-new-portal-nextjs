@@ -125,7 +125,7 @@ export function WeeklyTab({ forced }) {
 function Exceptions({ exceptions, onMessage }) {
   const t = useTranslations('finance.tabs.weekly.exceptions')
   const items = useExceptionItems(exceptions, onMessage)
-  return <RunItemsCard data-slot="weekly-exceptions" title={t('title')} items={items} />
+  return <RunItemsCard data-slot="weekly-exceptions" data-tour="weekly-exceptions" title={t('title')} items={items} />
 }
 
 /* ------------------------------------------------------------------ lines */

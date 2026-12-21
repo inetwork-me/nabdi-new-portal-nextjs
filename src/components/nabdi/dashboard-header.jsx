@@ -122,7 +122,9 @@ export function DashboardHeader({
                     <BreadcrumbPage>{c.label}</BreadcrumbPage>
                   ) : (
                     <BreadcrumbLink asChild>
-                      <Link href={c.href}>{c.label}</Link>
+                      <Link href={c.href} data-tour={i === 0 ? 'crumb-home' : undefined}>
+                        {c.label}
+                      </Link>
                     </BreadcrumbLink>
                   )}
                 </BreadcrumbItem>
@@ -140,6 +142,7 @@ export function DashboardHeader({
       <div className="w-[280px] shrink-0 max-lg:hidden">
         <SearchInput
           placeholder={searchPlaceholder ?? t('search')}
+          data-tour="header-search"
           value={query}
           shortcut
           onShortcut={openCommand}
@@ -151,7 +154,7 @@ export function DashboardHeader({
         />
       </div>
       <SimpleTooltip label={t('open')}>
-        <Button variant="ghost" size="icon" className="size-11 md:hidden" aria-label={t('open')} aria-haspopup="dialog" onClick={openCommand} data-slot="header-search-button">
+        <Button variant="ghost" size="icon" className="size-11 md:hidden" aria-label={t('open')} aria-haspopup="dialog" onClick={openCommand} data-slot="header-search-button" data-tour="header-search-button">
           <Icon name="search-normal-1" size={16} />
         </Button>
       </SimpleTooltip>
@@ -159,7 +162,7 @@ export function DashboardHeader({
 
       <SimpleTooltip label={t('notifications')}>
         <Button variant="ghost" size="icon" asChild className="relative max-lg:size-11">
-          <Link href="/notifications" data-tour="notifications-bell" aria-label={unread ? `${t('notifications')} · ${t('unread')}` : t('notifications')}>
+          <Link href="/alerts" data-tour="alerts-bell" aria-label={unread ? `${t('notifications')} · ${t('unread')}` : t('notifications')}>
             <Icon name="notification" size={16} />
             {unread && <span aria-hidden="true" className="absolute top-2 size-2 ltr:end-2 rtl:start-2 rounded-full bg-destructive ring-2 ring-card" />}
           </Link>

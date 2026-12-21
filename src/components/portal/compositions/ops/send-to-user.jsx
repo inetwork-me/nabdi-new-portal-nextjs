@@ -74,7 +74,7 @@ export function withRequired(channels, value = [], required = []) {
  * disabled: every row read-only (a role that can't send sees the same rows, greyed).
  * Rows may also hold `portal` (provider tickets: «بوابة المزود»).
  */
-export function ChannelChoices({ channels, value = [], onChange, neverAppOnly = true, required = [], requiredReason, keepOneReason, disabled = false, error, legend, caption, className }) {
+export function ChannelChoices({ channels, value = [], onChange, neverAppOnly = true, required = [], requiredReason, keepOneReason, disabled = false, error, legend, caption, className, tour }) {
   const t = useTranslations('portal.ops')
   const id = React.useId()
   const rows = channels ?? USER_CHANNELS.map((key) => ({ key }))
@@ -89,7 +89,7 @@ export function ChannelChoices({ channels, value = [], onChange, neverAppOnly = 
   const captionText = caption === undefined ? t('send.neverAppOnly') : caption
 
   return (
-    <fieldset data-slot="channel-choices" className={cn('@container flex flex-col gap-3', className)}>
+    <fieldset data-slot="channel-choices" data-tour={tour} className={cn('@container flex flex-col gap-3', className)}>
       {legendText ? <legend className="mb-3 type-label-sm text-foreground">{legendText}</legend> : <legend className="sr-only">{t('ticket.reply.channels')}</legend>}
       <div className="grid grid-cols-2 gap-4 @xl:grid-cols-4">
         {rows.map((c) => {
@@ -194,6 +194,7 @@ export function SendToUserDialog({ title, description, contacts, children, onSen
         <ResponsiveDialogBody className="flex flex-col gap-4">
           {children}
           <ChannelChoices
+            tour="send-channels"
             channels={channels}
             value={picked}
             onChange={setPicked}
@@ -208,6 +209,7 @@ export function SendToUserDialog({ title, description, contacts, children, onSen
             <Button variant="outline">{cancelLabel ?? t('cancel')}</Button>
           </ResponsiveDialogClose>
           <Button
+            data-tour="dialog-confirm"
             onClick={() => {
               setTried(true)
               if (!canSend) return

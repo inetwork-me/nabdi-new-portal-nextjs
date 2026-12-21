@@ -179,6 +179,7 @@ function InvoicesCard({ st, form, set, disabled, reason, badPrefix }) {
           <FieldLabel htmlFor={`${uid}-prefix`}>{t('prefix')}</FieldLabel>
           <Input
             id={`${uid}-prefix`}
+            data-tour="vat-prefix"
             value={form.prefix}
             onChange={set('prefix')}
             disabled={disabled}

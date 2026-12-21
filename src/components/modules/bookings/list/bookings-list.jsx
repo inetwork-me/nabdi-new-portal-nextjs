@@ -282,7 +282,7 @@ function Filters({ tab, filters, onChange, results }) {
   return (
     <FilterBar
       breakpoint="lg"
-      search={{ value: filters.q, onChange: set('q'), placeholder: t(`search.${tab}`), shortcut: 'hint' }}
+      search={{ value: filters.q, onChange: set('q'), placeholder: t(`search.${tab}`), shortcut: 'hint', tour: 'bookings-search' }}
       controls={[
         <FilterSelect key="city" label={t('cityLabel')} value={filters.city} onValueChange={set('city')} options={cities} />,
         <FilterSelect key="status" label={t('statusLabel')} value={filters.status} onValueChange={set('status')} options={statuses} />,
@@ -369,6 +369,7 @@ function RecordsTable({ tab, rows, lookups, onDialog }) {
       columns={columns}
       rows={rows}
       rowHref={bookingHref}
+      rowTour="booking-row"
       rowLabel={(r) => `${x.name(lookups.users.get(r.userId))} ${r.id}`}
       actionsHeader={t('cols.actions')}
       rowActions={menu}
@@ -395,10 +396,10 @@ function RecordCards({ tab, rows, lookups }) {
   const x = useBookingText()
   return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:hidden" aria-label={t(`tabs.${tab}`)}>
-      {rows.map((r) => {
+      {rows.map((r, i) => {
         const user = lookups.users.get(r.userId)
         return (
-          <li key={r.id} data-row={r.id}>
+          <li key={r.id} data-row={r.id} data-tour={i === 0 ? 'booking-row' : undefined}>
             <Card className="relative h-full gap-4 p-4 shadow-none hover:bg-muted/50 md:p-5">
               <div className="flex items-start gap-3">
                 <IconTile icon={TILE[tab]} />
@@ -462,6 +463,7 @@ function TicketsTable({ rows, lookups }) {
       columns={columns}
       rows={rows}
       rowHref={ticketHref}
+      rowTour="ticket-row"
       rowLabel={(r) => `${x.pick(r.subject)} ${r.id}`}
       actionsHeader={t('cols.actions')}
       rowActions={menu}
@@ -476,8 +478,8 @@ function TicketCards({ rows, lookups }) {
   const p = useTicketParts(lookups)
   return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:hidden" aria-label={t('tabs.tickets')}>
-      {rows.map((r) => (
-        <li key={r.id} data-row={r.id}>
+      {rows.map((r, i) => (
+        <li key={r.id} data-row={r.id} data-tour={i === 0 ? 'ticket-row' : undefined}>
           <Card className="relative h-full gap-4 p-4 shadow-none hover:bg-muted/50 md:p-5">
             <div className="flex items-start gap-3">
               <IconTile icon="message-question" />

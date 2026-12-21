@@ -137,7 +137,7 @@ export function ReviewReportDialog({ report, open, onOpenChange }) {
           <Button variant="outline" onClick={close}>
             {t('cancel')}
           </Button>
-          <Button onClick={save}>{t('save')}</Button>
+          <Button onClick={save} data-tour="dialog-confirm">{t('save')}</Button>
         </ResponsiveDialogFooter>
       </ResponsiveDialogContent>
     </ResponsiveDialog>

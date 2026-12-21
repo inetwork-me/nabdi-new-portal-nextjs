@@ -122,7 +122,7 @@ for (const locale of ['ar', 'en']) {
   })
 
   test(`${locale}: the header bell dot follows My alerts — role-filtered and read per admin`, async ({ page }) => {
-    const dot = () => page.locator('[data-tour="notifications-bell"]:visible span.bg-destructive')
+    const dot = () => page.locator('[data-tour="alerts-bell"]:visible span.bg-destructive')
     await page.goto(`${locale}/alerts/`, { waitUntil: 'networkidle' })
     await expect(dot()).toHaveCount(1)
     await page.goto(`${locale}/alerts/?as=marketing`, { waitUntil: 'networkidle' })

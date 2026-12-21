@@ -89,10 +89,10 @@ function ConversationView({ c }) {
   const userFirst = x.first(user?.name)
 
   const actions = {
-    secondary: { label: tn('createTicket'), icon: 'message-text', onClick: () => setDialog('ticket'), disabledReason: access.reason('noof.ticket') },
+    secondary: { tour: 'noof-ticket', label: tn('createTicket'), icon: 'message-text', onClick: () => setDialog('ticket'), disabledReason: access.reason('noof.ticket') },
     primary: mine
-      ? { label: tn('handBack'), icon: 'refresh', compactIcon: 'refresh', onClick: () => setDialog('handBack'), disabledReason: access.reason('noof.handBack') }
-      : { label: tn('takeOver'), icon: 'profile-2-user', compactIcon: 'profile-2-user', onClick: () => setDialog('takeOver'), disabledReason: access.reason('noof.takeOver') ?? heldReason },
+      ? { tour: 'noof-hand-back', label: tn('handBack'), icon: 'refresh', compactIcon: 'refresh', onClick: () => setDialog('handBack'), disabledReason: access.reason('noof.handBack') }
+      : { tour: 'noof-take-over', label: tn('takeOver'), icon: 'profile-2-user', compactIcon: 'profile-2-user', onClick: () => setDialog('takeOver'), disabledReason: access.reason('noof.takeOver') ?? heldReason },
   }
 
   // State alert
@@ -230,7 +230,7 @@ function Composer({ c, disabledReason }) {
     notify.success(tt('reply'), { description: tt('replyBody') })
   }
   return (
-    <div data-slot="take-over-composer" className="flex flex-col gap-2">
+    <div data-slot="take-over-composer" data-tour="take-over-composer" className="flex flex-col gap-2">
       <div className="flex items-end gap-2">
         <Textarea
           id={id}

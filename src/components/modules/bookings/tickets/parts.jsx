@@ -288,7 +288,7 @@ function BlockedComposer({ reason, channels }) {
     </RoleBlocked>
   )
   const send = (
-    <RoleBlocked key="send" reason={reason} label={t('send')}>
+    <RoleBlocked key="send" reason={reason} label={t('send')} tour="ticket-send">
       <Button disabled tabIndex={-1} aria-hidden="true">
         <Icon name="send-2" />
         {t('send')}
@@ -301,7 +301,7 @@ function BlockedComposer({ reason, channels }) {
         <Label htmlFor={`${id}-text`} className="type-label-sm text-foreground">
           {t('label')}
         </Label>
-        <Textarea id={`${id}-text`} placeholder={t('placeholder')} disabled />
+        <Textarea id={`${id}-text`} placeholder={t('placeholder')} disabled data-tour="ticket-composer" />
       </div>
       <ChannelChoices channels={channels.rows} value={channels.defaults} disabled legend={null} caption={null} />
       <div className="flex flex-wrap items-center justify-end gap-2">{locale === 'ar' ? [send, note] : [note, send]}</div>
@@ -348,14 +348,14 @@ export function LinkedRecordCard({ ticket, refund }) {
       </div>
       {showRefund &&
         (refund.disabledReason ? (
-          <RoleBlocked reason={refund.disabledReason} label={tb('actions.requestRefund')}>
+          <RoleBlocked reason={refund.disabledReason} label={tb('actions.requestRefund')} tour="booking-request-refund">
             <Button variant="outline" disabled tabIndex={-1} aria-hidden="true" className="w-full">
               <Icon name="money" />
               {tb('actions.requestRefund')}
             </Button>
           </RoleBlocked>
         ) : (
-          <Button variant="outline" className="w-full" onClick={refund.onClick} data-slot="ticket-request-refund">
+          <Button variant="outline" className="w-full" onClick={refund.onClick} data-slot="ticket-request-refund" data-tour="booking-request-refund">
             <Icon name="money" />
             {tb('actions.requestRefund')}
           </Button>

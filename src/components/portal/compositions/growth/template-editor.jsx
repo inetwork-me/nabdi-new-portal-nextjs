@@ -27,12 +27,12 @@ const PREVIEW_CHANNELS = ['whatsapp', 'sms', 'app']
  * Figma reading order of the switch: AR التطبيق · نصية · واتساب, EN WhatsApp · SMS · App (WhatsApp is the left button
  * in both frames). text: the message with sample data filled in. time: «9:41 ص» / "9:41 am".
  */
-export function TemplatePreviewCard({ channel = 'whatsapp', onChannelChange, text, time, className }) {
+export function TemplatePreviewCard({ channel = 'whatsapp', onChannelChange, text, time, className, 'data-tour': tour }) {
   const t = useTranslations('portal.growth.template.preview')
   const locale = useLocale()
   const order = locale === 'ar' ? [...PREVIEW_CHANNELS].reverse() : PREVIEW_CHANNELS
   return (
-    <GroupCard title={t('title')} className={cn('gap-3', className)}>
+    <GroupCard title={t('title')} className={cn('gap-3', className)} data-tour={tour}>
       <ChannelSwitch label={t('switchLabel')} value={channel} onChange={onChannelChange} options={order.map((c) => ({ value: c, label: t(c) }))} />
       <ChatPreview text={text} meta={time ? t('meta', { time }) : undefined} />
       <p className="type-caption text-muted-foreground">{t('note')}</p>
@@ -87,11 +87,11 @@ export function TemplateDetailsCard({ name, onNameChange, event, onEventChange, 
  * Variable buttons (C 1008:2277): Outline sm, gap 8, one per variable. The label follows the page language
  * («{اسم_المريض}» / "{patient_name}"); `onInsert(variable)` gets the variable object.
  */
-export function VariableButtons({ variables = TEMPLATE_VARIABLES, onInsert, disabled, className }) {
+export function VariableButtons({ variables = TEMPLATE_VARIABLES, onInsert, disabled, className, 'data-tour': tour }) {
   const t = useTranslations('portal.growth.template.arabic')
   const locale = useLocale()
   return (
-    <div className={cn('flex flex-wrap items-center gap-2', className)}>
+    <div className={cn('flex flex-wrap items-center gap-2', className)} data-tour={tour}>
       {variables.map((v) => {
         const label = v[locale] ?? v.en
         return (

@@ -155,7 +155,7 @@ function ListBody({ tab, forced }) {
           <AlertDescription>{tr('info')}</AlertDescription>
         </Alert>
         {/* The auditor sees the order; a disabled fieldset turns every handle off. */}
-        <fieldset disabled={!access.allowed('banner.reorder')} data-slot="banners-reorder" className="m-0 min-w-0 border-0 p-0">
+        <fieldset disabled={!access.allowed('banner.reorder')} data-slot="banners-reorder" data-tour="banner-reorder" className="m-0 min-w-0 border-0 p-0">
           <ReorderList items={items} onChange={(next) => setOrder((o) => ({ ...o, ids: next.map((i) => i.id) }))} />
         </fieldset>
       </>

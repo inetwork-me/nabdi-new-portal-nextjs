@@ -197,6 +197,7 @@ function RequestBody({ s, router }) {
   const canOpenFile = phase === 'docs' && firstOpenDoc?.state === 'uploaded'
 
   // ---- documents (B 1028:3494): Success «متأكَّد منه» · Outline sm «تأكّدت منه» on the uploaded one
+  const firstUploaded = (s.documents ?? []).find((d) => d.state === 'uploaded')?.key
   const docRows = (s.documents ?? []).map((d) => {
     const nameNode =
       d.key === 'vatCertificate' ? (
@@ -213,7 +214,7 @@ function RequestBody({ s, router }) {
       return {
         ...base,
         status: 'pending',
-        action: isOpen ? { label: tf('markVerified'), onClick: () => onVerify(d.key), disabledReason: reviewDeny, tour: `supplier-verify-${d.key}` } : null,
+        action: isOpen ? { label: tf('markVerified'), onClick: () => onVerify(d.key), disabledReason: reviewDeny, tour: d.key === firstUploaded ? 'supplier-doc' : `supplier-verify-${d.key}` } : null,
       }
     if (d.state === 'missing')
       return {

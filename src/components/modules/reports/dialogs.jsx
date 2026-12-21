@@ -33,10 +33,10 @@ import { useReportExport } from './export'
 import { useReportText } from './text'
 
 /** One «من» / «إلى» Date Field with the Gregorian line under it (Figma: Hijri first, Gregorian below). */
-function DateWithTwin({ id, label, value, onChange, invalid, minDate, maxDate = DEMO_TODAY }) {
+function DateWithTwin({ id, label, value, onChange, invalid, minDate, maxDate = DEMO_TODAY, tour }) {
   const x = useReportText()
   return (
-    <Field data-invalid={invalid ? true : undefined}>
+    <Field data-invalid={invalid ? true : undefined} data-tour={tour}>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <DateField
         id={id}
@@ -92,15 +92,15 @@ export function ChoosePeriodDialog({ open, onOpenChange, initial }) {
           <ResponsiveDialogDescription>{t('sub')}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="flex flex-col gap-4">
-          <DateWithTwin id={`${uid}-from`} label={t('from')} value={form.from} onChange={(v) => setForm((f) => ({ ...f, from: v }))} invalid={tried && Boolean(error)} />
-          <DateWithTwin id={`${uid}-to`} label={t('to')} value={form.to} onChange={(v) => setForm((f) => ({ ...f, to: v }))} invalid={tried && Boolean(error)} />
+          <DateWithTwin id={`${uid}-from`} tour="period-from" label={t('from')} value={form.from} onChange={(v) => setForm((f) => ({ ...f, from: v }))} invalid={tried && Boolean(error)} />
+          <DateWithTwin id={`${uid}-to`} tour="period-to" label={t('to')} value={form.to} onChange={(v) => setForm((f) => ({ ...f, to: v }))} invalid={tried && Boolean(error)} />
           {tried && error && <FieldError>{t(`errors.${error}`)}</FieldError>}
         </ResponsiveDialogBody>
         <ResponsiveDialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             {t('cancel')}
           </Button>
-          <Button onClick={show}>{t('show')}</Button>
+          <Button data-tour="dialog-confirm" onClick={show}>{t('show')}</Button>
         </ResponsiveDialogFooter>
       </ResponsiveDialogContent>
     </ResponsiveDialog>
@@ -185,7 +185,7 @@ export function ExportDialog({ open, onOpenChange, period }) {
           {tried && error && <FieldError>{error}</FieldError>}
           <fieldset className="flex flex-col">
             <legend className="mb-3 type-label-sm text-foreground">{t('format')}</legend>
-            <RadioGroup value={form.format} onValueChange={set('format')} className="gap-3">
+            <RadioGroup value={form.format} onValueChange={set('format')} data-tour="export-format" className="gap-3">
               {REPORT_FORMATS.map((f) => (
                 <ChoiceRow key={f} control="radio" value={f} label={t(f)} controlProps={{ 'data-testid': `format-${f}` }} />
               ))}
@@ -200,7 +200,7 @@ export function ExportDialog({ open, onOpenChange, period }) {
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             {t('cancel')}
           </Button>
-          <Button onClick={confirm} loading={busy}>
+          <Button data-tour="dialog-confirm" onClick={confirm} loading={busy}>
             {t('confirm')}
           </Button>
         </ResponsiveDialogFooter>

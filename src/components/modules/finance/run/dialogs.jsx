@@ -99,6 +99,7 @@ export function PostWafeqDialog({ settlement: st, totals, open, onOpenChange, on
           </ResponsiveDialogClose>
           <Button
             data-testid="post-wafeq-confirm"
+            data-tour="dialog-confirm"
             onClick={() => {
               onOpenChange(false)
               onConfirm?.(form.date)
@@ -225,7 +226,7 @@ export function ExportBankFileDialog({ settlement: st, totals, heldLines = [], p
           <ResponsiveDialogClose asChild>
             <Button variant="outline">{t('cancel')}</Button>
           </ResponsiveDialogClose>
-          <Button data-testid="bank-file-confirm" onClick={confirm}>
+          <Button data-testid="bank-file-confirm" data-tour="dialog-confirm" onClick={confirm}>
             {t('bankFile.confirm')}
           </Button>
         </ResponsiveDialogFooter>
@@ -273,7 +274,7 @@ export function SendStatementsDialog({ settlement: st, open, onOpenChange }) {
           <ResponsiveDialogClose asChild>
             <Button variant="outline">{t('cancel')}</Button>
           </ResponsiveDialogClose>
-          <Button data-testid="send-statements-confirm" onClick={confirm}>
+          <Button data-testid="send-statements-confirm" data-tour="dialog-confirm" onClick={confirm}>
             {t('statements.confirm')}
           </Button>
         </ResponsiveDialogFooter>
@@ -300,14 +301,14 @@ export function ApproveTransferDialog({ settlement: st, totals, heldLines = [], 
   }
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent size="confirm" data-testid="approve-transfer-dialog">
+      <AlertDialogContent size="confirm" data-testid="approve-transfer-dialog" onEscapeKeyDown={() => onOpenChange(false)}>
         <AlertDialogHeader>
           <AlertDialogTitle>{t('approve.title', { amount, count: totals.paidProviders })}</AlertDialogTitle>
           <AlertDialogDescription>{body}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>{t('back')}</AlertDialogCancel>
-          <AlertDialogAction data-testid="approve-transfer-confirm" onClick={confirm}>
+          <AlertDialogAction data-testid="approve-transfer-confirm" data-tour="dialog-confirm" onClick={confirm}>
             {t('approve.confirm')}
           </AlertDialogAction>
         </AlertDialogFooter>

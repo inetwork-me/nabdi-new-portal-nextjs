@@ -151,7 +151,7 @@ export function InviteDialog({ open, onOpenChange }) {
           <Button variant="outline" onClick={close}>
             {t('cancel')}
           </Button>
-          <Button onClick={send} loading={busy}>
+          <Button data-tour="dialog-confirm" onClick={send} loading={busy}>
             {t('send')}
           </Button>
         </ResponsiveDialogFooter>

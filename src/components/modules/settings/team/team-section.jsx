@@ -161,7 +161,7 @@ function TeamTable({ rows, acts }) {
   ]
   return (
     <div data-slot="team-table" className="max-lg:hidden">
-      <DataTable columns={columns} rows={rows} rowHref={adminHref} rowLabel={(a) => x.name(a)} actionsHeader={t('cols.actions')} rowActions={(a) => <AdminRowMenu admin={a} acts={acts} />} caption={t('label')} />
+      <DataTable columns={columns} rows={rows} rowTour="admin-row" rowHref={adminHref} rowLabel={(a) => x.name(a)} actionsHeader={t('cols.actions')} rowActions={(a) => <AdminRowMenu admin={a} acts={acts} />} caption={t('label')} />
     </div>
   )
 }
@@ -192,8 +192,8 @@ function TeamCards({ rows }) {
   return (
     <div data-slot="team-cards" className="flex flex-col gap-4 lg:hidden">
       <ul className="grid gap-4" aria-label={t('label')}>
-        {shown.map((a) => (
-          <li key={a.id} data-row={a.id}>
+        {shown.map((a, i) => (
+          <li key={a.id} data-row={a.id} data-tour={i === 0 ? 'admin-row' : undefined}>
             <Card className="relative h-full gap-4 p-4 shadow-none hover:bg-muted/50 md:p-5">
               <div className="flex items-start gap-3">
                 <IconTile icon="profile-2-user" />

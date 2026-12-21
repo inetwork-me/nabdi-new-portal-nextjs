@@ -163,8 +163,9 @@ export function RequestBody({ c, crumbs }) {
 
   // ---- documents card (34:9775): 4 rows, Success «مطابق» + Outline sm «شوف» (view only)
   const docName = (k) => t(`docs.names.${k}`)
+  const firstUnverified = c.request?.documents?.find((d) => d.state !== 'verified') ?? c.request?.documents?.[0]
   const docs = (c.request?.documents ?? []).map((d) => {
-    const base = { key: d.key, name: docName(d.key), meta: pick(d.meta, locale), onView: open('doc', { doc: d.key }) }
+    const base = { key: d.key, name: docName(d.key), meta: pick(d.meta, locale), onView: open('doc', { doc: d.key }), 'data-tour': d === firstUnverified ? 'request-doc' : undefined }
     if (d.state === 'verified') return { ...base, status: 'verified' }
     // An expired document (CHR-0028's licence): warning tile, «منتهي» badge, still «شوف» (no «اطلبه» for charities).
     return { ...base, status: 'missing', badgeLabel: t('docs.expired'), action: { label: tf('view'), icon: 'eye', onClick: base.onView } }

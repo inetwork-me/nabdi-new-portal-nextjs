@@ -115,6 +115,7 @@ function AlertsBody({ tab }) {
     href: `/alerts?tab=${v}`,
   }))
   const groups = alertGroups(rows)
+  const firstActionId = groups.flatMap((g) => g.items).find((a) => a.action)?.id // tour anchor `alert-action`
   return (
     <>
       <TabsRow tabs={tabs} value={tab} label={t('tabsLabel')} actions={actions} />
@@ -127,7 +128,7 @@ function AlertsBody({ tab }) {
               <GroupCard key={g.key} title={t(`groups.${g.key}`)} data-group={g.key} className="gap-2 md:gap-2">
                 <ListRows>
                   {g.items.map((a) => (
-                    <AlertRow key={a.id} alert={a} read={isReadBy(a, viewer.selfId)} resolved={a.needsAction && isResolved(state, a)} />
+                    <AlertRow key={a.id} alert={a} read={isReadBy(a, viewer.selfId)} resolved={a.needsAction && isResolved(state, a)} tour={a.id === firstActionId ? 'alert-action' : undefined} />
                   ))}
                 </ListRows>
               </GroupCard>
@@ -145,7 +146,7 @@ function AlertsBody({ tab }) {
 
 /* ------------------------------------------------------------------ rows */
 
-function AlertRow({ alert, read: isRead, resolved }) {
+function AlertRow({ alert, read: isRead, resolved, tour }) {
   const t = useTranslations('alerts')
   const locale = useLocale()
   const access = useAccess()
@@ -167,7 +168,7 @@ function AlertRow({ alert, read: isRead, resolved }) {
     if (href) {
       action = (
         <Button variant="outline" size="sm" asChild>
-          <Link href={href} onClick={read} data-alert-action={alert.id}>
+          <Link href={href} onClick={read} data-alert-action={alert.id} data-tour={tour}>
             {label}
           </Link>
         </Button>
@@ -182,7 +183,7 @@ function AlertRow({ alert, read: isRead, resolved }) {
             size: 'sm',
             onClick: resend,
             disabledReason: ok ? undefined : t('deny.resend'),
-            tour: `alert-${alert.id}`,
+            tour: tour ?? `alert-${alert.id}`,
           }}
         />
       )

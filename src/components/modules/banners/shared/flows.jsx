@@ -42,7 +42,7 @@ const NEEDS = { edit: null, view: null, duplicate: 'banner.duplicate', pause: 'b
 export function BannerAlert({ open, onOpenChange, title, description, back, confirm, onConfirm, destructive = false, testId }) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent size="confirm" tone={destructive ? 'destructive' : 'default'} data-testid={testId}>
+      <AlertDialogContent size="confirm" tone={destructive ? 'destructive' : 'default'} data-testid={testId} onEscapeKeyDown={() => onOpenChange?.(false)}>
         <AlertDialogHeader>
           <AlertDialogTitle>{title}</AlertDialogTitle>
           <AlertDialogDescription>{description}</AlertDialogDescription>

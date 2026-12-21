@@ -37,6 +37,7 @@ export function LanguageSwitch({ className, ...props }) {
       aria-label={other.aria}
       aria-busy={pending || undefined}
       data-slot="language-switch"
+      data-tour="language-switch"
       className={cn(
         'inline-flex h-[38px] shrink-0 items-center gap-1.5 rounded-md border border-input bg-card px-3 text-foreground shadow-xs outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50 max-lg:h-11 max-sm:w-11 max-sm:justify-center max-sm:px-0',
         className,

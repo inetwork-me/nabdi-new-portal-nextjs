@@ -1,0 +1,63 @@
+{
+  "ui": {
+    "next": "Next",
+    "back": "Back",
+    "close": "Close",
+    "stepOf": "Step {n} of {total}",
+    "nothingHere": "Nothing here right now, but this is where it shows. Press Next to carry on.",
+    "finished": {
+      "title": "Tour finished",
+      "body": "You can replay it from Help any time."
+    },
+    "scope": {
+      "read": "read",
+      "commission": "commission",
+      "message": "messages",
+      "fees": "fees",
+      "transfer": "transfer",
+      "reports": "reports",
+      "upTo500": "up to 500",
+      "upTo2000": "up to 2,000"
+    },
+    "everyone": "Everyone",
+    "rolesLabel": "Who this tour is for",
+    "end": "End tour",
+    "finish": "Finish",
+    "waiting": "Waiting for you…",
+    "looking": "Finding it…",
+    "explainNote": "We can't show you this step right now because there's no data for it, but this is what you'd do here. Press Next to carry on.",
+    "blockedNote": "This button is locked for your role right now (hover it to see why), but this is what it does. Press Next to carry on.",
+    "restoreNote": "An earlier tour changed the demo data. Restore it and the tour starts again.",
+    "restore": "Restore demo data",
+    "explainedDone": "Some steps were only explained, because their data wasn't there during the tour.",
+    "keysHint": "Press → for the next step.",
+    "again": "Take it again",
+    "allTours": "All tours",
+    "doneTitle": "Nice! Tour finished"
+  },
+  "card": {
+    "title": "Tours of the portal",
+    "desc": "Short tours that walk you through the real screens, step by step.",
+    "allTours": "All tours ({n})",
+    "sheetDesc": "The tours your role can take, grouped by section.",
+    "start": "Start",
+    "resume": "Resume",
+    "replay": "Replay",
+    "done": "Done",
+    "meta": "{minutes, plural, one {# min} other {# min}} · {steps, plural, one {# step} other {# steps}}",
+    "modules": {
+      "account": "Account",
+      "providers": "Providers",
+      "users": "Users",
+      "charities": "Charities",
+      "bookings": "Bookings & tickets",
+      "money": "Finance & settlements",
+      "growth": "Banners & notifications",
+      "platform": "Shipping, Noof & Supply",
+      "settings": "Settings",
+      "reports": "Reports",
+      "help": "Alerts & help",
+      "shell": "Dashboard"
+    }
+  }
+}

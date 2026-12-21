@@ -223,7 +223,7 @@ function monthsFrom(n, locale) {
 
 const DECISION_TONE = { charge: 'success', contactPatient: 'info', dismiss: 'secondary' }
 
-function ReportRow({ report, onReview, highlighted = false }) {
+function ReportRow({ report, onReview, highlighted = false, tour }) {
   const t = useTranslations('finance.rules.reports')
   const x = useRulesText()
   const access = useRulesAccess()
@@ -252,6 +252,7 @@ function ReportRow({ report, onReview, highlighted = false }) {
       data-report={report.id}
       data-decision={decision?.decision}
       data-highlighted={highlighted || undefined}
+      data-tour={tour}
       className={`flex min-h-19.5 items-center gap-3 py-3 max-md:flex-wrap ${highlighted ? '-mx-3 rounded-lg bg-accent px-3' : ''}`}
     >
       <IconTile icon="message-text" />
@@ -281,6 +282,7 @@ function ReportRow({ report, onReview, highlighted = false }) {
 function ReportsCard({ state, onReview, highlight = null }) {
   const t = useTranslations('finance.rules.reports')
   const reports = offNabdiReports(state)
+  const firstOpen = reports.find((f) => !isDecided(f))?.id
   return (
     <Card data-slot="rules-reports" className={`${FLOW_CARD} h-full gap-2`}>
       <FlowCardHead title={t('title')} />
@@ -288,7 +290,7 @@ function ReportsCard({ state, onReview, highlight = null }) {
         <div className="flex flex-col">
           <SeparatedList>
             {reports.map((f) => (
-              <ReportRow key={f.id} report={f} onReview={onReview} highlighted={f.id === highlight} />
+              <ReportRow key={f.id} report={f} onReview={onReview} highlighted={f.id === highlight} tour={f.id === firstOpen ? 'offnabdi-row' : undefined} />
             ))}
           </SeparatedList>
         </div>

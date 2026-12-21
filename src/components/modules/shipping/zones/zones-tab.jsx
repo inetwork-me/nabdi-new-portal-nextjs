@@ -81,14 +81,14 @@ function FeeCell({ z, k }) {
   return <TwoLine value={<span className="whitespace-nowrap">{f.value}</span>} caption={f.pending ?? undefined} />
 }
 
-function ZoneMenu({ z, onEdit }) {
+function ZoneMenu({ z, onEdit, tour }) {
   const t = useTranslations('shipping.list.menu')
   const ts = useTranslations('shipping.actions')
   const access = useShipAccess()
   const label = ts('options', { name: z.id })
   const reason = access.reason('zone.edit')
   const items = [{ key: 'edit', icon: 'edit-2', label: reason ? <MenuReason label={t('editFees')} reason={reason} /> : t('editFees'), disabled: Boolean(reason), onSelect: () => onEdit?.(z) }]
-  return <ResponsiveMenu title={label} trigger={<RowMenuTrigger label={label} data-testid={`menu-${z.id}`} />} items={items} />
+  return <ResponsiveMenu title={label} trigger={<RowMenuTrigger label={label} data-testid={`menu-${z.id}`} data-tour={tour} />} items={items} />
 }
 
 function ZonesTable({ rows, onEdit }) {
@@ -123,7 +123,7 @@ function ZonesTable({ rows, onEdit }) {
       rows={rows}
       onRowClick={onEdit ?? undefined}
       rowLabel={(z) => `${x.pick(z.name)} · ${z.id}`}
-      rowActions={(z) => <ZoneMenu z={z} onEdit={onEdit} />}
+      rowActions={(z) => <ZoneMenu z={z} onEdit={onEdit} tour={z === rows[0] ? 'zone-edit' : undefined} />}
       actionsHeader={t('cols.actions')}
       caption={t('caption.zones')}
     />
@@ -153,7 +153,7 @@ function ZoneCards({ rows, onEdit }) {
                   </span>
                 </div>
                 <ZoneBadge zone={z} />
-                <ZoneMenu z={z} onEdit={onEdit} />
+                <ZoneMenu z={z} onEdit={onEdit} tour={z === rows[0] ? 'zone-edit' : undefined} />
               </div>
               <Separator />
               <ul className="flex flex-col gap-3 type-body-sm text-foreground">

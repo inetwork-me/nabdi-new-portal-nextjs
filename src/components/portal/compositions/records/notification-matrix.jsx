@@ -45,7 +45,7 @@ const GRID = 'grid grid-cols-[minmax(240px,438fr)_160px_repeat(4,110px)] items-c
  * note: an optional Warning caption under the sub (e.g. «بالنصية لين يعتمد واتساب القالب», WAVE7 review S5).
  * value / onChange: { [eventKey]: { app, sms, whatsapp, email } } overrides (controlled). readOnly: plain ticks.
  */
-export function NotificationMatrix({ events = NOTIFICATION_EVENTS, value, onChange, readOnly = false, className }) {
+export function NotificationMatrix({ events = NOTIFICATION_EVENTS, value, onChange, readOnly = false, className, 'data-tour': tour }) {
   const t = useTranslations('portal.ops.notifications')
   const locale = useLocale()
   const [inner, setInner] = React.useState({})
@@ -58,7 +58,7 @@ export function NotificationMatrix({ events = NOTIFICATION_EVENTS, value, onChan
   }
 
   return (
-    <Card data-slot="notification-matrix" className={cn('relative gap-0 overflow-x-auto md:p-6', className)}>
+    <Card data-slot="notification-matrix" data-tour={tour} className={cn('relative gap-0 overflow-x-auto md:p-6', className)}>
       <div role="table" aria-label={t('event')} className="min-w-max">
         <div role="row" className={cn(GRID, 'rounded-md bg-muted px-4 py-3.5 type-label-sm text-muted-foreground')}>
           <span role="columnheader">{t('event')}</span>

@@ -89,8 +89,8 @@ function Profile({ provider, tab }) {
   const tabs = PROFILE_TABS.map((v) => ({ value: v, label: t(`tabs.${v}`), href: `${base}?tab=${v}` }))
   const actions = {
     secondary: suspended
-      ? { label: tp('actions.reactivate'), icon: 'unlock', onClick: () => setDialog('reactivate'), disabledReason: access.reason('suspend') ?? undefined }
-      : { label: tp('actions.suspend'), icon: 'lock', onClick: () => setDialog('suspend'), disabledReason: access.reason('suspend') ?? undefined },
+      ? { label: tp('actions.reactivate'), icon: 'unlock', onClick: () => setDialog('reactivate'), disabledReason: access.reason('suspend') ?? undefined, tour: 'menu-reactivate' }
+      : { label: tp('actions.suspend'), icon: 'lock', onClick: () => setDialog('suspend'), disabledReason: access.reason('suspend') ?? undefined, tour: 'menu-suspend' },
     primary: { label: tp('actions.message'), icon: 'sms', onClick: () => setDialog('message'), disabledReason: access.reason('message') ?? undefined },
   }
   const close = (o) => !o && setDialog(null)

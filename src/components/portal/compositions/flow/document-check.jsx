@@ -46,9 +46,9 @@ const ACTION_ICON = { view: 'eye', request: 'sms', markVerified: null }
  * DocumentCheckRow. status: 'verified' | 'missing' | 'returned' | 'confirmed' | 'pending'. name, meta: strings or nodes
  * (wrap ids in <bdi dir="ltr">). icon: tile icon (default document-text). onView / onRequest / onMarkVerified: handlers
  * of the default action. action: override { label, icon, onClick, disabledReason } or null for none.
- * badgeLabel: override the badge text.
+ * badgeLabel: override the badge text. data-tour: a guided-tour anchor on the row.
  */
-export function DocumentCheckRow({ status = 'verified', name, meta, icon = 'document-text', onView, onRequest, onMarkVerified, action, badgeLabel, className }) {
+export function DocumentCheckRow({ status = 'verified', name, meta, icon = 'document-text', onView, onRequest, onMarkVerified, action, badgeLabel, className, 'data-tour': tour }) {
   const t = useTranslations('portal.flow.docs')
   const s = STATUS[status] ?? STATUS.verified
   const handlers = { view: onView, request: onRequest, markVerified: onMarkVerified }
@@ -57,7 +57,7 @@ export function DocumentCheckRow({ status = 'verified', name, meta, icon = 'docu
       ? null
       : action ?? (s.action ? { label: t(s.action), icon: ACTION_ICON[s.action], onClick: handlers[s.action] } : null)
   return (
-    <div data-slot="document-row" data-status={status} className={cn('flex items-center gap-3 py-3', className)}>
+    <div data-slot="document-row" data-status={status} className={cn('flex items-center gap-3 py-3', className)} data-tour={tour}>
       <IconTile icon={icon} tone={s.tone} />
       <div className="flex min-w-0 flex-1 flex-col">
         <span className="type-label text-foreground">{name}</span>

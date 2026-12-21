@@ -259,7 +259,7 @@ function BannerEditor({ rec }) {
               {field('en', 'cta', 'english.button')}
             </div>
           </GroupCard>
-          <GroupCard title={tg('target.title')}>
+          <GroupCard title={tg('target.title')} data-tour="banner-target">
             <div className="flex flex-col gap-4">
               <Field>
                 <FieldLabel htmlFor={`${uid}-kind`}>{tg('target.type')}</FieldLabel>
@@ -305,7 +305,7 @@ function BannerEditor({ rec }) {
             </div>
           </GroupCard>
           <GroupCard title={tg('placement.title')}>
-            <fieldset className="m-0 flex flex-col gap-2 border-0 p-0" aria-invalid={show('placements') || undefined} aria-describedby={show('placements') ? `${uid}-placements-error` : undefined}>
+            <fieldset data-tour="banner-placement" className="m-0 flex flex-col gap-2 border-0 p-0" aria-invalid={show('placements') || undefined} aria-describedby={show('placements') ? `${uid}-placements-error` : undefined}>
               <legend className="mb-2 type-label text-foreground">{tg('placement.showsOn')}</legend>
               {PLACES.map((p, i) => (
                 <ChoiceRow
@@ -321,7 +321,7 @@ function BannerEditor({ rec }) {
             </fieldset>
             <Separator />
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field>
+              <Field data-tour="banner-audience">
                 <FieldLabel htmlFor={`${uid}-audience`}>{tg('placement.audience')}</FieldLabel>
                 <ResponsiveSelect id={`${uid}-audience`} value={form.audience} onValueChange={set('audience')} options={audienceOptions} title={tg('placement.audience')} disabled={readOnly} className="w-full" />
               </Field>
@@ -366,7 +366,7 @@ function BannerEditor({ rec }) {
               </Field>
             </div>
           </GroupCard>
-          <GroupCard id={`${uid}-images`} title={tg('images.title')} className="gap-0" data-slot="banner-images">
+          <GroupCard id={`${uid}-images`} title={tg('images.title')} className="gap-0" data-slot="banner-images" data-tour="banner-image">
             <ImageRow slot="app" file={form.images.app} error={shownImg.app} needed={needed.includes('app')} onPick={(m) => pickImage('app', m)} className="mt-2" />
             <Separator />
             <ImageRow slot="web" file={form.images.web} error={shownImg.web} needed={needed.includes('web')} onPick={(m) => pickImage('web', m)} />
@@ -489,7 +489,7 @@ function PreviewCard({ placement, onPlacementChange, content, position, total, n
   const t = useTranslations('portal.growth.banner.preview')
   const phone = placement !== 'website'
   return (
-    <GroupCard title={t('title')} className={cn('gap-3', className)} data-slot="banner-preview" data-placement={placement}>
+    <GroupCard title={t('title')} className={cn('gap-3', className)} data-slot="banner-preview" data-tour="banner-preview" data-placement={placement}>
       <ChannelSwitch label={t('switchLabel')} value={placement} onChange={onPlacementChange} options={PLACES.map((p) => ({ value: p, label: t(p) }))} />
       <div
         role="img"

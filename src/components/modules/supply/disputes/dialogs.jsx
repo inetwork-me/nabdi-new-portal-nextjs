@@ -87,14 +87,14 @@ export function ResolveDisputeDialog({ dispute, decision, open, onOpenChange }) 
 
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent size="confirm" tone={key === 'reject' ? 'destructive' : 'default'} data-testid="resolve-dispute-dialog" data-decision={key}>
+      <AlertDialogContent size="confirm" tone={key === 'reject' ? 'destructive' : 'default'} data-testid="resolve-dispute-dialog" data-decision={key} onEscapeKeyDown={() => onOpenChange(false)}>
         <AlertDialogHeader>
           <AlertDialogTitle>{t(`confirm.${key}.title`)}</AlertDialogTitle>
           <AlertDialogDescription>{body}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>{t('confirm.back')}</AlertDialogCancel>
-          <AlertDialogAction onClick={confirm}>
+          <AlertDialogAction onClick={confirm} data-tour="dialog-confirm">
             {t(`confirm.${key}.confirm`)}
           </AlertDialogAction>
         </AlertDialogFooter>

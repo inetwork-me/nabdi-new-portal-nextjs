@@ -89,6 +89,7 @@ export function MatrixTab({ forced } = {}) {
         </Alert>
         {!canEdit && <p className="type-caption text-muted-foreground">{t('readOnly')}</p>}
         <NotificationMatrix
+          data-tour="notifications-matrix"
           events={events}
           value={edited}
           onChange={setEdited}
@@ -104,7 +105,7 @@ export function MatrixTab({ forced } = {}) {
       <NotificationsTabsRow tab="matrix" actions={actions} />
       {body}
       <AlertDialog open={confirming} onOpenChange={setConfirming}>
-        <AlertDialogContent size="confirm" data-testid="matrix-confirm">
+        <AlertDialogContent size="confirm" data-testid="matrix-confirm" onEscapeKeyDown={() => setConfirming(false)}>
           <AlertDialogHeader>
             <AlertDialogTitle>{t('save.title')}</AlertDialogTitle>
             <AlertDialogDescription>{t('save.body', { change: sentence, date: formatHijri(DEMO_TODAY, x.locale).replace(/ʻ/g, '') })}</AlertDialogDescription>

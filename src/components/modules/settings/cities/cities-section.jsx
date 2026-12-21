@@ -120,7 +120,7 @@ function CitiesCard({ canEdit, reason }) {
               description={cityLine(c, t, x)}
               checked={Boolean(c.live)}
               disabled={!canEdit}
-              controlProps={{ 'aria-label': t('switchLabel', { city: x.pick(c.name) }) }}
+              controlProps={{ 'aria-label': t('switchLabel', { city: x.pick(c.name) }), 'data-tour': i === 0 ? 'city-switch' : undefined }}
               onCheckedChange={(v) => setPending({ city: c, live: Boolean(v) })}
             />
           </li>
@@ -168,7 +168,7 @@ function SpecialtiesCard() {
   const more = SPECIALTIES.length - SPECIALTIES_SHOWN
   const rows = list.map((s) => ({ key: s.code, label: x.pick(s.name), value: t('providers', { n: x.num(s.providers) }) }))
   return (
-    <Card data-slot="specialties-card" className="gap-2 shadow-none">
+    <Card data-slot="specialties-card" data-tour="specialties" className="gap-2 shadow-none">
       <FlowCardHead title={t('title')} action={<Badge variant="secondary">{t('count', { n: SPECIALTIES.length })}</Badge>} />
       <InfoRows rows={rows} />
       <div className="flex flex-wrap items-center justify-between gap-2">

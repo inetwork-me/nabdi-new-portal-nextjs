@@ -124,6 +124,7 @@ function DisputesTable({ rows, state, statusText, typeOf }) {
       columns={columns}
       rows={rows}
       rowHref={href}
+      rowTour="dispute-row"
       rowLabel={(d) => `${d.id} · ${x.pick(d.facilityName)} · ${statusText(d)}`}
       actionsHeader={ts('options', { name: '' }).trim()}
       rowActions={(d) => <RowMenu d={d} />}

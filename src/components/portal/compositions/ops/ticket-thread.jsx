@@ -122,6 +122,7 @@ export function ReplyComposer({ value, onChange, channels, onChannelsChange, row
         </Label>
         <Textarea
           id={`${id}-text`}
+          data-tour="ticket-composer"
           value={text}
           placeholder={t('placeholder')}
           aria-invalid={textError || undefined}
@@ -163,6 +164,7 @@ export function ReplyComposer({ value, onChange, channels, onChannelsChange, row
             </Button>,
             <Button
               key="send"
+              data-tour="ticket-send"
               onClick={() => {
                 if (!hasText) return setError('emptyReply')
                 if (!hasTextChannel(sendTo)) return setError('channel')

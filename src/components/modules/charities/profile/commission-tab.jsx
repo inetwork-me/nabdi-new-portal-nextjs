@@ -289,7 +289,7 @@ function EditSettings({ charity, open, onOpenChange }) {
       </ResponsiveDialog>
 
       <AlertDialog open={open && step === 'confirm'} onOpenChange={(o) => !o && close()}>
-        <AlertDialogContent size="confirm" data-testid="charity-settings-confirm">
+        <AlertDialogContent size="confirm" data-testid="charity-settings-confirm" onEscapeKeyDown={() => setStep('edit')}>
           <AlertDialogHeader>
             <AlertDialogTitle>{t('confirmTitle')}</AlertDialogTitle>
             <AlertDialogDescription>{body}</AlertDialogDescription>

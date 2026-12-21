@@ -94,7 +94,7 @@ function TicketDialog({ open, onOpenChange, title, description, testId, cancel, 
           <ResponsiveDialogClose asChild>
             <Button variant="outline">{cancel}</Button>
           </ResponsiveDialogClose>
-          <Button onClick={onSubmit}>{submit}</Button>
+          <Button onClick={onSubmit} data-tour="dialog-confirm">{submit}</Button>
         </ResponsiveDialogFooter>
       </ResponsiveDialogContent>
     </ResponsiveDialog>

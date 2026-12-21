@@ -165,7 +165,7 @@ export function InviteCharityDialog({ open, onOpenChange }) {
           <ResponsiveDialogClose asChild>
             <Button variant="outline">{t('invite.cancel')}</Button>
           </ResponsiveDialogClose>
-          <Button onClick={send}>{t('invite.send')}</Button>
+          <Button onClick={send} data-tour="dialog-confirm">{t('invite.send')}</Button>
         </ResponsiveDialogFooter>
       </ResponsiveDialogContent>
     </ResponsiveDialog>
@@ -328,7 +328,7 @@ export function ReactivateCharityDialog({ charity, open, onOpenChange, onDone })
   const name = x.name(charity)
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent size="confirm" data-testid="reactivate-charity-dialog">
+      <AlertDialogContent size="confirm" data-testid="reactivate-charity-dialog" onEscapeKeyDown={() => onOpenChange(false)}>
         <AlertDialogHeader>
           <AlertDialogTitle>{t('reactivate.title', { name })}</AlertDialogTitle>
           <AlertDialogDescription>{t('reactivate.description')}</AlertDialogDescription>

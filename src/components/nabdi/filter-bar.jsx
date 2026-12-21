@@ -40,7 +40,7 @@ const T = {
 }
 
 /**
- * search: { value, onChange, placeholder, shortcut }
+ * search: { value, onChange, placeholder, shortcut, tour (guided-tour anchor `data-tour` on the field) }
  * controls: array of up to 3 nodes (Select / DateField). slotClassNames: widths per slot at desktop.
  * results: text ("248 منتج"). chips: [{ key, label, onRemove }]. onReset / onClearAll.
  * mode: 'auto' | 'desktop' | 'mobile' (showcase only).
@@ -77,11 +77,11 @@ export function FilterBar({
   const mobileCls = mode === 'mobile' ? 'flex' : mode === 'desktop' ? 'hidden' : lg ? 'flex lg:hidden' : 'flex md:hidden'
   const filtersLabel = active ? `${t('filters')} · ${T.active[locale](active)}` : t('filters')
   const searchEl = search ? (
-    <SearchInput placeholder={search.placeholder} value={search.value} onChange={search.onChange} shortcut={search.shortcut ?? false} />
+    <SearchInput placeholder={search.placeholder} value={search.value} onChange={search.onChange} shortcut={search.shortcut ?? false} data-tour={search.tour} />
   ) : null
   // Mobile / tablet row: the search is 44 px tall like the filters button next to it (touch targets, brief §7 rule 9).
   const searchTouch = search ? (
-    <SearchInput placeholder={search.placeholder} value={search.value} onChange={search.onChange} shortcut={search.shortcut ?? false} className="h-11" />
+    <SearchInput placeholder={search.placeholder} value={search.value} onChange={search.onChange} shortcut={search.shortcut ?? false} data-tour={search.tour} className="h-11" />
   ) : null
 
   const chipEls = chips.map((c) => (

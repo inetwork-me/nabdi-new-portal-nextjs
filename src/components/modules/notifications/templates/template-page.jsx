@@ -198,7 +198,7 @@ function Editor({ template }) {
           {show('channels') && <FieldError>{t('errors.channels')}</FieldError>}
         </div>
         <div className="flex min-w-0 flex-col gap-6 max-lg:gap-4">
-          <TemplatePreviewCard channel={preview} onChannelChange={setPreview} text={x.locale === 'ar' ? textAr : textEn} time={t('time')} className="shadow-none" />
+          <TemplatePreviewCard channel={preview} onChannelChange={setPreview} text={x.locale === 'ar' ? textAr : textEn} time={t('time')} className="shadow-none" data-tour="template-preview" />
           <WhatsAppCard whatsapp={draft.whatsapp} marketing={draft.event === 'campaign'} />
         </div>
       </div>
@@ -229,9 +229,10 @@ function ArabicTextCard({ value, onChange, event, sent, invalid, readOnly }) {
   return (
     <GroupCard title={t('title')} titleId={`${id}-title`} className="shadow-none" data-slot="template-arabic">
       <p className="-mt-2 type-caption text-muted-foreground">{t('hint')}</p>
-      <VariableButtons variables={variablesFor(event || 'bookingConfirmed')} onInsert={insert} disabled={readOnly} />
+      <VariableButtons variables={variablesFor(event || 'bookingConfirmed')} onInsert={insert} disabled={readOnly} data-tour="template-variable" />
       <Textarea
         ref={ref}
+        data-tour="template-body"
         dir="rtl"
         lang="ar"
         aria-labelledby={`${id}-title`}

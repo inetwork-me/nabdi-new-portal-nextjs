@@ -118,7 +118,7 @@ export function AddCityDialog({ open, onOpenChange }) {
           <Button variant="outline" onClick={close}>
             {t('cancel')}
           </Button>
-          <Button onClick={submit} disabled={regions.length === 0}>
+          <Button data-tour="dialog-confirm" onClick={submit} disabled={regions.length === 0}>
             {t('confirm')}
           </Button>
         </ResponsiveDialogFooter>

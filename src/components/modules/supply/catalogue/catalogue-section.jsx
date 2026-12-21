@@ -118,7 +118,7 @@ export function CatalogueSection() {
           icon="danger"
           data-testid="catalogue-duplicates-alert"
           action={
-            <Button variant="outline" size="sm" onClick={() => setMerge(groups[0].barcode)} className="max-lg:h-11">
+            <Button variant="outline" size="sm" onClick={() => setMerge(groups[0].barcode)} data-tour="catalogue-merge" className="max-lg:h-11">
               {t('alertAction')}
             </Button>
           }

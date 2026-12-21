@@ -140,6 +140,7 @@ function HistoryCard({ provider }) {
       rows={rows}
       auditHref={`/settings/audit?q=${encodeURIComponent(provider.id)}`}
       data-slot="commission-history"
+      data-tour="commission-history"
     />
   )
 }

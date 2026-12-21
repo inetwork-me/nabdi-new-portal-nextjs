@@ -70,7 +70,7 @@ function HelpBody({ topic }) {
     <>
       <ActionsRow actions={actions} />
       <GroupCard title={t('search.title')} data-slot="help-search">
-        <SearchInput value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('search.placeholder')} aria-label={t('search.label')} shortcut={false} className="w-full" />
+        <SearchInput value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('search.placeholder')} aria-label={t('search.label')} shortcut={false} data-tour="help-search" className="w-full" />
       </GroupCard>
       {!q && <TopicGrid active={topic} />}
       <div className="grid items-stretch gap-6 max-lg:gap-4 lg:grid-cols-[minmax(0,736fr)_minmax(0,360fr)]">
@@ -129,7 +129,10 @@ function TopicGrid({ active }) {
 
 /* ------------------------------------------------------------------ article lists */
 
-function ArticleRow({ article, onRead }) {
+/** Tour anchor `help-article`: the first readable («اقرأ») row of whichever list is showing. */
+const firstReadable = (list) => list.find((a) => !a.soon)?.id
+
+function ArticleRow({ article, onRead, tour }) {
   const t = useTranslations('help')
   const locale = useLocale()
   const title = pick(article.title, locale)
@@ -160,7 +163,7 @@ function ArticleRow({ article, onRead }) {
         minutes: t('minutes', { count: article.minutes }),
       })}
       trailing={
-        <Button variant="outline" size="sm" onClick={() => onRead(article)} aria-label={t('mostRead.readLabel', { title })}>
+        <Button variant="outline" size="sm" onClick={() => onRead(article)} data-tour={tour} aria-label={t('mostRead.readLabel', { title })}>
           {t('mostRead.read')}
         </Button>
       }
@@ -174,7 +177,7 @@ function MostReadCard({ onRead }) {
     <GroupCard title={t('title')} data-slot="help-most-read" className="gap-2 md:gap-2">
       <ListRows>
         {HELP_ARTICLES.map((a) => (
-          <ArticleRow key={a.id} article={a} onRead={onRead} />
+          <ArticleRow key={a.id} article={a} onRead={onRead} tour={a.id === firstReadable(HELP_ARTICLES) ? 'help-article' : undefined} />
         ))}
       </ListRows>
     </GroupCard>
@@ -205,7 +208,7 @@ function TopicCard({ topic, onRead }) {
     >
       <ListRows>
         {list.map((a) => (
-          <ArticleRow key={a.id} article={a} onRead={onRead} />
+          <ArticleRow key={a.id} article={a} onRead={onRead} tour={a.id === firstReadable(list) ? 'help-article' : undefined} />
         ))}
       </ListRows>
     </GroupCard>
@@ -235,7 +238,7 @@ function ResultsCard({ query, onRead, onContact }) {
     <GroupCard title={t('results', { q: query })} data-slot="help-results" className="gap-2 md:gap-2">
       <ListRows>
         {articles.map((a) => (
-          <ArticleRow key={a.id} article={a} onRead={onRead} />
+          <ArticleRow key={a.id} article={a} onRead={onRead} tour={a.id === firstReadable(articles) ? 'help-article' : undefined} />
         ))}
       </ListRows>
     </GroupCard>

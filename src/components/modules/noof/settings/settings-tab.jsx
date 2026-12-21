@@ -229,7 +229,7 @@ function RulesCard({ c }) {
   const tr = useTranslations('noof.rules')
   const can = c.access.allowed('noof.rules')
   return (
-    <GroupCard title={t('title')} data-slot="noof-rules" className="gap-0 md:gap-0">
+    <GroupCard title={t('title')} data-slot="noof-rules" data-tour="noof-rules" className="gap-0 md:gap-0">
       <div className="mt-4 flex flex-col">
         {RULE_KEYS.map((k, i) => (
           <React.Fragment key={k}>

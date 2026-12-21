@@ -27,7 +27,7 @@ export function ScheduleCampaignAlert({ reach, sendAt, open, onOpenChange, onCon
   const cost = campaignExpectedCost(reach)
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent size="confirm" data-testid="campaign-schedule-alert">
+      <AlertDialogContent size="confirm" data-testid="campaign-schedule-alert" onEscapeKeyDown={() => onOpenChange?.(false)}>
         <AlertDialogHeader>
           <AlertDialogTitle>{t('title')}</AlertDialogTitle>
           <AlertDialogDescription>
@@ -55,7 +55,7 @@ export function CancelCampaignAlert({ campaign, open, onOpenChange, onDone }) {
   }
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent size="confirm" tone="destructive" data-testid="campaign-cancel-alert">
+      <AlertDialogContent size="confirm" tone="destructive" data-testid="campaign-cancel-alert" onEscapeKeyDown={() => onOpenChange?.(false)}>
         <AlertDialogHeader>
           <AlertDialogTitle>{t('cancel.title')}</AlertDialogTitle>
           <AlertDialogDescription>{t('cancel.body', { id: `‏${campaign?.id ?? ''}` })}</AlertDialogDescription>
@@ -80,7 +80,7 @@ export function DeleteDraftAlert({ campaignId, open, onOpenChange, onDone }) {
   }
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent size="confirm" tone="destructive" data-testid="campaign-delete-alert">
+      <AlertDialogContent size="confirm" tone="destructive" data-testid="campaign-delete-alert" onEscapeKeyDown={() => onOpenChange?.(false)}>
         <AlertDialogHeader>
           <AlertDialogTitle>{t('deleteDraft.title')}</AlertDialogTitle>
           <AlertDialogDescription>{t('deleteDraft.body', { id: `‏${campaignId ?? ''}` })}</AlertDialogDescription>
