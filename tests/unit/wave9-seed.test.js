@@ -400,8 +400,16 @@ describe('reports: periods, ties, custom ranges (decision 7)', () => {
       expect(of('revenue')).toBe(st.find((s) => s.key === 'revenue').value)
     }
   })
-  it('custom: the drawn sample (1 Muharram – 30 Safar 1446) is Empty; a whole 1447 range = the 1447 stats; partial months pro-rate', () => {
-    expect(RP.reportFor(RP.reportPeriod('custom'))).toMatchObject({ empty: true })
+  it('custom: the drawn sample (1 Muharram – 30 Safar 1448, B 1041:2942 patched 2026-12-21) has results; 1446 before launch is Empty; a whole 1447 range = the 1447 stats; partial months pro-rate', () => {
+    const sample = RP.reportFor(RP.reportPeriod('custom'))
+    expect(sample.empty).toBe(false)
+    expect(sample.sourceYear).toBe('1448')
+    expect(sample.stats).toMatchObject({ bookingsAndOrders: 26744, activeProviders: 186 })
+    expect(sum(sample.ordersByType)).toBe(26744)
+    expect(sample.valueByMonth.map((m) => m.month)).toEqual([1, 2])
+    // the old sample, 1 Muharram – 30 Safar 1446, ends before launch (1 Ramadan 1446) → Empty
+    expect(RP.reportFor(RP.reportPeriod('custom', { from: fromHijri(1446, 1, 1), to: fromHijri(1446, 2, 30) }))).toMatchObject({ empty: true })
+    expect(RP.reportFor(RP.reportPeriod('custom', { from: fromHijri(1446, 1, 1), to: fromHijri(1446, 8, 29) }))).toMatchObject({ empty: true })
     const y = RP.reportFor(RP.reportPeriod('custom', RP.yearPeriod(1447)))
     expect(y.empty).toBe(false)
     expect(y.stats).toMatchObject({ bookingsAndOrders: 142300, orderValue: 5192040000, revenue: 471860000, activeProviders: 141 })
@@ -424,7 +432,7 @@ describe('reports: periods, ties, custom ranges (decision 7)', () => {
     expect(RP.periodError({ from: '2026-01-01', to: '2026-02-01' })).toBeNull()
     expect(RP.periodYear(RP.reportPeriod('1448'))).toBe('1448')
     expect(RP.reportFileName('revenue', RP.reportPeriod('1448'))).toBe('nabdi-revenue-1448.pdf')
-    expect(RP.reportFileName('orders', RP.reportPeriod('custom'), 'excel')).toBe('nabdi-orders-1446-01-01_1446-02-30.xlsx')
+    expect(RP.reportFileName('orders', RP.reportPeriod('custom'), 'excel')).toBe('nabdi-orders-1448-01-01_1448-02-30.xlsx')
     expect(RP.READY_REPORTS.map((r) => r.icon)).toEqual(['money', 'task', 'wallet-money', 'receipt-2', 'hospital', 'message-text'])
   })
 })

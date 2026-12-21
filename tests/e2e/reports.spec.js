@@ -1,6 +1,7 @@
 // Reports (WAVE9_MAP §5, §8.2, §9.11–9.12, §10, §12.8, §15; lead decision 7), AR + EN, 1440 + 768:
 // Loading → 1448 (stats 96,480 · 38,640,200 · 3,512,400 · 186, period line, charts, privacy note); 1447 tab (142,300);
-// «فترة مخصّصة» → Choose period (drawn sample) → custom Empty → «غيّر الفترة»; a custom range with data; Export dialog
+// «فترة مخصّصة» → Choose period (drawn sample 1448, B 1041:2942 patched 2026-12-21) → «اعرض التقرير» → its results in the
+// 1448 layout (1040:1046); a range before launch (1446) → custom Empty → «غيّر الفترة»; a custom range with data; Export dialog
 // → file download + Success toast + audit report.export; in-card Excel → Info toast + audit; marketing with View → Export
 // disabled with the role tooltip (marketing given View on Reports). Runs against the static build (serve:pages) at 1440 and 768: `:visible` only.
 import { test, expect } from '@playwright/test'
@@ -16,7 +17,8 @@ const COPY = {
     tabs: ['\u200F1448 حتى الآن', '1447', 'فترة مخصّصة'], // pages.json keeps an RLM before «1448» (Wave 1 bidi fix)
     period1448: 'من 1 محرم إلى 8 رجب 1448 · 16 يونيو إلى 17 ديسمبر 2026',
     period1447: 'من 1 محرم إلى 29 ذو الحجة 1447 · 26 يونيو 2025 إلى 15 يونيو 2026',
-    periodCustom: 'من 1 محرم إلى 30 صفر 1446 · 7 يوليو إلى 3 سبتمبر 2024',
+    periodCustom: 'من 1 محرم إلى 30 صفر 1448 · 16 يونيو إلى 13 أغسطس 2026',
+    periodBefore: 'من 1 محرم إلى 30 صفر 1446 · 7 يوليو إلى 3 سبتمبر 2024',
     stats: ['96,480', '38,640,200 ر.س', '3,512,400 ر.س', '186'],
     orderValueLabel: 'قيمة الطلبات',
     stats1447: ['142,300', '51,920,400', '4,718,600', '141'],
@@ -38,7 +40,8 @@ const COPY = {
     tabs: ['1448 so far', '1447', 'Custom period'],
     period1448: '1 Muharram to 8 Rajab 1448 · 16 June to 17 December 2026',
     period1447: '1 Muharram to 29 Dhu al-Hijjah 1447 · 26 June 2025 to 15 June 2026',
-    periodCustom: '1 Muharram to 30 Safar 1446 · 7 July to 3 September 2024',
+    periodCustom: '1 Muharram to 30 Safar 1448 · 16 June to 13 August 2026',
+    periodBefore: '1 Muharram to 30 Safar 1446 · 7 July to 3 September 2024',
     stats: ['96,480', '38,640,200', 'SAR 3,512,400', '186'], // EN 1042:2136: «Order value (SAR)» + a bare number
     orderValueLabel: 'Order value (SAR)',
     stats1447: ['142,300', '51,920,400', 'SAR 4,718,600', '141'],
@@ -100,7 +103,7 @@ for (const locale of ['ar', 'en']) {
     await expect(root.locator('[data-slot="reports-privacy"]')).toContainText(c.privacy)
   })
 
-  test(`${locale}: 1447 tab; custom → Choose period → Empty → «غيّر الفترة»; a range with data`, async ({ page }) => {
+  test(`${locale}: 1447 tab; custom → Choose period (1448 sample) → results; before launch → Empty → «غيّر الفترة»; a range with data`, async ({ page }) => {
     await page.goto(`${locale}/reports/`, { waitUntil: 'networkidle' })
     const root = page.locator('[data-slot="reports-page"]:visible').first()
     await root.getByRole('tab', { name: c.tabs[1], exact: true }).click()
@@ -111,8 +114,14 @@ for (const locale of ['ar', 'en']) {
     const dlg = page.getByTestId('reports-choose')
     await expect(dlg).toContainText(c.chooseTitle)
     await dlg.getByRole('button', { name: c.show, exact: true }).click()
-    await expect(page).toHaveURL(/period=custom&from=2024-07-07&to=2024-09-03/)
+    await expect(page).toHaveURL(/period=custom&from=2026-06-16&to=2026-08-13/)
     await expect(root.locator('[data-slot="report-period"]')).toHaveText(c.periodCustom)
+    await expect(page.locator('[data-slot="reports-empty"]:visible')).toHaveCount(0)
+    await expect(root.locator('[data-stat="bookingsAndOrders"]')).toContainText('26,744')
+    await expect(root.locator('[data-stat="activeProviders"]')).toContainText('186')
+    // before launch (1 Ramadan 1446) → the Custom-period Empty (1040:2744 / 1042:4597)
+    await page.goto(`${locale}/reports/?period=custom&from=2024-07-07&to=2024-09-03`, { waitUntil: 'networkidle' })
+    await expect(root.locator('[data-slot="report-period"]')).toHaveText(c.periodBefore)
     const empty = page.locator('[data-slot="reports-empty"]:visible')
     await expect(empty).toContainText(c.emptyTitle)
     await empty.getByRole('button', { name: c.change }).click()

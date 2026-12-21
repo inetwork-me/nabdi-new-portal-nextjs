@@ -44,14 +44,14 @@ export function yearPeriod(year, today = DEMO_TODAY) {
 
 /**
  * The period of a tab: { key, from, to, soFar }. custom = { from, to } given (defaults: the drawn sample 1 Muharram –
- * 30 Safar 1446, Choose period 9.12).
+ * 30 Safar 1448, Choose period B 1041:2942 / EN 1042:7081 as patched 2026-12-21; «اعرض التقرير» → its results).
  */
 export function reportPeriod(tab = '1448', { from, to } = {}, today = DEMO_TODAY) {
   if (REPORT_YEARS.includes(String(tab))) {
     const p = yearPeriod(tab, today)
     return { key: String(tab), ...p, soFar: p.to === today && toHijri(today).year === Number(tab) }
   }
-  return { key: 'custom', from: from ?? fromHijri(1446, 1, 1), to: to ?? fromHijri(1446, 2, 30), soFar: false }
+  return { key: 'custom', from: from ?? fromHijri(1448, 1, 1), to: to ?? fromHijri(1448, 2, 30), soFar: false }
 }
 
 /** Empty «ما فيه بيانات في هالفترة» when the period ends before launch. */
@@ -180,7 +180,7 @@ export const cityShare = (byCity = [], city = 'riyadh') => {
   return total ? (byCity.find((c) => c.city === city)?.value ?? 0) / total : 0
 }
 
-/** «nabdi-revenue-1448.pdf» / «nabdi-orders-1446-01-01_1446-02-30.xlsx». */
+/** «nabdi-revenue-1448.pdf» / «nabdi-orders-1448-01-01_1448-02-30.xlsx». */
 export function reportFileName(reportKey, period, format = 'pdf', today = DEMO_TODAY) {
   const ext = format === 'excel' ? 'xlsx' : 'pdf'
   const y = periodYear(period, today)

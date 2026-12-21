@@ -2,7 +2,7 @@
 
 // Reports dialogs (file B overlays 1041:2206; WAVE9_MAP §9.11–9.12, §15 "Reports").
 // - Choose period (Dialog 400, B 1041:2942 / EN 1042:7081): «اختر الفترة» — «التاريخ الهجري أول، والميلادي تحته.»;
-//   stacked «من» / «إلى» = the system Date Field (Hijri, «1 محرم 1446») + the Gregorian line under it; max = today;
+//   stacked «من» / «إلى» = the system Date Field (Hijri, «1 محرم 1448») + the Gregorian line under it; max = today;
 //   «تاريخ النهاية قبل البداية» (gap). Footer «إلغاء» · Primary «اعرض التقرير» → `?period=custom&from=…&to=…`.
 // - Export report (Dialog 512, B 1041:2606 / EN 1042:6973): «التقرير» Select (the 6 ready-made reports), «من» + «إلى»
 //   pair (default = the tab's period), «الصيغة» Radio (PDF · Excel), Checkbox «أرسل نسخة لإيميلي» ✓, Alert Info «التصدير
@@ -58,7 +58,8 @@ function DateWithTwin({ id, label, value, onChange, invalid, minDate, maxDate = 
 
 /* ------------------------------------------------------------------ Choose period */
 
-/** initial: { from, to } (the current custom range, else the drawn sample 1 Muharram – 30 Safar 1446). */
+/** initial: { from, to } (the current custom range, else the drawn sample 1 Muharram – 30 Safar 1448,
+ * B 1041:2942 as patched 2026-12-21; «اعرض التقرير» opens its results like the 1448 frame 1040:1046). */
 export function ChoosePeriodDialog({ open, onOpenChange, initial }) {
   const t = useTranslations('reports.choose')
   const router = useRouter()

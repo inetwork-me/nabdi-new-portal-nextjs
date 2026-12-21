@@ -268,7 +268,7 @@ test('T24 reports (auditor): year, custom period (never stuck), Esc steps back, 
   await atStep(page, 'reports', 'show')
   await page.getByTestId('reports-choose').locator('[data-tour="dialog-confirm"]').click()
   await atStep(page, 'reports', 'export')
-  // The drawn sample range (Muharram–Safar 1446) is before launch, so the export dialog would refuse it; pick 1447 first.
+  // The tour exports from the 1447 tab (the drawn sample range, Muharram–Safar 1448, would export too).
   await vis(page, '[data-tour="tab-1447"]').click()
   await expect(page).toHaveURL(/period=1447/)
   await atStep(page, 'reports', 'export')

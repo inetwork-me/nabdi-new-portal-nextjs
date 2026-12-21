@@ -25,7 +25,8 @@ describe('period line', () => {
     expect(RP.periodRange(RP.reportPeriod('1448'), 'ar')).toEqual({ hijri: '1 محرم إلى 8 رجب 1448', gregorian: '16 يونيو إلى 17 ديسمبر 2026' })
     expect(RP.periodRange(RP.reportPeriod('1448'), 'en')).toEqual({ hijri: '1 Muharram to 8 Rajab 1448', gregorian: '16 June to 17 December 2026' })
     expect(RP.periodRange(RP.reportPeriod('1447'), 'ar')).toEqual({ hijri: '1 محرم إلى 29 ذو الحجة 1447', gregorian: '26 يونيو 2025 إلى 15 يونيو 2026' })
-    expect(RP.periodRange(RP.reportPeriod('custom'), 'ar')).toEqual({ hijri: '1 محرم إلى 30 صفر 1446', gregorian: '7 يوليو إلى 3 سبتمبر 2024' })
+    expect(RP.periodRange(RP.reportPeriod('custom'), 'ar')).toEqual({ hijri: '1 محرم إلى 30 صفر 1448', gregorian: '16 يونيو إلى 13 أغسطس 2026' })
+    expect(RP.periodRange(RP.reportPeriod('custom'), 'en')).toEqual({ hijri: '1 Muharram to 30 Safar 1448', gregorian: '16 June to 13 August 2026' })
   })
 })
 
@@ -39,7 +40,9 @@ describe('report files hold totals only', () => {
       for (const bad of ['patient', 'userId', 'mobile', 'phone', 'email', 'nationalId', 'USR-']) expect(json, `${rep.key} ${bad}`).not.toContain(bad)
     }
     expect(RP.reportSections('orders', r)[1].rows.reduce((n, x) => n + x.value, 0)).toBe(96480)
-    expect(RP.reportSections('revenue', RP.reportFor(RP.reportPeriod('custom')))).toEqual([])
+    // a period before launch (the old sample, Muharram–Safar 1446) has nothing to export; the 1448 sample has rows
+    expect(RP.reportSections('revenue', RP.reportFor(RP.reportPeriod('custom', { from: '2024-07-07', to: '2024-09-03' })))).toEqual([])
+    expect(RP.reportSections('revenue', RP.reportFor(RP.reportPeriod('custom'))).length).toBeGreaterThan(0)
   })
   it('settlements and transfers: every weekly settlement of 1448 with its Wafeq entry and bank file (finance store)', () => {
     const secs = RP.reportSections('settlements', RP.reportFor(RP.reportPeriod('1448')), getState())
