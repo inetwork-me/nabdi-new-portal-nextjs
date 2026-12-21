@@ -7,8 +7,7 @@
       "openProfile": "Open charity page"
     },
     "deny": {
-      "docs": "All four documents need to be verified first",
-      "settings": "Only operations and super admins change the request settings"
+      "docs": "All four documents need to be verified first"
     },
     "alert": {
       "ready": "All four documents are verified. Check the charity settings below, then approve.",

@@ -51,7 +51,7 @@ export function StatementPage() {
   const crumbs = [
     { label: tc('home'), href: '/' },
     { label: tf('title'), href: '/finance' },
-    { label: id ?? '', href: id ? settlementHref(id) : '/finance' },
+    { label: id ?? '', href: id ? settlementHref(id) : '/finance', wide: true },
     { label: data ? ts('crumb', { name: x.pick(short) }) : (providerId ?? '') },
   ]
 
@@ -85,7 +85,7 @@ function StatementView({ st, line, provider, short }) {
   const p = line.parts
   const slug = fileSlug(short.en, line.providerId.toLowerCase())
 
-  const sendReason = role === 'auditor' ? fa.reason('settlement.prepare') : !canPrepare(role) ? t('deny.send') : transferred ? t('deny.transferred') : undefined
+  const sendReason = role === 'auditor' ? fa.reason('settlement.prepare') : !canPrepare(role) ? fa.reason('settlement.prepare') : transferred ? t('deny.transferred') : undefined
   const exportReason = fa.reason('report.export') ?? undefined
 
   /* ------------------------------------------ rows (screen + files) */

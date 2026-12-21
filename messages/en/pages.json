@@ -1,4 +1,5 @@
 {
+  "roleTips": { "only": "Only {roles} can do this", "auditor": "Auditors can only view", "nobody": "No role can do this with the current permissions", "names": { "super": "the super admin", "operations": "operations", "support": "support", "finance": "finance", "financeManager": "the finance manager", "marketing": "marketing", "supply": "supply admins", "auditor": "auditors" } },
   "wave": "Coming in Wave {n}",
   "common": {
     "export": "Export"

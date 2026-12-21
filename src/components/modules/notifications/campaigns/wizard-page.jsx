@@ -9,7 +9,7 @@ import { useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
 import { useHydrated, useStore } from '@/lib/store/use-store'
 import { blankCampaignForm, campaignById, campaignForm } from '@/lib/domain/notifications-campaigns'
-import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
+import { PageCrumbs, compactTrail } from '@/components/portal/app-shell/page-crumbs'
 import { LoadingCard, RecordNotFound } from '@/components/modules/placeholder/placeholder-parts'
 import { CampaignWizard } from './wizard'
 import { TAB_HREF } from './text'
@@ -41,7 +41,7 @@ function Body({ draftId }) {
     )
   return (
     <div data-slot="campaign-new" data-state={hydrated && missing ? 'not-found' : undefined} className="flex flex-col gap-6">
-      <PageCrumbs items={crumbs} />
+      <PageCrumbs items={compactTrail(crumbs)} />
       {body}
     </div>
   )

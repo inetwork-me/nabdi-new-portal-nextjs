@@ -13,12 +13,8 @@ export const FINANCE_ACTIONS = ['settlement.prepare', 'settlement.approve', 'set
 /** → { role, isAuditor, allowed(key), reason(key) }. key = a roles.js action. reason = null when allowed. */
 export function useFinanceAccess() {
   const t = useTranslations('finance.deny')
-  const { role, can } = useAccess()
+  const { role, can, deny } = useAccess()
   const allowed = (key) => can(key)
-  const reason = (key) => {
-    if (allowed(key)) return null
-    if (role === 'auditor') return t('auditor')
-    return t.has(key) ? t(key) : t('auditor')
-  }
+  const reason = (key) => (allowed(key) ? null : (deny(key) ?? t('auditor')))
   return { role, isAuditor: role === 'auditor', allowed, reason }
 }

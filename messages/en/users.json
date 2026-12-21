@@ -1,9 +1,4 @@
 {
-  "deny": {
-    "block": "Only Support and the super admin can block and unblock users",
-    "points": "Only Support and the super admin can adjust points",
-    "message": "Only Support and the super admin can message users"
-  },
   "status": { "active": "Active", "new": "New", "blocked": "Blocked" },
   "actions": {
     "export": "Export",

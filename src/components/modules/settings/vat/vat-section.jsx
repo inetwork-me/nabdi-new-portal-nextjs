@@ -39,6 +39,7 @@ import { Separator } from '@/components/ui/separator'
 import { LoadingCard } from '@/components/modules/placeholder/placeholder-parts'
 import { SettingsFrame } from '@/components/modules/settings/team'
 import { useSettingsAccess, useSettingsText } from '../audit'
+import { auditLogHref } from '@/lib/domain/audit-log'
 
 const selSettings = (s) => s.data.invoiceSettings
 const eOn = (st) => Boolean(st?.eInvoicing?.connected ?? st?.eInvoicing)
@@ -105,7 +106,7 @@ export function VatSection({ section = 'vat', sections = [] } = {}) {
             <AlertDialogTitle>{t('save.title')}</AlertDialogTitle>
             <AlertDialogDescription>{x.pick(invoiceSentence(diff))}</AlertDialogDescription>
             <Button variant="link" size="sm" asChild className="self-start px-0">
-              <Link href="/settings/audit">{tl('auditLink')}</Link>
+              <Link href={auditLogHref('invoice-settings')}>{tl('auditLink')}</Link>
             </Button>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -237,7 +238,7 @@ function LastChangeCard() {
     : []
   const link = (
     <Button variant="link" size="sm" asChild className="px-0 max-lg:h-11">
-      <Link href={entry ? recordHref('audit', entry) : '/settings/audit'}>{tl('auditLink')}</Link>
+      <Link href={entry ? recordHref('audit', entry) : auditLogHref('invoice-settings')}>{tl('auditLink')}</Link>
     </Button>
   )
   return <InfoCard title={t('lastChange')} action={link} rows={rows} className="h-auto" data-slot="vat-last-change" />

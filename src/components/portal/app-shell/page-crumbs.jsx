@@ -16,6 +16,19 @@ export function CrumbsProvider({ children }) {
   return <CrumbsContext.Provider value={value}>{children}</CrumbsContext.Provider>
 }
 
+/**
+ * 768 trail of Supply, file C (Banners, Notifications, Shipping, Noof) and Settings (WAVE10 §3.3d): below 1024 only the
+ * last `keep` crumbs show, without «الرئيسية» («نبضي للتوريد › المزوّدون», «المزوّدون › مؤسسة سنا»). `tab` = the list's
+ * current tab, shown as the last crumb below 1024 only («نوف › المحوّلة»); `href` = the module's own route, so the module
+ * crumb links there when the tab follows it. Files A/B pages pass their full trail as is.
+ */
+export function compactTrail(items, { keep = 2, tab, href } = {}) {
+  const list = items.map((c, i) => (i < items.length - keep ? { ...c, wide: true } : c))
+  if (!tab) return list
+  const last = list.length - 1
+  return [...list.map((c, i) => (i === last && href ? { ...c, href } : c)), { label: tab, narrow: true }]
+}
+
 /** The crumbs the current page declared (null = use the route fallback). */
 export function usePageCrumbs() {
   return React.useContext(CrumbsContext).crumbs

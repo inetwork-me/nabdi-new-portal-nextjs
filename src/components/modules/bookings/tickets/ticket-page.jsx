@@ -22,7 +22,7 @@ import { ActionsRow } from '@/components/portal/page-top'
 import { matchDetail } from '@/components/modules/placeholder/routes'
 import { LoadingCard, RecordNotFound } from '@/components/modules/placeholder/placeholder-parts'
 import { EscalateDialog, ReassignDialog, ResolveDialog } from './dialogs'
-import { LinkedRecordCard, ResponseTimeCard, SourceRecordCard, TicketEscalationAlert, TicketHeaderCard, TicketTrailCard, ThreadCard, useOpener } from './parts'
+import { LinkedRecordCard, ResponseTimeCard, SourceRecordCard, NoofTranscriptCard, TicketEscalationAlert, TicketHeaderCard, TicketTrailCard, ThreadCard, useOpener } from './parts'
 import { useTicketText } from './text'
 import { RequestRefundDialog, useRefundRequestAccess } from '@/components/modules/bookings/refunds'
 
@@ -67,7 +67,7 @@ function Ticket({ ticket }) {
   const t = useTranslations('bookings.tickets')
   const x = useTicketText()
   const refundAccess = useRefundRequestAccess()
-  const { can } = useAccess()
+  const { can, deny } = useAccess()
   const opener = useOpener(ticket)
   const [dialog, setDialog] = React.useState(null) // resolve | escalate | reassign | refund
   const close = (o) => !o && setDialog(null)
@@ -75,7 +75,7 @@ function Ticket({ ticket }) {
   // 'resolved' | 'alreadyEscalated' | 'noTargets' | '' per action, as one string so the selection stays stable.
   const blocked = useStore((s) => ACTIONS.map((a) => blockedReason(s, ticketById(s, ticket.id), a) ?? '').join('|')).split('|')
   const reason = (action) => {
-    if (!handle) return t('deny.handle')
+    if (!handle) return deny('ticket.handle')
     const r = blocked[ACTIONS.indexOf(action)]
     return r ? t(`deny.${r}`) : undefined
   }
@@ -86,7 +86,7 @@ function Ticket({ ticket }) {
   }
   const firstName = opener.kind === 'user' ? x.pick(opener.name).split(' ')[0] : x.pick(opener.name)
   const composer = {
-    disabledReason: handle ? undefined : t('deny.handle'),
+    disabledReason: handle ? undefined : deny('ticket.handle'),
     onSend: ({ text, channels }) => {
       const res = replyToTicket({ ticketId: ticket.id, text, channels })
       if (!res) return
@@ -108,6 +108,7 @@ function Ticket({ ticket }) {
           <TicketEscalationAlert ticket={ticket} />
           <ResponseTimeCard ticket={ticket} />
           <ThreadCard ticket={ticket} composer={composer} />
+          <NoofTranscriptCard ticket={ticket} />
         </div>
         <div className="flex min-w-0 flex-col gap-6">
           <SourceRecordCard ticket={ticket} />

@@ -10,7 +10,7 @@ import { useTranslations } from 'next-intl'
 import { useStore, shallowEqual } from '@/lib/store/use-store'
 import { supplyBadgeCounts } from '@/lib/domain/supply'
 import { SUPPLY_SECTIONS, supplySection } from '@/lib/domain/supply-sections'
-import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
+import { PageCrumbs, compactTrail } from '@/components/portal/app-shell/page-crumbs'
 import { SectionNav } from '@/components/portal/section-nav'
 import { SupplyActionsSlot } from '../shared/top'
 import { useSettleLapsed } from '../shared/settle'
@@ -40,7 +40,7 @@ export function SupplyShell({ section, children }) {
   return (
     <SupplyActionsSlot.Provider value={slot}>
       <div data-slot="supply-page" data-section={key} className="flex flex-col gap-6">
-        <PageCrumbs items={[{ label: tc('home'), href: '/' }, { label: t('title'), href: '/supply' }, { label: t(`crumbs.${key}`) }]} />
+        <PageCrumbs items={compactTrail([{ label: tc('home'), href: '/' }, { label: t('title'), href: '/supply' }, { label: t(`crumbs.${key}`) }])} />
         <div ref={setSlot} data-slot="tabs-row" className="flex min-h-9 min-w-0 items-center justify-end gap-4" />
         <div className="flex min-w-0 gap-6 max-lg:flex-col">
           <SectionNav items={items} value={key} wrap data-testid="supply-section-nav" />

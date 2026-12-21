@@ -10,12 +10,12 @@ import { RadioGroup } from '@/components/ui/radio-group'
 import { ChoiceRow } from '@/components/nabdi/choice-row'
 import { useRoleSwitch } from './use-role-switch'
 
-export function RoleSwitchSheet({ open, onOpenChange }) {
+export function RoleSwitchSheet({ open, onOpenChange, onCloseAutoFocus }) {
   const t = useTranslations('session.viewAs')
   const { role, options, select } = useRoleSwitch()
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
-      <DrawerContent className="bg-card pb-8" data-slot="role-switch-sheet">
+      <DrawerContent className="bg-card pb-8" data-slot="role-switch-sheet" onCloseAutoFocus={onCloseAutoFocus}>
         <DrawerHeader className="gap-1 px-4 pt-2 text-start">
           <DrawerTitle className="type-title text-foreground">{t('menu')}</DrawerTitle>
           <DrawerDescription className="type-body-sm text-muted-foreground">{t('description')}</DrawerDescription>

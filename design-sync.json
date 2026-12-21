@@ -744,12 +744,270 @@
     }
   ],
   "frames": {
-    "$note": "Screen frames → routes are filled per wave from Wave 1 (AR + EN, 1440 / 768).",
+    "$note": "Every §5c screen → its route (brief §5c, DESIGN_LOG EN rows; WAVE10 §3.2). Ids: «A|B|C <AR id> / EN <id>»; `other` = states, dialogs and toasts drawn for that route (AR, then EN). 1440 / 768 = the screen at that width (— = not drawn at that width: the 1440 layout's 768 rules apply).",
     "shell": {
       "route": "/[locale]/ds#shell-states",
       "1440": "A 3:54 / EN 5:2172",
       "768": "A 3:2951 / EN 5:4227",
-      "other": "A 3:2251 · 3:3225 · EN 5:3100 · 5:4694"
+      "other": "A 3:2251 · 3:2678 · 3:3225 · 3:3757 · EN 5:3100 · 5:3736 · 5:4694 · 5:5661"
+    },
+    "sign-in": {
+      "route": "/[locale]/sign-in",
+      "1440": "A 9:4375 / EN 11:7273",
+      "768": "A 9:5402 / EN 11:7712",
+      "other": "states Signing in A 9:8226 / EN 11:10554 · Wrong password 9:8575 / 11:10776 · Locked 9:8996 / 11:11005"
+    },
+    "sign-in/verify": {
+      "route": "/[locale]/sign-in/verify",
+      "1440": "A 9:5012 / EN 11:7502",
+      "768": "A 9:5600 / EN 11:7907",
+      "other": "Wrong code A 9:9356 / EN 11:11238 · Verifying 9:9696 / 11:11445 · toasts 9:10488 · 9:10510 / EN 11:11880 · 11:11911"
+    },
+    "forgot-password": {
+      "route": "/[locale]/forgot-password (steps 1–3)",
+      "1440": "A 9:5799 · 9:6126 · 9:6474 / EN 11:8101 · 11:8300 · 11:8515",
+      "768": "A 9:6834 · 9:7020 · 9:7227 / EN 11:8748 · 11:8929 · 11:9126",
+      "other": "Password changed A 9:10042 / EN 11:11655"
+    },
+    "session-expired": {
+      "route": "any portal page (portal/session/session-timeout.jsx)",
+      "1440": "A 9:7447 / EN 11:9343",
+      "768": "A 9:7904 / EN 11:10057",
+      "other": ""
+    },
+    "dashboard": {
+      "route": "/[locale]",
+      "1440": "A 58:10873 / EN 59:11460",
+      "768": "A 58:11552 / EN 59:12461",
+      "other": "Auditor view A 58:12149 / EN 59:13218 · Loading 58:12695 / 59:14140"
+    },
+    "providers": {
+      "route": "/[locale]/providers?tab=new|waiting|active|suspended",
+      "1440": "New A 15:4376 / EN 27:11613 · Waiting 15:5728 / 27:12771 · Activated 15:6352 / 27:13639",
+      "768": "New A 17:6346 / EN 27:14735 · Waiting 26:11343 / 27:16146 · Activated 17:7065 / 27:15468",
+      "other": "Loading A 23:9550 / EN 28:22628 · Error 23:10273 / 28:23458 · Suspended empty 23:10780 / 28:24171 (768 23:11370 / 28:24950) · dialogs Invite 24:11317 · WhatsApp reminder 24:11757 · Document view 24:11925 · Reject 24:12034 · Issue contract 24:12148 · Edit commission 25:11532 · Suspend 25:11738 · Message provider 26:12218 · alerts Activate 25:11314 · Confirm commission 25:11656 / EN 28:25583–28:26148 · toasts 25:11884–25:12072 + 26:12333 / EN 28:26230–28:26407"
+    },
+    "providers/requests/[id]": {
+      "route": "/[locale]/providers/requests/[id]",
+      "1440": "PR-0142 A 19:12730 / EN 28:13875 · PR-0143 docs complete 20:6972 / 28:15602 · contract sent 20:7602 / 28:16501 · ready 20:8275 / 28:17452",
+      "768": "PR-0142 A 19:13372 / EN 28:14858",
+      "other": "dialogs: see providers"
+    },
+    "providers/[id]": {
+      "route": "/[locale]/providers/[id]?tab=overview|reviews|settlements|contract",
+      "1440": "Taiba Overview A 21:8011 / EN 28:18447 · Reviews 22:8706 / 28:20162 · Settlements 22:9327 / 28:21071 · Contract & commission 21:8642 / 28:19328",
+      "768": "Overview A 23:12003 / EN 28:21980",
+      "other": "dialogs: see providers"
+    },
+    "users": {
+      "route": "/[locale]/users?tab=all|active|blocked",
+      "1440": "All A 30:4376 / EN 42:12362 · Active 30:5261 / 42:13623 · Blocked 30:5963 / 42:14633",
+      "768": "All A 30:6594 / EN 42:15509",
+      "other": "No results A 38:12024 / EN 42:28285 · dialogs Block 39:12238 · Unblock 39:12448 · Message user 39:12530 · Message a group 39:12815 · Adjust points 39:12999 → 39:13107 / EN 42:29684–42:30097 · toasts 39:13220–39:13336 / EN 42:30121–42:30223"
+    },
+    "users/[id]": {
+      "route": "/[locale]/users/[id]?tab=details|orders|points|complaints",
+      "1440": "Noura Details A 31:6079 / EN 42:16302 · Bookings & orders 31:6657 / 42:17103 · Points 32:6849 / 42:18056 · Complaints 32:7467 / 42:18921",
+      "768": "Details A 32:7969 / EN 42:19678",
+      "other": "dialogs: see users"
+    },
+    "charities": {
+      "route": "/[locale]/charities?tab=new|approved|rejected",
+      "1440": "New A 33:7854 / EN 42:20272 · Approved 33:8588 / 42:21098 · Rejected & suspended 33:9291 / 42:22099",
+      "768": "Approved A 33:9914 / EN 42:22956",
+      "other": "New empty A 38:12493 / EN 42:28990 · dialogs Invite 40:12427 · Approve 40:12622 · Reject 40:12704 · Edit settings 40:12820 → 40:12952 · Suspend 40:13034 · Message 40:13147 / EN 42:30239–42:30589 · toasts 40:13262–40:13405 / EN 42:30671–42:30778"
+    },
+    "charities/requests/[id]": {
+      "route": "/[locale]/charities/requests/[id]",
+      "1440": "CHR-0031 A 34:9391 / EN 42:23631",
+      "768": "A 34:10098 / EN 42:24481",
+      "other": "dialogs: see charities"
+    },
+    "charities/[id]": {
+      "route": "/[locale]/charities/[id]?tab=overview|cases|commission",
+      "1440": "Wasl Overview A 36:9985 / EN 42:25163 · Cases 36:10607 / 42:26047 · Commission & hold 36:11288 / 42:26928",
+      "768": "Overview A 36:11745 / EN 42:27671",
+      "other": "case rows → read-only case Sheet (not drawn: brief §5d; charities/profile/parts.jsx CaseSheet)"
+    },
+    "bookings": {
+      "route": "/[locale]/bookings?tab=bookings|home-visits|pharmacy|tickets",
+      "1440": "Bookings B 1003:54 / EN 1014:6262 · Home visits 1003:3285 / 1014:7712 · Pharmacy orders 1003:3964 / 1014:8667 · Tickets 1003:4640 / 1014:9621",
+      "768": "Bookings B 1003:5404 / EN 1014:10581 · Tickets 1003:6213 / 1014:11477",
+      "other": "No results B 1008:5938 / EN 1014:18495 · Tickets all clear 1008:6568 / 1014:19207 · dialogs New ticket 1009:6243 · Reassign 1009:6522 · Escalate 1009:6643 · Resolve 1009:6760 · Request refund 1009:6912 · Approve refund 1009:7066 · Decline refund 1009:7148 · Message patient 1009:7263 / 1013:6224 / EN 1014:19908–1014:20346 + 1014:20640 · toasts 1009:7437–1009:7669 + 1013:6276 / EN 1014:20431–1014:20624 + 1014:20725"
+    },
+    "bookings/[id]": {
+      "route": "/[locale]/bookings/[id]",
+      "1440": "BK-48172 B 1004:2858 / EN 1014:12145",
+      "768": "B 1004:3304 / EN 1014:12855",
+      "other": "dialogs: see bookings"
+    },
+    "bookings/orders/[id]": {
+      "route": "/[locale]/bookings/orders/[id]",
+      "1440": "OR-11846 B 1004:3678 / EN 1014:13410",
+      "768": "—",
+      "other": "Message patient B 1013:6224 / EN 1014:20640"
+    },
+    "bookings/tickets/[id]": {
+      "route": "/[locale]/bookings/tickets/[id]",
+      "1440": "NB-T-2304 B 1007:3656 / EN 1014:14128 · NB-T-2309 escalated 1007:4890 / 1014:15629",
+      "768": "NB-T-2304 B 1007:4396 / EN 1014:14962",
+      "other": "Noof transcript card (not drawn: WAVE10 §3.3c, bookings/tickets/parts.jsx NoofTranscriptCard)"
+    },
+    "bookings/refunds/[id]": {
+      "route": "/[locale]/bookings/refunds/[id]",
+      "1440": "RF-0912 finance view B 1008:4583 / EN 1014:16436 · support view 1008:5045 / 1014:17166",
+      "768": "B 1008:5534 / EN 1014:17921",
+      "other": "dialogs Approve 1009:7066 · Decline 1009:7148"
+    },
+    "finance": {
+      "route": "/[locale]/finance?tab=weekly|history|refunds|rules",
+      "1440": "Weekly B 1017:55 / EN 1024:6033 · History 1017:1058 / 1024:7444 · Refunds 1017:1840 / 1024:8488 · Points & commissions 1017:2544 / 1024:9487",
+      "768": "Weekly B 1017:3139 / EN 1024:10334 · Rules 1017:3836 / 1024:11195",
+      "other": "History no results B 1020:5879 / EN 1024:18626 · dialogs Edit points 1022:6987 → 1022:7100 · Edit commissions 1022:7182 → 1022:7306 · Off-Nabdi report 1022:7388 / EN 1024:19406–1024:20016 · toasts 1022:7686–1022:7928 / EN 1024:20083–1024:20270"
+    },
+    "finance/settlements/[id]": {
+      "route": "/[locale]/finance/settlements/[id]",
+      "1440": "run Wafeq B 1019:2721 / EN 1024:11816 · Bank file & statements 1019:3166 / 1024:12531 · Approve 1019:3623 / 1024:13264 · Finance view 1019:4059 / 1024:13980 · Transferred 1019:4519 / 1024:14718 · ST-1448-27 1019:4958 / 1024:15438",
+      "768": "Approve B 1019:5341 / EN 1024:16102",
+      "other": "Wafeq failed B 1020:5448 / EN 1024:17900 · dialogs Post to Wafeq 1022:5992 → Posting 1022:6250 · Export bank file 1022:6336 · Send statements 1022:6463 · Approve & transfer 1022:6733 · Message provider 1022:6815"
+    },
+    "finance/settlements/[id]/statements/[providerId]": {
+      "route": "/[locale]/finance/settlements/[id]/statements/[providerId]",
+      "1440": "Taiba statement B 1020:4649 / EN 1024:16663",
+      "768": "B 1020:5077 / EN 1024:17359",
+      "other": "Send Taiba statement B 1022:7528"
+    },
+    "supply/[section]": {
+      "route": "/[locale]/supply/[overview|facilities|suppliers|orders|disputes|commissions|catalogue|noof]",
+      "1440": "Overview B 1025:55 / EN 1036:6701 · Facilities 1025:923 / 1036:7936 · Suppliers 1025:1483 / 1036:8857 · Orders 1025:2072 / 1036:9805 · Disputes & returns 1027:1954 / 1036:10726 · Commissions & settlements 1027:2513 / 1036:11604 · Catalogue 1027:3049 / 1036:12460 · Noof for Supply 1027:3632 / 1036:13403",
+      "768": "Suppliers B 1034:5598 / EN 1036:18601",
+      "other": "Disputes empty B 1034:6430 / EN 1036:19783 · Catalogue no duplicates 1034:6750 / 1036:20373 · dialogs B 1032:5487 · 5827 · 5950 · 6031 · 6112 · 6193 → 6288 · 6369 · 6463 · 6544 / EN 1036:20954–1036:21298 · toasts 1032:6700–1032:6920 / EN 1036:21356–1036:21527"
+    },
+    "supply/suppliers/requests/[id]": {
+      "route": "/[locale]/supply/suppliers/requests/[id]",
+      "1440": "SP-0318 (2 of 3) B 1028:3494 / EN 1036:14126 · ready (3 of 3) 1028:3954 / 1036:14857",
+      "768": "B 1034:6094 / EN 1036:19282",
+      "other": "dialogs: see supply/[section]"
+    },
+    "supply/suppliers/[id]": {
+      "route": "/[locale]/supply/suppliers/[id]",
+      "1440": "SP-0274 B 1028:4388 / EN 1036:15569",
+      "768": "—",
+      "other": ""
+    },
+    "supply/facilities/[id]": {
+      "route": "/[locale]/supply/facilities/[id]",
+      "1440": "FC-0112 B 1028:4828 / EN 1036:16263",
+      "768": "—",
+      "other": ""
+    },
+    "supply/orders/[id]": {
+      "route": "/[locale]/supply/orders/[id]",
+      "1440": "SO-20488 B 1030:4756 / EN 1036:17076",
+      "768": "—",
+      "other": ""
+    },
+    "supply/disputes/[id]": {
+      "route": "/[locale]/supply/disputes/[id]",
+      "1440": "DR-0142 B 1030:5279 / EN 1036:17892",
+      "768": "—",
+      "other": ""
+    },
+    "banners": {
+      "route": "/[locale]/banners?tab=all|active|scheduled|ended",
+      "1440": "All C 1003:55 / EN 1014:2959 · Active (reorder) 1003:3324 / 1014:4483 · Scheduled 1003:3809 / 1014:5170 · Ended 1003:4311 / 1014:5971",
+      "768": "All C 1005:3676 / EN 1014:8502",
+      "other": "row menu C 1005:4051 / EN 1014:9189 · dialogs Publish 1005:4158 · Pause 1005:4203 · End 1005:4260 / EN 1014:9206 · 1014:9230 · 1014:9254 · toasts 1005:4370–1005:4480 / EN 1014:9282–1014:9373"
+    },
+    "banners/new": {
+      "route": "/[locale]/banners/new · /[locale]/banners/[id]/edit",
+      "1440": "New banner C 1005:1856 / EN 1014:6772",
+      "768": "—",
+      "other": "Image too big C 1005:2708 / EN 1014:7634"
+    },
+    "notifications": {
+      "route": "/[locale]/notifications?tab=matrix|templates|campaigns|log",
+      "1440": "Matrix C 1007:55 / EN 1015:9449 · Templates 1007:957 / 1015:10430 · Campaigns 1007:1549 / 1015:11360 · Send log 1007:2051 / 1015:12186",
+      "768": "Send log C 1010:3113 / EN 1015:16065",
+      "other": "Send log no results C 1010:3659 / EN 1015:16604 · dialogs Test send 1010:4472 · Schedule 1010:4606 · Edit approved template 1010:4651 · Cancel campaign 1010:4708 · Save matrix 1011:4004 / EN 1015:17314–1015:17409 + 1015:17544 · toasts 1010:4816–1010:4926 / EN 1015:17437–1015:17528"
+    },
+    "notifications/templates/[id]": {
+      "route": "/[locale]/notifications/templates/[id]",
+      "1440": "TP-021 C 1008:1910 / EN 1015:13183",
+      "768": "—",
+      "other": "Test send C 1010:4472 · Edit approved template 1010:4651"
+    },
+    "notifications/messages/[id]": {
+      "route": "/[locale]/notifications/messages/[id]",
+      "1440": "MS-7731902 failed C 1008:2477 / EN 1015:13981",
+      "768": "—",
+      "other": ""
+    },
+    "notifications/campaigns/new": {
+      "route": "/[locale]/notifications/campaigns/new (4 steps) · /[locale]/notifications/campaigns/[id]",
+      "1440": "step 1 C 1009:2529 / EN 1015:14654 · step 4 1009:2976 / 1015:15369",
+      "768": "—",
+      "other": "Schedule C 1010:4606 · Cancel campaign 1010:4708"
+    },
+    "shipping": {
+      "route": "/[locale]/shipping?tab=shipments|late|zones|settings",
+      "1440": "Shipments C 1017:55 / EN 1023:2913 · Late 1017:1172 / 1023:4371 · Zones & fees 1017:1619 / 1023:5150 · Settings 1017:2085 / 1023:5975",
+      "768": "Late C 1018:2283 / EN 1023:7427",
+      "other": "Late empty C 1018:2815 / EN 1023:8115 · dialogs Notify patient 1019:3027 / 1023:8755 · Open ticket 1019:3211 / 1023:8840 · Edit zone 1019:3328 / 1023:8893 → Confirm fees 1019:3747 / 1023:9033 · New zone 1019:3586 / 1023:8956 · Save settings 1019:3805 / 1023:9066 · toasts 1019:3917–1019:4027 / EN 1023:9090–1023:9181"
+    },
+    "shipping/[id]": {
+      "route": "/[locale]/shipping/[id]",
+      "1440": "SH-90377 C 1018:1839 / EN 1023:6717",
+      "768": "—",
+      "other": "Notify patient · Open ticket: see shipping"
+    },
+    "noof": {
+      "route": "/[locale]/noof?tab=conversations|handed-over|follow-ups|settings",
+      "1440": "Conversations C 1021:55 / EN 1025:8469 · Handed over 1021:1168 / 1025:9670 · Follow-ups 1021:1631 / 1025:10480 · Settings 1021:2090 / 1025:11289",
+      "768": "Handed over C 1022:2671 / EN 1025:13444",
+      "other": "Handed over empty C 1022:3203 / EN 1025:13980 · dialogs Add knowledge 1022:3984 / 1025:14683 · Save rules 1022:4074 / 1025:14744 · toasts 1022:4240–1022:4350 / EN 1025:14801–1025:14892"
+    },
+    "noof/[id]": {
+      "route": "/[locale]/noof/[id]",
+      "1440": "NF-88213 C 1022:1877 / EN 1025:12103 · Taken over 1022:2271 / 1025:12763",
+      "768": "—",
+      "other": "dialogs Take over C 1022:3650 / EN 1025:14606 · Create ticket 1022:3867 / 1025:14630 · Hand back 1022:4128 / 1025:14777"
+    },
+    "reports": {
+      "route": "/[locale]/reports?period=1448|1447|custom",
+      "1440": "1448 so far B 1040:1046 / EN 1042:2136 · 1447 1040:1911 / 1042:3525",
+      "768": "B 1040:3589 / EN 1042:5917",
+      "other": "Custom period empty B 1040:2744 / EN 1042:4597 · Loading 1040:3118 / 1042:5236 · Export 1041:2606 / 1042:6973 · Choose period 1041:2942 / 1042:7081 · toasts 1041:3084 · 1041:3112 / EN 1042:7129 · 1042:7156"
+    },
+    "settings/[section]": {
+      "route": "/[locale]/settings/[team|roles|audit|cities|vat|integrations]",
+      "1440": "Admin team A 46:4376 / EN 53:9242 · Roles 46:5114 / 53:10455 · Audit log 46:5700 / 53:11325 · Cities & specialties 47:5583 / 53:12234 · VAT & invoices 47:6040 / 53:12969 · Integrations 47:6480 / 53:13690",
+      "768": "Admin team A 48:7937 / EN 53:17026",
+      "other": "Audit no results A 48:8267 / EN 53:17541 · dialogs Invite admin 51:9381 · Change role 51:9533 → 51:9711 · Pause 51:9805 · Save matrix 51:9881 · Save invoices 51:9935 · Add city 51:10025 · Renew key 51:10145 · Contact support 51:10249 / EN 53:20383–53:20763 · Help article sheet 51:10319 / EN 53:20836 · toasts 51:10464–51:10706 / EN 53:20888–53:21075"
+    },
+    "settings/audit/[id]": {
+      "route": "/[locale]/settings/audit/[id] (list deep link: /settings/audit?q=|id=|section=)",
+      "1440": "AU-20917 A 48:6525 / EN 53:14493",
+      "768": "—",
+      "other": ""
+    },
+    "settings/team/[id]": {
+      "route": "/[locale]/settings/team/[id]",
+      "1440": "Admin Sara A 48:6936 / EN 53:15182",
+      "768": "—",
+      "other": "Auditor view A 48:7359 / EN 53:15884"
+    },
+    "alerts": {
+      "route": "/[locale]/alerts?tab=all|unread|action",
+      "1440": "My alerts A 50:8139 / EN 53:18195",
+      "768": "—",
+      "other": "Needs action empty A 50:8685 / EN 53:19024"
+    },
+    "help": {
+      "route": "/[locale]/help",
+      "1440": "A 50:9042 / EN 53:19638",
+      "768": "—",
+      "other": "Contact support A 51:10249 · Help article sheet 51:10319 / EN 53:20836"
     }
   }
 }

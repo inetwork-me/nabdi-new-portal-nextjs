@@ -22,7 +22,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { RadioGroup } from '@/components/ui/radio-group'
-import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
+import { PageCrumbs, compactTrail } from '@/components/portal/app-shell/page-crumbs'
 import { ActionsRow } from '@/components/portal/page-top'
 import { ListRow, ListRows } from '@/components/portal/list-row'
 import { FLOW_CARD, FlowCardHead, InfoCard } from '@/components/portal/compositions/flow'
@@ -79,7 +79,7 @@ export function DisputePage() {
 
   return (
     <div data-slot="dispute-page" data-dispute={dispute?.id} data-status={dispute?.status} className="flex flex-col gap-6">
-      <PageCrumbs items={crumbs} />
+      <PageCrumbs items={compactTrail(crumbs)} />
       {body}
     </div>
   )

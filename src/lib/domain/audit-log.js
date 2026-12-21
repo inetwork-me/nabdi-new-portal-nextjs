@@ -158,6 +158,33 @@ export function auditActionLabel(action) {
   return AUDIT_ACTIONS[parent] ?? null
 }
 
+/* ------------------------------------------------------------------ deep links */
+
+/**
+ * «شوف سجل التدقيق» (brief §5d): the Audit log filtered to one record's history — `q` = the audit `target.id` the write
+ * uses (provider PR-…, zone ZN-…, city key, admin id, rules group …) or an entry id AU-…. The list reads `?q=`
+ * (auditQueryFilters below) over «كل السجل», so the entry a confirm is about to write shows on top.
+ */
+export function auditLogHref(q, section) {
+  const params = new URLSearchParams()
+  if (q) params.set('q', q)
+  if (section && AUDIT_SECTIONS.some((s) => s.key === section)) params.set('section', section)
+  const qs = params.toString()
+  return qs ? `/settings/audit?${qs}` : '/settings/audit'
+}
+
+/**
+ * The list filters a deep link asks for: `?id=AU-…` or `?q=…` (search) and/or `?section=<key>`; null without any.
+ * Over «كل السجل», since the entry or the record's history may be older than the default 30 days.
+ */
+export function auditQueryFilters(params) {
+  const get = (k) => String(params?.get?.(k) ?? '').trim()
+  const q = (get('id') || get('q')).slice(0, 80)
+  const section = AUDIT_SECTIONS.some((s) => s.key === get('section')) ? get('section') : 'all'
+  if (!q && section === 'all') return null
+  return { ...AUDIT_DEFAULT_FILTERS, q, section, period: 'all' }
+}
+
 /* ------------------------------------------------------------------ filters */
 
 /** Period filter options (default last30). `since` = first ISO day inside the period, null = all. */

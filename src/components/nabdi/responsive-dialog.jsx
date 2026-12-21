@@ -20,6 +20,7 @@
 import * as React from 'react'
 import { useIsDesktop } from '@/hooks/use-media-query'
 import { cn } from '@/lib/utils'
+import { useFocusReturn } from '@/lib/focus-return'
 import { Icon } from '@/components/icons'
 import {
   Dialog,
@@ -84,9 +85,11 @@ function ResponsiveDialogClose(props) {
   return <C {...props} />
 }
 
-function ResponsiveDialogContent({ size, side, className, children, ...props }) {
+function ResponsiveDialogContent({ size, side, className, children, onOpenAutoFocus, onCloseAutoFocus, ...rest }) {
   const ctx = useCtx()
   const k = ctx.kind
+  // A page action that opened this overlay may remount while it is open: focus goes back to its twin (WAVE10 §3.3b).
+  const props = { ...rest, ...useFocusReturn({ onOpenAutoFocus, onCloseAutoFocus }) }
   if (!ctx.desktop) {
     return (
       <DrawerContent className={cn('max-h-[90dvh] bg-card pb-8', className)} {...props}>

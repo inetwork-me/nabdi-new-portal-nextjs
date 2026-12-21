@@ -14,20 +14,6 @@
     "back": "Back"
   },
   "deny": {
-    "settlement": {
-      "prepare": "Only Finance, the finance manager and the super admin can prepare the settlement",
-      "approve": "The finance manager approves this",
-      "message": "Only Finance, the finance manager and the super admin can message providers about the settlement"
-    },
-    "rules": {
-      "edit": "Only the finance manager and the super admin can edit commissions and points"
-    },
-    "offNabdi": {
-      "decide": "Only Finance, the finance manager and the super admin can decide on reports"
-    },
-    "report": {
-      "export": "Only Finance, the finance manager, the super admin and auditors can export finance files"
-    },
     "auditor": "Auditors can only view"
   },
   "lineStatus": {

@@ -79,7 +79,7 @@ export const TOUR_FLOWS = [
   F(11, 'refund', 'bookings', 'bookings', ['support', 'finance', 'financeManager'], {
     scopes: { support: 'upTo500', finance: 'upTo2000' },
     abilities: ['refund.request'],
-    routes: ['/bookings/:id', '/bookings/refunds/:id'],
+    routes: ['/bookings/orders/:id', '/bookings/refunds/:id'],
     seed: true,
   }),
   F(12, 'settlement-prepare', 'money', 'finance', ['finance', 'financeManager'], {

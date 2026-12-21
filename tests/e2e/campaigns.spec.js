@@ -36,7 +36,7 @@ const COPY = {
     cancelled: 'انلغت',
     draftToast: 'حفظنا المسودة',
     saveDraft: 'احفظ كمسودة',
-    deny: 'التسويق والمشرف العام بس يجدولون الحملات',
+    deny: 'المدقق يشوف بس', // the auditor's role tooltip (WAVE10 §3.3e)
     order: ['التالي', 'إلغاء', 'احفظ كمسودة'],
     viewOrder: ['ألغِ الحملة', 'رجوع'],
     options: 'خيارات تذكير تطعيم الإنفلونزا',
@@ -65,7 +65,7 @@ const COPY = {
     cancelled: 'Cancelled',
     draftToast: 'Draft saved',
     saveDraft: 'Save as draft',
-    deny: 'Only Marketing and the super admin can schedule campaigns',
+    deny: 'Auditors can only view',
     order: ['Cancel', 'Save as draft', 'Next'],
     viewOrder: ['Back', 'Cancel campaign'],
     options: 'Options for Flu shot reminder',

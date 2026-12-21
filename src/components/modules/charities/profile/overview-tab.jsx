@@ -10,7 +10,7 @@ import { profileOf } from '@/lib/domain/charities'
 import { Card } from '@/components/ui/card'
 import { FLOW_CARD, FlowAction, FlowCardHead, InfoCard } from '@/components/portal/compositions/flow'
 import { Ltr, useCharityText } from '../shared'
-import { CaseCards, CasesTable, ProfileStats, SettingsCard } from './parts'
+import { CaseCards, CasesTable, ProfileStats, SettingsCard, useCaseSheet } from './parts'
 
 export function OverviewTab({ charity }) {
   const t = useTranslations('charities.profile.overview')
@@ -32,8 +32,10 @@ export function OverviewTab({ charity }) {
     },
   ]
   const latest = prof.cases.slice(0, 3)
+  const cases = useCaseSheet(charity)
   return (
     <>
+      {cases.sheet}
       <ProfileStats stats={stats} label={t('statsLabel')} />
       <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="flex min-w-0 flex-col gap-6">
@@ -42,9 +44,9 @@ export function OverviewTab({ charity }) {
               title={t('latest')}
               action={<FlowAction action={{ label: t('allCases'), variant: 'outline', size: 'sm', href: `/charities/${encodeURIComponent(charity.id)}?tab=cases` }} />}
             />
-            {latest.length ? <CasesTable rows={latest} caption={t('latest')} /> : <p className="type-body-sm text-muted-foreground">{t('noCases')}</p>}
+            {latest.length ? <CasesTable rows={latest} caption={t('latest')} onOpen={cases.open} /> : <p className="type-body-sm text-muted-foreground">{t('noCases')}</p>}
           </Card>
-          {prof.cases.length > 0 && <CaseCards rows={prof.cases.slice(0, 2)} label={t('latest')} />}
+          {prof.cases.length > 0 && <CaseCards rows={prof.cases.slice(0, 2)} label={t('latest')} onOpen={cases.open} />}
         </div>
         <div className="flex min-w-0 flex-col gap-4 max-lg:gap-6">
           <ContactCard contact={prof.contact} className="max-lg:hidden" />

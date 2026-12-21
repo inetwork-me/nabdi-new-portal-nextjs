@@ -13,13 +13,6 @@
     "viewRequest": "View request",
     "options": "Options for {name}"
   },
-  "deny": {
-    "invite": "Only Operations and super admins invite charities",
-    "review": "Only Operations and super admins approve or reject charity requests",
-    "commission": "Only the finance manager and super admins change charity settings",
-    "suspend": "Only Operations and super admins suspend and reactivate charities",
-    "message": "Only Operations, Support and super admins message charities"
-  },
   "channels": {
     "portal": "Charity Portal",
     "email": "Email",

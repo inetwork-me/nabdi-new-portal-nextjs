@@ -191,7 +191,7 @@ export function RequestBody({ c, crumbs }) {
           )}
           <CharityCard c={c} />
           {docs.length > 0 && <DocumentsCard data-slot="request-documents" docs={docs} title={t('docs.title', { done: s.done, total: s.total })} />}
-          <SettingsCard settings={settings} editable={openReq} onChange={setDraft} denyReason={openReq && reviewDeny ? t('deny.settings') : undefined} />
+          <SettingsCard settings={settings} editable={openReq} onChange={setDraft} denyReason={openReq && reviewDeny ? reviewDeny : undefined} />
         </div>
         <div className="flex min-w-0 flex-col gap-6">
           <ApplicantCard applicant={c.request?.applicant} />

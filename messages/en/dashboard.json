@@ -1,11 +1,100 @@
 {
-  "page": {},
-  "kpis": {},
-  "attention": {},
-  "integrations": {},
-  "trend": {},
-  "changes": {},
-  "empty": {},
-  "firstVisit": {},
-  "loading": {}
+  "page": {
+    "title": "Dashboard",
+    "greeting": {
+      "morning": "Good morning, {name}",
+      "evening": "Good evening, {name}"
+    },
+    "actions": {
+      "reports": "Reports",
+      "invite": "Invite a provider"
+    }
+  },
+  "kpis": {
+    "label": "Today's numbers",
+    "bookingsToday": "Bookings today",
+    "orderValueRajab": "Order value in {month}",
+    "activeProviders": "Active providers",
+    "satisfaction": "User satisfaction",
+    "rating": "{value} of 5",
+    "cities": "{count, plural, one {In # city} other {In # cities}}"
+  },
+  "attention": {
+    "title": "Needs attention",
+    "providers": {
+      "title": "{count, plural, one {# provider is waiting for approval} other {# providers are waiting for approval}}",
+      "missing": "{count} missing documents",
+      "ready": "{count} ready for contract",
+      "join": ", ",
+      "inReview": "All under review.",
+      "oldest": "Oldest request {days, plural, =0 {today} one {1 day ago} other {# days ago}}",
+      "action": "Review requests"
+    },
+    "bookings": {
+      "title": "{count, plural, one {# open complaint} other {# open complaints}}",
+      "escalated": "{count, plural, one {One is escalated to the support team lead.} other {# are escalated to the support team lead.}}",
+      "nearest": "{h, plural, =0 {Nearest deadline in {m} min} other {Nearest deadline in # h {m} min}}",
+      "action": "Open complaints"
+    },
+    "noof": {
+      "title": "{count, plural, one {# Noof chat handed over to WhatsApp} other {# Noof chats handed over to WhatsApp}}",
+      "waitingAll": "Waiting for a staff member to reply.",
+      "waitingSome": "{count, plural, one {One is waiting for a staff member to reply.} other {# are waiting for a staff member to reply.}}",
+      "withStaff": "All are with staff now.",
+      "oldest": "Oldest {min, plural, =0 {under a minute} one {1 minute} other {# minutes}} ago",
+      "action": "Open handovers"
+    },
+    "finance": {
+      "title": "Weekly settlement <ltr>{id}</ltr>",
+      "detail": "Closes {close}; transfer to {count, plural, one {# provider} other {# providers}} on {transfer}.",
+      "meta": "{amount} · {count, plural, =0 {no exceptions} one {# exception to clear} other {# exceptions to clear}}",
+      "prepare": "Prepare settlement",
+      "view": "View settlement"
+    }
+  },
+  "integrations": {
+    "title": "Integrations",
+    "lastPayment": "Last payment {when}",
+    "lastEntry": "Last entry {when}",
+    "lastSync": "Last sync {when}",
+    "lastMessage": "Last message {when}",
+    "balance": "Balance {count} messages",
+    "keyDays": "Key expires in {days, plural, =0 {today} one {# day} other {# days}}",
+    "keyUntil": "Key valid until {date}",
+    "ago": "{min, plural, =0 {just now} other {# min ago}}",
+    "clock": "{time} {pm, select, true {pm} other {am}}",
+    "day": "{weekday} {date}"
+  },
+  "trend": {
+    "title": "Bookings in the last {count} days",
+    "description": "{from} to {to} · today so far",
+    "foot": "{low} is the quietest day; the peak was {peakDay} {peakDate} with {peak} bookings.",
+    "day": "Day",
+    "value": "Bookings"
+  },
+  "changes": {
+    "title": "Recent sensitive changes",
+    "applies": "Applies from {date}",
+    "today": "today {time}",
+    "yesterday": "yesterday {time}",
+    "open": "Open the audit log",
+    "deny": "Only the super admin, the finance manager and the auditor open the audit log",
+    "locked": {
+      "title": "Sensitive changes live in the audit log",
+      "body": "Only the super admin, the finance manager and the auditor open it."
+    },
+    "none": "No sensitive changes yet"
+  },
+  "empty": {
+    "title": "Nothing waiting for you right now"
+  },
+  "firstVisit": {
+    "title": "A quick tour of the Dashboard",
+    "body": "We walk you through it step by step: what needs your attention, the integrations and the recent sensitive changes. It only takes a few minutes.",
+    "start": "Start the tour",
+    "later": "Not now"
+  },
+  "loading": {
+    "label": "Getting the Dashboard ready…"
+  }
 }

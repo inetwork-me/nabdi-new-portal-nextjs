@@ -14,7 +14,7 @@ import { PLACEHOLDER } from '@/lib/id-fallback'
 import { useHydrated, useStore } from '@/lib/store/use-store'
 import { CHANNEL_BY, messageById, messageTimeline, resendMessage, templateById } from '@/lib/domain/notifications'
 import { Alert, AlertDescription } from '@/components/ui/alert'
-import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
+import { PageCrumbs, compactTrail } from '@/components/portal/app-shell/page-crumbs'
 import { ActionsRow } from '@/components/portal/page-top'
 import { InfoCard } from '@/components/portal/compositions/flow'
 import { ActivityTimelineCard } from '@/components/portal/compositions/ops'
@@ -43,7 +43,7 @@ export function MessagePage() {
 
   return (
     <div data-slot="message-page" data-message={message?.id} data-status={message?.status} className="flex flex-col gap-6 max-lg:gap-4">
-      <PageCrumbs items={crumbs} />
+      <PageCrumbs items={compactTrail(crumbs)} />
       {body}
     </div>
   )

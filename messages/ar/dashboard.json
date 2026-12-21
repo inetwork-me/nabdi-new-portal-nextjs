@@ -1,11 +1,100 @@
 {
-  "page": {},
-  "kpis": {},
-  "attention": {},
-  "integrations": {},
-  "trend": {},
-  "changes": {},
-  "empty": {},
-  "firstVisit": {},
-  "loading": {}
+  "page": {
+    "title": "لوحة التحكم",
+    "greeting": {
+      "morning": "صباح الخير، {name}",
+      "evening": "مساء الخير، {name}"
+    },
+    "actions": {
+      "reports": "التقارير",
+      "invite": "ادعُ مزود"
+    }
+  },
+  "kpis": {
+    "label": "أرقام اليوم",
+    "bookingsToday": "حجوزات اليوم",
+    "orderValueRajab": "قيمة الطلبات في {month}",
+    "activeProviders": "المزودون النشطون",
+    "satisfaction": "رضا المستخدمين",
+    "rating": "{value} من 5",
+    "cities": "{count, plural, one {في مدينة وحدة} two {في مدينتين} few {في # مدن} other {في # مدينة}}"
+  },
+  "attention": {
+    "title": "يحتاج انتباهك",
+    "providers": {
+      "title": "‏{count, plural, one {مزود واحد ينتظر الاعتماد} two {مزودين اثنين ينتظرون الاعتماد} few {# مزودين ينتظرون الاعتماد} other {# مزود ينتظرون الاعتماد}}",
+      "missing": "‏{count} منها ناقصها مستندات",
+      "ready": "{count, plural, one {{count} جاهز للعقد} other {{count} جاهزين للعقد}}",
+      "join": "، و",
+      "inReview": "كلها تحت المراجعة.",
+      "oldest": "أقدم طلب من {days, plural, =0 {اليوم} one {يوم} two {يومين} few {# أيام} other {# يوم}}",
+      "action": "راجع الطلبات"
+    },
+    "bookings": {
+      "title": "‏{count, plural, one {شكوى وحدة مفتوحة} two {شكوتين مفتوحة} few {# شكاوى مفتوحة} other {# شكوى مفتوحة}}",
+      "escalated": "{count, plural, one {وحدة منها مصعّدة لقائدة فريق الدعم.} two {ثنتين منها مصعّدة لقائدة فريق الدعم.} other {# منها مصعّدة لقائدة فريق الدعم.}}",
+      "nearest": "{h, plural, =0 {أقرب موعد بعد {m} د} other {أقرب موعد بعد # س {m} د}}",
+      "action": "افتح الشكاوى"
+    },
+    "noof": {
+      "title": "‏{count, plural, one {محادثة نوف وحدة محوّلة لواتساب} two {محادثتين نوف محوّلة لواتساب} few {# محادثات نوف محوّلة لواتساب} other {# محادثة نوف محوّلة لواتساب}}",
+      "waitingAll": "تنتظر موظف يرد عليها.",
+      "waitingSome": "‏{count, plural, one {وحدة منها تنتظر موظف يرد عليها.} other {# منها تنتظر موظف يرد عليها.}}",
+      "withStaff": "كلها عند موظفين الحين.",
+      "oldest": "أقدمها من {min, plural, =0 {أقل من دقيقة} one {دقيقة} two {دقيقتين} few {# دقايق} other {# دقيقة}}",
+      "action": "افتح المحوّلة"
+    },
+    "finance": {
+      "title": "التسوية الأسبوعية <ltr>{id}</ltr>",
+      "detail": "تقفل {close}، والتحويل {transfer} لـ {count, plural, one {مزود واحد} two {مزودين} few {# مزودين} other {# مزود}}.",
+      "meta": "المبلغ {amount} · {count, plural, =0 {ما فيها استثناءات} one {فيها استثناء واحد} two {فيها استثناءين} few {فيها # استثناءات} other {فيها # استثناء}}",
+      "prepare": "جهّز التسوية",
+      "view": "شوف التسوية"
+    }
+  },
+  "integrations": {
+    "title": "حالة الربط",
+    "lastPayment": "آخر دفعة {when}",
+    "lastEntry": "آخر قيد {when}",
+    "lastSync": "آخر مزامنة {when}",
+    "lastMessage": "آخر رسالة {when}",
+    "balance": "الرصيد {count} رسالة",
+    "keyDays": "المفتاح ينتهي بعد {days, plural, =0 {اليوم} one {يوم} two {يومين} few {# أيام} other {# يوم}}",
+    "keyUntil": "المفتاح ينتهي {date}",
+    "ago": "{min, plural, =0 {الحين} one {قبل دقيقة} two {قبل دقيقتين} few {قبل # دقايق} other {قبل # دقيقة}}",
+    "clock": "{time} {pm, select, true {م} other {ص}}",
+    "day": "{weekday} {date}"
+  },
+  "trend": {
+    "title": "الحجوزات آخر {count} يوم",
+    "description": "من {from} إلى {to} · اليوم لين الحين",
+    "foot": "{low} أهدأ يوم، والذروة {peakDay} {peakDate} بـ {peak} حجز.",
+    "day": "اليوم",
+    "value": "الحجوزات"
+  },
+  "changes": {
+    "title": "آخر التغييرات الحساسة",
+    "applies": "يطبّق من {date}",
+    "today": "اليوم {time}",
+    "yesterday": "أمس {time}",
+    "open": "افتح سجل التدقيق",
+    "deny": "المشرف العام والمدير المالي والمدقق بس يفتحون سجل التدقيق",
+    "locked": {
+      "title": "التغييرات الحساسة في سجل التدقيق",
+      "body": "يفتحه المشرف العام والمدير المالي والمدقق بس."
+    },
+    "none": "ما فيه تغييرات حساسة للحين"
+  },
+  "empty": {
+    "title": "ما فيه شي ينتظرك الحين"
+  },
+  "firstVisit": {
+    "title": "جولة سريعة على لوحة التحكم",
+    "body": "نمشي معك خطوة بخطوة: وش يحتاج انتباهك، حالة الربط، وآخر التغييرات الحساسة. تاخذ دقايق بس.",
+    "start": "ابدأ الجولة",
+    "later": "مو الحين"
+  },
+  "loading": {
+    "label": "نجهّز لوحة التحكم…"
+  }
 }

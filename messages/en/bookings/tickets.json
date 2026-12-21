@@ -1,12 +1,12 @@
 {
   "tickets": {
+    "transcript": { "title": "Noof conversation", "caption": "{n, plural, one {# message} other {# messages}} · read-only", "earlier": "Start of the conversation", "more": "Show the full conversation ({n, plural, one {# earlier message} other {# earlier messages}})", "less": "Hide the start of the conversation", "noof": "Noof", "user": "User", "staff": "Team" },
     "actions": {
       "resolve": "Resolve ticket",
       "escalate": "Escalate",
       "reassign": "Reassign"
     },
     "deny": {
-      "handle": "Only Support, Operations and the super admin can handle tickets",
       "resolved": "This ticket is resolved. There is nothing left to do on it",
       "alreadyEscalated": "This ticket is already escalated. To pass it to someone else, reassign it",
       "noTargets": "There is no one else to pass it to"

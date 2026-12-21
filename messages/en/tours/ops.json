@@ -1,1 +1,512 @@
-{}
+{
+  "sign-in": {
+    "title": "Sign in with a code",
+    "summary": "Email and password, then a code sent to your phone.",
+    "done": "That’s how you sign in every time. After 30 minutes with no activity we sign you out to keep the data safe.",
+    "steps": {
+      "form": {
+        "title": "Work email and password",
+        "text": "The tour opens the sign-in page while you’re signed in; it won’t sign you out. This is where you enter your work email and password; in the demo they’re filled in for you. Press Next."
+      },
+      "forgot": {
+        "title": "Forgot password?",
+        "text": "If you forget it, we send you a code here and you choose a new one. Press Next."
+      },
+      "submit": {
+        "title": "Continue",
+        "text": "Press “Continue” and we send a code to your phone."
+      },
+      "code": {
+        "title": "Verification code",
+        "text": "Type the code you received. In the demo any 6 digits work except all zeros. Then press Next."
+      },
+      "verify": {
+        "title": "Verify and sign in",
+        "text": "Press “Verify and sign in”. If the code didn’t arrive, press “Send it to my email instead”."
+      },
+      "dashboard": {
+        "title": "Dashboard",
+        "text": "You’re in. This is the Dashboard, where your day starts. Press Next.",
+        "missing": "You’re in. This is the Dashboard, where your day starts. Press Next."
+      },
+      "session": {
+        "title": "Signing out and sessions",
+        "text": "Your menu signs you out. After 30 minutes with no activity we sign you out ourselves, and you come back to the same page after signing in."
+      }
+    }
+  },
+  "provider-request": {
+    "title": "Review a new provider request",
+    "summary": "From inviting a provider to checking their documents and reminding them of what’s missing.",
+    "done": "You reviewed a provider request: reminded them of what’s missing and verified a document. Once all documents are in, you can issue their contract.",
+    "steps": {
+      "newTab": {
+        "title": "New requests",
+        "text": "Every request to join from a provider lands here. The tour uses the demo data. Press Next."
+      },
+      "invite": {
+        "title": "Invite a provider",
+        "text": "You can invite a provider yourself instead of waiting for them to apply. Press “Invite provider”."
+      },
+      "inviteSend": {
+        "title": "Send the invite",
+        "text": "Choose the type and city, type the facility name and its mobile or email, and pick where the invite goes. Then press “Send invite”."
+      },
+      "openRow": {
+        "title": "Open the request",
+        "text": "Open the first request in the list.",
+        "missing": "No new requests right now. When a provider applies, their request shows here."
+      },
+      "missing": {
+        "title": "Documents",
+        "text": "Each document has a status: verified, waiting for review, or not received. You ask the provider for what’s missing. Press Next.",
+        "missing": "No request is missing documents right now."
+      },
+      "remind": {
+        "title": "Remind them",
+        "text": "Press “Send WhatsApp reminder”. Below 1024 it’s in the ⋯ menu.",
+        "missing": "This request isn’t missing anything, so there’s nothing to remind."
+      },
+      "remindSend": {
+        "title": "Send the reminder",
+        "text": "The message is ready and lists the missing documents. Edit it if you like, then press “Send reminder”."
+      },
+      "review": {
+        "title": "Review a document",
+        "text": "This request’s documents are in and waiting for you. Press “View” on the document.",
+        "missing": "No document is waiting for review right now."
+      },
+      "verify": {
+        "title": "Verify the document",
+        "text": "Check the details against the file. If it’s all right press “Verified”; if not, “Return with a note” goes back to the provider."
+      },
+      "reject": {
+        "title": "Rejecting a request",
+        "text": "If a request won’t do, “Reject request” asks for a reason and a note, and the provider can apply again after 30 days. Press Next."
+      }
+    }
+  },
+  "provider-contract": {
+    "title": "Issue a provider contract and activate",
+    "summary": "From a request with all documents in: contract and commission, then signature and stamp, then activation.",
+    "done": "The provider is active, with the contract and commission in their profile.",
+    "steps": {
+      "stepper": {
+        "title": "Where the request is",
+        "text": "The steps at the top show where the request is. All its documents are verified and it’s ready for a contract. The tour uses the demo data. Press Next.",
+        "missing": "No request is ready for a contract right now. Restore the demo data to get one."
+      },
+      "issue": {
+        "title": "Issue the contract",
+        "text": "Press “Issue contract”."
+      },
+      "issueRead": {
+        "title": "Issuing the contract",
+        "text": "Operations or a super admin issues the contract. Your part comes when the commission is above the template rate: that can only be sent with the finance manager’s approval. Press Next."
+      },
+      "commission": {
+        "title": "Commission",
+        "text": "The commission comes from the contract template. Raise it above the template rate and you get a warning; only the finance manager or a super admin can send that. Press Next."
+      },
+      "send": {
+        "title": "Send the contract",
+        "text": "Check the signatory and how they sign (Nafath or stamp), then press “Send contract”."
+      },
+      "approve": {
+        "title": "Approve signature & stamp",
+        "text": "Once the provider signs and stamps the contract, press “Approve signature & stamp”."
+      },
+      "approveConfirm": {
+        "title": "Confirm",
+        "text": "Press “Approve”."
+      },
+      "activate": {
+        "title": "Activate the provider",
+        "text": "One step left. Press “Activate provider”."
+      },
+      "activateConfirm": {
+        "title": "Confirm activation",
+        "text": "Once active, the provider shows on Nabdi and their settlements start. Press “Activate provider”."
+      },
+      "profile": {
+        "title": "Provider profile",
+        "text": "This is their current commission. Any later change starts here and goes to the audit log. Press Next."
+      },
+      "commissionRead": {
+        "title": "Suggested commission",
+        "text": "This is the provider’s suggested commission. If it needs to be above the template rate, your approval is what lets the contract go out. Press Next."
+      }
+    }
+  },
+  "provider-commission": {
+    "title": "Change a provider’s commission",
+    "summary": "A commission change goes through review and confirmation, and lands in the audit log.",
+    "done": "You scheduled a commission change. The current rate stays until the date it applies from, and the change is in the log.",
+    "steps": {
+      "contract": {
+        "title": "Contract & commission",
+        "text": "Here are the provider’s contract, current commission and its change history. The tour uses the demo data. Press Next.",
+        "missing": "No active provider right now."
+      },
+      "edit": {
+        "title": "Edit commission",
+        "text": "Press “Edit commission”."
+      },
+      "editRead": {
+        "title": "Editing the commission",
+        "text": "Only the finance manager and super admins can use this button. Hover it to see why. Press Next."
+      },
+      "rate": {
+        "title": "New rate",
+        "text": "Pick the item, type the new rate, choose when it applies from and write the reason. Then press Next."
+      },
+      "review": {
+        "title": "Review the change",
+        "text": "Press “Review change”."
+      },
+      "confirm": {
+        "title": "Confirm the change",
+        "text": "You see the old and new rates and the date. If it’s all right, press “Confirm change”."
+      },
+      "history": {
+        "title": "Change history",
+        "text": "Every change shows here; a future one stays “Scheduled” until its date. It’s saved to the audit log under your name. Press Next."
+      }
+    }
+  },
+  "provider-message-suspend": {
+    "title": "Message or suspend a provider",
+    "summary": "Send a provider a message, and suspend and reactivate them when needed.",
+    "done": "You messaged the provider and know how to suspend and reactivate them.",
+    "steps": {
+      "message": {
+        "title": "Message the provider",
+        "text": "On the provider’s profile, press “Message provider”.",
+        "missing": "No active provider right now."
+      },
+      "messageSend": {
+        "title": "Send the message",
+        "text": "Type a subject and message and pick the channels: provider portal, email or SMS. Then press “Send message”."
+      },
+      "suspendRead": {
+        "title": "Suspending a provider",
+        "text": "Only Operations and super admins suspend and reactivate providers. Hover the button to see why. Press Next."
+      },
+      "suspend": {
+        "title": "Suspend the provider",
+        "text": "Suspending hides the provider on Nabdi until you reactivate them. Press “Suspend provider”. Below 1024 it’s in the ⋯ menu."
+      },
+      "reason": {
+        "title": "Reason",
+        "text": "Pick the reason. If you choose “Another reason”, add a note."
+      },
+      "suspendConfirm": {
+        "title": "Confirm",
+        "text": "Press “Suspend provider”."
+      },
+      "suspendedTab": {
+        "title": "Suspended",
+        "text": "The provider is now under “Suspended”. Open it to reactivate them."
+      },
+      "reactivate": {
+        "title": "Reactivate",
+        "text": "To leave the demo data as it was, press “Reactivate provider”. Below 1024 it’s in the ⋯ menu."
+      },
+      "reactivateConfirm": {
+        "title": "Confirm",
+        "text": "Press “Reactivate provider”. They show on Nabdi again right away."
+      }
+    }
+  },
+  "charity": {
+    "title": "Approve a charity and edit its settings",
+    "summary": "Invite a charity, review and approve its request, then change its commission, hold and case limit.",
+    "done": "You approved the charity and scheduled a settings change; the change is in the audit log.",
+    "steps": {
+      "invite": {
+        "title": "Invite a charity",
+        "text": "The tour uses the demo data. Press “Invite charity”."
+      },
+      "inviteSend": {
+        "title": "Send the invite",
+        "text": "Type the charity’s name and its mobile or email, and pick where the invite goes. Then press “Send invite”."
+      },
+      "openRow": {
+        "title": "Open the request",
+        "text": "Open the first request under “New requests”.",
+        "missing": "No new charity requests right now."
+      },
+      "docs": {
+        "title": "Documents",
+        "text": "Licence, VAT certificate, authorisation and ID. Press “View” on any you want to check, then press Next.",
+        "missing": "No charity request is ready right now. Restore the demo data to get one."
+      },
+      "settings": {
+        "title": "Charity settings",
+        "text": "Before approving, set: a charity-specific commission or the provider’s, holding the amount in Nabdi, and the limit per case. Press Next."
+      },
+      "approve": {
+        "title": "Approve the charity",
+        "text": "Press “Approve charity”."
+      },
+      "approveRead": {
+        "title": "Approving the request",
+        "text": "Only Operations and super admins approve or reject. Your part is the commission after approval. Press Next."
+      },
+      "approveConfirm": {
+        "title": "Confirm approval",
+        "text": "You see the settings saved with the approval. Press “Approve charity”."
+      },
+      "commissionTab": {
+        "title": "Commission & hold",
+        "text": "These are an approved charity’s settings and their change log. Press Next.",
+        "missing": "No approved charity right now."
+      },
+      "edit": {
+        "title": "Edit settings",
+        "text": "Press “Edit settings”."
+      },
+      "editRead": {
+        "title": "Editing settings",
+        "text": "Only the finance manager and super admins change charity settings. Hover the button to see why. Press Next."
+      },
+      "change": {
+        "title": "The change",
+        "text": "Change the commission, hold or limit, choose when it applies from and write the reason. Then press “Review change”."
+      },
+      "confirm": {
+        "title": "Confirm the change",
+        "text": "Press “Confirm change”. It goes to the audit log."
+      },
+      "suspend": {
+        "title": "Suspending a charity",
+        "text": "If you need to, “Suspend charity” asks for a reason, and its cases pause until you reactivate it. Press Next."
+      }
+    }
+  },
+  "user": {
+    "title": "Handle a user account",
+    "summary": "Find a user, adjust their points, then block them and lift the block.",
+    "done": "Done: you adjusted points and tried a block and its lift, all written to the audit log.",
+    "steps": {
+      "search": {
+        "title": "Find the user",
+        "text": "This tour runs on the demo data. Type a name, mobile or user no., for example “Noura”, then press Next."
+      },
+      "open": {
+        "title": "Open their profile",
+        "text": "Click the user in the list to open their profile.",
+        "missing": "That search didn't bring the user up. Press Next and we'll open the profile for you."
+      },
+      "points": {
+        "title": "Points",
+        "text": "Click the Points tab. It shows the balance and every movement on it."
+      },
+      "adjust": {
+        "title": "Adjust points",
+        "text": "Click Adjust points. You can add or deduct, and the change applies at once."
+      },
+      "amount": {
+        "title": "Amount and reason",
+        "text": "Choose add or deduct, type the points and the reason, then press Review change. Under the amount you see what it's worth in riyals."
+      },
+      "confirmPoints": {
+        "title": "Confirm the change",
+        "text": "Check the balance after the change and press Confirm change. The user gets a notification, and the change goes to the audit log."
+      },
+      "block": {
+        "title": "Block the user",
+        "text": "Click Block user. A block cancels their upcoming bookings, and they can't book until you lift it.",
+        "missing": "On smaller screens Block user is under ⋯."
+      },
+      "blockReason": {
+        "title": "Reason for the block",
+        "text": "Pick the reason. You can add an internal note, and we tell the user by SMS and email, never by the app alone."
+      },
+      "blockConfirm": {
+        "title": "Confirm the block",
+        "text": "Press Block user."
+      },
+      "unblock": {
+        "title": "Lift the block",
+        "text": "Let's put them back as they were: click Lift block."
+      },
+      "unblockConfirm": {
+        "title": "Confirm",
+        "text": "Press Lift block in the confirmation. They can book again right away."
+      }
+    }
+  },
+  "user-message": {
+    "title": "Message a user or a group",
+    "summary": "A message to one user, and a scheduled message to a group of users.",
+    "done": "You sent a message to a user and scheduled one for a group. Both are in the message log.",
+    "steps": {
+      "open": {
+        "title": "Message user",
+        "text": "This is a user's profile. Click Message user."
+      },
+      "channels": {
+        "title": "Subject and channels",
+        "text": "Write the subject and the message and pick the channels. We never send by the app alone: SMS, WhatsApp or email goes with it. Press Next."
+      },
+      "send": {
+        "title": "Send it",
+        "text": "Press Send message."
+      },
+      "group": {
+        "title": "Message a group",
+        "text": "Now a whole group: click Message a group."
+      },
+      "audience": {
+        "title": "Who gets it",
+        "text": "Pick the group and the city. Change them, or press Next."
+      },
+      "reach": {
+        "title": "How many it reaches",
+        "text": "This is how many people get the message. Set the send day and time and write your text, then press Next."
+      },
+      "schedule": {
+        "title": "Schedule it",
+        "text": "Press Schedule message. It goes out on time on the channels you picked."
+      }
+    }
+  },
+  "booking": {
+    "title": "Follow a booking and message the patient",
+    "summary": "Find a booking, open its details, and message the patient on more than one channel.",
+    "done": "You opened a booking and messaged the patient. Home visits and pharmacy orders work the same way.",
+    "steps": {
+      "tabs": {
+        "title": "Bookings & orders",
+        "text": "Four tabs here: Bookings, Home visits, Pharmacy orders, and Complaints & tickets. We're on Bookings."
+      },
+      "search": {
+        "title": "Search",
+        "text": "Search by booking no. or patient, and filter by city and status. Press Next."
+      },
+      "open": {
+        "title": "Open the booking",
+        "text": "Click the highlighted booking to open its details.",
+        "missing": "The booking isn't showing right now (a search may hide it). Press Next and we'll open it."
+      },
+      "ticket": {
+        "title": "Open ticket",
+        "text": "If something's wrong with the booking, Open ticket here and it's linked to it straight away. Press Next."
+      },
+      "message": {
+        "title": "Message the patient",
+        "text": "Click Message patient.",
+        "missing": "On smaller screens it's under ⋯."
+      },
+      "channels": {
+        "title": "Message and channels",
+        "text": "Write your message and pick the channels. We never message a patient by the app alone: SMS or WhatsApp always goes with it. Press Next."
+      },
+      "send": {
+        "title": "Send it",
+        "text": "Press Send message."
+      },
+      "more": {
+        "title": "The other tabs",
+        "text": "Home visits and pharmacy orders work the same: search, open, message. From an order you can also Request refund."
+      }
+    }
+  },
+  "ticket": {
+    "title": "Reply to a complaint and resolve it",
+    "summary": "From the complaints list to a reply, a reassign and an escalation, until you resolve it and tell the person.",
+    "done": "You replied, reassigned and escalated the complaint, then resolved it and told the person by SMS or WhatsApp.",
+    "steps": {
+      "list": {
+        "title": "Complaints & tickets",
+        "text": "These are the open complaints, soonest due first. Each has a response time, and it escalates on its own when that runs out."
+      },
+      "open": {
+        "title": "Open a complaint",
+        "text": "Click the highlighted complaint. We picked an open one that isn't escalated.",
+        "missing": "There's no open complaint right now. Press Next and we'll carry on explaining."
+      },
+      "reply": {
+        "title": "Write your reply",
+        "text": "Write your reply to the user. The channels are below: we never reply by the app alone, SMS or WhatsApp always goes with it."
+      },
+      "send": {
+        "title": "Send the reply",
+        "text": "Press Send reply. For something only your team should see, an Internal note never reaches the user."
+      },
+      "reassign": {
+        "title": "Reassign",
+        "text": "You can hand the complaint to a colleague. Click Reassign.",
+        "missing": "On smaller screens it's under ⋯."
+      },
+      "reassignConfirm": {
+        "title": "Pick the colleague",
+        "text": "Choose the new owner, add a note if you like, and press Reassign. The response time stays the same."
+      },
+      "escalate": {
+        "title": "Escalate",
+        "text": "If it needs a bigger decision, click Escalate.",
+        "missing": "On smaller screens it's under ⋯."
+      },
+      "escalateConfirm": {
+        "title": "Who it goes to",
+        "text": "Pick who to escalate to and why, then press Escalate ticket."
+      },
+      "resolve": {
+        "title": "Resolve ticket",
+        "text": "Once it's sorted, click Resolve ticket."
+      },
+      "channels": {
+        "title": "Resolution and channels",
+        "text": "Pick what fixed it and check the message. We tell the person by SMS or WhatsApp, never by the app alone. Press Next."
+      },
+      "resolveConfirm": {
+        "title": "Resolve and tell them",
+        "text": "Press the resolve button (Resolve and tell her / him). The complaint closes and the message goes out."
+      }
+    }
+  },
+  "refund": {
+    "title": "Request a refund and approve it",
+    "summary": "Request a refund on an order, see who approves it by amount, and approve it when it's within your limit.",
+    "done": "You requested a refund and saw the approval ladder. Support approves up to SAR 500, Finance up to SAR 2,000, and the finance manager above.",
+    "steps": {
+      "open": {
+        "title": "Request refund",
+        "text": "This tour runs on the demo data. This is a pharmacy order: click Request refund.",
+        "missing": "No order has anything left to refund. Restore the demo data and start again."
+      },
+      "amount": {
+        "title": "Amount and reason",
+        "text": "Type the amount in riyals (no more than what's left on the order) and pick the reason, then press Next."
+      },
+      "ladderNote": {
+        "title": "Who approves",
+        "text": "The amount decides who approves it: Support at once up to SAR 500, Finance up to SAR 2,000, and the finance manager above. Press Next.",
+        "missing": "Type an amount first and this shows who approves it."
+      },
+      "send": {
+        "title": "Send the request",
+        "text": "Press the main button (Approve refund, Send to finance or Send to finance manager, by amount). If the provider is at fault, it comes off their next settlement."
+      },
+      "ladder": {
+        "title": "The approval ladder",
+        "text": "This refund is waiting for approval. The ladder shows how far it got and whose turn it is. Press Next.",
+        "missing": "No refund is waiting for approval right now. Press Next and we'll carry on explaining."
+      },
+      "decline": {
+        "title": "Decline",
+        "text": "If it shouldn't be refunded, Decline asks for a reason and a note to support. Press Next."
+      },
+      "approve": {
+        "title": "Approve refund",
+        "text": "Click Approve refund. If it's locked for you, hover it to see who approves this amount."
+      },
+      "approveConfirm": {
+        "title": "Confirm",
+        "text": "Press Approve refund in the confirmation. The money goes back and the approval is written to the audit log."
+      }
+    }
+  }
+}

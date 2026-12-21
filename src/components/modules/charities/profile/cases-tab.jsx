@@ -2,7 +2,8 @@
 
 // Cases (A 36:10876 / EN 42:26050): no stats. Filter Bar (search by case no. or provider · city · status · clear,
 // count «18 حالة») → table (case · provider · date · status · amount) ≥ 1024 / 2-column case cards below →
-// «اعرض 14 حالة زيادة». Rows are not wired (case page not designed). No results → the list's No results pattern.
+// «اعرض 14 حالة زيادة». Rows open the read-only case Sheet (WAVE10 §3.1 #9; no case page in the admin portal). No
+// results → the list's No results pattern.
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { CASE_STATUSES, CASES_MORE, CASES_PAGE, filterCases, profileOf } from '@/lib/domain/charities'
@@ -12,7 +13,7 @@ import { Card } from '@/components/ui/card'
 import { Empty } from '@/components/ui/empty'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { FilterBar } from '@/components/nabdi/filter-bar'
-import { CaseCards, CasesTable } from './parts'
+import { CaseCards, CasesTable, useCaseSheet } from './parts'
 
 const ALL = 'all'
 const NO_FILTERS = { q: '', city: ALL, status: ALL }
@@ -46,12 +47,14 @@ export function CasesTab({ charity }) {
   const filtered = React.useMemo(() => filterCases(cases, filters), [cases, filters])
   const visible = filtered.slice(0, shown)
   const remaining = filtered.length - visible.length
+  const sheet = useCaseSheet(charity)
   const set = (k) => (v) => setFilters((f) => ({ ...f, [k]: v?.target ? v.target.value : v }))
   const changed = (filters.q ? 1 : 0) + (filters.city !== ALL ? 1 : 0) + (filters.status !== ALL ? 1 : 0)
   const cities = [{ value: ALL, label: tl('allCities') }, ...CITIES.map((k) => ({ value: k, label: td(`city.${k}`) }))]
   const statuses = [{ value: ALL, label: tl('allStatuses') }, ...CASE_STATUSES.map((k) => ({ value: k, label: t(`status.${k}`) }))]
   return (
     <>
+      {sheet.sheet}
       <FilterBar
         breakpoint="lg"
         search={{ value: filters.q, onChange: set('q'), placeholder: t('search'), shortcut: 'hint' }}
@@ -84,8 +87,8 @@ export function CasesTab({ charity }) {
         </Card>
       ) : (
         <>
-          <CasesTable rows={visible} full caption={t('caption')} className="max-lg:hidden" />
-          <CaseCards rows={visible} label={t('caption')} />
+          <CasesTable rows={visible} full caption={t('caption')} className="max-lg:hidden" onOpen={sheet.open} />
+          <CaseCards rows={visible} label={t('caption')} onOpen={sheet.open} />
           {remaining > 0 && (
             <div className="flex justify-center">
               <Button variant="outline" onClick={() => setShown((n) => n + CASES_MORE)} className="max-lg:h-11">

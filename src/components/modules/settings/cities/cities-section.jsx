@@ -34,6 +34,7 @@ import { LoadingCard } from '@/components/modules/placeholder/placeholder-parts'
 import { SettingsFrame } from '@/components/modules/settings/team'
 import { useSettingsAccess, useSettingsText } from '../audit'
 import { AddCityDialog } from './add-city-dialog'
+import { auditLogHref } from '@/lib/domain/audit-log'
 
 const selCities = (s) => s.data.cities
 
@@ -143,7 +144,7 @@ function CitiesCard({ canEdit, reason }) {
             <AlertDialogTitle>{pending ? t(`${k}.title`, { city: x.pick(pending.city.name) }) : ''}</AlertDialogTitle>
             <AlertDialogDescription>{t(`${k}.body`)}</AlertDialogDescription>
             <Button variant="link" size="sm" asChild className="self-start px-0">
-              <Link href="/settings/audit">{tl('auditLink')}</Link>
+              <Link href={auditLogHref(pending?.city?.key)}>{tl('auditLink')}</Link>
             </Button>
           </AlertDialogHeader>
           <AlertDialogFooter>

@@ -6,7 +6,7 @@
 // sections the role opens (roles.js settingsSectionsFor); without any (own profile for most roles) it is left out.
 // Shared by Admin team, Roles and the admin page (builder A). The lead may lift it into settings/shell.
 import { useTranslations } from 'next-intl'
-import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
+import { PageCrumbs, compactTrail } from '@/components/portal/app-shell/page-crumbs'
 import { ActionsRow } from '@/components/portal/page-top'
 import { SectionNav } from '@/components/portal/section-nav'
 import { MODULES, sectionHref } from '@/components/modules/placeholder/routes'
@@ -29,7 +29,7 @@ export function SettingsFrame({ section, sections = [], crumbs, ownCrumbs, actio
   const items = def.sections.filter((s) => visible.includes(s.key)).map((s) => ({ key: s.key, icon: s.icon, label: t(`settings.sections.${s.key}`), href: sectionHref('settings', s.key) }))
   return (
     <div data-slot={slot ?? 'settings-page'} data-section={section} className="flex flex-col gap-6" {...props}>
-      <PageCrumbs items={trail.map((c, i) => (i === trail.length - 1 ? { label: c.label } : c))} />
+      <PageCrumbs items={compactTrail(trail.map((c, i) => (i === trail.length - 1 ? { label: c.label } : c)))} />
       <ActionsRow actions={actions} />
       <div className="flex min-w-0 gap-6 max-lg:flex-col max-lg:gap-4">
         {items.length > 0 && <SectionNav items={items} value={section} data-testid="settings-section-nav" />}

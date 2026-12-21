@@ -35,7 +35,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Separator } from '@/components/ui/separator'
 import { Skeleton } from '@/components/ui/skeleton'
 import { IconTile } from '@/components/portal/icon-tile'
-import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
+import { PageCrumbs, compactTrail } from '@/components/portal/app-shell/page-crumbs'
 import { TabsRow } from '@/components/portal/page-top'
 import { ReorderList } from '@/components/portal/compositions/growth'
 import { BannerStatusBadge, Ltr, useBannerAccess, useBannerFlows, useBannerText } from '../shared'
@@ -50,11 +50,8 @@ const STAT = Object.fromEntries((AGGREGATES.banners?.stats ?? []).map((s) => [s.
 /* ------------------------------------------------------------------ page */
 
 export function BannersListPage() {
-  const tc = useTranslations('common')
-  const tp = useTranslations('pages.banners')
   return (
     <div data-slot="banners-list" className="flex flex-col gap-6">
-      <PageCrumbs items={[{ label: tc('home'), href: '/' }, { label: tp('title') }]} />
       <React.Suspense fallback={<ListBody tab="all" forced="loading" />}>
         <FromQuery />
       </React.Suspense>
@@ -66,7 +63,17 @@ function FromQuery() {
   const sp = useSearchParams()
   const q = sp.get('tab')
   const tab = BANNER_TABS.includes(q) ? q : 'all'
-  return <ListBody key={tab} tab={tab} forced={sp.get('state')} />
+  const tc = useTranslations('common')
+  const tp = useTranslations('pages.banners')
+  // 768: «module › <tab>» without «الرئيسية» (file C frames, WAVE10 §3.3d); 1440: «الرئيسية › <module>».
+  const crumbs = compactTrail([{ label: tc('home'), href: '/' }, { label: tp('title') }], { tab: tp(`tabs.${tab}`), href: '/banners' })
+  const body = <ListBody key={tab} tab={tab} forced={sp.get('state')} />
+  return (
+    <>
+      <PageCrumbs items={crumbs} />
+      {body}
+    </>
+  )
 }
 
 /* ------------------------------------------------------------------ body */

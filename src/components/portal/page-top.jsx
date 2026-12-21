@@ -25,6 +25,7 @@ import { cn } from '@/lib/utils'
 import { Icon } from '@/components/icons'
 import { Link, useRouter } from '@/i18n/navigation'
 import { primaryRightmost } from '@/lib/reading-order'
+import { rememberTrigger } from '@/lib/focus-return'
 import { Button } from '@/components/ui/button'
 import { SimpleTooltip } from '@/components/ui/tooltip'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -198,8 +199,19 @@ export function PageActions({ actions, collapse = true, tour = 'page', className
   const primaryEl = primary && <ActionButton key="primary" variant="default" action={primary} tour={tour ? `${tour}-primary` : undefined} />
   // DOM = reading order. Without `after` this is primaryRightmost([menu, export, secondary, primary]) as before.
   const full = (locale === 'ar' ? [primaryEl, secondaryEl, afterEl, expEl, menuEl] : [menuEl, expEl, secondaryEl, afterEl, primaryEl]).filter(Boolean)
+  // Remember the pressed action (by its data-tour id) so the overlay it opens can give focus back to it, or to its
+  // visible twin, when the trigger remounted meanwhile (WAVE10 §3.3b). Rows of the ⋯ menu live in a portal (not in
+  // this DOM subtree) and unmount: the ⋯ trigger is the return target then.
+  const remember = (e) => {
+    const el = e.target instanceof Element ? e.target.closest('[data-tour], [data-tour-fallback]') : null
+    if (el && e.currentTarget.contains(el)) {
+      const id = el.getAttribute('data-tour')
+      const fb = el.getAttribute('data-tour-fallback')
+      rememberTrigger(id, fb, tour && id?.startsWith(`${tour}-`) ? `${tour}-more` : null)
+    } else if (tour) rememberTrigger(`${tour}-more`)
+  }
   return (
-    <div data-slot="page-actions" className={cn('flex shrink-0 items-center gap-2', className)}>
+    <div data-slot="page-actions" onClickCapture={remember} className={cn('flex shrink-0 items-center gap-2', className)}>
       <div className={cn('flex items-center gap-2', folds && 'max-lg:hidden')}>{full}</div>
       {folds && (
         <div className="flex items-center gap-2 lg:hidden">

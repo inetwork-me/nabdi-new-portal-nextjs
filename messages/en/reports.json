@@ -184,8 +184,5 @@
       "notPosted": "Not posted",
       "transferred": "Transferred"
     }
-  },
-  "deny": {
-    "export": "Only Finance, the finance manager, auditors and the super admin can export reports"
   }
 }

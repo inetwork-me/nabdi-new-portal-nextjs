@@ -61,6 +61,7 @@ import { LoadingCard } from '@/components/modules/placeholder/placeholder-parts'
 import { KnowledgeDialog } from './knowledge-dialog'
 import { useNoofSettingsAccess } from './access'
 import { Ltr, useNoofSettingsText } from './text'
+import { auditLogHref } from '@/lib/domain/audit-log'
 
 const selKnowledge = (s) => s.data.noofKnowledge
 const selAudit = (s) => s.data.audit
@@ -375,7 +376,7 @@ function SaveRulesAlert({ c, rootRef }) {
             </Alert>
           )}
           <Button variant="link" size="sm" asChild className="self-start px-0">
-            <Link href="/settings/audit" target="_blank" rel="noopener noreferrer">
+            <Link href={auditLogHref('noof-handover')} target="_blank" rel="noopener noreferrer">
               {t('audit')}
             </Link>
           </Button>

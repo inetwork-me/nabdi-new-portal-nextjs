@@ -440,8 +440,9 @@ describe('namespaces and routes', () => {
       for (const ns of ['alerts', 'help', 'reports']) expect(json(`${loc}/${ns}.json`)).toBeTypeOf('object')
     }
     expect(keys(json('en/settings.json'))).toEqual(keys(json('ar/settings.json')))
-    expect(json('ar/settings.json').deny.admin.invite).toBe('المشرف العام بس يدعو مشرفين')
-    expect(json('en/settings.json').deny.admin.invite).toBe('Only the super admin can invite admins')
+    // Role tooltips moved to one group (WAVE10 §3.3e): pages.roleTips; settings.deny keeps the state reasons.
+    expect(json('ar/pages.json').roleTips.only).toBe('هذا الإجراء {roles} بس')
+    expect(json('en/settings.json').deny.lastSuper).toBeTypeOf('string')
     expect(json('ar/data.json').city.khamis).toBe('خميس مشيط')
     expect(keys(json('en/data.json').region)).toEqual(keys(json('ar/data.json').region))
   })

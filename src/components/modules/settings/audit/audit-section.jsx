@@ -11,6 +11,7 @@
 // No results: Empty `search-normal-1` + Primary «امسح الفلاتر».
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
+import { useSearchParams } from 'next/navigation'
 import { Link, useRouter } from '@/i18n/navigation'
 import { DEMO_TODAY } from '@/lib/dates'
 import { csvDocument } from '@/lib/csv'
@@ -22,6 +23,7 @@ import {
   AUDIT_SECTIONS,
   auditExportRows,
   auditFileName,
+  auditQueryFilters,
   auditRows,
   auditSectionLabel,
   auditTypeBadge,
@@ -113,6 +115,19 @@ export function useAuditExport(rows) {
   return { label: t('actions.export'), icon: 'export', size: 'sm', onClick: run, disabledReason: access.reason('audit.export') }
 }
 
+/** Deep link filter (brief §5d «شوف سجل التدقيق», WAVE10 §3.1 #15): `?q=` / `?id=` / `?section=`, applied once per value. */
+function AuditQuery({ onApply }) {
+  const params = useSearchParams()
+  const key = JSON.stringify(auditQueryFilters(params))
+  const applied = React.useRef('null')
+  React.useEffect(() => {
+    if (key === 'null' || applied.current === key) return
+    applied.current = key
+    onApply(JSON.parse(key))
+  }, [key, onApply])
+  return null
+}
+
 export function AuditSection({ section = 'audit', sections = [], forced } = {}) {
   const t = useTranslations('settings.audit')
   const router = useRouter()
@@ -168,6 +183,9 @@ export function AuditSection({ section = 'audit', sections = [], forced } = {}) 
 
   return (
     <SettingsFrame section={section} sections={sections} actions={{ export: exportAction }}>
+      <React.Suspense fallback={null}>
+        <AuditQuery onApply={setFilters} />
+      </React.Suspense>
       <div data-slot="audit-log" className="flex min-w-0 flex-col gap-4">
         {body}
       </div>

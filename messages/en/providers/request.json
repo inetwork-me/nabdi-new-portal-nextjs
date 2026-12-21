@@ -9,8 +9,6 @@
       "openProfile": "Open provider profile"
     },
     "deny": {
-      "review": "Only operations and super admins review provider requests",
-      "contract": "Only operations and super admins issue contracts and activate providers",
       "docs": "All six documents need to be verified first",
       "commission": "A commission above the template needs the finance manager"
     },

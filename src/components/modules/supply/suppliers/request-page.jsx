@@ -33,7 +33,7 @@ import {
 import { notify } from '@/components/nabdi/notify'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
-import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
+import { PageCrumbs, compactTrail } from '@/components/portal/app-shell/page-crumbs'
 import { ActionsRow } from '@/components/portal/page-top'
 import { DocumentsCard, DocumentViewerDialog } from '@/components/portal/compositions/flow/document-check'
 import { InfoCard } from '@/components/portal/compositions/flow/info-rows'
@@ -52,12 +52,12 @@ const LIST = '/supply/suppliers'
 export function useSupplyCrumbs(section, name) {
   const tp = useTranslations('pages')
   const tc = useTranslations('common')
-  return [
+  return compactTrail([
     { label: tc('home'), href: '/' },
     { label: tp('supply.title'), href: '/supply' },
     { label: tp(`supply.sections.${section}`), href: `/supply/${section}` },
     { label: name ?? '' },
-  ]
+  ])
 }
 
 export function SupplierRequestPage() {

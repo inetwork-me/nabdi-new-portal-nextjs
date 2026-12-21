@@ -33,8 +33,10 @@ const COPY = {
     send: 'أرسل الرسالة',
     bkToast: 'أرسلنا رسالتك لعبدالرحمن',
     channels: 'برسالة نصية وواتساب والتطبيق',
-    denyMessage: 'الدعم والعمليات والمشرف العام بس يراسلون المرضى',
-    denyTicket: 'الدعم والعمليات والمشرف العام بس يفتحون تذاكر',
+    // One role tooltip (WAVE10 §3.3e, role-tooltips.js): roles that can, super admin last; the auditor reads «المدقق يشوف بس».
+    denyMessage: 'هذا الإجراء للعمليات والدعم والمشرف العام بس',
+    denyTicket: 'هذا الإجراء للعمليات والدعم والمشرف العام بس',
+    auditor: 'المدقق يشوف بس',
   },
   en: {
     tabs: ['Bookings', 'Home visits', 'Pharmacy orders', 'Complaints & tickets'],
@@ -56,8 +58,9 @@ const COPY = {
     send: 'Send message',
     bkToast: 'Message sent to Abdulrahman',
     channels: 'By SMS, WhatsApp and the app',
-    denyMessage: 'Only Support, Operations and the super admin can message patients',
-    denyTicket: 'Only Support, Operations and the super admin can open tickets',
+    denyMessage: 'Only operations, support and the super admin can do this',
+    denyTicket: 'Only operations, support and the super admin can do this',
+    auditor: 'Auditors can only view',
   },
 }
 
@@ -185,8 +188,8 @@ for (const locale of ['ar', 'en']) {
   test(`${locale}: ?as=auditor acts on nothing on OR-11846 and the list`, async ({ page }) => {
     await page.goto(`${locale}/bookings/orders/OR-11846/?as=auditor`, { waitUntil: 'networkidle' })
     await expect(primary(page)).toHaveAttribute('aria-disabled', 'true')
-    if (desktop()) await expect(secondary(page)).toHaveAttribute('data-disabled-reason', c.denyMessage)
+    if (desktop()) await expect(secondary(page)).toHaveAttribute('data-disabled-reason', c.auditor)
     await page.goto(`${locale}/bookings/?tab=bookings&as=auditor`, { waitUntil: 'networkidle' })
-    await expect(primary(page)).toHaveAttribute('data-disabled-reason', c.denyTicket)
+    await expect(primary(page)).toHaveAttribute('data-disabled-reason', c.auditor)
   })
 }

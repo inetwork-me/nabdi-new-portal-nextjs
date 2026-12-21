@@ -96,10 +96,9 @@ const LEVEL_KEY = (level) => (level >= 3 ? 'manager' : level === 2 ? 'finance' :
 
 /** Who may request a refund: roles.js 'refund.request' → { allowed, reason } (reason = the role tooltip bookings.deny.refund). */
 export function useRefundRequestAccess() {
-  const t = useTranslations('bookings.deny')
-  const { can } = useAccess()
+  const { can, deny } = useAccess()
   const allowed = can('refund.request')
-  return { allowed, reason: allowed ? null : t('refund') }
+  return { allowed, reason: allowed ? null : (deny('refund.request') ?? null) }
 }
 
 /* ------------------------------------------------------------------ Request refund */

@@ -8,13 +8,8 @@ import { useAccess } from '@/lib/domain/session'
 
 /** → { role, isAuditor, allowed(key), reason(key), canOpen(module) }. key = 'noof.knowledge' | 'noof.rules'. */
 export function useNoofSettingsAccess() {
-  const td = useTranslations('pages.deny')
   const t = useTranslations('noof.settings.deny')
-  const { role, can, canOpen } = useAccess()
-  const reason = (key) => {
-    if (can(key)) return null
-    if (role === 'auditor') return t('auditor')
-    return td.has(key) ? td(key) : t('auditor')
-  }
+  const { role, can, canOpen, deny } = useAccess()
+  const reason = (key) => (can(key) ? null : (deny(key) ?? t('auditor')))
   return { role, isAuditor: role === 'auditor', allowed: can, reason, canOpen }
 }

@@ -1,1 +1,125 @@
-{}
+{
+  "banner": {
+    "title": "Publish a banner",
+    "summary": "Write the banner, choose where it leads and who sees it, upload the images and publish it, then order the active banners.",
+    "done": "You published the banner; its place on the home screen changes from Active.",
+    "steps": {
+      "new": {
+        "title": "New banner",
+        "text": "This tour publishes a banner on the demo data. Press New banner."
+      },
+      "headline": {
+        "title": "Title",
+        "text": "Write the Arabic title, 40 characters at most, and the English one under it. Then press Next."
+      },
+      "target": {
+        "title": "Where it leads",
+        "text": "Pick the type: section, provider, service, product, offer, page or link, then exactly where it leads. Press Next."
+      },
+      "placement": {
+        "title": "Placement and audience",
+        "text": "Pick where it shows: app, store or website, the audience and city, then its dates. Press Next."
+      },
+      "image": {
+        "title": "Images",
+        "text": "Upload one image per chosen placement at the size shown. A file too big or the wrong type stops publishing until you replace it. Press Next."
+      },
+      "preview": {
+        "title": "Preview",
+        "text": "This is the banner as it shows, and its place among the home banners. Press Next."
+      },
+      "publish": {
+        "title": "Save & publish",
+        "text": "Press Save & publish. If a field is missing we'll show you where."
+      },
+      "confirm": {
+        "title": "Publish",
+        "text": "Check the summary and press Publish. If it starts later, it reads Schedule it."
+      },
+      "active": {
+        "title": "Active banners",
+        "text": "Press Active."
+      },
+      "reorder": {
+        "title": "Order them",
+        "text": "Drag a banner into place, or use the arrow keys, then press Save order. Press Next to carry on.",
+        "missing": "No active banners right now; they get ordered here once published. Press Next to carry on."
+      }
+    }
+  },
+  "template": {
+    "title": "Edit a message template",
+    "summary": "From the notification matrix to a template: edit the text, add a variable and check the preview.",
+    "done": "You saved the template. If it has WhatsApp it goes back for their review, and messages go by SMS until approved.",
+    "steps": {
+      "matrix": {
+        "title": "Notification matrix",
+        "text": "Every event and its channels. Patient messages never go by app alone: SMS or WhatsApp goes with them. Press Next."
+      },
+      "templates": {
+        "title": "Templates",
+        "text": "Press Templates."
+      },
+      "list": {
+        "title": "Template list",
+        "text": "A WhatsApp-approved template asks before you edit, since any change sends it back for review. We'll open one under review. Press Next."
+      },
+      "body": {
+        "title": "Arabic text",
+        "text": "Edit the message text. Keep it short and clear. Then press Next.",
+        "missing": "That template isn't there. Open any template from Templates and carry on."
+      },
+      "variable": {
+        "title": "Variables",
+        "text": "Press a variable, like the patient's name, and it goes in at the cursor."
+      },
+      "preview": {
+        "title": "Preview",
+        "text": "The preview fills the variables with an example; you can switch the channel. Press Next."
+      },
+      "save": {
+        "title": "Save template",
+        "text": "Press Save template."
+      }
+    }
+  },
+  "campaign": {
+    "title": "Schedule a campaign",
+    "summary": "Four steps: audience, message, schedule and review; then schedule it and follow it in the log.",
+    "done": "You scheduled the campaign. You can cancel it before then, and every message shows in the Send log.",
+    "steps": {
+      "new": {
+        "title": "New campaign",
+        "text": "This tour schedules a campaign on the demo data. Press New campaign."
+      },
+      "name": {
+        "title": "Campaign name",
+        "text": "Write a name for the campaign; only the team sees it. Then press Next on this card."
+      },
+      "audience": {
+        "title": "Who gets it",
+        "text": "Pick the segment, city and last activity. Only users who agreed to offers get it. Then press Next at the top of the page."
+      },
+      "message": {
+        "title": "Message",
+        "text": "Pick the template and where the message leads. It never goes by app alone. Press Next at the top of the page."
+      },
+      "schedule": {
+        "title": "Schedule",
+        "text": "Pick the day and time (Riyadh time) and the sending pace. Press Next at the top of the page."
+      },
+      "review": {
+        "title": "Review",
+        "text": "Check the audience, the message and the expected cost, then press Schedule campaign."
+      },
+      "confirm": {
+        "title": "Schedule it",
+        "text": "Press Schedule it. Scheduling is saved in the audit log."
+      },
+      "log": {
+        "title": "Send log",
+        "text": "Press Send log to see every message, delivered or not."
+      }
+    }
+  }
+}

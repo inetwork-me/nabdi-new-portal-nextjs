@@ -38,21 +38,7 @@
     "showMore": "Show {num} more"
   },
   "deny": {
-    "auditor": "Auditors can only view",
-    "supplier": {
-      "review": "Only the Supply admin and super admin can approve or reject supplier requests",
-      "invite": "Only the Supply admin and super admin can invite suppliers",
-      "suspend": "Only the Supply admin and super admin can suspend or reactivate suppliers"
-    },
-    "supply": {
-      "dispute": "Only the Supply admin and super admin can resolve disputes",
-      "commission": "Only the Supply admin and super admin can change the commission",
-      "catalogue": "Only the Supply admin and super admin can edit the catalogue",
-      "noof": "Only the Supply admin and super admin can change Noof for Supply settings",
-      "blockBuying": "Only the Supply admin and super admin can block or unblock buying",
-      "message": "Only the Supply admin and super admin can message suppliers and facilities",
-      "export": "Only roles that open Nabdi Supply can export its files"
-    }
+    "auditor": "Auditors can only view"
   },
   "status": {
     "facilities": {

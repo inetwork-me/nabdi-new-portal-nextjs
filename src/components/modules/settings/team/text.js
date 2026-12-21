@@ -72,7 +72,7 @@ export function useTeamAccess() {
   const state = useStore()
   const selfId = me?.id ?? null
   const allowed = (action) => access.can(action)
-  const reason = (action) => (allowed(action) ? null : t(action))
+  const reason = (action) => (allowed(action) ? null : (access.deny(action) ?? null))
   const block = (admin, action, opts) => {
     const r = reason(action)
     if (r) return r

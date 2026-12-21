@@ -1,7 +1,9 @@
 // The signed-in admin, with the role view applied (brief §6i).
 // session.userId stays the real admin (Reem). session.asRole (role switcher / ?as=) swaps in that role's seeded admin
 // («سارة العنزي · الدعم»), so the user card, greeting, sidebar and role-only actions all follow it.
+import { useLocale, useTranslations } from 'next-intl'
 import { useStore } from '@/lib/store/use-store'
+import { roleTooltipText } from './role-tooltips'
 import { ROLES, ROLE_LABELS, ADMIN_ROLE_CELLS, hiddenModulesFor, canOpen, can, settingsSectionsFor, canOpenSettingsSection } from './roles'
 
 /** The seeded admin who stands for a role: the first active one, else any. */
@@ -34,16 +36,20 @@ export const roleMatrix = (state) => state.data.roleMatrix ?? ADMIN_ROLE_CELLS
 export const useRoleMatrix = () => useStore(roleMatrix)
 
 /**
- * { role, matrix, can(action), canOpen(module), canOpenSection(settingsSection), sections (Settings side nav), hidden:
+ * { role, matrix, can(action), deny(action) (role tooltip or undefined), canOpen(module), canOpenSection(settingsSection), sections (Settings side nav), hidden:
  * modules hidden from this role's sidebar }. Subscribes to the matrix, so a matrix save re-renders every role view.
  */
 export function useAccess() {
   const role = useCurrentRole()
   const matrix = useRoleMatrix()
+  const tip = useTranslations('pages.roleTips')
+  const locale = useLocale()
   return {
     role,
     matrix,
     can: (a) => can(role, a, matrix),
+    /** The role tooltip for a role-only action (role-tooltips.js), undefined when the role can do it (WAVE10 §3.3e). */
+    deny: (a) => roleTooltipText(a, role, matrix, tip, locale),
     canOpen: (m) => canOpen(role, m, matrix),
     canOpenSection: (s) => canOpenSettingsSection(role, s, matrix),
     sections: settingsSectionsFor(role, matrix),

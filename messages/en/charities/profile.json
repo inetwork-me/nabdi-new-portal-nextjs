@@ -32,7 +32,8 @@
       "status": { "held": "Held in Nabdi", "inTreatment": "In treatment", "waitingOffers": "Waiting for offers", "completed": "Completed" },
       "showMore": "Show {n, plural, one {# more case} other {# more cases}}",
       "empty": { "title": "No cases", "body": "When the charity posts a case from the Charity Portal it shows here." },
-      "noResults": { "title": "No case matches your search", "body": "Try another case no. or provider, or clear the filters." }
+      "noResults": { "title": "No case matches your search", "body": "Try another case no. or provider, or clear the filters." },
+      "sheet": { "open": "Open case {id} · {title}", "city": "City", "gregorian": "Gregorian date", "beneficiary": "Beneficiary", "charity": "Charity", "note": "A read-only summary. The case details and offers live in the Charity Portal.", "close": "Close" }
     },
     "commission": {
       "info": "Any change here applies to new cases only and is saved in the audit log.",

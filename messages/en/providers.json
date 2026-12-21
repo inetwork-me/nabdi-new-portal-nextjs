@@ -10,12 +10,6 @@
     "viewRequest": "View request",
     "options": "Options for {name}"
   },
-  "deny": {
-    "invite": "Only Operations and super admins invite providers",
-    "message": "Only Operations, Support and super admins message providers",
-    "suspend": "Only Operations and super admins suspend and reactivate providers",
-    "commission": "Only the finance manager and super admins change commissions"
-  },
   "channels": { "sms": "SMS", "whatsapp": "WhatsApp", "email": "Email", "portal": "Provider portal" },
   "via": { "sms": "SMS", "whatsapp": "WhatsApp", "email": "email", "portal": "in the provider portal" },
   "items": { "bookings": "Nabdi bookings", "homeCare": "Home care", "lab": "Lab orders", "pharmacy": "Pharmacy orders", "gateway": "Payment gateway fees" },

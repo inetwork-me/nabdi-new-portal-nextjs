@@ -1,1 +1,417 @@
-{}
+{
+  "shipping": {
+    "title": "Handle late shipments and fees",
+    "summary": "Notify a patient about a late shipment, change a zone's fees and see the order cut-off.",
+    "done": "You can notify patients about delays, and you know where zone fees and shipping settings change.",
+    "steps": {
+      "late": {
+        "title": "Late shipments",
+        "text": "The Late tab gathers shipments that missed their time, oldest first. The tour runs on the demo data. Press Next."
+      },
+      "notify": {
+        "title": "The shipment page",
+        "text": "This is the oldest late shipment: why it's late, its tracking and the patient. Press Notify the patient.",
+        "missing": "No shipment is late right now, so there's no one to notify."
+      },
+      "send": {
+        "title": "The delay message",
+        "text": "The message is written for you and you can edit it. Pick the channels (the app alone isn't enough), then press Send."
+      },
+      "more": {
+        "title": "Ticket or waybill",
+        "text": "From here you can also Open a ticket when the delay needs follow-up with the pharmacy or the carrier, or Print waybill. Press Next."
+      },
+      "zones": {
+        "title": "Zones & fees",
+        "text": "Each zone has a same-day and a next-day delivery fee, and this month's orders. Press Next."
+      },
+      "zoneRead": {
+        "title": "Changing fees",
+        "text": "A zone's fees change from its ⋯ menu, but only the finance manager and super admins can do it. You see the fees and handle the shipments. Press Next."
+      },
+      "menu": {
+        "title": "Zone options",
+        "text": "Press ⋯ next to the first zone."
+      },
+      "edit": {
+        "title": "Edit fees",
+        "text": "Choose Edit fees."
+      },
+      "fee": {
+        "title": "The new fee",
+        "text": "Type the new fee in riyals, VAT included, and pick when it applies. New fees apply to new orders only. Then press Next."
+      },
+      "continue": {
+        "title": "Continue",
+        "text": "Press Continue to review the change before it goes in."
+      },
+      "confirm": {
+        "title": "Confirm the change",
+        "text": "Check the sentence: what changes and from when. Press Change fees and it's saved in the audit log."
+      },
+      "settings": {
+        "title": "Shipping settings",
+        "text": "This is the order cut-off for same-day delivery and the carrier rules. Any change is saved with Save settings. Press Next."
+      }
+    }
+  },
+  "noof": {
+    "title": "Take over a chat from Noof",
+    "summary": "Open a chat Noof handed over, take it, reply to the user and hand it back to Noof.",
+    "done": "You can take over a chat from Noof, reply and hand it back, and you know where the handover rules are.",
+    "steps": {
+      "list": {
+        "title": "Handed-over chats",
+        "text": "These are the chats Noof handed to a person, longest wait first. The goal is to reply within 15 minutes. The tour runs on the demo data. Press Next."
+      },
+      "open": {
+        "title": "Open a chat",
+        "text": "Press the first chat in the list.",
+        "missing": "No chat is waiting for a person right now."
+      },
+      "takeOver": {
+        "title": "Take the chat",
+        "text": "You see the whole chat, why it was handed over and the user's details. Press Take over.",
+        "missing": "No chat is waiting for a person right now. Restore the demo data to get one."
+      },
+      "confirmTake": {
+        "title": "Confirm",
+        "text": "Noof stops and the user is told you're with them. Press Take over."
+      },
+      "reply": {
+        "title": "Your reply",
+        "text": "Type your reply to the user. It goes out on the same channel and they see your first name only. Then press Next."
+      },
+      "send": {
+        "title": "Send",
+        "text": "Press Send."
+      },
+      "ticket": {
+        "title": "A ticket to follow up",
+        "text": "If it needs follow-up after the chat, press Create a ticket and it's linked to the chat. Press Next."
+      },
+      "handBack": {
+        "title": "Hand it back to Noof",
+        "text": "When you're done, press Hand back to Noof."
+      },
+      "confirmBack": {
+        "title": "Confirm",
+        "text": "Noof replies again, and linked tickets stay open. Press Hand back."
+      },
+      "rules": {
+        "title": "When Noof hands over",
+        "text": "These rules make Noof hand a chat to a person: the user asks for one, a payment problem, or Noof fails twice. Any change is saved with Save settings and lands in the audit log. Press Next."
+      },
+      "rulesRead": {
+        "title": "When Noof hands over",
+        "text": "These rules make Noof hand a chat to a person. You can see them; operations and super admins change them. Press Next."
+      }
+    }
+  },
+  "supplier": {
+    "title": "Approve a supplier",
+    "summary": "Check a join request's documents, approve the supplier and invite a new one.",
+    "done": "You approved a supplier, who can now list products for facilities, and you know how to invite a new one.",
+    "steps": {
+      "open": {
+        "title": "Suppliers",
+        "text": "Here are the approved suppliers and the join requests. The tour runs on the demo data. Press the first supplier in the list."
+      },
+      "verify": {
+        "title": "Check the document",
+        "text": "A join request needs three documents: the CR, the VAT certificate and the warehouse licence. Open the document and check it, then press Mark verified.",
+        "missing": "No join request has documents ready to check right now. Restore the demo data to get one."
+      },
+      "others": {
+        "title": "Return or reject",
+        "text": "If a document is missing or wrong, Return for changes with a note, or Reject the request with a clear reason. Press Next."
+      },
+      "approve": {
+        "title": "Approve the supplier",
+        "text": "Once all three documents are verified, press Approve supplier."
+      },
+      "confirm": {
+        "title": "Confirm",
+        "text": "From today they can list products for facilities, and the approval is saved in the audit log. Press Approve."
+      },
+      "invite": {
+        "title": "Invite a supplier",
+        "text": "You can invite a supplier who hasn't signed up yet. Press Invite supplier."
+      },
+      "name": {
+        "title": "Business name",
+        "text": "Type the business name, then press Next."
+      },
+      "send": {
+        "title": "Send the invite",
+        "text": "Add the mobile and email; the sign-up link goes by SMS and email. Press Send invite."
+      }
+    }
+  },
+  "supply-ops": {
+    "title": "Resolve a dispute, commission and catalogue",
+    "summary": "Resolve a dispute between a facility and a supplier, check the supplier settlement and change the commission, and merge duplicate products.",
+    "done": "You can resolve disputes, follow the supplier settlement and commission, and keep the catalogue free of duplicates.",
+    "steps": {
+      "open": {
+        "title": "Disputes & returns",
+        "text": "These are the disputes between facilities and suppliers; the amount stays on hold until you decide. The tour runs on the demo data. Press the first dispute in the list."
+      },
+      "decision": {
+        "title": "Your decision",
+        "text": "Check the photos and what both sides said, then pick: replace, refund the facility, or reject. Then press Next.",
+        "missing": "No dispute is open right now. Restore the demo data to get one."
+      },
+      "resolve": {
+        "title": "Resolve the dispute",
+        "text": "Press Resolve dispute."
+      },
+      "confirmResolve": {
+        "title": "Confirm the decision",
+        "text": "We tell both sides and save the decision in the audit log. Press the confirm button."
+      },
+      "settlement": {
+        "title": "Commissions & settlements",
+        "text": "This week's supplier settlement: sales, commission, held and net for each supplier. The commission comes off before the transfer, and the settlement runs every Sunday with the finance settlements. Press Next."
+      },
+      "transferRead": {
+        "title": "Changing the commission",
+        "text": "Supply admins and super admins change the Nabdi commission. You follow the settlement and its transfer with the finance settlements. Press Next."
+      },
+      "change": {
+        "title": "Change the commission",
+        "text": "Press Change commission."
+      },
+      "continue": {
+        "title": "The new commission",
+        "text": "Type the new rate between 2% and 8%, pick when it starts and the reason, then press Continue."
+      },
+      "confirmChange": {
+        "title": "Confirm the change",
+        "text": "It applies to new orders only, and suppliers are told a week before. Press Yes, change it."
+      },
+      "merge": {
+        "title": "Duplicate products",
+        "text": "We found products from different suppliers that look like the same item. Press Merge.",
+        "missing": "There are no duplicate products in the catalogue right now."
+      },
+      "mergeConfirm": {
+        "title": "Merge",
+        "text": "Pick the item that stays; the others join it so facilities compare prices in one place. Press Merge."
+      },
+      "noof": {
+        "title": "Noof for Supply",
+        "text": "These are the stock assistant settings: when Noof suggests a refill, the near-expiry alert and the price comparison. Press Next."
+      }
+    }
+  },
+  "team": {
+    "title": "Manage the admin team",
+    "summary": "Invite an admin, change a role, edit permissions and check the audit log.",
+    "done": "Every change to the team and permissions lands in the audit log under your name.",
+    "steps": {
+      "invite": {
+        "title": "Invite an admin",
+        "text": "This tour works on the demo data. Press “Invite an admin”."
+      },
+      "send": {
+        "title": "Send the invite",
+        "text": "The form is filled with an example: name, email, mobile and role. Check it and press “Send invite”. The admin activates the account from the link, and sign-in is always two-step."
+      },
+      "row": {
+        "title": "An admin’s page",
+        "text": "Each row opens the admin’s page: role, what they can do and their sessions. Press Next and we’ll take you to one of them."
+      },
+      "role": {
+        "title": "Change the role",
+        "text": "Press “Change role”."
+      },
+      "reason": {
+        "title": "New role and reason",
+        "text": "Pick the new role, write the reason, then press “Continue”."
+      },
+      "confirmRole": {
+        "title": "Confirm the change",
+        "text": "Check the old and new role and press “Change role”. It applies now and lands in the audit log."
+      },
+      "matrix": {
+        "title": "Roles and permissions",
+        "text": "Each cell is one role’s access to one area. Click the cell."
+      },
+      "matrixRead": {
+        "title": "Roles and permissions",
+        "text": "This is what each role can do in each area. Only the super admin edits it. Press Next."
+      },
+      "pick": {
+        "title": "Pick a level",
+        "text": "Pick another level from the list; we count the changes you haven’t saved."
+      },
+      "save": {
+        "title": "Save changes",
+        "text": "Press “Save changes”."
+      },
+      "saveConfirm": {
+        "title": "Confirm",
+        "text": "We show what changed and who it affects. Press “Save”."
+      },
+      "audit": {
+        "title": "Audit log",
+        "text": "Search by a name or a number, then press Next. Or press Next straight away to see everything."
+      },
+      "entry": {
+        "title": "Change details",
+        "text": "Open any row to see before and after, who made the change and when.",
+        "missing": "Nothing matches that search. Clear it to see every change."
+      }
+    }
+  },
+  "platform": {
+    "title": "Set up the platform",
+    "summary": "Cities and specialties, VAT and invoices, and integration keys.",
+    "done": "Every change you made here is in the audit log.",
+    "steps": {
+      "cities": {
+        "title": "Cities",
+        "text": "This tour works on the demo data. Each city has a switch that opens or closes it to patients, and we ask you to confirm before any change. We won’t close anything now; press Next."
+      },
+      "add": {
+        "title": "Add a city",
+        "text": "Press “Add a city”."
+      },
+      "addConfirm": {
+        "title": "City and region",
+        "text": "Pick the city and its region, choose whether it opens to patients now, then press “Add city”.",
+        "missing": "Every city is already added. Restore the demo data to add one."
+      },
+      "specialties": {
+        "title": "Specialties",
+        "text": "These are the specialties patients and providers choose from, the same list as Nabdi. Press Next."
+      },
+      "prefix": {
+        "title": "Invoice number prefix",
+        "text": "Change the invoice number prefix, for example add the year after NB-INV-. It applies from the start of next Hijri month. Then press Next."
+      },
+      "saveVat": {
+        "title": "Save changes",
+        "text": "Press “Save changes”."
+      },
+      "saveVatConfirm": {
+        "title": "Confirm",
+        "text": "Check the change and press “Save”."
+      },
+      "renew": {
+        "title": "Renew a key",
+        "text": "When an integration key is about to expire, you get an alert. Press “Renew key” on Tamara."
+      },
+      "key": {
+        "title": "The new key",
+        "text": "Paste the new key, at least 16 characters. It’s stored encrypted and never shown in full again. Then press Next."
+      },
+      "renewConfirm": {
+        "title": "Test and save",
+        "text": "Press “Test and save”. We test the connection first, then save the key."
+      }
+    }
+  },
+  "alerts-help": {
+    "title": "Alerts and help",
+    "summary": "Where your alerts land, and how to find an answer or reach support.",
+    "done": "The bell up top shows what’s new, and Help is always in your menu.",
+    "steps": {
+      "bell": {
+        "title": "My alerts",
+        "text": "Click the bell up top. A red dot means you have alerts you haven’t read."
+      },
+      "tab": {
+        "title": "Needs action",
+        "text": "Click “Needs action” to see what’s waiting on you."
+      },
+      "action": {
+        "title": "Take the action",
+        "text": "Click the alert’s button: it takes you to where the work is and marks the alert read.",
+        "missing": "No alerts need action right now. When one does, its button shows here."
+      },
+      "search": {
+        "title": "Search Help",
+        "text": "Type your question or a word like “settlement”, or press Next."
+      },
+      "article": {
+        "title": "Read an article",
+        "text": "Press “Read” on the first article.",
+        "missing": "No article matches that word. Clear the search to see the most read articles."
+      },
+      "read": {
+        "title": "The article",
+        "text": "Read the article and close it when you’re done."
+      },
+      "contact": {
+        "title": "Contact support",
+        "text": "Didn’t find your answer? Press “Contact support”."
+      },
+      "subject": {
+        "title": "Subject",
+        "text": "Choose the subject of the problem."
+      },
+      "problem": {
+        "title": "Describe the problem",
+        "text": "Write what happened, then press Next."
+      },
+      "send": {
+        "title": "Send",
+        "text": "Pick where we reply and press “Send”. We reply within an hour during working hours."
+      },
+      "tours": {
+        "title": "Tours",
+        "text": "And here are the tours for your role; replay any of them whenever you like."
+      }
+    }
+  },
+  "dashboard": {
+    "title": "Tour the Dashboard",
+    "summary": "What needs your attention today, and where everything is for your role.",
+    "done": "That’s your dashboard; “Dashboard” in the menu always brings you back.",
+    "steps": {
+      "stats": {
+        "title": "Today’s numbers",
+        "text": "The figures for the areas your role opens, from the same data as their pages. Press Next."
+      },
+      "attention": {
+        "title": "Needs your attention",
+        "text": "What’s waiting on you right now, most important first. Press Next."
+      },
+      "row": {
+        "title": "Open the first one",
+        "text": "Press the first row’s button; it takes you straight there.",
+        "missing": "Nothing is waiting for you right now. When something comes in, it shows here."
+      },
+      "back": {
+        "title": "Back to the Dashboard",
+        "text": "Click “Dashboard” in the menu to come back here."
+      },
+      "integrations": {
+        "title": "Integrations",
+        "text": "How the systems we work with are connected. A fault or a key about to expire shows here. Press Next."
+      },
+      "trend": {
+        "title": "Activity",
+        "text": "Activity over the last few days, with today picked out. Press Next."
+      },
+      "changes": {
+        "title": "Recent changes",
+        "text": "The latest sensitive changes: who changed what and when. Each row opens its details in the audit log. Press Next."
+      },
+      "changesLocked": {
+        "title": "Recent changes",
+        "text": "Recent changes show only for the super admin, the finance manager and the auditor, so you don’t see them and the log button is locked for your role. Press Next."
+      },
+      "invite": {
+        "title": "Invite a provider",
+        "text": "Invite a new provider from here. If your role can’t invite providers, the button is locked; hover it to see why. Press Next."
+      },
+      "menu": {
+        "title": "Your menu",
+        "text": "Your menu opens your profile, Settings and Help, and signs you out. In the demo, “View as…” shows you the portal as another role."
+      }
+    }
+  }
+}

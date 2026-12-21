@@ -62,6 +62,7 @@ import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { useTeamText } from './text'
+import { auditLogHref } from '@/lib/domain/audit-log'
 
 const RLM = '‏'
 /** Re-initialise a dialog's form each time it opens (pattern of the Wave 8 dialogs). */
@@ -249,7 +250,7 @@ export function ChangeRoleFlow({ admin, open, onOpenChange }) {
             <AlertDialogTitle>{t('confirmTitle', { name: x.first(admin) })}</AlertDialogTitle>
             <AlertDialogDescription>{t('confirmBody', { she, from: x.role(admin.role), to: form.role ? x.role(form.role) : '' })}</AlertDialogDescription>
             <Button variant="link" size="sm" asChild className="self-start px-0">
-              <Link href="/settings/audit">{t('audit')}</Link>
+              <Link href={auditLogHref(admin.id)}>{t('audit')}</Link>
             </Button>
           </AlertDialogHeader>
           <AlertDialogFooter>

@@ -1,4 +1,5 @@
 {
+  "roleTips": { "only": "هذا الإجراء {roles} بس", "auditor": "المدقق يشوف بس", "nobody": "ما أحد يقدر يسوّي هذا بالصلاحيات الحالية", "names": { "super": "المشرف العام", "operations": "العمليات", "support": "الدعم", "finance": "المالية", "financeManager": "المدير المالي", "marketing": "التسويق", "supply": "إدارة التوريد", "auditor": "المدقق" } },
   "wave": "نبنيها في الموجة {n}",
   "common": {
     "export": "صدّر"

@@ -15,7 +15,6 @@
       "excel": "Download Excel"
     },
     "deny": {
-      "send": "Only Finance, the finance manager and the super admin can send statements",
       "transferred": "The settlement is transferred; the statement went with it"
     },
     "payments": {

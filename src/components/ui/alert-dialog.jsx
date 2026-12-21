@@ -8,6 +8,7 @@ import { AlertDialog as AlertDialogPrimitive } from 'radix-ui'
 import { useLocale } from 'next-intl'
 import { primaryRightmost } from '@/lib/reading-order'
 import { cn } from '@/lib/utils'
+import { useFocusReturn } from '@/lib/focus-return'
 import { buttonVariants } from '@/components/ui/button'
 import { overlayClass, dialogBoxClass, footerClass, DIALOG_SIZES } from '@/components/ui/dialog'
 
@@ -30,7 +31,9 @@ function AlertDialogOverlay({ className, ...props }) {
 /** tone="destructive" is passed down through context to AlertDialogAction. */
 const ToneContext = React.createContext('default')
 
-function AlertDialogContent({ className, size = 'sm', tone = 'default', onEscapeKeyDown, ...props }) {
+function AlertDialogContent({ className, size = 'sm', tone = 'default', onEscapeKeyDown, onOpenAutoFocus, onCloseAutoFocus, ...rest }) {
+  // Focus back to the page action that opened it when that trigger remounted meanwhile (WAVE10 §3.3b).
+  const props = { ...rest, ...useFocusReturn({ onOpenAutoFocus, onCloseAutoFocus }) }
   return (
     <ToneContext.Provider value={tone}>
       <AlertDialogPortal>

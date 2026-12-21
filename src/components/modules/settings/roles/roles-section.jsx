@@ -32,6 +32,7 @@ import {
 } from '@/components/ui/alert-dialog'
 import { SettingsFrame } from '../team/frame'
 import { useTeamAccess, useTeamText } from '../team/text'
+import { auditLogHref } from '@/lib/domain/audit-log'
 
 /** The full matrix: the store's cells with the edits on top. */
 const merge = (base, edits) => Object.fromEntries(ADMIN_AREAS.map((a) => [a.key, Object.fromEntries(ROLES.map((r) => [r, edits[a.key]?.[r] ?? base[a.key]?.[r] ?? 'none']))]))
@@ -102,7 +103,7 @@ export function RolesSection({ section = 'roles', sections }) {
             <AlertDialogTitle>{t('save.title')}</AlertDialogTitle>
             <AlertDialogDescription>{summary?.names ? t('save.body', { change, names: x.pick(summary.names) }) : t('save.bodyNobody', { change })}</AlertDialogDescription>
             <Button variant="link" size="sm" asChild className="self-start px-0">
-              <Link href="/settings/audit">{t('save.audit')}</Link>
+              <Link href={auditLogHref('roles')}>{t('save.audit')}</Link>
             </Button>
           </AlertDialogHeader>
           <AlertDialogFooter>

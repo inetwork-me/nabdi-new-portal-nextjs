@@ -20,7 +20,7 @@ import { Link, usePathname, useRouter } from '@/i18n/navigation'
 import { Button } from '@/components/ui/button'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { SimpleTooltip } from '@/components/ui/tooltip'
-import { Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb'
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb'
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from '@/components/ui/command'
 import { SearchInput } from '@/components/nabdi/search-input'
 import { LanguageSwitch } from '@/components/nabdi/language-switch'
@@ -35,8 +35,8 @@ const T = {
   goTo: { ar: 'روح إلى', en: 'Go to' },
   empty: { ar: 'ما لقينا شي يطابق بحثك', en: 'Nothing matches your search' },
   open: { ar: 'افتح البحث', en: 'Open search' },
-  notifications: { ar: 'الإشعارات', en: 'Notifications' },
-  unread: { ar: 'فيه إشعارات جديدة', en: 'You have new notifications' },
+  notifications: { ar: 'تنبيهاتي', en: 'My alerts' },
+  unread: { ar: 'فيه تنبيهات جديدة', en: 'You have new alerts' },
   account: { ar: 'حسابي', en: 'My account' },
   settings: { ar: 'الإعدادات', en: 'Settings' },
   help: { ar: 'المساعدة', en: 'Help' },
@@ -102,33 +102,45 @@ export function DashboardHeader({
       <Breadcrumb className="min-w-0 flex-1">
         <BreadcrumbList className="flex-nowrap">
           {items.map((c, i) => {
-            const last = i === items.length - 1
-            // Below 1024 a 3+ trail collapses to first › … › last (WAVE1_MAP §2, EN 768 detail frames). A crumb with
-            // `keep: true` stays visible (Settings › Permissions 768 2023:4425 draws the full trail, WAVE6_MAP §2).
-            const middle = items.length > 2 && i > 0 && !last && !c.keep
-            const folded = items.slice(1, -1).filter((m) => !m.keep)
+            // 768 trails follow each Figma frame (WAVE10 §3.3d): `wide: true` = hidden below 1024 (Supply, file C and
+            // Settings drop «الرئيسية»; the statement drops its ST id), `narrow: true` = only below 1024 (a list's tab as
+            // the last crumb, «نوف › المحوّلة»). Files A/B keep the full trail. A crumb is the page (no link) where it is
+            // the last one shown at that width.
+            const rest = items.slice(i + 1)
+            const lastLg = !rest.some((m) => !m.narrow)
+            const lastSm = !rest.some((m) => !m.wide)
+            const showLg = !c.narrow
+            const showSm = !c.wide
+            const vis = cn(!showLg && 'lg:hidden', !showSm && 'max-lg:hidden')
+            const link = (extra) => (
+              <BreadcrumbLink asChild className={extra}>
+                <Link href={c.href} data-tour={i === 0 ? 'crumb-home' : undefined}>
+                  {c.label}
+                </Link>
+              </BreadcrumbLink>
+            )
+            const page = (extra) => <BreadcrumbPage className={extra}>{c.label}</BreadcrumbPage>
+            let node
+            if (!c.href || (lastLg || !showLg) && (lastSm || !showSm)) node = page()
+            else if (!(lastLg && showLg) && !(lastSm && showSm)) node = link()
+            else if (lastLg) node = (
+              <>
+                {page('max-lg:hidden')}
+                {link('lg:hidden')}
+              </>
+            )
+            else node = (
+              <>
+                {link('max-lg:hidden')}
+                {page('lg:hidden')}
+              </>
+            )
+            const sepLg = showLg && !lastLg
+            const sepSm = showSm && !lastSm
             return (
               <React.Fragment key={`${c.label}-${i}`}>
-                {i === 1 && folded.length > 0 && (
-                  <>
-                    <BreadcrumbItem className="shrink-0 lg:hidden">
-                      <BreadcrumbEllipsis label={folded.map((m) => m.label).join(' › ')} />
-                    </BreadcrumbItem>
-                    <BreadcrumbSeparator className="lg:hidden" />
-                  </>
-                )}
-                <BreadcrumbItem className={cn(!last && 'shrink-0', middle && 'max-lg:hidden')}>
-                  {last || !c.href ? (
-                    <BreadcrumbPage>{c.label}</BreadcrumbPage>
-                  ) : (
-                    <BreadcrumbLink asChild>
-                      <Link href={c.href} data-tour={i === 0 ? 'crumb-home' : undefined}>
-                        {c.label}
-                      </Link>
-                    </BreadcrumbLink>
-                  )}
-                </BreadcrumbItem>
-                {!last && <BreadcrumbSeparator className={cn(middle && 'max-lg:hidden')} />}
+                <BreadcrumbItem className={cn(!(lastLg && lastSm) && 'shrink-0', vis)}>{node}</BreadcrumbItem>
+                {(sepLg || sepSm) && <BreadcrumbSeparator className={cn(!sepLg && 'lg:hidden', !sepSm && 'max-lg:hidden')} />}
               </React.Fragment>
             )
           })}

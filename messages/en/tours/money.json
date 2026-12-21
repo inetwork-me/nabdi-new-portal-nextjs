@@ -1,1 +1,209 @@
-{}
+{
+  "settlement-prepare": {
+    "title": "Run the weekly settlement",
+    "summary": "From the week's exceptions to posting entries to Wafeq, the bank file and provider statements.",
+    "done": "The settlement is ready, and it is with the finance manager to approve and transfer.",
+    "steps": {
+      "exceptions": {
+        "title": "This week's exceptions",
+        "text": "This tour works on the demo data. These need clearing before Sunday: an IBAN not confirmed, a disputed deduction and a negative balance that carries over. Press Next.",
+        "missing": "No exceptions this week; they'd show here. Press Next to carry on."
+      },
+      "message": {
+        "title": "Message the provider",
+        "text": "The IBAN is not confirmed, so ask the provider to confirm it before the transfer. Press Message provider."
+      },
+      "messageSend": {
+        "title": "Send the message",
+        "text": "The message is ready, going to the portal and email. Check it and press Send message."
+      },
+      "run": {
+        "title": "Start the settlement",
+        "text": "Press Run settlement to open its steps."
+      },
+      "post": {
+        "title": "Post the entries",
+        "text": "The entries balance. Press Post to Wafeq. If Wafeq fails, you'll see Try again and we post them again.",
+        "missing": "The entries are already posted to Wafeq. Press Next to carry on."
+      },
+      "postConfirm": {
+        "title": "Confirm posting",
+        "text": "Check the entry date and press Post entries. Wait until posting finishes."
+      },
+      "bankFile": {
+        "title": "Export the bank file",
+        "text": "Once posted, press Export bank file. A provider whose amount is on hold stays out of the file.",
+        "missing": "The bank file shows here once the entries are posted. Press Next to carry on."
+      },
+      "bankConfirm": {
+        "title": "Export the file",
+        "text": "The format is SARIE, from Nabdi's account. Press Export file."
+      },
+      "statements": {
+        "title": "Send the statements",
+        "text": "Each provider gets their week's statement. Press Send statements.",
+        "missing": "Statements go out after the bank file. Press Next to carry on."
+      },
+      "statementsConfirm": {
+        "title": "Pick the channels",
+        "text": "Portal and email are ticked. Two channels at least. Press Send statements."
+      },
+      "send": {
+        "title": "Send for approval",
+        "text": "The finance manager approves the transfer. Press Send for approval and they get an alert.",
+        "missing": "This button shows once the statements are sent. Press Next to carry on."
+      },
+      "approveNext": {
+        "title": "You approve it",
+        "text": "As finance manager you approve the transfer yourself with Approve & transfer. See the tour \"Approve and transfer the settlement\".",
+        "missing": "The approve button shows once the statements are sent. Press Next to carry on."
+      }
+    }
+  },
+  "settlement-approve": {
+    "title": "Approve and transfer the settlement",
+    "summary": "Review the settlement and approve the transfer to providers. Only the finance manager approves.",
+    "done": "You approved the settlement and the transfer went to the bank; providers get it within one working day.",
+    "steps": {
+      "open": {
+        "title": "Settlement steps",
+        "text": "This tour works on the demo data. These are the week's settlement steps: exceptions, Wafeq, bank file, statements, then approval. Press Next."
+      },
+      "start": {
+        "title": "Start the settlement",
+        "text": "The settlement hasn't started, so we go through its steps first. Press Run settlement."
+      },
+      "post": {
+        "title": "Post the entries",
+        "text": "Press Post to Wafeq.",
+        "missing": "The entries are already posted. Press Next to carry on."
+      },
+      "postConfirm": {
+        "title": "Confirm posting",
+        "text": "Press Post entries and wait until posting finishes."
+      },
+      "bankFile": {
+        "title": "Export the bank file",
+        "text": "Press Export bank file.",
+        "missing": "The bank file shows here once the entries are posted. Press Next to carry on."
+      },
+      "bankConfirm": {
+        "title": "Export the file",
+        "text": "Press Export file."
+      },
+      "statements": {
+        "title": "Send the statements",
+        "text": "Press Send statements.",
+        "missing": "Statements go out after the bank file. Press Next to carry on."
+      },
+      "statementsConfirm": {
+        "title": "Send them",
+        "text": "Portal and email are ticked. Press Send statements."
+      },
+      "approve": {
+        "title": "Approve & transfer",
+        "text": "Check the amount and the number of providers, then press Approve & transfer.",
+        "missing": "Approve & transfer shows for the finance manager once the statements are sent. Press Next to carry on."
+      },
+      "confirm": {
+        "title": "Confirm the transfer",
+        "text": "The transfer goes from Nabdi's account and can't be undone. Press Approve & transfer."
+      },
+      "transferred": {
+        "title": "Transferred",
+        "text": "The transfer went out with its bank reference; you can download the report above. Press Next."
+      },
+      "waiting": {
+        "title": "Who approves",
+        "text": "After Send for approval the settlement waits for the finance manager here in the log, and you hear when it is transferred. Press Next."
+      }
+    }
+  },
+  "rules": {
+    "title": "Change points and commissions",
+    "summary": "Change a rule with a start date and a reason; it lands in the audit log. And review off-Nabdi reports.",
+    "done": "The change is saved with its start date and in the audit log.",
+    "steps": {
+      "intro": {
+        "title": "Points & commissions",
+        "text": "This tour works on the demo data. Here are the points liability, this week's commission and new reports. Press Next."
+      },
+      "edit": {
+        "title": "Edit points",
+        "text": "In Loyalty points press Edit."
+      },
+      "rate": {
+        "title": "The new rate",
+        "text": "Change the earn rate, say from 2% to 3%, and pick when it applies. Then press Next."
+      },
+      "reason": {
+        "title": "Reason",
+        "text": "Pick the reason for the change; it shows in the audit log."
+      },
+      "continue": {
+        "title": "Continue",
+        "text": "Press Continue to see the summary."
+      },
+      "confirm": {
+        "title": "Confirm the change",
+        "text": "Check the summary and press Confirm change. The old values stay until the start date."
+      },
+      "log": {
+        "title": "Change log",
+        "text": "Every change shows here with who made it; details in View audit log. Press Next."
+      },
+      "report": {
+        "title": "An off-Nabdi report",
+        "text": "These come from Noof follow-ups about paying outside Nabdi. Press Review on the first one.",
+        "missing": "Every report is decided; new ones show here. Press Next to carry on."
+      },
+      "decide": {
+        "title": "Decision",
+        "text": "Pick the decision: charge the provider the session commission, contact the patient, or dismiss the report. Then press Next."
+      },
+      "save": {
+        "title": "Save the decision",
+        "text": "Press Save decision."
+      }
+    }
+  },
+  "reports": {
+    "title": "Read and export reports",
+    "summary": "Switch years, pick a period and export the report as PDF or Excel.",
+    "done": "You exported the report, and the export is in the audit log.",
+    "steps": {
+      "period": {
+        "title": "Report period",
+        "text": "The report starts with 1448 so far; the period is written here. Press Next."
+      },
+      "year": {
+        "title": "Year 1447",
+        "text": "Press 1447 to see the year before."
+      },
+      "custom": {
+        "title": "Custom period",
+        "text": "Press Custom period."
+      },
+      "dates": {
+        "title": "From and to",
+        "text": "Pick the start and end of the period. Hijri first, Gregorian under it. Then press Next."
+      },
+      "show": {
+        "title": "Show report",
+        "text": "Press Show report."
+      },
+      "export": {
+        "title": "Export the report",
+        "text": "Press Export report."
+      },
+      "format": {
+        "title": "Format",
+        "text": "Pick the report and the format. Reports carry no patient details. Press Next."
+      },
+      "download": {
+        "title": "Export",
+        "text": "Press Export and the file downloads."
+      }
+    }
+  }
+}

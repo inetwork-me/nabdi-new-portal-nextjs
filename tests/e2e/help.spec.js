@@ -87,9 +87,8 @@ for (const locale of ['ar', 'en']) {
     const tour = await root.locator('[data-slot="help-tour"]').boundingBox()
     if ((page.viewportSize()?.width ?? 0) >= 1024) expect(Math.abs(support.height - most.height)).toBeLessThan(2)
     expect(tour.y).toBeGreaterThan(Math.max(most.y + most.height, support.y + support.height) - 1)
-    // «ابدأ الجولة» navigates to the Wave 10 stub.
-    await root.locator('[data-slot="help-tour"] a').click()
-    await expect(page).toHaveURL(/\/help\/?\?tour=start/)
+    // Wave 10: the card starts tours itself (quick tour + suggested); running them is covered in tours.spec.js.
+    await expect(root.locator('[data-slot="help-tour"] button:visible').first()).toBeVisible()
   })
 
   test(`${locale}: article sheet — open from «اقرأ», content, close by button, Escape and «إيه»`, async ({ page }) => {

@@ -6,14 +6,20 @@
 // icon tile · title · sub · «N مقالات») → `?topic=<key>`: the main card lists that topic («{topic} · N مقالات»: the
 // written articles with «اقرأ», the rest «قريب»). Main col 736: «الأكثر قراءة» (5 × «اقرأ» → the article sheet) + the
 // Side 360: «الدعم الفني لنبضي» — the row is exactly the drawn pair (equal heights, as in 50:9042). Below it, full width,
-// the «جولة سريعة» entry (gap — not drawn; guided tours arrive in Wave 10; the button navigates to the `?tour=start`
-// stub). Kept out of the drawn row so it never stretches the support card.
+// the guided-tours card (gap — not drawn; brief §6j, Wave 10): «جولة سريعة» starts the admin's quick tour, 4 suggested
+// tours for the role in view (role badges, progress) and «كل الجولات (N)» → the tours Sheet. `/help?tour=start` starts the
+// quick tour once (`?tour=all` opens the Sheet). Kept out of the drawn row so it never stretches the support card.
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
 import { Link } from '@/i18n/navigation'
 import { pick } from '@/lib/format'
-import { useAccess } from '@/lib/domain/session'
+import { currentUser, useAccess } from '@/lib/domain/session'
+import { quickTourFor, tourCard, tourUserKey } from '@/lib/domain/tours'
+import { useStore } from '@/lib/store/use-store'
+import { useTours } from '@/components/portal/tours/context'
+import { useTourStart } from '@/components/portal/tours/use-tour-start'
+import { TourRow, ToursSheet } from '@/components/portal/tours/tours-sheet'
 import { HELP_ARTICLES, HELP_TOPICS, SUPPORT_CONTACT, searchAllHelp, topicList } from '@/lib/domain/help'
 import { cn } from '@/lib/utils'
 import { Icon } from '@/components/icons'
@@ -44,12 +50,13 @@ export function HelpPage() {
 }
 
 function FromQuery() {
-  const key = useSearchParams().get('topic')
+  const search = useSearchParams()
+  const key = search.get('topic')
   const topic = HELP_TOPICS.some((t) => t.key === key) ? key : null
-  return <HelpBody topic={topic} />
+  return <HelpBody topic={topic} tourParam={search.get('tour')} />
 }
 
-function HelpBody({ topic }) {
+function HelpBody({ topic, tourParam = null }) {
   const tp = useTranslations('pages.help')
   const t = useTranslations('help')
   const access = useAccess()
@@ -79,7 +86,7 @@ function HelpBody({ topic }) {
         </div>
         <SupportCard />
       </div>
-      {!q && <TourCard />}
+      {!q && <TourCard param={tourParam} />}
       <ArticleSheet article={article} onOpenChange={(v) => !v && setArticle(null)} />
       <ContactSupportDialog open={contactOpen} onOpenChange={setContactOpen} />
     </>
@@ -245,27 +252,82 @@ function ResultsCard({ query, onRead, onContact }) {
   )
 }
 
+const tourCardOf = (s) => tourCard(s, currentUser(s))
+
 /**
- * «جولة سريعة» (gap, brief §6j): a full-width strip under the drawn row, title + body at the start, the button at the
- * end (header action slot). The entry only — the tours are Wave 10; the button navigates to `/help?tour=start`.
+ * Guided tours (gap, brief §6j; Charity ToursCard pattern): full-width card under the drawn row. Header: title + desc and
+ * «جولة سريعة» (the role's first suggested tour not done yet: quickTourFor). Body: the 4 suggested tours of the role in
+ * view (?as= switches the list) with role badges, minutes · steps and done / running state; «كل الجولات (N)» opens the
+ * Sheet grouped by module. `param` = the `?tour=` value: 'start' starts the quick tour once, 'all' opens the Sheet; the
+ * param is dropped from the URL first, so a reload doesn't restart the tour.
  */
-function TourCard() {
-  const t = useTranslations('help.tour')
+function TourCard({ param }) {
+  const t = useTranslations('tours.card')
+  const th = useTranslations('help.tour')
+  const tt = useTranslations('tours')
+  const card = useStore(tourCardOf)
+  const quick = useStore(quickTourFor)
+  const view = useStore(tourUserKey)
+  const tours = useTours()
+  const start = useTourStart()
+  const [open, setOpen] = React.useState(param === 'all')
+  const id = React.useId()
+  const onStart = (key) => {
+    setOpen(false)
+    start?.(key)
+  }
+  const handled = React.useRef(false)
+  React.useEffect(() => {
+    if (handled.current || !param || !tours?.ready) return
+    // Wait for the ?as= view to be applied (store-boot strips it): a tour started before the switch belongs to the old view.
+    if (new URLSearchParams(window.location.search).has('as')) return
+    handled.current = true
+    // Drop ?tour= without a navigation: a router.replace here would race the tour's own move to its first route.
+    const url = new URL(window.location.href)
+    url.searchParams.delete('tour')
+    window.history.replaceState(window.history.state, '', url.pathname + (url.searchParams.size ? `?${url.searchParams}` : '') + url.hash)
+    // Next tick: the tours provider (a parent) boots its run in an effect that runs after this one on the same
+    // commit and would replace a run started here.
+    if (param === 'start' && quick) window.setTimeout(() => start?.(quick), 0)
+  }, [param, tours?.ready, quick, view, start])
+  if (!card.total) return null
   return (
     <GroupCard
       title={t('title')}
-      description={t('body')}
+      titleId={id}
+      description={t('desc')}
       data-slot="help-tour"
       data-tour="help-tour"
+      aria-labelledby={id}
       action={
-        <Button variant="outline" asChild className="max-md:h-11">
-          <Link href="/help?tour=start" scroll={false}>
+        quick ? (
+          <Button
+            variant="outline"
+            onClick={() => onStart(quick)}
+            disabled={!start}
+            aria-label={`${th('title')} · ${tt(`${quick}.title`)}`}
+            data-testid="help-quick-tour"
+            className="max-md:h-11"
+          >
             <Icon name="map" size={16} />
-            {t('cta')}
-          </Link>
-        </Button>
+            {th('title')}
+          </Button>
+        ) : null
       }
-    />
+    >
+      <ul className="flex flex-col divide-y divide-border" data-slot="help-tour-suggested">
+        {card.suggested.map((row) => (
+          <li key={row.key}>
+            <TourRow row={row} onStart={onStart} disabled={!start} />
+          </li>
+        ))}
+      </ul>
+      <Button variant="outline" onClick={() => setOpen(true)} className="self-start max-lg:min-h-11" data-testid="help-all-tours">
+        <Icon name="video" size={16} />
+        {t('allTours', { n: String(card.total) })}
+      </Button>
+      <ToursSheet open={open} onOpenChange={setOpen} groups={card.groups} total={card.total} onStart={onStart} disabled={!start} />
+    </GroupCard>
   )
 }
 

@@ -61,7 +61,7 @@ const COPY = {
     savedToast: 'حفظنا التعديلات',
     endedAlert: 'البانر انتهى، تقدر تشوفه بس.',
     exportToast: 'جهّزنا الملف',
-    role: 'التسويق والمشرف العام بس',
+    role: 'المدقق يشوف بس', // the auditor's role tooltip (WAVE10 §3.3e)
     previewNote: 'يظهر رابع في ترتيب الرئيسية',
   },
   en: {
@@ -109,7 +109,7 @@ const COPY = {
     savedToast: 'Changes saved',
     endedAlert: 'This banner has ended, so you can only view it.',
     exportToast: 'File ready',
-    role: 'Marketing and super admin only',
+    role: 'Auditors can only view',
     previewNote: 'shows fourth on Home',
   },
 }

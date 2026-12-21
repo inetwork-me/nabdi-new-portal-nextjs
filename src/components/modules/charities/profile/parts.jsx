@@ -3,8 +3,9 @@
 // Shared parts of the charity profile tabs: the 4-stat row (equal height, 2×2 below 1024), the case table (≥ 1024) /
 // case cards (below; A 36:11745: icon tile clipboard-text + title + meta + badge, lines hospital · wallet-money ·
 // calendar-2) and the «العمولة والحجز» card (4 info rows, A 36:10254 / 36:11557).
-// Case rows are not links: the case page is not designed (WAVE3_MAP §5.3 "Not wired"); no ⋯ menu either (its content is
-// not drawn), so nothing on a case row is a dead control. Beneficiaries show as «مستفيد 4471», never a name.
+// Case rows open a read-only DS Sheet with the case summary (brief §5d, WAVE10 §3.1 #9): the case page itself lives in the
+// Charity Portal, so the Sheet has no link out and no actions; no ⋯ menu either (its content is not drawn).
+// Beneficiaries show as «مستفيد 4471», never a name.
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { CASE_TONE, settingsAt } from '@/lib/domain/charities'
@@ -15,7 +16,18 @@ import { Separator } from '@/components/ui/separator'
 import { DataTable, TwoLine } from '@/components/nabdi/data-table'
 import { StatCard } from '@/components/nabdi/stat-card'
 import { IconTile } from '@/components/portal/icon-tile'
-import { InfoCard } from '@/components/portal/compositions/flow'
+import { InfoCard, InfoRows } from '@/components/portal/compositions/flow'
+import {
+  ResponsiveDialog,
+  ResponsiveDialogBody,
+  ResponsiveDialogContent,
+  ResponsiveDialogDescription,
+  ResponsiveDialogFooter,
+  ResponsiveDialogHeader,
+  ResponsiveDialogTitle,
+} from '@/components/nabdi/responsive-dialog'
+import { Button } from '@/components/ui/button'
+import { formatGregorian } from '@/lib/dates'
 import { Ltr, useCharityText } from '../shared'
 
 /** stats: [{ key, label, icon, value, caption, trend }]. */
@@ -46,7 +58,7 @@ export function CaseBadge({ status }) {
 }
 
 /** Case table. full: Cases tab columns (case · provider · date · status · amount); otherwise Overview (case · status · amount). */
-export function CasesTable({ rows, full = false, caption, className }) {
+export function CasesTable({ rows, full = false, caption, className, onOpen }) {
   const t = useTranslations('charities.profile.cases')
   const x = useCharityText()
   const columns = [
@@ -56,7 +68,16 @@ export function CasesTable({ rows, full = false, caption, className }) {
     { key: 'status', header: t('cols.status'), width: 160, mobile: 'status', cell: (k) => <CaseBadge status={k.status} /> },
     { key: 'amount', header: t('cols.amount'), width: 140, align: 'end', mobile: 'amount', cell: (k) => <span className="type-price whitespace-nowrap">{x.money(k.amount)}</span> },
   ].filter(Boolean)
-  return <DataTable className={className} columns={columns} rows={rows} caption={caption} />
+  return (
+    <DataTable
+      className={className}
+      columns={columns}
+      rows={rows}
+      caption={caption}
+      onRowClick={onOpen}
+      rowLabel={(k) => t('sheet.open', { id: k.id, title: x.pick(k.title) })}
+    />
+  )
 }
 
 function Line({ icon, children }) {
@@ -69,17 +90,31 @@ function Line({ icon, children }) {
 }
 
 /** Case cards in 2 columns (below 1024). */
-export function CaseCards({ rows, label, className }) {
+export function CaseCards({ rows, label, className, onOpen }) {
+  const t = useTranslations('charities.profile.cases')
   const x = useCharityText()
   return (
     <ul className={className ?? 'grid gap-4 sm:grid-cols-2 lg:hidden'} aria-label={label}>
       {rows.map((k) => (
         <li key={k.id} data-row={k.id}>
-          <Card className="h-full gap-4 p-4 shadow-none md:p-5">
+          <Card className="relative h-full gap-4 p-4 shadow-none md:p-5">
             <div className="flex items-start gap-3">
               <IconTile icon="clipboard-text" />
               <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
-                <span className="type-label text-foreground">{x.pick(k.title)}</span>
+                {onOpen ? (
+                  // The whole card opens the case Sheet (stretched button, 44 px+ target, focus ring on the card).
+                  <button
+                    type="button"
+                    onClick={() => onOpen(k)}
+                    aria-label={t('sheet.open', { id: k.id, title: x.pick(k.title) })}
+                    aria-haspopup="dialog"
+                    className="text-start type-label text-foreground outline-none after:absolute after:inset-0 after:rounded-xl after:content-[''] focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50"
+                  >
+                    {x.pick(k.title)}
+                  </button>
+                ) : (
+                  <span className="type-label text-foreground">{x.pick(k.title)}</span>
+                )}
                 <span className="type-caption text-muted-foreground">
                   <CaseMeta item={k} />
                 </span>
@@ -97,6 +132,58 @@ export function CaseCards({ rows, label, className }) {
       ))}
     </ul>
   )
+}
+
+/**
+ * Case summary Sheet (read-only; WAVE10 §3.1 #9). DS Sheet at the end side ≥ 768, Bottom Sheet below (ResponsiveDialog).
+ * item = a case row { id, title, beneficiary, provider, city, on, status, amount }; charity = the profile's charity.
+ */
+export function CaseSheet({ item, charity, open, onOpenChange }) {
+  const t = useTranslations('charities.profile.cases')
+  const x = useCharityText()
+  const k = item
+  const rows = k
+    ? [
+        { key: 'status', label: t('cols.status'), value: <CaseBadge status={k.status} /> },
+        { key: 'amount', label: t('cols.amount'), amount: k.amount },
+        { key: 'provider', label: t('cols.provider'), value: x.pick(k.provider) },
+        { key: 'city', label: t('sheet.city'), value: x.city(k) || '—' },
+        { key: 'date', label: t('cols.date'), value: x.hijri(k.on) },
+        { key: 'gregorian', label: t('sheet.gregorian'), value: formatGregorian(k.on, x.locale) },
+        { key: 'beneficiary', label: t('sheet.beneficiary'), value: t('beneficiary', { n: String(k.beneficiary) }) },
+        { key: 'charity', label: t('sheet.charity'), value: charity ? x.name(charity) : '—' },
+      ]
+    : []
+  return (
+    <ResponsiveDialog kind="sheet" open={open && Boolean(k)} onOpenChange={onOpenChange}>
+      <ResponsiveDialogContent data-slot="case-sheet" data-case={k?.id}>
+        <ResponsiveDialogHeader>
+          <ResponsiveDialogTitle>{k ? x.pick(k.title) : ''}</ResponsiveDialogTitle>
+          <ResponsiveDialogDescription>{k ? <CaseMeta item={k} /> : null}</ResponsiveDialogDescription>
+        </ResponsiveDialogHeader>
+        <ResponsiveDialogBody className="flex flex-col gap-4">
+          <InfoRows rows={rows} />
+          <p className="type-caption text-muted-foreground">{t('sheet.note')}</p>
+        </ResponsiveDialogBody>
+        <ResponsiveDialogFooter>
+          <Button variant="outline" onClick={() => onOpenChange(false)} className="max-md:h-12">
+            {t('sheet.close')}
+          </Button>
+        </ResponsiveDialogFooter>
+      </ResponsiveDialogContent>
+    </ResponsiveDialog>
+  )
+}
+
+/** Open-a-case state for a tab: { open(row), sheet } — sheet = the CaseSheet element to render once. */
+export function useCaseSheet(charity) {
+  const [item, setItem] = React.useState(null)
+  const [open, setOpen] = React.useState(false)
+  const show = React.useCallback((k) => {
+    setItem(k)
+    setOpen(true)
+  }, [])
+  return { open: show, sheet: <CaseSheet item={item} charity={charity} open={open} onOpenChange={setOpen} /> }
 }
 
 /** «العمولة والحجز» (4 rows, values in force today). action: the card-head button (Commission tab only). */

@@ -38,13 +38,18 @@ const SECTIONS = {
 // Sidebar (nav-config) + the two pages outside it (bell → My alerts, user menu → Help).
 const SIDEBAR = ['', 'users', 'providers', 'charities', 'bookings', 'finance', 'banners', 'notifications', 'shipping', 'noof', 'supply', 'reports', 'settings', 'alerts', 'help']
 
-const BUILT = ['providers', 'users', 'charities', 'bookings', 'finance', 'supply', 'banners', 'notifications', 'shipping', 'noof', 'settings', 'alerts', 'help', 'reports']
-const crumb = (page) => page.locator('[data-slot="breadcrumb-page"]').last()
+const BUILT = ['', 'providers', 'users', 'charities', 'bookings', 'finance', 'supply', 'banners', 'notifications', 'shipping', 'noof', 'settings', 'alerts', 'help', 'reports']
+// The current page = the last VISIBLE crumb (WAVE10 §3.3d: below 1024 file C lists end on their tab, «نوف › المحوّلة»).
+const crumb = (page) => page.locator('[data-slot="breadcrumb-page"]:visible').last()
+const TAB_TAIL = ['banners', 'notifications', 'shipping', 'noof']
+const tablet = () => test.info().project.name === 'tablet'
+/** The module crumb at 1440; at 768 the tab for the file C lists (default = their first tab). */
+const moduleCrumb = (locale, mod, tab) => (tablet() && TAB_TAIL.includes(mod) ? MSG[locale][mod].tabs[tab ?? TABBED[mod][0]] : MSG[locale][mod].title)
 const lastCrumb = (locale, mod) => {
   const m = MSG[locale]
   if (mod === '') return m.dashboard.title
   if (SECTIONS[mod]) return m[mod].sections[SECTIONS[mod][0]]
-  return m[mod].title
+  return moduleCrumb(locale, mod)
 }
 
 for (const locale of ['ar', 'en']) {
@@ -62,7 +67,7 @@ for (const locale of ['ar', 'en']) {
       for (const [mod, tabs] of Object.entries(TABBED)) {
         for (const tab of tabs) {
           await page.goto(`${locale}/${mod}/?${PARAM[mod] ?? 'tab'}=${tab}`)
-          await expect(crumb(page)).toHaveText(MSG[locale][mod].title)
+          await expect(crumb(page)).toHaveText(moduleCrumb(locale, mod, tab))
           await expect(page.locator('[role="tab"][data-state="active"]')).toContainText(MSG[locale][mod].tabs[tab]) // a tab may also hold its short 768 label (hidden)
         }
       }
@@ -81,14 +86,14 @@ for (const locale of ['ar', 'en']) {
 
 test('AR ↔ EN keeps the page and the tab', async ({ page }) => {
   await page.goto('ar/shipping/?tab=late')
-  await expect(crumb(page)).toHaveText(MSG.ar.shipping.title)
+  await expect(crumb(page)).toHaveText(moduleCrumb('ar', 'shipping', 'late'))
   await page.locator('[data-slot="language-switch"]').click()
   await expect(page).toHaveURL(/\/en\/shipping\/?\?tab=late$/)
-  await expect(crumb(page)).toHaveText(MSG.en.shipping.title)
+  await expect(crumb(page)).toHaveText(moduleCrumb('en', 'shipping', 'late'))
   await expect(page.locator('[role="tab"][data-state="active"]')).toContainText(MSG.en.shipping.tabs.late)
   await page.locator('[data-slot="language-switch"]').click()
   await expect(page).toHaveURL(/\/ar\/shipping\/?\?tab=late$/)
-  await expect(crumb(page)).toHaveText(MSG.ar.shipping.title)
+  await expect(crumb(page)).toHaveText(moduleCrumb('ar', 'shipping', 'late'))
 })
 
 test('AR ↔ EN keeps a section page', async ({ page }) => {
@@ -129,7 +134,7 @@ test('a fixed route renders: new banner', async ({ page }) => {
 
 test('role-only actions stay visible, disabled with the role tooltip', async ({ page }) => {
   await page.goto('ar/settings/team/?as=auditor')
-  const blocked = page.locator(`[data-disabled-reason="${MSG.ar.deny.admin.invite}"]`).filter({ visible: true })
+  const blocked = page.locator(`[data-disabled-reason="${MSG.ar.roleTips.auditor}"]`).filter({ visible: true })
   await expect(blocked).toBeVisible()
 })
 

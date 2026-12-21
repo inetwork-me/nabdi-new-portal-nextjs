@@ -3,7 +3,7 @@
 // Shared parts of the Wave 1 placeholder pages: action resolution (role-only actions disabled with the role tooltip,
 // brief §6b), the "coming in Wave N" Empty card, the loading card and the record Not found state.
 import * as React from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { notify } from '@/components/nabdi/notify'
 import { Button } from '@/components/ui/button'
@@ -12,11 +12,14 @@ import { Empty } from '@/components/ui/empty'
 import { SkeletonCard } from '@/components/ui/skeleton'
 import { useCurrentRole, useRoleMatrix } from '@/lib/domain/session'
 import { can } from '@/lib/domain/roles'
+import { roleTooltipText } from '@/lib/domain/role-tooltips'
 
 /** spec → PageTop action ({ label, icon, compactIcon, href | onClick, disabledReason }). */
 export function useResolveActions() {
   const t = useTranslations('pages')
   const tc = useTranslations('common')
+  const tip = useTranslations('pages.roleTips')
+  const locale = useLocale()
   const role = useCurrentRole()
   const matrix = useRoleMatrix()
   return React.useCallback(
@@ -32,12 +35,12 @@ export function useResolveActions() {
           href: allowed ? spec.href : undefined,
           // The flow behind the button arrives with its module wave.
           onClick: allowed && !spec.href ? () => notify.info(tc('comingSoon')) : undefined,
-          disabledReason: allowed ? undefined : t(`deny.${spec.deny ?? spec.action}`),
+          disabledReason: allowed ? undefined : spec.action ? roleTooltipText(spec.action, role, matrix, tip, locale) : t(`deny.${spec.deny}`),
         }
       }
       return { export: one(specs.export), secondary: one(specs.secondary), primary: one(specs.primary) }
     },
-    [t, tc, role, matrix],
+    [t, tc, tip, locale, role, matrix],
   )
 }
 

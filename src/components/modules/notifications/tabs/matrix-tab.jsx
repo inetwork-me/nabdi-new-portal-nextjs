@@ -28,6 +28,7 @@ import {
 import { NotificationMatrix } from '@/components/portal/compositions/records/notification-matrix'
 import { MessageStats, NotifyError, NotifyLoading, useNotifyAccess, useNotifyText } from '../shared'
 import { NotificationsTabsRow, useNewCampaignAction } from '../shell/tabs-row'
+import { auditLogHref } from '@/lib/domain/audit-log'
 
 const selMatrix = (s) => s.data.notificationMatrix ?? []
 const selTemplates = (s) => s.data.templates ?? []
@@ -110,7 +111,7 @@ export function MatrixTab({ forced } = {}) {
             <AlertDialogTitle>{t('save.title')}</AlertDialogTitle>
             <AlertDialogDescription>{t('save.body', { change: sentence, date: formatHijri(DEMO_TODAY, x.locale).replace(/ʻ/g, '') })}</AlertDialogDescription>
             <Button variant="link" size="sm" asChild className="self-start px-0">
-              <Link href="/settings/audit" target="_blank" rel="noopener noreferrer">{t('save.audit')}</Link>
+              <Link href={auditLogHref('notificationMatrix')} target="_blank" rel="noopener noreferrer">{t('save.audit')}</Link>
             </Button>
           </AlertDialogHeader>
           <AlertDialogFooter>

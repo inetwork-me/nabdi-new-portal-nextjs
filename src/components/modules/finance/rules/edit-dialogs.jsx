@@ -55,6 +55,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/in
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
 import { pctNumber, useRulesText } from './text'
+import { auditLogHref } from '@/lib/domain/audit-log'
 
 /** Digits and one decimal dot only. */
 function cleanDecimal(raw) {
@@ -307,7 +308,7 @@ export function RuleChangeFlow({ group, open, onOpenChange }) {
             <AlertDialogTitle>{x.pick(title)}</AlertDialogTitle>
             <AlertDialogDescription>{t(`confirm.${group}`, { date, gregorian: x.gregorian(form.appliesFrom) })}</AlertDialogDescription>
             <Button variant="link" size="sm" asChild className="self-start px-0">
-              <Link href="/settings/audit">{t('confirm.audit')}</Link>
+              <Link href={auditLogHref(group)}>{t('confirm.audit')}</Link>
             </Button>
           </AlertDialogHeader>
           <AlertDialogFooter>

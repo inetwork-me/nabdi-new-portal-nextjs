@@ -28,6 +28,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { ResponsiveMenu } from '@/components/nabdi/responsive-dialog'
 import { SimpleTooltip } from '@/components/ui/tooltip'
+import { restoreFocus } from '@/lib/focus-return'
 import { DEMO_USER } from '@/components/portal/nav-config'
 import { useAccess, useCurrentUser } from '@/lib/domain/session'
 import { useRoleSwitch } from '@/components/portal/session/use-role-switch'
@@ -77,11 +78,21 @@ export function UserMenu({ trigger, user = DEMO_USER, onLogout, onSelect, extraI
   // Figma 3:3757 / 5:5661: name · role in both languages.
   const name = user.role ? `${pick(user.name, locale)} · ${pick(user.role, locale)}` : pick(user.name, locale)
 
+  // «شوف البوابة كـ…» re-renders the avatar / user card with the new admin; if the trigger remounted, focus goes back
+  // to the visible user-menu trigger in the same region (header, sidebar or rail), never to <body> (WAVE10 §3.3b).
+  const region = React.useRef(null)
+  // Radix keeps focus off the trigger on pointer open, so the region comes from the pressed trigger itself.
+  const markRegion = (e) => {
+    const slot = e.currentTarget?.closest?.('[data-slot="dashboard-header"], [data-slot="portal-sidebar"], [data-slot="portal-rail"]')?.getAttribute('data-slot')
+    region.current = slot ? `[data-slot="${slot}"] [data-tour="user-menu"]` : null
+  }
+  const returnFocus = () => restoreFocus([region.current, '[data-slot="dashboard-header"] [data-tour="user-menu"]', 'user-menu'].filter(Boolean))
+
   if (!desktop) {
     return (
       <>
         <ResponsiveMenu mode="mobile" title={name} trigger={trigger} items={items} />
-        {roleSwitch && <RoleSwitchSheet open={sheet} onOpenChange={setSheet} />}
+        {roleSwitch && <RoleSwitchSheet open={sheet} onOpenChange={setSheet} onCloseAutoFocus={returnFocus} />}
       </>
     )
   }
@@ -90,12 +101,16 @@ export function UserMenu({ trigger, user = DEMO_USER, onLogout, onSelect, extraI
     <DropdownMenu>
       {triggerTooltip ? (
         <SimpleTooltip label={triggerTooltip} side={tooltipSide}>
-          <DropdownMenuTrigger asChild>{trigger}</DropdownMenuTrigger>
+          <DropdownMenuTrigger asChild onPointerDown={markRegion} onKeyDown={markRegion}>
+            {trigger}
+          </DropdownMenuTrigger>
         </SimpleTooltip>
       ) : (
-        <DropdownMenuTrigger asChild>{trigger}</DropdownMenuTrigger>
+        <DropdownMenuTrigger asChild onPointerDown={markRegion} onKeyDown={markRegion}>
+          {trigger}
+        </DropdownMenuTrigger>
       )}
-      <DropdownMenuContent align={align} side={side} className="w-56">
+      <DropdownMenuContent align={align} side={side} className="w-56" onCloseAutoFocus={returnFocus}>
         <DropdownMenuLabel className="flex flex-col items-start gap-1 type-label-sm text-foreground">
           {name}
           <DemoBadge viewAs={user.viewAs} />

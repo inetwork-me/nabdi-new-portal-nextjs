@@ -28,7 +28,7 @@ const COPY = {
     rejectTitle: 'ترفض طلب جمعية بلسم؟',
     rejectedToast: 'رفضنا طلب جمعية بلسم',
     empty: 'ما فيه طلبات جديدة',
-    roleGate: 'التشغيل والمشرف العام بس',
+    roleGate: 'هذا الإجراء للعمليات والمشرف العام بس',
   },
   en: {
     steps: ['Request', 'Documents', 'Approval'],
@@ -47,7 +47,7 @@ const COPY = {
     rejectTitle: 'Reject Balsam’s request?',
     rejectedToast: 'Balsam’s request rejected',
     empty: 'No new requests',
-    roleGate: 'Only Operations and super admins',
+    roleGate: 'Only operations and the super admin can do this',
   },
 }
 

@@ -37,6 +37,9 @@ import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
 import { Textarea } from '@/components/ui/textarea'
 import { IconTile } from '@/components/portal/icon-tile'
+import { NoofTranscript } from '@/components/portal/compositions/ops'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
+import { transcriptOf } from '@/lib/domain/noof'
 import { FLOW_CARD, InfoCard, RoleBlocked } from '@/components/portal/compositions/flow'
 import { ActivityTimelineCard, ChannelChoices, EscalationAlert, ReplyComposer, TicketMessage, defaultUserChannels, useUserChannels } from '@/components/portal/compositions/ops'
 import { Ltr, useTicketText } from './text'
@@ -396,6 +399,64 @@ export function SourceRecordCard({ ticket }) {
           </Link>
         </Button>
       </div>
+    </Card>
+  )
+}
+
+/* ------------------------------------------------------------------ Noof transcript (WAVE10 §3.3c) */
+
+/** Last messages shown before «اعرض المحادثة كاملة». */
+export const TRANSCRIPT_TAIL = 4
+
+/**
+ * «محادثة نوف»: the full Noof transcript of a ticket made from a conversation (ticket.conversationId, e.g. NB-T-2287 ←
+ * NF-88213), read-only. The last TRANSCRIPT_TAIL messages show; earlier ones sit in a DS Collapsible above them. Tickets
+ * without a conversation (or a conversation without messages) render nothing.
+ */
+export function NoofTranscriptCard({ ticket, className }) {
+  const t = useTranslations('bookings.tickets.transcript')
+  const x = useTicketText()
+  const [open, setOpen] = React.useState(false)
+  const conversation = useStore((s) => (ticket.conversationId ? ((s.data.conversations ?? []).find((r) => r.id === ticket.conversationId) ?? null) : null))
+  const admins = useStore((s) => s.data.admins)
+  const users = useStore((s) => s.data.users)
+  if (!conversation) return null
+  const list = transcriptOf(conversation)
+  if (!list.length) return null
+  const user = (users ?? []).find((u) => u.id === conversation.userId)
+  const userFirst = x.first(user) || t('user')
+  const messages = list.map((m) => {
+    const admin = m.from === 'staff' ? (admins ?? []).find((a) => a.id === m.by) : null
+    const who = m.from === 'user' ? userFirst : m.from === 'noof' ? t('noof') : x.first(admin) || t('staff')
+    return { id: m.id, from: m.from, body: <span dir="auto">{x.pick(m.body)}</span>, meta: `${who} · ${x.tight(m.at)}` }
+  })
+  const earlier = messages.slice(0, Math.max(0, messages.length - TRANSCRIPT_TAIL))
+  const tail = messages.slice(earlier.length)
+  const label = t('title')
+  return (
+    <Card data-slot="ticket-transcript" data-conversation={conversation.id} className={`${FLOW_CARD} ${className ?? ''}`}>
+      <div className="flex flex-col gap-1">
+        <CardTitle as="h3">{label}</CardTitle>
+        <p className="type-caption text-muted-foreground">
+          {t('caption', { n: messages.length })} · <Ltr>{conversation.id}</Ltr>
+        </p>
+      </div>
+      {earlier.length > 0 ? (
+        <Collapsible open={open} onOpenChange={setOpen} className="gap-3">
+          <CollapsibleContent>
+            <NoofTranscript messages={earlier} label={t('earlier')} />
+          </CollapsibleContent>
+          <NoofTranscript messages={tail} label={label} />
+          <CollapsibleTrigger asChild>
+            <Button variant="outline" size="sm" className="self-start max-lg:h-11" data-slot="transcript-toggle">
+              <Icon name={open ? 'arrow-up-2' : 'arrow-down-2'} size={16} />
+              {open ? t('less') : t('more', { n: earlier.length })}
+            </Button>
+          </CollapsibleTrigger>
+        </Collapsible>
+      ) : (
+        <NoofTranscript messages={tail} label={label} />
+      )}
     </Card>
   )
 }

@@ -103,10 +103,9 @@ export function BannerStatusBadge({ status, rank, className }) {
 
 /** Role gate (brief §6b; WAVE7 §15 Roles): actions stay visible, disabled with «التسويق والمشرف العام بس». */
 export function useBannerAccess() {
-  const t = useTranslations('banners.deny')
-  const { role, can } = useAccess()
+  const { role, can, deny } = useAccess()
   const allowed = (key) => can(key)
-  const reason = (key) => (allowed(key) ? undefined : t('role'))
+  const reason = (key) => (allowed(key) ? undefined : deny(key))
   return { role, allowed, reason }
 }
 

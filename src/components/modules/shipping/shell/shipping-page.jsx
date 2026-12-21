@@ -8,18 +8,15 @@ import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
 import { shippingTab } from '@/lib/domain/shipping'
-import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
+import { PageCrumbs, compactTrail } from '@/components/portal/app-shell/page-crumbs'
 import { ShipLoading } from '../shared'
 import { LateTab, ShipmentsTab } from '../list'
 import { ZonesTab } from '../zones'
 import { SettingsTab } from '../settings'
 
 export function ShippingPage() {
-  const tc = useTranslations('common')
-  const tp = useTranslations('pages.shipping')
   return (
     <div data-slot="shipping-page" className="flex flex-col gap-6 max-lg:gap-4">
-      <PageCrumbs items={[{ label: tc('home'), href: '/' }, { label: tp('title') }]} />
       <React.Suspense fallback={<ShipLoading stats />}>
         <FromQuery />
       </React.Suspense>
@@ -30,9 +27,20 @@ export function ShippingPage() {
 function FromQuery() {
   const sp = useSearchParams()
   const tab = shippingTab(sp.get('tab'))
+  const tc = useTranslations('common')
+  const tp = useTranslations('pages.shipping')
+  // 768: «module › <tab>» without «الرئيسية» (file C frames, WAVE10 §3.3d); 1440: «الرئيسية › <module>».
+  const crumbs = compactTrail([{ label: tc('home'), href: '/' }, { label: tp('title') }], { tab: tp(`tabs.${tab}`), href: '/shipping' })
   const forced = sp.get('state')
-  if (tab === 'late') return <LateTab key={tab} forced={forced} />
-  if (tab === 'zones') return <ZonesTab key={tab} forced={forced} />
-  if (tab === 'settings') return <SettingsTab key={tab} forced={forced} />
-  return <ShipmentsTab key={tab} forced={forced} />
+  let body
+  if (tab === 'late') body = <LateTab key={tab} forced={forced} />
+  else if (tab === 'zones') body = <ZonesTab key={tab} forced={forced} />
+  else if (tab === 'settings') body = <SettingsTab key={tab} forced={forced} />
+  else body = <ShipmentsTab key={tab} forced={forced} />
+  return (
+    <>
+      <PageCrumbs items={crumbs} />
+      {body}
+    </>
+  )
 }

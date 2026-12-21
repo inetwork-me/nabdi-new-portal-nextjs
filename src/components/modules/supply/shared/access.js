@@ -25,12 +25,8 @@ export const SUPPLY_ACTIONS = [
 /** → { role, isAuditor, allowed(key), reason(key) }. key = a roles.js action or 'supply.export'. reason = null when allowed. */
 export function useSupplyAccess() {
   const t = useTranslations('supply.deny')
-  const { role, can } = useAccess()
+  const { role, can, deny } = useAccess()
   const allowed = (key) => (key === 'supply.export' ? canExportSupply(role) : can(key))
-  const reason = (key) => {
-    if (allowed(key)) return null
-    if (role === 'auditor') return t('auditor')
-    return t.has(key) ? t(key) : t('auditor')
-  }
+  const reason = (key) => (allowed(key) ? null : (deny(key) ?? t('auditor')))
   return { role, isAuditor: role === 'auditor', allowed, reason }
 }

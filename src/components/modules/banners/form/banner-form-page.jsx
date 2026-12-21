@@ -45,7 +45,7 @@ import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui
 import { Input } from '@/components/ui/input'
 import { Separator } from '@/components/ui/separator'
 import { IconTile } from '@/components/portal/icon-tile'
-import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
+import { PageCrumbs, compactTrail } from '@/components/portal/app-shell/page-crumbs'
 import { ActionsRow } from '@/components/portal/page-top'
 import { GroupCard } from '@/components/portal/compositions/shared/form-group'
 import { BANNER_IMAGE_TYPES, ChannelSwitch } from '@/components/portal/compositions/growth'
@@ -88,7 +88,7 @@ export function BannerFormPage({ mode = 'new' }) {
   else body = <BannerEditor key={rec.id} rec={rec} />
   return (
     <div data-slot="banner-form-page" data-mode={mode} data-banner={rec?.id} data-status={rec?.status} className="flex flex-col gap-6">
-      <PageCrumbs items={[{ label: tc('home'), href: '/' }, { label: tp('title'), href: LIST }, { label: last }]} />
+      <PageCrumbs items={compactTrail([{ label: tc('home'), href: '/' }, { label: tp('title'), href: LIST }, { label: last }])} />
       {body}
     </div>
   )

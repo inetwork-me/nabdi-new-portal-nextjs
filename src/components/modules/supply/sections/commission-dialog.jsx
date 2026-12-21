@@ -44,6 +44,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/in
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
 import { pct, useSupplyText } from '../shared'
+import { auditLogHref } from '@/lib/domain/audit-log'
 
 /** The drawn start date: 1 Sha'ban 1448. */
 const DRAWN_FROM = fromHijri(1448, 8, 1)
@@ -180,7 +181,7 @@ export function CommissionChangeFlow({ open, onOpenChange }) {
               <AlertDescription className="type-label-sm">{t('alert', { date: form.appliesFrom ? x.day(form.appliesFrom) : '—', rate: x.pctText(current) })}</AlertDescription>
             </Alert>
             <Button variant="link" size="sm" asChild className="self-start px-0 max-lg:h-11">
-              <Link href="/settings/audit">{t('audit')}</Link>
+              <Link href={auditLogHref('supply')}>{t('audit')}</Link>
             </Button>
           </ResponsiveDialogBody>
           <ResponsiveDialogFooter>
@@ -198,7 +199,7 @@ export function CommissionChangeFlow({ open, onOpenChange }) {
             <AlertDialogTitle>{t('confirm.title')}</AlertDialogTitle>
             <AlertDialogDescription>{t('confirm.body', { rate: newRate, date, n: suppliers, num: x.num(suppliers) })}</AlertDialogDescription>
             <Button variant="link" size="sm" asChild className="self-start px-0">
-              <Link href="/settings/audit">{t('audit')}</Link>
+              <Link href={auditLogHref('supply')}>{t('audit')}</Link>
             </Button>
           </AlertDialogHeader>
           <AlertDialogFooter>

@@ -66,8 +66,9 @@ const COPY = {
     keyError: 'اكتب المفتاح الجديد',
     renewToast: 'تجدّد المفتاح',
     renewBody: 'تمارا · الاتصال شغّال',
-    denyPlatform: 'المشرف العام بس يغيّر إعدادات المنصة',
-    denyKeys: 'المشرف العام بس يغيّر المفاتيح',
+    // The auditor's role tooltip everywhere (WAVE10 §3.3e).
+    denyPlatform: 'المدقق يشوف بس',
+    denyKeys: 'المدقق يشوف بس',
   },
   en: {
     live14: '14 cities live',
@@ -118,8 +119,8 @@ const COPY = {
     keyError: 'Enter the new key',
     renewToast: 'Key renewed',
     renewBody: 'Tamara · connection OK',
-    denyPlatform: 'Only the super admin can change platform settings',
-    denyKeys: 'Only the super admin can change keys',
+    denyPlatform: 'Auditors can only view',
+    denyKeys: 'Auditors can only view',
   },
 }
 

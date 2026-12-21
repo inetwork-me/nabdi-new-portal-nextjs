@@ -91,7 +91,7 @@ function ReportsBody({ tab, range, forced }) {
       label: tp('actions.export'),
       icon: 'export',
       onClick: () => setExportOpen(true),
-      disabledReason: canExport ? undefined : t('deny.export'),
+      disabledReason: canExport ? undefined : access.deny('report.export'),
     },
   }
   const tabs = REPORT_TABS.map((v) => ({ value: v, label: tp(`tabs.${v}`) }))
@@ -392,6 +392,7 @@ function TopCard({ report, note, className }) {
 }
 
 function ReadyCard({ period, canExport, className }) {
+  const { deny } = useAccess()
   const x = useReportText()
   const { t } = x
   const run = useReportExport()
@@ -401,7 +402,7 @@ function ReadyCard({ period, canExport, className }) {
     await run({ reportKey, period, format, origin: 'card' })
     setBusy(null)
   }
-  const reason = canExport ? undefined : t('deny.export')
+  const reason = canExport ? undefined : deny('report.export')
   return (
     <GroupCard title={t('ready.title')} description={t('ready.sub')} data-card="ready" className={cn('h-full gap-2 md:gap-2', className)}>
       <ListRows>

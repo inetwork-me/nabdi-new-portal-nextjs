@@ -35,6 +35,7 @@ import { ErrorCard, StatsSkeleton, TableSkeleton } from '../tabs/parts'
 import { RuleChangeFlow } from './edit-dialogs'
 import { ReviewReportDialog, useReportPerson } from './review-dialog'
 import { Ltr, useRulesAccess, useRulesText } from './text'
+import { auditLogHref } from '@/lib/domain/audit-log'
 
 const LRE = '‪'
 const PDF = '‬'
@@ -323,7 +324,7 @@ function ChangeLogCard({ state }) {
       steps={steps}
       footer={
         <div className="mt-auto flex flex-col gap-2">
-          <FlowAction action={{ label: t('audit'), icon: 'shield-tick', variant: 'outline', href: '/settings/audit', tour: 'rules-audit-log' }} className="w-full" />
+          <FlowAction action={{ label: t('audit'), icon: 'shield-tick', variant: 'outline', href: auditLogHref(null, 'finance'), tour: 'rules-audit-log' }} className="w-full" />
           <p className="type-caption text-muted-foreground">{t('caption')}</p>
         </div>
       }

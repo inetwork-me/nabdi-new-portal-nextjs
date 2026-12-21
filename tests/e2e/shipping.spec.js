@@ -102,7 +102,7 @@ const COPY = {
     vat: 'الرسوم شاملة الضريبة · نفس اليوم 19.13 + 2.87 ضريبة · اليوم الثاني 17.39 + 2.61 ضريبة',
     oto: 'اليوم · 9:41 ص',
     deny: 'المدقق يشوف بس',
-    denyZone: 'المدير المالي والمشرف العام بس يضيفون مناطق',
+    denyZone: 'هذا الإجراء للمدير المالي والمشرف العام بس',
   },
   en: {
     tabs: ['Shipments', 'Late', 'Zones & fees', 'Settings'],
@@ -180,7 +180,7 @@ const COPY = {
     vat: 'Fees include VAT · Same day SAR 19.13 + 2.87 VAT · Next day SAR 17.39 + 2.61 VAT',
     oto: 'Today · 9:41 am',
     deny: 'Auditors can only view',
-    denyZone: null,
+    denyZone: 'Only the finance manager and the super admin can do this',
   },
 }
 

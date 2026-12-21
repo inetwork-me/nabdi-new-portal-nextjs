@@ -8,7 +8,7 @@ import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
 import { noofTab } from '@/lib/domain/noof'
-import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
+import { PageCrumbs, compactTrail } from '@/components/portal/app-shell/page-crumbs'
 import { ConversationsTab, HandedOverTab } from '../conversations'
 import { NoofLoading } from '../shared'
 import { FollowUpsTab, useFollowUpsActions } from '@/components/modules/noof/follow-ups'
@@ -16,11 +16,8 @@ import { NoofSettingsTab, useNoofSettingsActions } from '@/components/modules/no
 import { NoofTabsRow } from './tabs-row'
 
 export function NoofPage() {
-  const tc = useTranslations('common')
-  const tp = useTranslations('pages.noof')
   return (
     <div data-slot="noof-page" className="flex flex-col gap-6 max-lg:gap-4">
-      <PageCrumbs items={[{ label: tc('home'), href: '/' }, { label: tp('title') }]} />
       <React.Suspense fallback={<NoofLoading />}>
         <FromQuery />
       </React.Suspense>
@@ -31,11 +28,22 @@ export function NoofPage() {
 function FromQuery() {
   const sp = useSearchParams()
   const tab = noofTab(sp.get('tab'))
+  const tc = useTranslations('common')
+  const tp = useTranslations('pages.noof')
+  // 768: «module › <tab>» without «الرئيسية» (file C frames, WAVE10 §3.3d); 1440: «الرئيسية › <module>».
+  const crumbs = compactTrail([{ label: tc('home'), href: '/' }, { label: tp('title') }], { tab: tp(`tabs.${tab}`), href: '/noof' })
   const forced = sp.get('state')
-  if (tab === 'handed-over') return <HandedOverTab key={tab} forced={forced} />
-  if (tab === 'follow-ups') return <FollowUpsTabPage key={tab} />
-  if (tab === 'settings') return <SettingsTabPage key={tab} />
-  return <ConversationsTab key={tab} forced={forced} />
+  let body
+  if (tab === 'handed-over') body = <HandedOverTab key={tab} forced={forced} />
+  else if (tab === 'follow-ups') body = <FollowUpsTabPage key={tab} />
+  else if (tab === 'settings') body = <SettingsTabPage key={tab} />
+  else body = <ConversationsTab key={tab} forced={forced} />
+  return (
+    <>
+      <PageCrumbs items={crumbs} />
+      {body}
+    </>
+  )
 }
 
 function FollowUpsTabPage() {

@@ -40,7 +40,7 @@ import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { ResponsiveSelect } from '@/components/nabdi/responsive-select'
 import { Textarea } from '@/components/ui/textarea'
-import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
+import { PageCrumbs, compactTrail } from '@/components/portal/app-shell/page-crumbs'
 import { ActionsRow } from '@/components/portal/page-top'
 import { matchDetail } from '@/components/modules/placeholder/routes'
 import { LoadingCard, RecordNotFound } from '@/components/modules/placeholder/placeholder-parts'
@@ -69,7 +69,7 @@ export function TemplatePage({ mode = 'edit' }) {
 
   return (
     <div data-slot="template-page" data-template={tpl?.id ?? (mode === 'new' ? 'new' : undefined)} className="flex flex-col gap-6 max-lg:gap-4">
-      <PageCrumbs items={crumbs} />
+      <PageCrumbs items={compactTrail(crumbs)} />
       {body}
     </div>
   )

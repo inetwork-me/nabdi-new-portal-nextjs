@@ -57,6 +57,7 @@ import { Button } from '@/components/ui/button'
 import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { useShipText } from '../shared'
+import { auditLogHref } from '@/lib/domain/audit-log'
 
 const RLM = '‏'
 const riyals = (h) => (h == null ? '' : formatAmount(h, { decimals: 'auto' }).replace(/,/g, ''))
@@ -187,7 +188,7 @@ export function EditZoneFlow({ zone, open, onOpenChange }) {
             <AlertDialogTitle>{tc('title', { zone: x.pick(zone.name) })}</AlertDialogTitle>
             <AlertDialogDescription>{tc('body', { change: sentence, date: x.hijri(form.appliesFrom), gregorian: x.gregorian(form.appliesFrom) })}</AlertDialogDescription>
             <Button variant="link" size="sm" asChild className="self-start px-0">
-              <Link href="/settings/audit">{tc('audit')}</Link>
+              <Link href={auditLogHref(zone?.id)}>{tc('audit')}</Link>
             </Button>
           </AlertDialogHeader>
           <AlertDialogFooter>

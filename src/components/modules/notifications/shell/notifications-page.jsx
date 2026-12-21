@@ -8,7 +8,7 @@ import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
 import { NOTIFICATION_TABS } from '@/lib/domain/notifications'
-import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
+import { PageCrumbs, compactTrail } from '@/components/portal/app-shell/page-crumbs'
 import { CampaignsTab, useCampaignsActions } from '@/components/modules/notifications/campaigns'
 import { MatrixTab, TemplatesTab } from '../tabs'
 import { LogTab } from '../log'
@@ -16,11 +16,8 @@ import { NotifyLoading } from '../shared'
 import { NotificationsTabsRow } from './tabs-row'
 
 export function NotificationsPage() {
-  const tc = useTranslations('common')
-  const tp = useTranslations('pages.notifications')
   return (
     <div data-slot="notifications-page" className="flex flex-col gap-6 max-lg:gap-4">
-      <PageCrumbs items={[{ label: tc('home'), href: '/' }, { label: tp('title') }]} />
       <React.Suspense fallback={<NotifyLoading />}>
         <FromQuery />
       </React.Suspense>
@@ -32,11 +29,22 @@ function FromQuery() {
   const sp = useSearchParams()
   const q = sp.get('tab')
   const tab = NOTIFICATION_TABS.includes(q) ? q : 'matrix'
+  const tc = useTranslations('common')
+  const tp = useTranslations('pages.notifications')
+  // 768: «module › <tab>» without «الرئيسية» (file C frames, WAVE10 §3.3d); 1440: «الرئيسية › <module>».
+  const crumbs = compactTrail([{ label: tc('home'), href: '/' }, { label: tp('title') }], { tab: tp(`tabs.${tab}`), href: '/notifications' })
   const forced = sp.get('state')
-  if (tab === 'templates') return <TemplatesTab key={tab} forced={forced} />
-  if (tab === 'campaigns') return <CampaignsTabPage key={tab} />
-  if (tab === 'log') return <LogTab key={tab} forced={forced} />
-  return <MatrixTab key={tab} forced={forced} />
+  let body
+  if (tab === 'templates') body = <TemplatesTab key={tab} forced={forced} />
+  else if (tab === 'campaigns') body = <CampaignsTabPage key={tab} />
+  else if (tab === 'log') body = <LogTab key={tab} forced={forced} />
+  else body = <MatrixTab key={tab} forced={forced} />
+  return (
+    <>
+      <PageCrumbs items={crumbs} />
+      {body}
+    </>
+  )
 }
 
 function CampaignsTabPage() {

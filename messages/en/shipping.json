@@ -50,8 +50,7 @@
     "error": "We couldn’t prepare the file. Try again."
   },
   "deny": {
-    "auditor": "Auditors can only view",
-    "print": "Only Operations and the super admin can print waybills"
+    "auditor": "Auditors can only view"
   },
   "cityShort": {
     "riyadh": "Riyadh",

@@ -9,11 +9,10 @@ import { canExportConversations } from '@/lib/domain/noof'
 
 /** → { role, allowed(key), reason(key) } (reason = undefined when allowed, for `disabledReason`). */
 export function useNoofAccess() {
-  const t = useTranslations('pages.deny')
   const ta = useTranslations('noof.settings.deny')
-  const { role, can } = useAccess()
+  const { role, can, deny } = useAccess()
   const allowed = (key) => (key === 'conversations.export' ? canExportConversations(role) : can(key))
   // The auditor reads «المدقق يشوف بس» / "Auditors can only view", as on Shipping and Noof Settings.
-  const reason = (key) => (allowed(key) ? undefined : role === 'auditor' ? ta('auditor') : t(key))
+  const reason = (key) => (allowed(key) ? undefined : (deny(key) ?? ta('auditor')))
   return { role, allowed, reason }
 }

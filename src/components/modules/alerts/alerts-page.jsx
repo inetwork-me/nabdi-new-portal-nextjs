@@ -182,7 +182,7 @@ function AlertRow({ alert, read: isRead, resolved, tour }) {
             variant: 'outline',
             size: 'sm',
             onClick: resend,
-            disabledReason: ok ? undefined : t('deny.resend'),
+            disabledReason: ok ? undefined : access.deny('admin.resend'),
             tour: tour ?? `alert-${alert.id}`,
           }}
         />

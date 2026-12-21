@@ -1,35 +1,6 @@
 {
-  "_about": "Wave 9 Settings namespace: root = shared (role tooltips settings.deny.<action>, Figma short style «المشرف العام بس …»); parts team / roles / audit / platform (one per builder). Section labels: pages.settings.",
+  "_about": "Wave 9 Settings namespace: root = shared (settings.deny = state reasons only; role tooltips come from pages.roleTips, WAVE10); parts team / roles / audit / platform (one per builder). Section labels: pages.settings.",
   "deny": {
-    "admin": {
-      "invite": "Only the super admin can invite admins",
-      "resend": "Only the super admin can resend invites",
-      "cancelInvite": "Only the super admin can cancel invites",
-      "role": "Only the super admin can change roles",
-      "pause": "Only the super admin can pause accounts",
-      "resume": "Only the super admin can restore accounts",
-      "password": "Only the super admin can send password links",
-      "signOut": "Only the super admin can sign admins out"
-    },
-    "roles": {
-      "matrix": "Only the super admin can change permissions"
-    },
-    "platform": {
-      "edit": "Only the super admin can change platform settings"
-    },
-    "city": {
-      "edit": "Only the super admin can change platform settings"
-    },
-    "invoice": {
-      "edit": "Only the super admin can change platform settings"
-    },
-    "integration": {
-      "test": "Only the super admin can change keys",
-      "key": "Only the super admin can change keys"
-    },
-    "audit": {
-      "export": "Only the super admin, the finance manager and auditors can export the log"
-    },
     "self": "You can’t change your own role or pause your own account",
     "lastSuper": "There must be at least one super admin",
     "superLocked": "The super admin has everything"

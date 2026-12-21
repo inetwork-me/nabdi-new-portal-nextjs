@@ -26,7 +26,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardTitle } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { Textarea } from '@/components/ui/textarea'
-import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
+import { PageCrumbs, compactTrail } from '@/components/portal/app-shell/page-crumbs'
 import { ActionsRow } from '@/components/portal/page-top'
 import { InfoCard } from '@/components/portal/compositions/flow'
 import { NoofTranscript } from '@/components/portal/compositions/ops'
@@ -55,7 +55,7 @@ export function ConversationPage() {
 
   return (
     <div data-slot="conversation-page" data-conversation={c?.id} data-status={c?.status} data-handover={c?.handover?.state ?? 'none'} className="flex flex-col gap-6 max-lg:gap-4">
-      <PageCrumbs items={crumbs} />
+      <PageCrumbs items={compactTrail(crumbs)} />
       {body}
     </div>
   )

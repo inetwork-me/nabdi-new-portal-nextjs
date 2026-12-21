@@ -48,6 +48,7 @@ export function TourRow({ row, onStart, disabled, className }) {
         disabled={disabled}
         onClick={() => onStart(row.key)}
         aria-label={`${action} · ${title}`}
+        data-testid={`tour-start-${row.key}`}
       >
         {action}
       </Button>

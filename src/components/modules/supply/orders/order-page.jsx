@@ -19,7 +19,7 @@ import { documentPdf, downloadBlob } from '@/lib/pdf'
 import { orderAmounts } from '@/lib/domain/supply'
 import { facilityById, logSupplyExport, orderCase, orderItems, orderTimeline, supplierById, supplyOrderById } from '@/lib/domain/supply-sections'
 import { notify } from '@/components/nabdi/notify'
-import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
+import { PageCrumbs, compactTrail } from '@/components/portal/app-shell/page-crumbs'
 import { ActionsRow } from '@/components/portal/page-top'
 import { FlowCardHead, InfoCard } from '@/components/portal/compositions/flow'
 import { ActivityTimelineCard } from '@/components/portal/compositions/ops'
@@ -62,7 +62,7 @@ export function SupplyOrderPage() {
   else body = <OrderView order={order} />
   return (
     <div data-slot="supply-order-page" data-order={id} data-state={hydrated && settled && !order ? 'not-found' : undefined} className="flex flex-col gap-6">
-      <PageCrumbs items={crumbs} />
+      <PageCrumbs items={compactTrail(crumbs)} />
       {body}
     </div>
   )

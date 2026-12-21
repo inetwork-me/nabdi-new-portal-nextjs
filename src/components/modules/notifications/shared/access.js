@@ -12,12 +12,8 @@ import { canExportLog } from '@/lib/domain/notifications'
 /** → { role, isAuditor, allowed(key), reason(key) }. key = a roles.js action or 'messages.export'. */
 export function useNotifyAccess() {
   const t = useTranslations('notifications.deny')
-  const { role, can } = useAccess()
+  const { role, can, deny } = useAccess()
   const allowed = (key) => (key === 'messages.export' ? canExportLog(role) : can(key))
-  const reason = (key) => {
-    if (allowed(key)) return null
-    if (role === 'auditor') return t('auditor')
-    return key === 'message.resend' ? t('resend') : t('role')
-  }
+  const reason = (key) => (allowed(key) ? null : (deny(key) ?? t('auditor')))
   return { role, isAuditor: role === 'auditor', allowed, reason }
 }

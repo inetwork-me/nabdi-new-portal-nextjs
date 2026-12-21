@@ -19,7 +19,7 @@ import { useHydrated, useStore } from '@/lib/store/use-store'
 import { campaignById, campaignPreviewText, campaignTotal, canCancelCampaign } from '@/lib/domain/notifications-campaigns'
 import { StatCard } from '@/components/nabdi/stat-card'
 import { Alert, AlertDescription } from '@/components/ui/alert'
-import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
+import { PageCrumbs, compactTrail } from '@/components/portal/app-shell/page-crumbs'
 import { ActionsRow } from '@/components/portal/page-top'
 import { GroupCard } from '@/components/portal/compositions/shared/form-group'
 import { ExpectedCostCard, ReviewSummaryCard } from '@/components/portal/compositions/growth/campaign-wizard'
@@ -51,7 +51,7 @@ export function CampaignViewPage() {
   else body = <View key={c.id} c={c} />
   return (
     <div data-slot="campaign-view" data-campaign={c?.id} data-status={c?.status} className="flex flex-col gap-6">
-      <PageCrumbs items={crumbs} />
+      <PageCrumbs items={compactTrail(crumbs)} />
       {body}
     </div>
   )

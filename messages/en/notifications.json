@@ -19,9 +19,7 @@
     "options": "Options for {name}"
   },
   "deny": {
-    "role": "Marketing and super admin only",
-    "auditor": "Auditors can only view",
-    "resend": "Marketing, support and super admin only"
+    "auditor": "Auditors can only view"
   },
   "channels": {
     "app": "App",

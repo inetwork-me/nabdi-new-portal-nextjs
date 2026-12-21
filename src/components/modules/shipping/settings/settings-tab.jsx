@@ -46,6 +46,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Separator } from '@/components/ui/separator'
 import { ShipError, ShipLoading, useShipAccess, useShipText } from '../shared'
 import { ShippingTabsRow } from '../shell/tabs-row'
+import { auditLogHref } from '@/lib/domain/audit-log'
 
 const RULE_HINT = { cheapest: 'cheapestHint', fastest: 'fastestHint', fixed: 'fixedHint' }
 
@@ -219,7 +220,7 @@ function LastChangeCard() {
     : []
   const link = (
     <Button variant="link" size="sm" asChild className="px-0 max-lg:h-11">
-      <Link href={entry ? recordHref('audit', entry) : '/settings/audit'}>{ta('viewAudit')}</Link>
+      <Link href={entry ? recordHref('audit', entry) : auditLogHref('shipping-settings')}>{ta('viewAudit')}</Link>
     </Button>
   )
   return <InfoCard title={t('lastChangeCard')} action={link} rows={rows} className="h-auto flex-1" data-slot="shipping-last-change" />

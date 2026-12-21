@@ -107,7 +107,7 @@ export function RequestBody({ p, crumbs, locale }) {
   const te = useTranslations('common.errors')
   const tf = useTranslations('portal.flow.docs')
   const router = useRouter()
-  const { can } = useAccess()
+  const { can, deny } = useAccess()
   const [dialog, setDialog] = React.useState(null) // { type, doc? }
   const close = () => setDialog(null)
   const open = (type, extra = {}) => () => setDialog({ type, ...extra })
@@ -118,8 +118,8 @@ export function RequestBody({ p, crumbs, locale }) {
   const applicantName = pick(p.applicant?.name, locale)
   const signatory = p.contract?.signatory ?? p.signatory?.name ?? p.applicant?.name
   const signatoryName = pick(signatory, locale)
-  const reviewDeny = can('provider.review') ? undefined : t('deny.review')
-  const contractDeny = can('provider.contract') ? undefined : t('deny.contract')
+  const reviewDeny = can('provider.review') ? undefined : deny('provider.review')
+  const contractDeny = can('provider.contract') ? undefined : deny('provider.contract')
   const editable = docsEditable(p)
   const openReq = isOpenRequest(p)
   const docName = (k) => t(`docs.names.${k}`)

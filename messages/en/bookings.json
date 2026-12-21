@@ -10,11 +10,6 @@
     "viewTicket": "Open ticket",
     "options": "Options for {id}"
   },
-  "deny": {
-    "message": "Only Support, Operations and the super admin can message patients",
-    "ticket": "Only Support, Operations and the super admin can open tickets",
-    "refund": "Only Support, Finance, the finance manager and the super admin can request refunds"
-  },
   "status": {
     "confirmed": "Confirmed",
     "attended": "Attended",
