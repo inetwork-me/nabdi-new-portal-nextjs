@@ -18,4 +18,4 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## GitHub Pages build
 
-The app also ships as a static site on GitHub Pages (`npm run build:pages`): the server code runs in the browser there. Read `docs/GITHUB_PAGES.md` (its "Rules for new code") before adding server code, routes, downloads or asset paths.
+The app ships as a static site on GitHub Pages (`npm run build:pages`). It has no server code; the data is a localStorage store. Read `docs/GITHUB_PAGES.md` (its "Rules for new code") before adding routes, `[id]` pages, downloads or asset paths.
