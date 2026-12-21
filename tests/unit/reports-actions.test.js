@@ -41,6 +41,37 @@ describe('report files hold totals only', () => {
     expect(RP.reportSections('orders', r)[1].rows.reduce((n, x) => n + x.value, 0)).toBe(96480)
     expect(RP.reportSections('revenue', RP.reportFor(RP.reportPeriod('custom')))).toEqual([])
   })
+  it('settlements and transfers: every weekly settlement of 1448 with its Wafeq entry and bank file (finance store)', () => {
+    const secs = RP.reportSections('settlements', RP.reportFor(RP.reportPeriod('1448')), getState())
+    const weeks = secs.filter((s) => s.key === 'week')
+    expect(weeks.map((w) => w.week.id)).toEqual(expect.arrayContaining(['ST-1448-27', 'ST-1448-28']))
+    const st27 = weeks.find((w) => w.week.id === 'ST-1448-27')
+    const v = (sec, k) => sec.rows.find((r) => r.key === k)?.value
+    expect(v(st27, 'wafeqEntry')).toBe('JV-1448-0915')
+    expect(v(st27, 'bankFile')).toBe('NB-BF-1448-27')
+    expect(v(st27, 'bankRef')).toBe('TRF-1448-27-0091')
+    expect(v(st27, 'status')).toBe('transferred')
+    const summary = secs[0]
+    expect(v(summary, 'weeks')).toBe(weeks.length)
+    expect(v(summary, 'net')).toBe(weeks.reduce((n, w) => n + v(w, 'net'), 0))
+    // A period before any settlement: the summary only, 0 weeks.
+    const empty = RP.reportSections('settlements', RP.reportFor(RP.reportPeriod('custom', { from: '2025-06-26', to: '2025-07-25' })), getState())
+    expect(empty.filter((s) => s.key === 'week')).toHaveLength(0)
+  })
+  it('revenue and commission: VAT 15% on revenue + per provider commission, VAT and payment fees (half up)', () => {
+    const r = RP.reportFor(RP.reportPeriod('1448'))
+    const secs = RP.reportSections('revenue', r, getState())
+    const v = (sec, k) => sec.rows.find((x) => x.key === k)?.value
+    expect(v(secs[0], 'revenueVat')).toBe(Math.round(r.stats.revenue * 0.15))
+    const prov = secs.filter((s) => s.key === 'provider')
+    expect(prov).toHaveLength(r.topProviders.length)
+    const taiba = prov.find((p) => p.title.en === 'Taiba Hospital')
+    expect(v(taiba, 'payments')).toBe(321460000)
+    expect(v(taiba, 'commission')).toBe(32146000) // 10%
+    expect(v(taiba, 'commissionVat')).toBe(4821900) // 15% of the commission
+    expect(v(taiba, 'fees')).toBe(8036500) // 2.5%
+    expect(v(taiba, 'feesVat')).toBe(1205475)
+  })
 })
 
 describe('export → audit', () => {

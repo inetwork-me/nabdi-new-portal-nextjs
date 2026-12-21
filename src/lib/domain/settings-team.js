@@ -22,6 +22,19 @@ export const inviteExpiresOn = (from = DEMO_TODAY) => addDays(from, INVITE_DAYS)
 export const nextAdminId = (state) => nextId('AD', state.data.admins ?? [])
 
 export const adminStatus = (a) => a?.status ?? 'active'
+/**
+ * The collapsed card list below 1024 (A 48:7937): the drawn 4 cover every state — others before yourself, active admins
+ * in list order, then the first pending invite and the first paused admin (when there are any). Expanded («اعرض الكل»)
+ * the rest follow in list order. → rows in display order.
+ */
+export function teamCardOrder(rows = [], selfId, shown = 4) {
+  const others = rows.filter((a) => a.id !== selfId)
+  const special = ['invited', 'paused'].map((st) => others.find((a) => adminStatus(a) === st)).filter(Boolean)
+  const actives = others.filter((a) => !special.includes(a)).slice(0, Math.max(0, shown - special.length))
+  const head = [...actives, ...special].slice(0, shown)
+  return [...head, ...rows.filter((a) => !head.includes(a))]
+}
+
 /** Row badge: Success «نشط» · Warning «دعوة معلّقة» · Secondary «موقوف». */
 export const ADMIN_STATUS = {
   active: { label: tx('نشط', 'Active'), variant: 'success' },
@@ -419,7 +432,7 @@ export function applyPause(draft, { adminId, reason, note = '' } = {}) {
   const entry = addAudit(draft, {
     area: 'team',
     section: 'team',
-    kind: 'status',
+    kind: 'team',
     action: 'admin.pause',
     change: tx(`إيقاف حساب ${a.name.ar}`, `Paused ${a.name.en}’s account`),
     target: adminTarget(a),
@@ -450,7 +463,7 @@ export function applyResume(draft, { adminId } = {}) {
   const entry = addAudit(draft, {
     area: 'team',
     section: 'team',
-    kind: 'status',
+    kind: 'team',
     action: 'admin.resume',
     change: tx(`رجوع حساب ${a.name.ar}`, `Restored ${a.name.en}’s account`),
     target: adminTarget(a),
@@ -491,7 +504,7 @@ export function applySignOutEverywhere(draft, { adminId } = {}) {
   const entry = addAudit(draft, {
     area: 'team',
     section: 'team',
-    kind: 'status',
+    kind: 'team',
     action: 'admin.signOut',
     change: tx(`طلّعنا ${a.name.ar} من كل الأجهزة`, `Signed ${a.name.en} out everywhere`),
     target: adminTarget(a),

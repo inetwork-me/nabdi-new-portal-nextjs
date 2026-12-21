@@ -5,7 +5,8 @@
 // Page action Primary «ادعُ مشرف» `user-add` (768: round icon-only) → Invite admin; role-only: disabled + «المشرف العام
 // بس يدعو مشرفين». Body (848): 4 Stat Cards computed (teamStats: «في 8 أدوار», «آخر دخول قبل 5 دقائق», «تنتهي بعد
 // 5 أيام», «ما يقدر يدخل») → Alert Info → Table (المشرف + email · الدور · آخر دخول · الوضع · ⋯), rows → the admin page.
-// Below 1024: no stats, no alert; cards (tile, name, «‏AD-xx · role», badge, one icon line) — 4 shown, «اعرض الكل».
+// Below 1024: no stats, no alert; cards (tile, name, «‏AD-xx · role», badge under it, one icon line) — 4 shown covering
+// every state (teamCardOrder: others first, actives, then a pending invite and a paused admin), «اعرض الكل».
 // Row ⋯ menu (§15): active «افتح الملف · غيّر الدور · أرسل رابط كلمة المرور · — · أوقف الحساب» (Destructive); paused
 // «افتح الملف · رجّع الحساب»; invited «افتح الملف · أرسلها مرة ثانية · — · ألغِ الدعوة». Role-only / self rows disabled
 // with the reason under the label.
@@ -13,7 +14,8 @@ import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { Link, useRouter } from '@/i18n/navigation'
 import { useHydrated, useStore, shallowEqual } from '@/lib/store/use-store'
-import { ADMIN_STATUS, adminStatus, inviteDaysLeft, teamStats } from '@/lib/domain/settings-team'
+import { ADMIN_STATUS, adminStatus, inviteDaysLeft, teamCardOrder, teamStats } from '@/lib/domain/settings-team'
+import { useCurrentUser } from '@/lib/domain/session'
 import { Icon } from '@/components/icons'
 import { DataTable, TwoLine } from '@/components/nabdi/data-table'
 import { StatCard } from '@/components/nabdi/stat-card'
@@ -176,8 +178,11 @@ function CardLine({ icon, children }) {
 function TeamCards({ rows }) {
   const t = useTranslations('settings.team')
   const x = useTeamText()
+  const me = useCurrentUser()
   const [all, setAll] = React.useState(false)
-  const shown = all ? rows : rows.slice(0, CARDS_SHOWN)
+  // The 4 drawn cards cover every state (active · invite pending · paused), yourself after the others (A 48:7937).
+  const ordered = React.useMemo(() => teamCardOrder(rows, me?.id, CARDS_SHOWN), [rows, me?.id])
+  const shown = all ? ordered : ordered.slice(0, CARDS_SHOWN)
   const line = (a) => {
     const st = adminStatus(a)
     if (st === 'invited') return <CardLine icon="send-2">{t('card.invite', { n: inviteDaysLeft(a) ?? 0 })}</CardLine>
@@ -203,8 +208,9 @@ function TeamCards({ rows }) {
                     {x.locale === 'ar' ? RLM : ''}
                     <bdi dir="ltr">{a.id}</bdi> · {x.title(a)}
                   </span>
+                  {/* The badge sits under the meta line, at the start (A 48:7937). */}
+                  <AdminStatusBadge admin={a} />
                 </div>
-                <AdminStatusBadge admin={a} />
               </div>
               <Separator />
               {line(a)}

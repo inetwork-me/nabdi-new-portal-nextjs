@@ -88,7 +88,7 @@ for (const locale of ['ar', 'en']) {
     await page.goto(`${locale}/alerts/?tab=action`, { waitUntil: 'networkidle' })
     await expect(page.locator('[data-slot="alerts-page"] [data-alert]:visible')).toHaveCount(6)
     const s = await stored(page)
-    expect(s.data.alerts.filter((a) => !a.read)).toHaveLength(0)
+    expect(s.data.alerts.filter((a) => !a.read && !(a.readBy ?? []).includes('AD-01'))).toHaveLength(0)
   })
 
   test(`${locale}: an action marks read and opens the item (AL-117 → Noof handed over)`, async ({ page }) => {
@@ -96,7 +96,7 @@ for (const locale of ['ar', 'en']) {
     await page.locator('[data-alert-action="AL-117"]:visible').click()
     await expect(page).toHaveURL(/\/noof\/?\?tab=handed-over/)
     const s = await stored(page)
-    expect(s.data.alerts.find((a) => a.id === 'AL-117').read).toBe(true)
+    expect(s.data.alerts.find((a) => a.id === 'AL-117').readBy).toContain('AD-01')
   })
 
   test(`${locale}: AL-112 resend → Invite toast with the real invitee`, async ({ page }) => {
@@ -119,5 +119,19 @@ for (const locale of ['ar', 'en']) {
     await expect(page.locator('[data-alert="AL-118"]:visible')).toHaveCount(0)
     await page.goto(`${locale}/alerts/?tab=action&as=marketing`, { waitUntil: 'networkidle' })
     await expect(page.locator('[data-slot="alerts-empty"]:visible')).toContainText(c.actionEmpty)
+  })
+
+  test(`${locale}: the header bell dot follows My alerts — role-filtered and read per admin`, async ({ page }) => {
+    const dot = () => page.locator('[data-tour="notifications-bell"]:visible span.bg-destructive')
+    await page.goto(`${locale}/alerts/`, { waitUntil: 'networkidle' })
+    await expect(dot()).toHaveCount(1)
+    await page.goto(`${locale}/alerts/?as=marketing`, { waitUntil: 'networkidle' })
+    await expect(dot()).toHaveCount(0) // marketing sees no alerts → no dot
+    await page.goto(`${locale}/alerts/?as=me`, { waitUntil: 'networkidle' })
+    await page.locator('[data-tour="page-secondary"]:visible').first().click() // «علّم الكل مقروء» as Reem
+    await expect(dot()).toHaveCount(0)
+    await page.goto(`${locale}/alerts/?tab=unread&as=financeManager`, { waitUntil: 'networkidle' })
+    await expect(page.locator('[data-slot="alerts-page"] [data-read="false"]:visible').first()).toBeVisible() // Hind's reads are her own
+    await expect(dot()).toHaveCount(1)
   })
 }

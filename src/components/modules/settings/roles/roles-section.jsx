@@ -35,6 +35,8 @@ import { useTeamAccess, useTeamText } from '../team/text'
 
 /** The full matrix: the store's cells with the edits on top. */
 const merge = (base, edits) => Object.fromEntries(ADMIN_AREAS.map((a) => [a.key, Object.fromEntries(ROLES.map((r) => [r, edits[a.key]?.[r] ?? base[a.key]?.[r] ?? 'none']))]))
+const NO_ADMINS = []
+const adminsOf = (s) => s.data.admins ?? NO_ADMINS
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 
 export function RolesSection({ section = 'roles', sections }) {
@@ -43,7 +45,8 @@ export function RolesSection({ section = 'roles', sections }) {
   const x = useTeamText()
   const access = useTeamAccess()
   const hydrated = useHydrated()
-  const state = useStore()
+  // matrixDiffSummary reads data.admins only: subscribe to that, not to every store write.
+  const admins = useStore(adminsOf)
   const stored = access.matrix
   const [edits, setEdits] = React.useState({})
   const [confirming, setConfirming] = React.useState(false)
@@ -75,7 +78,7 @@ export function RolesSection({ section = 'roles', sections }) {
     primary: { label: tp('saveChanges'), icon: 'tick-circle', onClick: () => setConfirming(true), disabled: !diff.length, disabledReason: access.reason('roles.matrix') ?? undefined },
   }
 
-  const summary = diff.length ? matrixDiffSummary(state, diff) : null
+  const summary = diff.length ? matrixDiffSummary({ data: { admins } }, diff) : null
   const change = summary ? summary.clauses.map((c) => x.pick(c)).join(x.locale === 'ar' ? '، ' : '; ') : ''
 
   return (

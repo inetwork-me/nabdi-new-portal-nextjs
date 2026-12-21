@@ -80,6 +80,16 @@ for (const locale of ['ar', 'en']) {
     await expect(root.locator('[data-slot="help-most-read"] [data-article]')).toHaveCount(5)
     await expect(root.locator('[data-slot="help-support"]')).toContainText(c.support)
     await expect(root.locator('[data-slot="help-tour"]')).toContainText(c.tour)
+    // The drawn row (Most read · Support) is equal height with no stretched blank: the support card is no taller than
+    // the most-read card; the tour strip sits under the row, not inside it.
+    const most = await root.locator('[data-slot="help-most-read"]').boundingBox()
+    const support = await root.locator('[data-slot="help-support"]').boundingBox()
+    const tour = await root.locator('[data-slot="help-tour"]').boundingBox()
+    if ((page.viewportSize()?.width ?? 0) >= 1024) expect(Math.abs(support.height - most.height)).toBeLessThan(2)
+    expect(tour.y).toBeGreaterThan(Math.max(most.y + most.height, support.y + support.height) - 1)
+    // «ابدأ الجولة» navigates to the Wave 10 stub.
+    await root.locator('[data-slot="help-tour"] a').click()
+    await expect(page).toHaveURL(/\/help\/?\?tour=start/)
   })
 
   test(`${locale}: article sheet — open from «اقرأ», content, close by button, Escape and «إيه»`, async ({ page }) => {

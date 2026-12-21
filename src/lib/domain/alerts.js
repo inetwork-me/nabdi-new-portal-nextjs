@@ -3,7 +3,8 @@
 // an alert stops needing action as soon as its condition is gone (isResolved). Builder C adds the apply* flows (mark
 // read, mark all read — the toast counts what it actually marked, «4 تنبيهات» at load — and the delivery switches).
 //   groups    Hijri calendar day of `at` vs today: «اليوم» · «أمس» · «أقدم» / Today · Yesterday · Earlier, newest first.
-//   tabs      all · unread (!read) · action (needsAction && !resolved).
+//   tabs      all · unread (not read by the viewing admin) · action (needsAction && !resolved).
+//   read      per admin: `readBy: [adminId]` (a seeded `read: true` = read before the demo, for everyone).
 //   roles     each admin sees alerts addressed to them (`to`) or, without `to`, from a module they can open.
 import { DEMO_TODAY, addDays } from '@/lib/dates'
 import { write, logEvent } from '@/lib/store/store'
@@ -109,10 +110,14 @@ export function visibleAlerts(state, { role = 'super', selfId = state.session?.u
   })
 }
 
+/** Has this admin read the alert? Seeded `read: true` = read by everyone; marks made in the demo are per admin. */
+export const isReadBy = (alert, adminId) => alert?.read === true || (Array.isArray(alert?.readBy) && alert.readBy.includes(adminId))
+
 /** Rows of a tab (all · unread · action), newest first. */
 export function alertsForTab(state, tab = 'all', opts = {}) {
   const list = visibleAlerts(state, opts)
-  if (tab === 'unread') return list.filter((a) => !a.read)
+  const selfId = opts.selfId ?? state.session?.userId
+  if (tab === 'unread') return list.filter((a) => !isReadBy(a, selfId))
   if (tab === 'action') return list.filter((a) => needsActionNow(state, a))
   return list
 }
@@ -145,6 +150,12 @@ export const viewerOf = (state) => {
   return { role: who?.role ?? 'super', selfId: who?.id ?? state.session?.userId }
 }
 
+/** Reads are per admin («تنبيهاتي» is mine): add the admin to the alert's readBy. */
+function markReadBy(alert, adminId) {
+  if (isReadBy(alert, adminId)) return
+  alert.readBy = [...(alert.readBy ?? []), adminId]
+}
+
 /** Mark one alert read (clicking its action does this too). → the alert | null (not visible to the admin / no right). */
 export function applyMarkRead(draft, { id } = {}) {
   const who = actor(draft, 'alerts.read')
@@ -152,7 +163,7 @@ export function applyMarkRead(draft, { id } = {}) {
   const alert = visibleAlerts(draft, viewerOf(draft)).find((a) => a.id === id)
   if (!alert) return null
   const row = draft.data.alerts.find((a) => a.id === id)
-  if (!row.read) row.read = true
+  markReadBy(row, who.id)
   return row
 }
 
@@ -161,7 +172,7 @@ export function applyMarkAllRead(draft) {
   const who = actor(draft, 'alerts.read')
   if (!who) return null
   const ids = unreadIds(draft, viewerOf(draft))
-  for (const a of draft.data.alerts) if (ids.includes(a.id)) a.read = true
+  for (const a of draft.data.alerts) if (ids.includes(a.id)) markReadBy(a, who.id)
   if (ids.length) logEvent(draft, { type: 'alertsRead', ids })
   return { count: ids.length, ids }
 }

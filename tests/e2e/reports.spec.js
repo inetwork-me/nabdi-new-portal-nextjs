@@ -17,7 +17,8 @@ const COPY = {
     period1448: 'من 1 محرم إلى 8 رجب 1448 · 16 يونيو إلى 17 ديسمبر 2026',
     period1447: 'من 1 محرم إلى 29 ذو الحجة 1447 · 26 يونيو 2025 إلى 15 يونيو 2026',
     periodCustom: 'من 1 محرم إلى 30 صفر 1446 · 7 يوليو إلى 3 سبتمبر 2024',
-    stats: ['96,480', '38,640,200', '3,512,400', '186'],
+    stats: ['96,480', '38,640,200 ر.س', '3,512,400 ر.س', '186'],
+    orderValueLabel: 'قيمة الطلبات',
     stats1447: ['142,300', '51,920,400', '4,718,600', '141'],
     pharmacy: 'منها 21,350 طلب صيدلية',
     cities: 'في 14 مدينة',
@@ -38,8 +39,9 @@ const COPY = {
     period1448: '1 Muharram to 8 Rajab 1448 · 16 June to 17 December 2026',
     period1447: '1 Muharram to 29 Dhu al-Hijjah 1447 · 26 June 2025 to 15 June 2026',
     periodCustom: '1 Muharram to 30 Safar 1446 · 7 July to 3 September 2024',
-    stats: ['96,480', 'SAR 38,640,200', 'SAR 3,512,400', '186'],
-    stats1447: ['142,300', 'SAR 51,920,400', 'SAR 4,718,600', '141'],
+    stats: ['96,480', '38,640,200', 'SAR 3,512,400', '186'], // EN 1042:2136: «Order value (SAR)» + a bare number
+    orderValueLabel: 'Order value (SAR)',
+    stats1447: ['142,300', '51,920,400', 'SAR 4,718,600', '141'],
     pharmacy: 'Incl. 21,350 pharmacy orders',
     cities: 'In 14 cities',
     privacy: 'Reports never hold patients’ personal details, only counts and totals.',
@@ -75,6 +77,24 @@ for (const locale of ['ar', 'en']) {
     for (const [i, key] of STATS.entries()) await expect(root.locator(`[data-stat="${key}"]`)).toContainText(c.stats[i])
     await expect(root.locator('[data-stat="bookingsAndOrders"]')).toContainText(c.pharmacy)
     await expect(root.locator('[data-stat="activeProviders"]')).toContainText(c.cities)
+    await expect(root.locator('[data-stat="orderValue"]')).toContainText(c.orderValueLabel)
+    // Money never wraps: each stat value is one line (B 1040:1046 / EN 1042:2136).
+    for (const key of STATS) {
+      const lines = await root.locator(`[data-stat="${key}"] .type-h2`).evaluate((el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)))
+      expect(lines, key).toBe(1)
+    }
+    // Body reading order: the wide card first in each row (month · type, city · quality, ready-made · top).
+    const box = async (sel) => root.locator(sel).first().boundingBox()
+    const ready = await box('[data-card="ready"]')
+    const top = await box('[data-card="top"]')
+    if ((page.viewportSize()?.width ?? 0) >= 1024) {
+      expect(ready.width).toBeGreaterThan(top.width)
+      expect(ready.y).toBe(top.y)
+      if (locale === 'ar') expect(ready.x).toBeGreaterThan(top.x)
+      else expect(ready.x).toBeLessThan(top.x)
+    } else {
+      expect(ready.y).toBeLessThan(top.y)
+    }
     await expect(root.locator('[data-card="ready"] [data-report]')).toHaveCount(6)
     await expect(root.locator('[data-card="top"] [data-provider]')).toHaveCount(5)
     await expect(root.locator('[data-slot="reports-privacy"]')).toContainText(c.privacy)

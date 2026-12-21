@@ -116,7 +116,7 @@ describe('pause (51:9805 → toast 51:10508) / restore', () => {
     expect(ticket('NB-T-2304').detail.events.at(-1)).toMatchObject({ type: 'reassigned', from: 'AD-07', to: 'AD-03', reason: 'adminPaused' })
     expect(ticket('NB-T-2231').ownerId).toBe('AD-07') // resolved stays
     expect(admin('AD-07')).toMatchObject({ status: 'paused', pausedBy: 'AD-01', pauseReason: { key: 'leave' }, sessions: [], online: false })
-    expect(audit(res.auditId)).toMatchObject({ kind: 'status', action: 'admin.pause', reason: { ar: 'إجازة طويلة' } })
+    expect(audit(res.auditId)).toMatchObject({ kind: 'team', action: 'admin.pause', reason: { ar: 'إجازة طويلة' } })
     expect(T.teamStats(getState())).toMatchObject({ paused: 2, online: 3 })
   })
   it('pausing the team lead hands her tickets to the acting admin', () => {
@@ -194,5 +194,18 @@ describe('roles matrix save (51:9881 → toast 51:10530)', () => {
     expect(T.saveRoleMatrix({ next: l })).toBeNull()
     asRole('auditor')
     expect(T.saveRoleMatrix({ next: marketingReports() })).toBeNull()
+  })
+})
+
+describe('768 card order (A 48:7937)', () => {
+  it('the first 4 cards cover every state, yourself after the others', async () => {
+    const T = await import('@/lib/domain/settings-team')
+    const { getState: gs } = await import('@/lib/store/store')
+    const rows = gs().data.admins
+    const order = T.teamCardOrder(rows, 'AD-01', 4)
+    expect(order.slice(0, 4).map((a) => T.adminStatus(a))).toEqual(['active', 'active', 'invited', 'paused'])
+    expect(order.slice(0, 4).map((a) => a.id)).not.toContain('AD-01')
+    expect(order).toHaveLength(rows.length)
+    expect(new Set(order.map((a) => a.id)).size).toBe(rows.length)
   })
 })

@@ -1,8 +1,8 @@
 // Settings › Audit log + audit entry (Wave 9 builder B; WAVE9_MAP §2.3, §3.1, §8.3, §12.3, §15, lead decisions 1–2),
 // AR + EN, 1440 + 768: count «9 تغييرات من 210» at load (30 days back from 8 Rajab; total 208 + entries ≥ AU-20871),
 // type badges, meta line, search → no results (48:8267) → «امسح الفلاتر»; Export → CSV toast «جهّزنا الملف» + its own
-// entry (count / total +1); entry page for a seeded entry (AU-20884) and for the drawn AU-20917 (made by the provider
-// commission flow — injected here in the flow's shape): alert sentence, rows, who and when, timeline, target button
+// entry (count / total +1); entry page for a seeded entry (AU-20884) and for the drawn AU-20917 (made by running the
+// real Taiba commission flow, then list row + count, entry page and the AL-113 alert link): alert sentence, rows, who and when, timeline, target button
 // «افتح ملف المزود» → PR-0009; ?as=financeManager (Audit log only, export open) and ?as=auditor (export open).
 // Runs against the static build (serve:pages, playwright.config.mjs) at 1440 and 768: `:visible` filters only.
 import { test, expect } from '@playwright/test'
@@ -13,38 +13,16 @@ const isWide = (page) => (page.viewportSize()?.width ?? 1440) >= 1024
 const log = (page) => page.locator('[data-slot="audit-log"]:visible').first()
 const rowOf = (page, id) => page.locator(`tr:has-text("${id}"):visible, [data-row="${id}"]:visible`).first()
 
-/** AU-20917 as the provider commission flow writes it (providers.js applyCommissionChange, DRAWN_CHANGE). */
-const AU_20917 = {
-  id: 'AU-20917',
-  at: '2026-12-16T14:14:00+03:00',
-  area: 'commissions',
-  section: 'providers',
-  kind: 'commission',
-  action: 'commission.change',
-  change: { ar: 'عمولة مستشفى طيبة من 10% إلى 9%', en: 'Taiba Hospital commission from 10% to 9%' },
-  target: { type: 'provider', id: 'PR-0009', name: { ar: 'مستشفى طيبة', en: 'Taiba Hospital' }, item: 'bookings' },
-  before: { ar: '10%', en: '10%' },
-  after: { ar: '9%', en: '9%' },
-  appliesFrom: '2027-01-09',
-  appliesTo: { ar: 'المدفوعات الجديدة بس', en: 'New payments only' },
-  reason: { ar: 'تجديد العقد بعد مراجعة الأداء', en: 'Contract renewal after a performance review' },
-  href: '/providers/PR-0009?tab=contract',
-  by: { id: 'AD-05', name: { ar: 'هند السالم', en: 'Hind Al-Salem' }, role: 'financeManager' },
-  device: { ar: 'Chrome على Windows · الرياض', en: 'Chrome on Windows · Riyadh' },
-  ip: '10.0.•••.24',
-  timeline: [
-    { text: { ar: 'أكّدته هند السالم', en: 'Confirmed by Hind Al-Salem' }, at: '2026-12-16T14:14:00+03:00' },
-    { text: { ar: 'انرسل للمزود بالإيميل وبوابة المزود', en: 'Sent to the provider by email and in the provider portal' }, at: '2026-12-16T14:15:00+03:00' },
-    { text: { ar: 'يبدأ التطبيق', en: 'Takes effect' }, at: '2027-01-09T00:00:00+03:00' },
-  ],
-}
-
-async function injectEntry(page, entry) {
-  await page.evaluate((e) => {
-    const doc = JSON.parse(localStorage.getItem('nabdi-admin:v1'))
-    doc.data.audit.unshift(e)
-    localStorage.setItem('nabdi-admin:v1', JSON.stringify(doc))
-  }, entry)
+/**
+ * The real Taiba commission flow (Wave 2, providers.js applyCommissionChange): Edit commission → Review → Confirm with
+ * the drawn values (bookings 10% → 9% from 1 Shaaban 1448) writes AU-20917 + AL-113. Run as the super admin (Reem).
+ */
+async function runTaibaCommission(page, locale, c) {
+  await page.goto(`${locale}/providers/PR-0009/?tab=contract`, { waitUntil: 'networkidle' })
+  await page.locator('[data-tour="provider-edit-commission"]:visible').first().click()
+  await page.getByRole('button', { name: c.review }).click()
+  await page.getByRole('button', { name: c.confirm }).click()
+  await expect(toast(page, c.savedToast)).toBeVisible()
 }
 
 const COPY = {
@@ -64,11 +42,19 @@ const COPY = {
     exportLabel: 'صدّر',
     exportToast: 'جهّزنا الملف',
     file: 'audit-1448-07-08.csv',
+    review: 'راجع التغيير',
+    confirm: 'أكّد التغيير',
+    savedToast: 'حفظنا العمولة الجديدة',
+    commission: 'عمولة',
+    countAfterTaiba: '10 تغييرات من 211',
+    taibaChange: 'عمولة مستشفى طيبة من 10% إلى 9%',
+    viewChange: 'شوف التغيير',
     alert: 'التغيير ينطبق على المدفوعات الجديدة بس من 1 شعبان 1448. المدفوعات اللي قبلها تبقى على 10%.',
     item: 'عمولة مستشفى طيبة',
     appliesFrom: '1 شعبان 1448 · 9 يناير 2027',
-    reason: 'تجديد العقد بعد مراجعة الأداء',
-    by: 'هند السالم · المدير المالي',
+    reason: 'تخفيض متفق عليه مقابل زيادة الحجوزات في فرع الشوقية.',
+    by: 'ريم الحربي · مشرفة عامة',
+    confirmedBy: 'أكّدته ريم الحربي',
     time: 'الأربعاء 7 رجب 1448 · 2:14 م',
     device: 'Chrome على Windows · الرياض',
     activity: 'السجل',
@@ -93,11 +79,19 @@ const COPY = {
     exportLabel: 'Export',
     exportToast: 'File ready',
     file: 'audit-1448-07-08.csv',
+    review: 'Review change',
+    confirm: 'Confirm change',
+    savedToast: 'New commission saved',
+    commission: 'Commission',
+    countAfterTaiba: '10 of 211 changes',
+    taibaChange: 'Taiba Hospital commission from 10% to 9%',
+    viewChange: 'View change',
     alert: 'The change applies to new payments only from 1 Shaaban 1448. Earlier payments stay at 10%.',
     item: 'Taiba Hospital commission',
     appliesFrom: '1 Shaaban 1448 · 9 Jan 2027',
-    reason: 'Contract renewal after a performance review',
-    by: 'Hind Al-Salem · Finance manager',
+    reason: 'Agreed reduction in return for more bookings at the Al Shawqiyah branch.',
+    by: 'Reem Al-Harbi · Super admin',
+    confirmedBy: 'Confirmed by Reem Al-Harbi',
     time: 'Wed 7 Rajab 1448 · 2:14 pm',
     device: 'Chrome on Windows · Riyadh',
     activity: 'Activity',
@@ -159,9 +153,17 @@ for (const locale of ['ar', 'en']) {
     expect(state.data.audit[0]).toMatchObject({ id: 'AU-20932', action: 'audit.export', section: 'audit', kind: 'export', file: c.file, rows: 9 })
   })
 
-  test(`${locale}: AU-20917 entry — alert, change, who and when, activity, «افتح ملف المزود»`, async ({ page }) => {
+  test(`${locale}: real Taiba commission flow → AU-20917 in the list, its entry, and the AL-113 alert link`, async ({ page }) => {
+    await runTaibaCommission(page, locale, c)
+    // The list: the new row with the «عمولة» badge, the count and the total +1.
     await page.goto(`${locale}/settings/audit/`, { waitUntil: 'networkidle' })
-    await injectEntry(page, AU_20917)
+    await expect(log(page).getByTestId('audit-count').first()).toHaveText(c.countAfterTaiba)
+    const row = rowOf(page, 'AU-20917')
+    await expect(row).toContainText(c.taibaChange)
+    await expect(row.locator('[data-slot="audit-type"]')).toHaveText(c.commission)
+    await expect(row.locator('[data-slot="audit-type"]')).toHaveAttribute('data-kind', 'commission')
+
+    // The entry page, with what the flow actually wrote.
     await page.goto(`${locale}/settings/audit/AU-20917/`, { waitUntil: 'networkidle' })
     const entry = page.locator('[data-slot="audit-entry"]:visible').first()
     await expect(entry).toHaveAttribute('data-entry', 'AU-20917')
@@ -169,18 +171,26 @@ for (const locale of ['ar', 'en']) {
     const change = entry.locator('[data-slot="audit-entry-change"]')
     for (const v of [c.item, '10%', '9%', c.appliesFrom, c.reason]) await expect(change).toContainText(v)
     const who = entry.locator('[data-slot="audit-entry-who"]')
-    for (const v of [c.by, c.time, c.device, '10.0.•••.24']) await expect(who).toContainText(v)
+    for (const v of [c.by, c.time]) await expect(who).toContainText(v)
     const activity = entry.locator('[data-slot="audit-entry-activity"]')
     await expect(activity).toContainText(c.activity)
+    await expect(activity).toContainText(c.confirmedBy)
     await expect(activity.locator('li[data-state="done"]')).toHaveCount(2)
     await expect(activity.locator('li[data-state="future"]')).toContainText(c.takesEffect)
     // Target button (secondary slot; below 1024 it stays a full button — no primary on this page).
     const target = page.locator('[data-tour="page-secondary"]:visible').first()
     await expect(target).toHaveText(c.openProvider)
     await expect(target).toHaveAttribute('href', /\/providers\/PR-0009\/?\?tab=contract$/)
-    // Crumb «سجل التدقيق» → the list.
     // ≥ 1024 the active side-nav item; below, the DS Select (role combobox, not a native <select>).
     await expect(page.locator('[data-slot="section-nav-item"][data-active="true"]:visible, [data-slot="section-nav"] [role="combobox"]:visible').first()).toBeVisible()
+
+    // My alerts: AL-113 «شوف التغيير» lands on the entry.
+    await page.goto(`${locale}/alerts/`, { waitUntil: 'networkidle' })
+    const link = page.locator('[data-alert-action="AL-113"]:visible')
+    await expect(link).toHaveText(c.viewChange)
+    await link.click()
+    await expect(page).toHaveURL(/\/settings\/audit\/AU-20917\/?$/)
+    await expect(page.locator('[data-slot="audit-entry"]:visible').first()).toHaveAttribute('data-entry', 'AU-20917')
   })
 
   test(`${locale}: seeded AU-20884 entry — alert by appliesTo, timeline fallback steps, Noof target`, async ({ page }) => {

@@ -4,7 +4,10 @@
 // and the export names. Builder C adds applyReportExport (audit area reports / report.export, every export logged).
 import { AGGREGATES } from '@/data/seed'
 import { DEMO_TODAY, addDays, formatGregorian, formatHijri, fromHijri, hijriMonthLength, toHijri } from '@/lib/dates'
-import { write, logEvent } from '@/lib/store/store'
+import { getState, write, logEvent } from '@/lib/store/store'
+import { vat, VAT_RATE } from '@/lib/money'
+import { settlementsByWeek, weekTotals, runStatus } from './finance'
+import { COMMISSION_RATES, PAYMENT_FEE_RATE, providerStatement } from './settlement'
 import { can } from './roles'
 import { currentUser } from './session'
 import { addAudit } from './audit'
@@ -211,32 +214,105 @@ export const readyReport = (key) => READY_REPORTS.find((r) => r.key === key) ?? 
 const FORMAT_LABEL = { pdf: 'PDF', excel: 'Excel' }
 
 /**
- * The rows a report file holds — platform counts and totals only, never a patient (privacy note, brief §6). Sections
- * [{ key, rows: [{ key, value, unit: count | money | percent | rating | month }] }]; the page's labels name them.
- *   revenue      order value · revenue · revenue share, value by month
+ * The weekly settlements inside a period (week overlapping [from, to]), oldest first, read from the finance store:
+ * [{ id, weekStart, weekEnd, status (runStatus), totals (weekTotals), wafeqEntry, bankFile, bankRef }]. Provider totals
+ * only — no patient.
+ */
+export function settlementsInPeriod(state, period) {
+  if (!state || !period?.from || !period?.to) return []
+  return settlementsByWeek(state)
+    .filter((st) => st.weekStart <= period.to && (st.weekEnd ?? st.weekStart) >= period.from)
+    .reverse()
+    .map((st) => ({ id: st.id, weekStart: st.weekStart, weekEnd: st.weekEnd, status: runStatus(st), totals: weekTotals(state, st), wafeqEntry: st.wafeqEntry ?? null, bankFile: st.bankFile ?? null, bankRef: st.bankRef ?? null }))
+}
+
+/** A provider's main commission rate from the store (Taiba 10%); centres' default when unknown. */
+const providerRate = (state, providerId) => (state?.data?.providers ?? []).find((p) => p.id === providerId)?.commission ?? COMMISSION_RATES.centre
+
+/**
+ * The rows a report file holds — platform and provider totals only, never a patient (privacy note, brief §6). Sections
+ * [{ key, title?, week?, rows: [{ key, value, unit: count | money | percent | rating | text, rate? }] }]; the page's
+ * labels name them (a section with `title` / `week` is headed by it).
+ *   revenue      order value · revenue · VAT on it · revenue share; per top provider: payments, commission (its rate),
+ *                VAT on commission, payment fees, VAT on fees (providerStatement, half up); value by month
  *   orders       bookings and orders by type and by city
- *   settlements  value and revenue by month (what the weekly settlements paid out from)
+ *   settlements  the period's weekly settlements (finance store): totals, then per week payments, commission + VAT,
+ *                fees + VAT, refunds, net, status, Wafeq entry, bank file and bank reference
  *   refunds      refunded share and the orders it stands for, complaints solved in 48 h
  *   providers    active providers, top 5 (volume · value), average rating · reviews
  *   tickets      complaints solved in 48 h, Noof solved without staff, shipments on time
+ * state: the store (settlements, provider rates); defaults to the live one.
  */
-export function reportSections(reportKey, report) {
+export function reportSections(reportKey, report, state = getState()) {
   if (!report || report.empty) return []
   const st = report.stats
   const q = (k) => report.quality?.find((x) => x.key === k)?.value ?? 0
   const months = { key: 'byMonth', rows: report.valueByMonth.map((m, i) => ({ key: `m${i}`, month: m.month, year: m.year, value: m.value, unit: 'money' })) }
-  const summary = (keys) => ({ key: 'summary', rows: keys.map(([key, value, unit]) => ({ key, value, unit })) })
+  const summary = (keys) => ({ key: 'summary', rows: keys.map(([key, value, unit, rate]) => ({ key, value, unit, ...(rate != null ? { rate } : {}) })) })
   switch (reportKey) {
-    case 'revenue':
-      return [summary([['orderValue', st.orderValue, 'money'], ['revenue', st.revenue, 'money'], ['revenueShare', st.orderValue ? st.revenue / st.orderValue : 0, 'percent']]), months]
+    case 'revenue': {
+      const providers = report.topProviders.map((p) => {
+        const rate = providerRate(state, p.providerId)
+        const s = providerStatement({ gross: p.value, rate })
+        return {
+          key: 'provider',
+          title: p.name,
+          rows: [
+            { key: 'payments', value: s.gross, unit: 'money' },
+            { key: 'commission', value: s.commission, unit: 'money', rate },
+            { key: 'commissionVat', value: s.commissionVat, unit: 'money', rate: VAT_RATE },
+            { key: 'fees', value: s.fees, unit: 'money', rate: PAYMENT_FEE_RATE },
+            { key: 'feesVat', value: s.feesVat, unit: 'money', rate: VAT_RATE },
+          ],
+        }
+      })
+      return [
+        summary([
+          ['orderValue', st.orderValue, 'money'],
+          ['revenue', st.revenue, 'money'],
+          ['revenueVat', vat(st.revenue), 'money', VAT_RATE],
+          ['revenueShare', st.orderValue ? st.revenue / st.orderValue : 0, 'percent'],
+        ]),
+        ...providers,
+        months,
+      ]
+    }
     case 'orders':
       return [
         summary([['bookingsAndOrders', st.bookingsAndOrders, 'count']]),
         { key: 'byType', rows: report.ordersByType.map((r) => ({ key: r.key, value: r.value, unit: 'count' })) },
         { key: 'byCity', rows: report.byCity.map((r) => ({ key: r.city, value: r.value, unit: 'count' })) },
       ]
-    case 'settlements':
-      return [summary([['orderValue', st.orderValue, 'money'], ['revenue', st.revenue, 'money']]), months]
+    case 'settlements': {
+      const weeks = settlementsInPeriod(state, report.period)
+      const sum = (f) => weeks.reduce((n, w) => n + (f(w.totals) ?? 0), 0)
+      return [
+        summary([
+          ['weeks', weeks.length, 'count'],
+          ['payments', sum((t) => t.payments), 'money'],
+          ['commission', sum((t) => t.commission), 'money'],
+          ['commissionVat', sum((t) => t.commissionVat), 'money'],
+          ['net', sum((t) => t.net), 'money'],
+        ]),
+        ...weeks.map((w) => ({
+          key: 'week',
+          week: { id: w.id, from: w.weekStart, to: w.weekEnd },
+          rows: [
+            { key: 'payments', value: w.totals.payments, unit: 'money' },
+            { key: 'commission', value: w.totals.commission, unit: 'money' },
+            { key: 'commissionVat', value: w.totals.commissionVat, unit: 'money' },
+            { key: 'fees', value: w.totals.fees, unit: 'money' },
+            { key: 'feesVat', value: w.totals.feesVat, unit: 'money' },
+            { key: 'refunds', value: w.totals.refunds, unit: 'money' },
+            { key: 'net', value: w.totals.net, unit: 'money' },
+            { key: 'status', value: w.status, unit: 'status' },
+            { key: 'wafeqEntry', value: w.wafeqEntry, unit: 'text' },
+            { key: 'bankFile', value: w.bankFile, unit: 'text' },
+            { key: 'bankRef', value: w.bankRef, unit: 'text' },
+          ],
+        })),
+      ]
+    }
     case 'refunds':
       return [summary([['refunded', q('refunded'), 'percent'], ['refundedOrders', Math.round(q('refunded') * st.bookingsAndOrders), 'count'], ['complaintsSolved48h', q('complaintsSolved48h'), 'percent']])]
     case 'providers':

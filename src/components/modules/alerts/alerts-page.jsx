@@ -26,6 +26,7 @@ import {
   alertHref,
   alertPrefsOf,
   alertsForTab,
+  isReadBy,
   isResolved,
   markAlertRead,
   markAllAlertsRead,
@@ -88,7 +89,7 @@ function AlertsBody({ tab }) {
   const tp = useTranslations('pages.alerts')
   const t = useTranslations('alerts')
   const access = useAccess()
-  const { state, rows, prefs } = useAlertsView(tab)
+  const { state, viewer, rows, prefs } = useAlertsView(tab)
   const markAll = () => {
     const res = markAllAlertsRead()
     if (!res) return notify.error(t('markAll.error'))
@@ -126,7 +127,7 @@ function AlertsBody({ tab }) {
               <GroupCard key={g.key} title={t(`groups.${g.key}`)} data-group={g.key} className="gap-2 md:gap-2">
                 <ListRows>
                   {g.items.map((a) => (
-                    <AlertRow key={a.id} alert={a} resolved={a.needsAction && isResolved(state, a)} />
+                    <AlertRow key={a.id} alert={a} read={isReadBy(a, viewer.selfId)} resolved={a.needsAction && isResolved(state, a)} />
                   ))}
                 </ListRows>
               </GroupCard>
@@ -144,7 +145,7 @@ function AlertsBody({ tab }) {
 
 /* ------------------------------------------------------------------ rows */
 
-function AlertRow({ alert, resolved }) {
+function AlertRow({ alert, read: isRead, resolved }) {
   const t = useTranslations('alerts')
   const locale = useLocale()
   const access = useAccess()
@@ -190,7 +191,7 @@ function AlertRow({ alert, resolved }) {
   return (
     <ListRow
       data-alert={alert.id}
-      data-read={alert.read ? 'true' : 'false'}
+      data-read={isRead ? 'true' : 'false'}
       icon={src?.icon ?? 'notification'}
       tone="primary"
       title={pick(alert.text, locale)}
@@ -200,7 +201,7 @@ function AlertRow({ alert, resolved }) {
       })}
       trailing={
         <>
-          {!alert.read && (
+          {!isRead && (
             <Badge variant="info" tone="soft">
               {t('new')}
             </Badge>

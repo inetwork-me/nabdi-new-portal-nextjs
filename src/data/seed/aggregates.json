@@ -188,7 +188,7 @@
         { "key": "bookingsAndOrders", "value": 96480, "unit": "count", "caption": { "ar": "منها 21,350 طلب صيدلية", "en": "Incl. 21,350 pharmacy orders" } },
         { "key": "orderValue", "value": 3864020000, "unit": "money", "caption": { "ar": "كل اللي دفعه المرضى عبر نبضي", "en": "Everything patients paid through Nabdi" } },
         { "key": "revenue", "value": 351240000, "unit": "money", "caption": { "ar": "العمولات بعد الخصومات والمستردات", "en": "Commission after discounts and refunds" } },
-        { "key": "activeProviders", "value": 186, "unit": "count", "caption": { "ar": "في 14 مدينة", "en": "In 14 cities" } }
+        { "key": "activeProviders", "value": 186, "unit": "count", "cities": 14, "caption": { "ar": "في 14 مدينة", "en": "In 14 cities" } }
       ],
       "ordersByType": [
         { "key": "clinicBookings", "value": 52310 },
@@ -235,7 +235,7 @@
         { "key": "bookingsAndOrders", "value": 142300, "unit": "count", "caption": { "ar": "منها 29,600 طلب صيدلية", "en": "Incl. 29,600 pharmacy orders" } },
         { "key": "orderValue", "value": 5192040000, "unit": "money", "caption": { "ar": "كل اللي دفعه المرضى عبر نبضي", "en": "Everything patients paid through Nabdi" } },
         { "key": "revenue", "value": 471860000, "unit": "money", "caption": { "ar": "العمولات بعد الخصومات والمستردات", "en": "Commission after discounts and refunds" } },
-        { "key": "activeProviders", "value": 141, "unit": "count", "caption": { "ar": "في 11 مدينة", "en": "In 11 cities" } }
+        { "key": "activeProviders", "value": 141, "unit": "count", "cities": 11, "caption": { "ar": "في 11 مدينة", "en": "In 11 cities" } }
       ],
       "ordersByType": [
         { "key": "clinicBookings", "value": 79800 },

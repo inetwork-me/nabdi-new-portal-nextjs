@@ -19,7 +19,7 @@ const ICON_TONE = {
   info: 'bg-info-soft text-info-soft-foreground',
 }
 
-export function StatCard({ label, icon, iconTone = 'primary', value, delta, trend = 'neutral', tone, caption, className, ...props }) {
+export function StatCard({ label, icon, iconTone = 'primary', value, delta, trend = 'neutral', tone, caption, className, valueClassName, ...props }) {
   return (
     <div
       data-slot="stat-card"
@@ -35,7 +35,7 @@ export function StatCard({ label, icon, iconTone = 'primary', value, delta, tren
           </span>
         )}
       </div>
-      <div className="type-h2 tabular-nums text-foreground">
+      <div className={cn('type-h2 tabular-nums text-foreground', valueClassName)}>
         <bdi>{value}</bdi>
       </div>
       {(delta || caption) && (

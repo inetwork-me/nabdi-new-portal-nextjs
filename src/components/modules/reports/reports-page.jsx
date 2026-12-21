@@ -5,14 +5,15 @@
 // Crumb «الرئيسية › التقارير»; tabs row: Segmented «1448 حتى الآن · 1447 · فترة مخصّصة» (1448 / 1447 navigate; «فترة
 // مخصّصة» opens Choose period) + Primary «صدّر التقرير» `export` (report.export; others see it disabled with the role
 // tooltip; 768 = round icon-only). Period line `calendar-2`. Stats 4 × 1 (2 × 2 below 1024). Body rows (reading order,
-// 360 + 736, equal heights): type donut · value by month bars — quality · orders by city — top providers · ready-made
-// reports (PDF / Excel → file + audit + Info toast); privacy Alert at the end. 768: one column in the drawn order.
+// 736 + 360, equal heights): value by month bars · type donut — orders by city · quality — ready-made reports (PDF /
+// Excel → file, then audit + Info toast) · top providers; privacy Alert at the end. 768: one column in the drawn order.
 // States: Loading first (Skeleton cards, then the period — the drawn flow start 1040:3118), custom before launch → Empty
 // «ما فيه بيانات في هالفترة» + «غيّر الفترة», `?state=loading|error` forces those states (error = gap copy).
 import * as React from 'react'
 import { useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { AGGREGATES } from '@/data/seed'
+import { cn } from '@/lib/utils'
 import { Link, useRouter } from '@/i18n/navigation'
 import { useStore } from '@/lib/store/use-store'
 import { useAccess } from '@/lib/domain/session'
@@ -178,7 +179,7 @@ function ReportView({ report, canExport }) {
   const live = useStore((s) => liveCityKeys(s).length)
   const st = report.stats
   const cities =
-    report.sourceYear === '1448' ? live : Number(String(AGGREGATES.reports?.[report.sourceYear]?.stats?.find((s) => s.key === 'activeProviders')?.caption?.en ?? '').match(/\d+/)?.[0] ?? 0)
+    report.sourceYear === '1448' ? live : (AGGREGATES.reports?.[report.sourceYear]?.stats?.find((s) => s.key === 'activeProviders')?.cities ?? 0)
   const stats = [
     {
       key: 'bookingsAndOrders',
@@ -189,7 +190,10 @@ function ReportView({ report, canExport }) {
     {
       key: 'orderValue',
       icon: 'wallet-money',
-      value: x.money(st.orderValue),
+      // As drawn per language: AR «38,640,200 ر.س»; EN 1440 puts the currency in the label ("Order value (SAR)") and
+      // shows a bare number. Money never wraps (valueClassName below).
+      label: t('stats.orderValueCard'),
+      value: x.locale === 'en' ? x.num(Math.round(st.orderValue / 100)) : x.money(st.orderValue),
       caption: t('stats.orderValueCaption'),
     },
     {
@@ -212,19 +216,20 @@ function ReportView({ report, canExport }) {
       <ul className="grid grid-cols-2 gap-6 max-lg:gap-4 max-sm:grid-cols-1 lg:grid-cols-4" data-slot="report-stats">
         {stats.map((s) => (
           <li key={s.key} className="min-w-0">
-            <StatCard data-stat={s.key} label={t(`stats.${s.key}`)} icon={s.icon} value={s.value} caption={s.caption} />
+            <StatCard data-stat={s.key} label={s.label ?? t(`stats.${s.key}`)} icon={s.icon} value={s.value} caption={s.caption} valueClassName="whitespace-nowrap @max-[15rem]:text-xl" className="@container" />
           </li>
         ))}
       </ul>
-      {/* Reading order per row: the 360 card first (right in AR), then the 736 one. Below 1024 one column in the 768
-          frame's order: months · type · city · quality · ready-made · top providers. */}
-      <div className="grid gap-6 max-lg:gap-4 lg:grid-cols-[minmax(0,360fr)_minmax(0,736fr)]">
-        <TypeCard report={report} className="max-lg:order-2" />
-        <MonthCard report={report} className="max-lg:order-1" />
-        <QualityCard report={report} note={byYear} className="max-lg:order-4" />
-        <CityCard report={report} className="max-lg:order-3" />
-        <TopCard report={report} note={byYear} className="max-lg:order-6" />
-        <ReadyCard period={report.period} canExport={canExport} className="max-lg:order-5" />
+      {/* Reading order per row (B 1040:1046 / EN 1042:2136): the wide 736 card first (right in AR, left in EN), then
+          the 360 one — month · type, city · quality, ready-made · top providers. Below 1024 the same DOM order is the 768
+          frame's one column. */}
+      <div className="grid gap-6 max-lg:gap-4 lg:grid-cols-[minmax(0,736fr)_minmax(0,360fr)]">
+        <MonthCard report={report} />
+        <TypeCard report={report} />
+        <CityCard report={report} />
+        <QualityCard report={report} note={byYear} />
+        <ReadyCard period={report.period} canExport={canExport} />
+        <TopCard report={report} note={byYear} />
       </div>
       <Alert variant="info" data-slot="reports-privacy">
         <AlertDescription>{t('privacy')}</AlertDescription>
@@ -324,7 +329,7 @@ function QualityCard({ report, note, className }) {
     { key: 'shipmentsOnTime', value: x.pct(v('shipmentsOnTime')) },
   ].map((r) => ({ ...r, label: t(`quality.${r.key}`) }))
   return (
-    <GroupCard title={t('quality.title')} description={note} data-card="quality" className={`h-full ${className}`}>
+    <GroupCard title={t('quality.title')} description={note} data-card="quality" className={cn('h-full', className)}>
       <InfoRows rows={rows} />
     </GroupCard>
   )
@@ -355,7 +360,7 @@ function TopCard({ report, note, className }) {
   const x = useReportText()
   const { t } = x
   return (
-    <GroupCard title={t('top.title')} description={note ? `${t('top.sub')} · ${note}` : t('top.sub')} data-card="top" className={`h-full gap-2 md:gap-2 ${className}`}>
+    <GroupCard title={t('top.title')} description={note ? `${t('top.sub')} · ${note}` : t('top.sub')} data-card="top" className={cn('h-full gap-2 md:gap-2', className)}>
       <ListRows>
         {report.topProviders.map((p) => (
           <ListRow
@@ -398,7 +403,7 @@ function ReadyCard({ period, canExport, className }) {
   }
   const reason = canExport ? undefined : t('deny.export')
   return (
-    <GroupCard title={t('ready.title')} description={t('ready.sub')} data-card="ready" className={`h-full gap-2 md:gap-2 ${className}`}>
+    <GroupCard title={t('ready.title')} description={t('ready.sub')} data-card="ready" className={cn('h-full gap-2 md:gap-2', className)}>
       <ListRows>
         {READY_REPORTS.map((r) => {
           const title = x.pick(r.title)

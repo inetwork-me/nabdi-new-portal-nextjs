@@ -24,8 +24,8 @@ beforeEach(() => {
 describe('mark read', () => {
   it('one alert: AL-118 read, the unread count drops 4 → 3', () => {
     expect(A.alertCounts(getState(), A.viewerOf(getState())).unread).toBe(4)
-    expect(A.markAlertRead({ id: 'AL-118' })).toMatchObject({ id: 'AL-118', read: true })
-    expect(al('AL-118').read).toBe(true)
+    expect(A.markAlertRead({ id: 'AL-118' })).toMatchObject({ id: 'AL-118', readBy: ['AD-01'] })
+    expect(A.isReadBy(al('AL-118'), 'AD-01')).toBe(true)
     expect(A.alertCounts(getState(), A.viewerOf(getState())).unread).toBe(3)
   })
   it('mark all read: count = 4 at load (not the drawn 7), then 0; a second run marks nothing', () => {
@@ -45,6 +45,30 @@ describe('mark read', () => {
     const res = A.markAllAlertsRead()
     expect(res.ids).not.toContain('AL-118')
     expect(al('AL-118').read).toBe(false)
+    expect(al('AL-118').readBy).toBeUndefined()
+  })
+  it('reads are per admin: Reem marks all read, the finance view (Hind) still has its unread alerts', () => {
+    asRole('financeManager')
+    const before = A.unreadIds(getState(), A.viewerOf(getState()))
+    expect(before.length).toBeGreaterThan(0)
+    asRole(null)
+    A.markAllAlertsRead()
+    expect(A.unreadIds(getState(), A.viewerOf(getState()))).toHaveLength(0)
+    asRole('financeManager')
+    expect(A.unreadIds(getState(), A.viewerOf(getState()))).toEqual(before)
+  })
+})
+
+describe('header bell dot (counts.hasUnread)', () => {
+  it('follows the viewing role: marketing sees no alerts → no dot; super has 4 unread → dot', async () => {
+    const { hasUnread } = await import('@/lib/domain/counts')
+    expect(hasUnread(getState())).toBe(true)
+    asRole('marketing')
+    expect(A.visibleAlerts(getState(), A.viewerOf(getState()))).toHaveLength(0)
+    expect(hasUnread(getState())).toBe(false)
+    asRole(null)
+    A.markAllAlertsRead()
+    expect(hasUnread(getState())).toBe(false)
   })
 })
 

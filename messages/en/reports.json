@@ -4,6 +4,7 @@
   "stats": {
     "bookingsAndOrders": "Bookings and orders",
     "orderValue": "Order value",
+    "orderValueCard": "Order value (SAR)",
     "revenue": "Nabdi revenue",
     "activeProviders": "Active providers",
     "pharmacyCaption": "Incl. {count} pharmacy orders",
@@ -145,7 +146,9 @@
       "byMonth": "Order value by month",
       "byType": "Orders by type",
       "byCity": "Orders by city",
-      "topProviders": "Top providers"
+      "topProviders": "Top providers",
+      "provider": "Provider",
+      "week": "Settlement"
     },
     "rows": {
       "orderValue": "Order value",
@@ -159,7 +162,27 @@
       "avgRating": "Average rating",
       "reviews": "Reviews",
       "noofSolved": "Noof solved without staff",
-      "shipmentsOnTime": "Shipments on time"
+      "shipmentsOnTime": "Shipments on time",
+      "revenueVat": "VAT on Nabdi revenue",
+      "payments": "Completed payments",
+      "commission": "Nabdi commission",
+      "commissionVat": "VAT on commission",
+      "fees": "Payment fees",
+      "feesVat": "VAT on fees",
+      "refunds": "Refunds charged to providers",
+      "net": "Net to providers",
+      "status": "Status",
+      "wafeqEntry": "Wafeq entry",
+      "bankFile": "Bank file",
+      "bankRef": "Bank reference",
+      "weeks": "Weekly settlements"
+    },
+    "status": {
+      "open": "Open",
+      "running": "Running",
+      "waiting": "Waiting for approval",
+      "notPosted": "Not posted",
+      "transferred": "Transferred"
     }
   },
   "deny": {

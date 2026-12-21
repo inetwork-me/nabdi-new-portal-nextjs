@@ -4,6 +4,7 @@
   "stats": {
     "bookingsAndOrders": "الحجوزات والطلبات",
     "orderValue": "قيمة الطلبات",
+    "orderValueCard": "قيمة الطلبات",
     "revenue": "دخل نبضي",
     "activeProviders": "المزودون النشطون",
     "pharmacyCaption": "منها {count} طلب صيدلية",
@@ -145,7 +146,9 @@
       "byMonth": "قيمة الطلبات حسب الشهر",
       "byType": "الطلبات حسب النوع",
       "byCity": "الطلبات حسب المدينة",
-      "topProviders": "أكثر المزودين طلبات"
+      "topProviders": "أكثر المزودين طلبات",
+      "provider": "المزود",
+      "week": "التسوية"
     },
     "rows": {
       "orderValue": "قيمة الطلبات",
@@ -159,7 +162,27 @@
       "avgRating": "متوسط التقييم",
       "reviews": "عدد التقييمات",
       "noofSolved": "نوف حلّها بدون موظف",
-      "shipmentsOnTime": "شحنات وصلت في وقتها"
+      "shipmentsOnTime": "شحنات وصلت في وقتها",
+      "revenueVat": "ضريبة القيمة المضافة على دخل نبضي",
+      "payments": "المدفوعات المكتملة",
+      "commission": "عمولة نبضي",
+      "commissionVat": "ضريبة على العمولة",
+      "fees": "رسوم الدفع",
+      "feesVat": "ضريبة على الرسوم",
+      "refunds": "المبالغ المستردة على المزود",
+      "net": "صافي المزودين",
+      "status": "الحالة",
+      "wafeqEntry": "قيد وافق",
+      "bankFile": "ملف البنك",
+      "bankRef": "مرجع البنك",
+      "weeks": "التسويات الأسبوعية"
+    },
+    "status": {
+      "open": "مفتوحة",
+      "running": "قيد التشغيل",
+      "waiting": "بانتظار الاعتماد",
+      "notPosted": "ما رحّلنا",
+      "transferred": "حوّلناها"
     }
   },
   "deny": {

@@ -133,6 +133,8 @@ for (const locale of ['ar', 'en']) {
     } else {
       const cards = root.locator('[data-slot="team-cards"] li[data-row]')
       await expect(cards).toHaveCount(4)
+      // A 48:7937: Fahad · Sara (active) · Turki (invite pending) · Badr (paused) — every state, Reem (self) not first.
+      expect(await cards.evaluateAll((els) => els.map((e) => e.getAttribute('data-row')))).toEqual(['AD-02', 'AD-07', 'AD-09', 'AD-10'])
       await root.getByRole('button', { name: c.showAll }).click()
       await expect(cards).toHaveCount(10)
     }

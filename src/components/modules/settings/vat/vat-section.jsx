@@ -90,6 +90,8 @@ export function VatSection({ section = 'vat', sections = [] } = {}) {
       <AlertDialog open={confirming} onOpenChange={setConfirming}>
         <AlertDialogContent
           size="confirm"
+          // Turning e-invoicing (phase 2, required by law) off is the risky change → Destructive confirm.
+          tone={diff.some((d) => d.key === 'eInvoicing') && !form.eInvoicing ? 'destructive' : 'default'}
           data-testid="vat-save-confirm"
           onEscapeKeyDown={() => setConfirming(false)}
           onCloseAutoFocus={(e) => {

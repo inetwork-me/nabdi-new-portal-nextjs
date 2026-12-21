@@ -14,7 +14,7 @@ import { useTranslations } from 'next-intl'
 import { usePathname } from '@/i18n/navigation'
 import { PLACEHOLDER } from '@/lib/id-fallback'
 import { useHydrated, useStore } from '@/lib/store/use-store'
-import { ROLE_LABELS } from '@/lib/domain/roles'
+import { roleTitle } from '@/lib/domain/settings-team'
 import { useAccess, useCurrentUser } from '@/lib/domain/session'
 import { auditAlert, auditEntry, auditItem, auditTargetAction, auditTimeline } from '@/lib/domain/audit-log'
 import { canOpenPath } from '@/components/portal/session/access'
@@ -113,7 +113,8 @@ function EntryView({ entry }) {
     entry.reason && { key: 'reason', label: t('reason'), value: x.pick(entry.reason) },
     entry.note && { key: 'note', label: t('note'), value: x.pick(entry.note) },
   ].filter(Boolean)
-  const role = entry.by?.role ? ROLE_LABELS[entry.by.role] : null
+  // «ريم الحربي · مشرفة عامة»: the role title in the actor's gender (A 48:6525 «name · role title»).
+  const role = entry.by?.role ? roleTitle(entry.by.role, entry.by.id) : null
   const who = [
     { key: 'by', label: t('by'), value: role ? t('byRole', { name: x.pick(entry.by?.name), role: x.pick(role) }) : x.pick(entry.by?.name) || '—' },
     { key: 'time', label: t('time'), value: x.stamp(entry.at) },

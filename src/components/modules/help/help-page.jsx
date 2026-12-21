@@ -5,8 +5,9 @@
 // (titles, intros, topics — the titles still to come too; no result → Empty + «تواصل مع الدعم»). 6 topic cards (3 × 2,
 // icon tile · title · sub · «N مقالات») → `?topic=<key>`: the main card lists that topic («{topic} · N مقالات»: the
 // written articles with «اقرأ», the rest «قريب»). Main col 736: «الأكثر قراءة» (5 × «اقرأ» → the article sheet) + the
-// «جولة سريعة» entry (gap — guided tours arrive in Wave 10; the button is a `?tour=start` stub, no tour runs yet).
-// Side 360: «الدعم الفني لنبضي» (stretched to the main column's height).
+// Side 360: «الدعم الفني لنبضي» — the row is exactly the drawn pair (equal heights, as in 50:9042). Below it, full width,
+// the «جولة سريعة» entry (gap — not drawn; guided tours arrive in Wave 10; the button navigates to the `?tour=start`
+// stub). Kept out of the drawn row so it never stretches the support card.
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
@@ -75,10 +76,10 @@ function HelpBody({ topic }) {
       <div className="grid items-stretch gap-6 max-lg:gap-4 lg:grid-cols-[minmax(0,736fr)_minmax(0,360fr)]">
         <div className="flex min-w-0 flex-col gap-6 max-lg:gap-4">
           {q ? <ResultsCard query={q} onRead={setArticle} onContact={openContact} /> : topic ? <TopicCard topic={topic} onRead={setArticle} /> : <MostReadCard onRead={setArticle} />}
-          {!q && <TourCard />}
         </div>
         <SupportCard />
       </div>
+      {!q && <TourCard />}
       <ArticleSheet article={article} onOpenChange={(v) => !v && setArticle(null)} />
       <ContactSupportDialog open={contactOpen} onOpenChange={setContactOpen} />
     </>
@@ -241,20 +242,27 @@ function ResultsCard({ query, onRead, onContact }) {
   )
 }
 
-/** «جولة سريعة» (gap, brief §6j): the entry only — the tours themselves are Wave 10 (`?tour=start` is a stub). */
+/**
+ * «جولة سريعة» (gap, brief §6j): a full-width strip under the drawn row, title + body at the start, the button at the
+ * end (header action slot). The entry only — the tours are Wave 10; the button navigates to `/help?tour=start`.
+ */
 function TourCard() {
   const t = useTranslations('help.tour')
   return (
-    <GroupCard title={t('title')} description={t('body')} data-slot="help-tour" data-tour="help-tour">
-      <div className="flex justify-end">
+    <GroupCard
+      title={t('title')}
+      description={t('body')}
+      data-slot="help-tour"
+      data-tour="help-tour"
+      action={
         <Button variant="outline" asChild className="max-md:h-11">
           <Link href="/help?tour=start" scroll={false}>
             <Icon name="map" size={16} />
             {t('cta')}
           </Link>
         </Button>
-      </div>
-    </GroupCard>
+      }
+    />
   )
 }
 

@@ -1,6 +1,7 @@
 // Sidebar counts, computed from the store (brief §6a): things an admin acts on, never platform totals.
 // Rules per badge: docs/WAVE1_SCHEMA.md. The seed is built so the first load shows Figma's 4 · 1 · 3 · 1 · 3 · 12 · 3.
 import { DEMO_NOW } from '@/lib/clock'
+import { alertsForTab, viewerOf } from './alerts'
 
 /** The counts drawn in the Figma shell (the /ds showcase and a seed check). */
 export const FIGMA_COUNTS = { providers: 4, charities: 1, bookings: 3, finance: 1, shipping: 3, noof: 12, supply: 3 }
@@ -34,5 +35,5 @@ export function navCounts(state) {
   }
 }
 
-/** The header bell's unread dot (My alerts). */
-export const hasUnread = (state) => (state.data.alerts ?? []).some((a) => !a.read)
+/** The header bell's unread dot = My alerts' «غير مقروءة» for the viewing admin (role-filtered, read per admin). */
+export const hasUnread = (state) => alertsForTab(state, 'unread', viewerOf(state)).length > 0
