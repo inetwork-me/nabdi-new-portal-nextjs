@@ -19,7 +19,7 @@
       "earn": "الكسب",
       "earnValue": "{rate} من كل دفعة",
       "pointValue": "قيمة النقطة",
-      "pointValueValue": "نقطة = {sar}",
+      "pointValueValue": "نقطة = {value}",
       "validity": "الصلاحية",
       "validityValue": "{months} من الكسب",
       "liability": "التزام النقاط الحين",
@@ -72,7 +72,7 @@
       "notePlaceholder": "اكتب أي تفاصيل تفيد اللي يراجع السجل (اختياري)",
       "errors": {
         "rate": "اكتب نسبة أكبر من 0 ولين {max}، وبرقمين عشريين بالكثير",
-        "money": "اكتب قيمة بين 0.01 و1 ر.س",
+        "halalas": "اكتب قيمة بين 1 و100 هللة",
         "months": "اختر مدة من القائمة",
         "appliesFrom": "اختر تاريخ بعد أسبوع على الأقل (من {date})",
         "reason": "اختر سبب التغيير",

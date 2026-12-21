@@ -15,6 +15,7 @@ import {
   changeLine,
   changeLog,
   chargeOf,
+  halalasText,
   isDecided,
   newReports,
   pointsLiability,
@@ -161,13 +162,13 @@ function PointsCard({ state, onEdit }) {
   const pct = usePct()
   const p = rulesAt(state).points
   const liability = pointsLiability(state)
-  const money = (h) => x.money(h, true)
+  const halalas = (n) => halalasText(n, x.locale)
   const rows = [
     { key: 'earn', label: t('earn'), value: <RuleValue state={state} rule="points.earnRate" value={t('earnValue', { rate: pct(p.earnRate) })} format={pct} /> },
     {
       key: 'pointValue',
       label: t('pointValue'),
-      value: <RuleValue state={state} rule="points.pointValueHalalas" value={t('pointValueValue', { sar: money(p.pointValueHalalas) })} format={money} />,
+      value: <RuleValue state={state} rule="points.pointValueHalalas" value={t('pointValueValue', { value: halalas(p.pointValueHalalas) })} format={halalas} />,
     },
     { key: 'validity', label: t('validity'), value: <RuleValue state={state} rule="points.validityMonths" value={t('validityValue', { months: x.months(p.validityMonths) })} format={x.months} /> },
     { key: 'liability', label: t('liability'), value: t('liabilityValue', { points: x.num(liability.points), sar: x.money(liability.halalas) }) },

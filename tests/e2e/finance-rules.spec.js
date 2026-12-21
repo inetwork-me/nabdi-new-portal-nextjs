@@ -16,7 +16,7 @@ const COPY = {
     liability: '386,240 نقطة',
     liabilitySar: 'تعادل 19,312 ر.س',
     commission: '151,860 ر.س',
-    pointValue: 'نقطة = 0.05 ر.س',
+    pointValue: 'نقطة = 5 هللات', // B 1017:2544 patched 2026-12-21
     points: 'نقاط الولاء',
     commissions: 'العمولات',
     reportsTitle: 'بلاغات برّا نبضي (من رسائل نوف)',
@@ -49,7 +49,7 @@ const COPY = {
     liability: '386,240 points',
     liabilitySar: 'Worth SAR 19,312',
     commission: 'SAR 151,860',
-    pointValue: '1 point = SAR 0.05',
+    pointValue: '1 point = 5 halalas',
     points: 'Loyalty points',
     commissions: 'Commissions',
     reportsTitle: 'Off-Nabdi reports (from Noof follow-ups)',

@@ -19,7 +19,7 @@
       "earn": "Earn",
       "earnValue": "{rate} of every payment",
       "pointValue": "Point value",
-      "pointValueValue": "1 point = {sar}",
+      "pointValueValue": "1 point = {value}",
       "validity": "Valid for",
       "validityValue": "{months} from earning",
       "liability": "Points liability now",
@@ -72,7 +72,7 @@
       "notePlaceholder": "Add any details for whoever reviews the log (optional)",
       "errors": {
         "rate": "Enter a rate above 0 and up to {max}, with at most 2 decimals",
-        "money": "Enter a value between SAR 0.01 and SAR 1",
+        "halalas": "Enter a value between 1 and 100 halalas",
         "months": "Pick a period from the list",
         "appliesFrom": "Pick a date at least a week ahead (from {date})",
         "reason": "Pick a reason for the change",

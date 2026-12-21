@@ -32,11 +32,14 @@ beforeEach(() => {
 })
 
 describe('points', () => {
-  it('1 point = 5 halalas («نقطة = 0.05 ر.س»); liability 386,240 points = 19,312 SAR', () => {
+  it('1 point = 5 halalas («نقطة = 5 هللات», B 1017:2544 patched 2026-12-21); liability 386,240 points = 19,312 SAR', () => {
     expect(POINT_VALUE_HALALAS).toBe(5)
     expect(R.rulesAt(getState()).points.pointValueHalalas).toBe(5)
     expect(pointsValue(1)).toBe(5)
-    expect(R.valueText('points.pointValueHalalas', 5)).toEqual({ ar: '0.05 ر.س', en: 'SAR 0.05' })
+    expect(R.valueText('points.pointValueHalalas', 5)).toEqual({ ar: '5 هللات', en: '5 halalas' })
+    expect(R.valueText('points.pointValueHalalas', 1)).toEqual({ ar: '1 هللة', en: '1 halala' })
+    expect(R.valueText('points.pointValueHalalas', 12)).toEqual({ ar: '12 هللة', en: '12 halalas' })
+    expect(R.changeLine({ rule: 'points.pointValueHalalas', before: 5, after: 6 })).toEqual({ ar: 'قيمة النقطة من 5 إلى 6 هللات', en: 'Point value 5 → 6 halalas' })
     expect(R.pointsLiability(getState())).toMatchObject({ points: 386240, halalas: SAR(19312), holders: 41280 })
   })
 

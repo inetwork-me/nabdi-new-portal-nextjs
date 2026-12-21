@@ -20,6 +20,7 @@ import {
   changeRules,
   changesOf,
   confirmTitle,
+  halalasText,
   minAppliesFrom,
   pendingChanges,
   pointsImpact,
@@ -29,7 +30,6 @@ import {
 import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 import { notify } from '@/components/nabdi/notify'
-import { CurrencyInput } from '@/components/nabdi/currency-input'
 import { DateField } from '@/components/nabdi/date-field'
 import {
   ResponsiveDialog,
@@ -65,6 +65,34 @@ function cleanDecimal(raw) {
   return i < 0 ? d : d.slice(0, i + 1) + d.slice(i + 1).replace(/\./g, '')
 }
 
+/**
+ * DS Input Group · halalas («5 هللات», B 1022:6987 / EN 1024:19722 patched 2026-12-21): whole halalas, the unit word right
+ * after the digits at the start side (like the Percent field).
+ */
+function HalalasInput({ id, value, onChange, invalid, describedBy }) {
+  const locale = useLocale()
+  const n = Number(value)
+  const unit = halalasText(Number.isFinite(n) && value !== '' ? n : 5, locale).replace(/^\S+ /, '')
+  return (
+    <InputGroup className="cursor-text justify-start gap-0" onClick={(e) => e.currentTarget.querySelector('input')?.focus()}>
+      <InputGroupInput
+        id={id}
+        inputMode="numeric"
+        autoComplete="off"
+        value={value}
+        onChange={(e) => onChange(String(e.target.value ?? '').replace(/\D/g, ''))}
+        aria-invalid={invalid || undefined}
+        aria-describedby={describedBy}
+        style={{ width: `${Math.max(1, String(value ?? '').length)}ch` }}
+        className="flex-none tabular-nums"
+      />
+      <InputGroupAddon align="inline-end" className="ps-1 text-foreground">
+        {unit}
+      </InputGroupAddon>
+    </InputGroup>
+  )
+}
+
 /** DS Input Group · Percent («‪3%‬»: the % right after the digits, an LTR island at the start side). */
 function PercentInput({ id, value, onChange, invalid, describedBy }) {
   const locale = useLocale()
@@ -92,9 +120,9 @@ function PercentInput({ id, value, onChange, invalid, describedBy }) {
   )
 }
 
-/** Form strings → domain values (rates as fractions, money in halalas, months). Empty / junk → NaN (range error). */
+/** Form strings → domain values (rates as fractions, whole halalas, months). Empty / junk → NaN (range error). */
 const toRate = (s) => (String(s).trim() === '' ? NaN : Number((Number(s) / 100).toFixed(6)))
-const toHalalas = (s) => (String(s).trim() === '' ? NaN : Math.round(Number(s) * 100))
+const toHalalas = (s) => (String(s).trim() === '' ? NaN : Number(s))
 const toMonths = (s) => (String(s).trim() === '' ? NaN : Number(s))
 
 /** The drawn sample values (B 1022:6987 earn 3% → lead example 2.5% so the drawn «≈ 8,200» holds; 1022:7182 add-on 6%). */
@@ -105,7 +133,7 @@ const GROUPS = {
     ns: 'editPoints',
     fields: [
       { key: 'earnRate', kind: 'rate', label: 'earn' },
-      { key: 'pointValueHalalas', kind: 'money', label: 'pointValue' },
+      { key: 'pointValueHalalas', kind: 'halalas', label: 'pointValue' },
       { key: 'validityMonths', kind: 'months', label: 'validity', option: 'validityOption', wide: true },
     ],
   },
@@ -121,8 +149,8 @@ const GROUPS = {
   },
 }
 
-const asString = (kind, v) => (kind === 'rate' ? pctNumber(v) : kind === 'money' ? (v / 100).toFixed(2) : String(v))
-const toValue = (kind, s) => (kind === 'rate' ? toRate(s) : kind === 'money' ? toHalalas(s) : toMonths(s))
+const asString = (kind, v) => (kind === 'rate' ? pctNumber(v) : kind === 'halalas' ? String(v) : String(v))
+const toValue = (kind, s) => (kind === 'rate' ? toRate(s) : kind === 'halalas' ? toHalalas(s) : toMonths(s))
 
 /**
  * RuleChangeFlow: group 'points' | 'commissions'. open / onOpenChange drive edit → confirm. drawn: prefill the Figma
@@ -196,7 +224,7 @@ export function RuleChangeFlow({ group, open, onOpenChange }) {
   const nowHint = (f) => {
     const v = toValue(f.kind, form.values[f.key])
     if (!Number.isFinite(v) || v === current?.[f.key] || f.kind === 'months') return null
-    const shown = f.kind === 'rate' ? x.pct(current[f.key]) : x.money(current[f.key], true)
+    const shown = f.kind === 'rate' ? x.pct(current[f.key]) : halalasText(current[f.key], x.locale)
     return t('form.now', { value: shown })
   }
 
@@ -206,8 +234,8 @@ export function RuleChangeFlow({ group, open, onOpenChange }) {
     const hintId = hint ? `${id}-hint` : undefined
     let control
     if (f.kind === 'rate') control = <PercentInput id={id} value={form.values[f.key]} onChange={setValue(f.key)} invalid={Boolean(show(f.key))} describedBy={hintId} />
-    else if (f.kind === 'money')
-      control = <CurrencyInput id={id} value={form.values[f.key]} onChange={(e) => setValue(f.key)(cleanDecimal(e.target.value))} aria-invalid={show(f.key) ? true : undefined} />
+    else if (f.kind === 'halalas')
+      control = <HalalasInput id={id} value={form.values[f.key]} onChange={setValue(f.key)} invalid={Boolean(show(f.key))} describedBy={hintId} />
     else
       control = (
         <Select value={form.values[f.key]} onValueChange={setValue(f.key)}>

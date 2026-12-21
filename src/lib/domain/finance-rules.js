@@ -34,10 +34,10 @@ const PDF = '‬'
 export const POINT_FIELDS = ['earnRate', 'pointValueHalalas', 'validityMonths']
 export const COMMISSION_FIELDS = ['centre', 'pharmacy', 'firstBooking', 'addOn', 'referralMonths']
 export const GROUP_FIELDS = { points: POINT_FIELDS, commissions: COMMISSION_FIELDS }
-/** Field kinds: rate (fraction, shown as %), money (halalas), months (whole months). */
+/** Field kinds: rate (fraction, shown as %), halalas (whole halalas, «5 هللات»: B 1017:2544 patched 2026-12-21), months. */
 export const FIELD_KIND = {
   'points.earnRate': 'rate',
-  'points.pointValueHalalas': 'money',
+  'points.pointValueHalalas': 'halalas',
   'points.validityMonths': 'months',
   'commissions.centre': 'rate',
   'commissions.pharmacy': 'rate',
@@ -166,21 +166,22 @@ const pctNumber = (rate) => String(Math.round(Number(rate) * 10000) / 100)
 export const ratePercent = (rate, locale = 'ar') => (locale === 'ar' ? `${LRE}${pctNumber(rate)}%${PDF}` : `${pctNumber(rate)}%`)
 /** Arabic months word: 3–10 «شهور», otherwise «شهر» (drawn «6 شهور», «12 شهر»). */
 export const arMonths = (n) => (n >= 3 && n <= 10 ? 'شهور' : 'شهر')
-const sarAr = (h) => `${formatAmount(h, { decimals: true })} ر.س`
-const sarEn = (h) => `SAR ${formatAmount(h, { decimals: true })}`
+/** Arabic halalas word, same rule as months: 3–10 «هللات», otherwise «هللة» (drawn «5 هللات»). */
+export const arHalalas = (n) => (n >= 3 && n <= 10 ? 'هللات' : 'هللة')
+/** «5 هللات» / "5 halalas" (Finance › Points & commissions, Edit points; B 1017:2544 / 1022:6987 patched 2026-12-21). */
+export const halalasText = (n, locale = 'ar') => (locale === 'ar' ? `${n} ${arHalalas(n)}` : `${n} ${n === 1 ? 'halala' : 'halalas'}`)
 
-/** A rule value → { ar, en } in full («‪5%‬», «12 شهر», «0.05 ر.س»). */
+/** A rule value → { ar, en } in full («‪5%‬», «12 شهر», «5 هللات»). */
 export function valueText(rule, v) {
   const kind = FIELD_KIND[rule]
   if (kind === 'rate') return tx(ratePercent(v, 'ar'), ratePercent(v, 'en'))
-  if (kind === 'money') return tx(sarAr(v), sarEn(v))
+  if (kind === 'halalas') return tx(halalasText(v, 'ar'), halalasText(v, 'en'))
   return tx(`${v} ${arMonths(v)}`, `${v} ${v === 1 ? 'month' : 'months'}`)
 }
-/** The "from" side of a change: months drop the unit («من 6 إلى 12 شهر» / "6 → 12 months"); money keeps it in EN. */
+/** The "from" side of a change: months and halalas drop the unit («من 6 إلى 12 شهر», «من 1 إلى 5 هللات» / "1 → 5 halalas"). */
 function fromText(rule, v) {
   const kind = FIELD_KIND[rule]
-  if (kind === 'months') return tx(String(v), String(v))
-  if (kind === 'money') return tx(formatAmount(v, { decimals: true }), sarEn(v))
+  if (kind === 'months' || kind === 'halalas') return tx(String(v), String(v))
   return valueText(rule, v)
 }
 
@@ -215,7 +216,7 @@ export function fieldError(rule, v) {
     if (!(n > 0 && n <= lim.max && (lim.min == null || n >= lim.min)) || Math.abs(bp - Math.round(bp)) > 1e-6) return 'range'
     return null
   }
-  if (kind === 'money') return Number.isInteger(n) && n >= lim.min && n <= lim.max ? null : 'range'
+  if (kind === 'halalas') return Number.isInteger(n) && n >= lim.min && n <= lim.max ? null : 'range'
   return lim.options?.includes(n) ? null : 'range'
 }
 
