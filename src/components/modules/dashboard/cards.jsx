@@ -119,10 +119,10 @@ function attentionLines(row, x) {
     }
     case 'bookings': {
       const nearest = row.nearestMin != null ? t('attention.bookings.nearest', { h: Math.floor(row.nearestMin / 60), m: row.nearestMin % 60 }) : null
-      // Lead decision 2: the escalation line only when a counted ticket is escalated; else the deadline is the detail.
+      // Lead decision 2: the escalation line only when a counted ticket is escalated; else the deadline sits in the small meta line (Figma, like «أقدمها من 18 دقيقة»).
       return row.escalated > 0
         ? { title: t('attention.bookings.title', { count: row.count }), detail: t('attention.bookings.escalated', { count: row.escalated }), meta: nearest, action: t('attention.bookings.action') }
-        : { title: t('attention.bookings.title', { count: row.count }), detail: nearest, meta: null, action: t('attention.bookings.action') }
+        : { title: t('attention.bookings.title', { count: row.count }), detail: null, meta: nearest, action: t('attention.bookings.action') }
     }
     case 'noof': {
       const detail = row.waiting === row.count ? t('attention.noof.waitingAll') : row.waiting > 0 ? t('attention.noof.waitingSome', { count: row.waiting }) : t('attention.noof.withStaff')

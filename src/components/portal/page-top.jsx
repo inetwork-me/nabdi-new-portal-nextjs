@@ -246,9 +246,9 @@ export function TabsRow({ tabs, value, onValueChange, label, actions, className 
     <div data-slot="tabs-row" className={cn('flex min-w-0 items-center gap-4 max-sm:flex-wrap max-sm:gap-3', hasTabs ? 'justify-between' : 'justify-end', className)}>
       {hasTabs && (
         <Tabs value={value} onValueChange={change} className="min-w-0">
-          <TabsList aria-label={label}>
+          <TabsList aria-label={label} className="max-lg:gap-0">
             {tabs.map((tab) => (
-              <TabsTrigger key={tab.value} value={tab.value} icon={tab.icon} count={tab.count} data-tour={tab.tour ?? `tab-${tab.value}`} className="max-lg:h-11 max-lg:px-3.5">
+              <TabsTrigger key={tab.value} value={tab.value} icon={tab.icon} count={tab.count} data-tour={tab.tour ?? `tab-${tab.value}`} className="max-lg:h-11 max-lg:px-2">
                 {tab.label}
               </TabsTrigger>
             ))}
