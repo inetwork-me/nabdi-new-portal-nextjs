@@ -246,6 +246,8 @@ export function TabsRow({ tabs, value, onValueChange, label, actions, className 
     <div data-slot="tabs-row" className={cn('flex min-w-0 items-center gap-4 max-sm:flex-wrap max-sm:gap-3', hasTabs ? 'justify-between' : 'justify-end', className)}>
       {hasTabs && (
         <Tabs value={value} onValueChange={change} className="min-w-0">
+          {/* Below lg: 44 px tabs (touch target), 8 px sides, no gap. Figma keeps the DS 29 px height on purpose: accepted
+              difference, user 2026-12-22 (Main Portal/docs/NOTES_FROM_CODE_V1.md, outside this repo, "User decisions"). Don't "fix" it back to 29. */}
           <TabsList aria-label={label} className="max-lg:gap-0">
             {tabs.map((tab) => (
               <TabsTrigger key={tab.value} value={tab.value} icon={tab.icon} count={tab.count} data-tour={tab.tour ?? `tab-${tab.value}`} className="max-lg:h-11 max-lg:px-2">
