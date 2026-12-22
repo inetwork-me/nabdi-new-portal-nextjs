@@ -733,6 +733,20 @@ export function tourCard(state, user = currentUser(state)) {
   }
 }
 
+/** First URL segment of a page ('/providers/requests/:id' → 'providers'; '/' → ''). */
+const sectionOf = (p) => String(p ?? '/').split('?')[0].split('/').filter(Boolean)[0] ?? ''
+/**
+ * User menu «جولة سريعة» (every page, no trip to Help): the tours of this section (the first URL segment: Providers,
+ * Finance, Settings…) that the user can run (`available` = tourKeysFor), in registry order, with the page's own tour
+ * (`first`, from tourForPage) on top. The Dashboard ('/') holds the Dashboard and sign-in tours.
+ */
+export function sectionTours(pathname, available = TOUR_KEYS, first = null) {
+  const here = sectionOf(pathname)
+  const of = (t) => (t.key === 'dashboard' ? [''] : t.pages.map(sectionOf))
+  const list = TOURS.filter((t) => available.includes(t.key) && of(t).includes(here)).map((t) => t.key)
+  return first && list.includes(first) ? [first, ...list.filter((k) => k !== first)] : list
+}
+
 /** «جولة سريعة»: the admin's first suggested tour not done yet (else the first suggested); null when none. */
 export function quickTourFor(state, user = currentUser(state)) {
   const p = tourProgress(state)
