@@ -163,7 +163,9 @@ export const TOUR_STEPS = {
     // Operations (read): the disabled buttons are explained (…Read), never «اضغط» on a locked control (WAVE10_REVIEW m8).
     S('adjust', 'click', { target: 'user-adjust-points', needs: 'user.points' }),
     S('adjustRead', 'manual', { target: 'user-adjust-points', needs: '!user.points' }),
-    S('amount', 'open', { target: 'points-amount', selector: '[data-testid="confirm-points-dialog"]', needs: 'user.points' }),
+    // Two steps (user 2026-12-22): typing the points lights up Next; then the ring moves to «راجع التعديل».
+    S('amount', 'input', { target: 'points-amount', needs: 'user.points' }),
+    S('review', 'open', { target: 'points-review', selector: '[data-testid="confirm-points-dialog"]', avoid: 'points-reason', needs: 'user.points' }),
     S('confirmPoints', 'gone', { target: ALERT_OK, needs: 'user.points' }),
     // Profile Outline «احظر المستخدم» (page-secondary; below 1024 it sits in ⋯ page-more). Disabled for operations.
     S('block', 'click', { target: 'page-secondary', needs: 'user.block' }),

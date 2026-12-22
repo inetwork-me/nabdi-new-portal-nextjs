@@ -306,8 +306,12 @@
         "text": "Click Adjust points. You can add or deduct, and the change applies at once."
       },
       "amount": {
-        "title": "Amount and reason",
-        "text": "Choose add or deduct, type the points and the reason, then press Review change. Under the amount you see what it's worth in riyals."
+        "title": "The points",
+        "text": "Choose add or deduct and type the points. Under the amount you see what it's worth in riyals. Then press Next."
+      },
+      "review": {
+        "title": "Reason and review",
+        "text": "Type the reason; it goes into the audit log. Then press Review change."
       },
       "confirmPoints": {
         "title": "Confirm the change",

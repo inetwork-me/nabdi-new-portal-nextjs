@@ -425,7 +425,7 @@ export function AdjustPointsDialog({ user, open, onOpenChange }) {
             <ResponsiveDialogClose asChild>
               <Button variant="outline">{t('points.cancel')}</Button>
             </ResponsiveDialogClose>
-            <Button onClick={review}>{t('points.review')}</Button>
+            <Button onClick={review} data-tour="points-review">{t('points.review')}</Button>
           </ResponsiveDialogFooter>
         </ResponsiveDialogContent>
       </ResponsiveDialog>
