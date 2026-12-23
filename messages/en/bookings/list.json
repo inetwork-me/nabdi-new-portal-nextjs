@@ -85,9 +85,11 @@
       "owner": "Owner",
       "class": "Class",
       "timeLeft": "Time left",
-      "actions": "Actions"
+      "actions": "Actions",
+      "appointmentArrival": "Time & arrival"
     },
     "showMore": "Show {n, plural, one {1 more booking} other {# more bookings}}",
+    "showMoreVisits": "Show {num} more visits",
     "slaInfo": "Every ticket has one owner and a response time. When time runs out it escalates to the team lead automatically.",
     "noResults": {
       "bookings": {
@@ -141,6 +143,80 @@
         "class": "Class",
         "timeLeft": "Time left",
         "dueAt": "Ends"
+      }
+    },
+    "homeVisits": {
+      "live": {
+        "title": "Live home visits",
+        "description": "Updates every 30 seconds from the practitioners’ apps",
+        "badge": "Live",
+        "allCities": "All cities",
+        "cityLabel": "City on the map",
+        "chipsLabel": "Filter live visits",
+        "chips": {
+          "all": "All · {num}",
+          "onTheWay": "On the way · {num}",
+          "atPatient": "At the patient · {num}",
+          "late": "Late · {num}"
+        },
+        "filtered": {
+          "onTheWay": "Showing {n} of {total} · on the way only",
+          "atPatient": "Showing {n} of {total} · at the patient only",
+          "late": "Showing {n} of {total} · late only"
+        },
+        "privacy": "Location shows only during the visit, from the practitioner’s app.",
+        "loading": "Loading visit locations…",
+        "error": {
+          "title": "We couldn’t load the map",
+          "body": "The list below still shows each visit’s latest status.",
+          "action": "Try again"
+        },
+        "empty": {
+          "title": "No visits on the way right now",
+          "body": "As soon as a practitioner heads out, they show up here."
+        },
+        "auditor": "You’re an auditor: you see the counts and the list only, not the live location."
+      },
+      "legend": {
+        "onTheWay": "On the way",
+        "atPatient": "At the patient",
+        "late": "Late"
+      },
+      "map": {
+        "overviewLabel": "{n, plural, =0 {Live visits map, no visits} one {Live visits map, 1 visit} other {Live visits map, # visits}}",
+        "routeLabel": "Map of the practitioner’s route to the patient’s district",
+        "pinLate": "{id} · late",
+        "pinAria": {
+          "onTheWay": "{id}, on the way, arrives {time}",
+          "late": "{id}, {n} minutes late",
+          "atPatient": "{id}, at the patient"
+        },
+        "cities": {
+          "jeddah": "Jeddah",
+          "makkah": "Makkah",
+          "madinah": "Madinah",
+          "riyadh": "Riyadh"
+        }
+      },
+      "arrival": {
+        "eta": "Arrives {time}",
+        "late": "{n} min late",
+        "arrived": "Arrived {time}",
+        "startsAtVisit": "Tracking starts at visit time"
+      },
+      "popover": {
+        "eta": "Arrives around {time}",
+        "distance": "{km} km away",
+        "practitioner": "{role} · {name}",
+        "open": "Open visit"
+      },
+      "actions": {
+        "track": "Track",
+        "view": "View details",
+        "open": "Open visit",
+        "trackAria": "Track {id}",
+        "viewAria": "View details of {id}",
+        "openAria": "Open visit {id}"
       }
     }
   }

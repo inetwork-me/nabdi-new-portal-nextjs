@@ -1,9 +1,9 @@
 // My alerts (WAVE9_MAP §4.1–4.2, §10 «read», §12.7, §15; lead decision 5), AR + EN, 1440 + 768:
-// All: Today (4) / Yesterday (2 seeded) cards, «جديد» on the 4 unread, sources · times; Mark all read → toast with the
-// count actually marked (4, not the drawn 7) → Unread tab Empty «قريت كل التنبيهات»; Needs action keeps its 6 rows
+// All: Today (5, V1.5 AL-119 late home visit first) / Yesterday (2 seeded) cards, «جديد» on the 5 unread, sources ·
+// times; Mark all read → toast with the count actually marked (5) → Unread tab Empty «قريت كل التنبيهات»; Needs action keeps its 7 rows
 // (live, not cleared by reading); an action marks the alert read and goes to the item (AL-117 → Noof handed over);
 // AL-112 resend → Invite toast «تركي العتيبي · إدارة التوريد»; switches save at once («انحفظ»); ?as=support hides the
-// shipping alert. Runs against the static build (serve:pages) at 1440 and 768: `:visible` filters only.
+// shipping alert but shows AL-119. Runs against the static build (serve:pages) at 1440 and 768: `:visible` filters only.
 import { test, expect } from '@playwright/test'
 
 const toast = (page, text) => page.locator('[data-sonner-toast]').filter({ hasText: text })
@@ -19,7 +19,10 @@ const COPY = {
     shippingMeta: 'الشحن والتوصيل · 9:30 ص',
     markAll: 'علّم الكل مقروء',
     readToast: 'كلها مقروءة',
-    readCount: '4 تنبيهات',
+    readCount: '5 تنبيهات',
+    visitText: 'زيارة HC-3316 متأخرة 20 دقيقة',
+    visitMeta: 'الحجوزات والطلبات · 4:30 م',
+    openVisit: 'افتح الزيارة',
     unreadEmpty: 'قريت كل التنبيهات',
     viewAll: 'شوف كل التنبيهات',
     actionEmpty: 'ما عليك شي الحين',
@@ -39,7 +42,10 @@ const COPY = {
     shippingMeta: 'Shipping & delivery · 9:30 am',
     markAll: 'Mark all as read',
     readToast: 'All marked as read',
-    readCount: '4 alerts',
+    readCount: '5 alerts',
+    visitText: 'Visit HC-3316 is 20 minutes late',
+    visitMeta: 'Bookings & orders · 4:30 pm',
+    openVisit: 'Open visit',
     unreadEmpty: 'You’ve read every alert',
     viewAll: 'View all alerts',
     actionEmpty: 'Nothing needs you right now',
@@ -63,19 +69,26 @@ for (const locale of ['ar', 'en']) {
     await page.goto(`${locale}/alerts/`, { waitUntil: 'networkidle' })
     const root = page.locator('[data-slot="alerts-page"]:visible').first()
     for (const label of c.tabs) await expect(root.getByRole('tab', { name: label, exact: true })).toBeVisible()
-    await expect(root.locator('[data-group="today"] [data-alert]')).toHaveCount(4)
+    await expect(root.locator('[data-group="today"] [data-alert]')).toHaveCount(5)
+    // V1.5 (A 50:8479 / EN 91:22602): AL-119 heads «اليوم» with a truck-fast tile, «جديد» and Outline «افتح الزيارة».
+    await expect(root.locator('[data-group="today"] [data-alert]').first()).toHaveAttribute('data-alert', 'AL-119')
+    const visit = root.locator('[data-alert="AL-119"]')
+    await expect(visit).toContainText(c.visitText)
+    await expect(visit).toContainText(c.visitMeta)
+    await expect(visit).toContainText(c.newBadge)
+    await expect(visit.locator('[data-alert-action="AL-119"]')).toHaveText(c.openVisit)
     await expect(root.locator('[data-group="yesterday"] [data-alert]')).toHaveCount(2)
     const ship = root.locator('[data-alert="AL-118"]')
     await expect(ship).toContainText(c.shippingText)
     await expect(ship).toContainText(c.shippingMeta)
     await expect(ship).toContainText(c.newBadge)
-    await expect(root.locator('[data-read="false"]')).toHaveCount(4)
+    await expect(root.locator('[data-read="false"]')).toHaveCount(5)
     await expect(root.locator('[data-slot="alert-prefs"]')).toContainText(c.prefs)
     const last7 = root.locator('[data-slot="alerts-last7"]')
     for (const n of c.last7) await expect(last7).toContainText(n)
   })
 
-  test(`${locale}: mark all read → toast «4» → Unread Empty → All; Needs action keeps 6`, async ({ page }) => {
+  test(`${locale}: mark all read → toast «5» → Unread Empty → All; Needs action keeps 7`, async ({ page }) => {
     await page.goto(`${locale}/alerts/`, { waitUntil: 'networkidle' })
     await page.locator('[data-tour="page-secondary"]:visible').first().click()
     await expect(toast(page, c.readToast)).toContainText(c.readCount)
@@ -86,7 +99,7 @@ for (const locale of ['ar', 'en']) {
     await empty.getByRole('link', { name: c.viewAll }).click()
     await expect(page).toHaveURL(/\/alerts\/?\?tab=all/)
     await page.goto(`${locale}/alerts/?tab=action`, { waitUntil: 'networkidle' })
-    await expect(page.locator('[data-slot="alerts-page"] [data-alert]:visible')).toHaveCount(6)
+    await expect(page.locator('[data-slot="alerts-page"] [data-alert]:visible')).toHaveCount(7)
     const s = await stored(page)
     expect(s.data.alerts.filter((a) => !a.read && !(a.readBy ?? []).includes('AD-01'))).toHaveLength(0)
   })
@@ -113,10 +126,11 @@ for (const locale of ['ar', 'en']) {
     expect(s.data.alertPrefs['AD-01'].dailyEmail).toBe(false)
   })
 
-  test(`${locale}: ?as=support hides the shipping alert; Needs action empty when nothing is left (as=marketing)`, async ({ page }) => {
+  test(`${locale}: ?as=support hides the shipping alert but gets AL-119; Needs action empty when nothing is left (as=marketing)`, async ({ page }) => {
     await page.goto(`${locale}/alerts/?as=support`, { waitUntil: 'networkidle' })
     await expect(page.locator('[data-slot="alerts-page"]:visible')).toBeVisible()
     await expect(page.locator('[data-alert="AL-118"]:visible')).toHaveCount(0)
+    await expect(page.locator('[data-alert="AL-119"]:visible')).toHaveCount(1)
     await page.goto(`${locale}/alerts/?tab=action&as=marketing`, { waitUntil: 'networkidle' })
     await expect(page.locator('[data-slot="alerts-empty"]:visible')).toContainText(c.actionEmpty)
   })

@@ -12,6 +12,13 @@
 // No results (filters), Tickets all clear (no open ticket). Rows: BK / HC → /bookings/<id> (HC-3307 → its refund
 // RF-0912, as drawn), OR → /bookings/orders/<id>, NB-T → /bookings/tickets/<id>. Row ⋯ = View · Message patient ·
 // Open ticket (role-only items stay visible, disabled with the reason).
+// V1.5 Home visits (CODE_CHAT V1.5 §5a; B 1003:3285 / 1080:13712, EN 1086:15211 / 1086:16456): the live card
+// «وين الزيارات الحين» between the stats and the table (home-visits/live-card.jsx); its chips narrow the table
+// (`?filter=late|onTheWay|atPatient` preselects one, `?filter=live` makes «الكل» = live visits only; `?map=error` = map
+// error state). Header «الموعد والوصول» with the arrival as the Date cell's 2nd line. One icon action per row, no ⋯:
+// `gps` «تتبّع» (every visit but completed) / `eye` «اعرض التفاصيل» (completed) → /bookings/<id>; the row itself keeps
+// HC-3307 → RF-0912. Cards: arrival line + Outline sm «تتبّع» / «افتح الزيارة» / «اعرض التفاصيل»; «اعرض 20 زيارة زيادة».
+// The auditor sees no map, pins or ETA (canSeeLiveLocation).
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
@@ -41,6 +48,8 @@ import {
   ticketOwnerId,
 } from '@/lib/domain/bookings'
 import { ticketPersonLabel } from '@/lib/domain/tickets'
+import { canSeeLiveLocation } from '@/lib/domain/home-visits'
+import { useAccess } from '@/lib/domain/session'
 import { Icon } from '@/components/icons'
 import { notify } from '@/components/nabdi/notify'
 import { DataTable, TwoLine } from '@/components/nabdi/data-table'
@@ -53,6 +62,7 @@ import { Empty } from '@/components/ui/empty'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
 import { Skeleton } from '@/components/ui/skeleton'
+import { SimpleTooltip } from '@/components/ui/tooltip'
 import { IconTile } from '@/components/portal/icon-tile'
 import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
 import { TabsRow } from '@/components/portal/page-top'
@@ -61,6 +71,7 @@ import { FlowAction } from '@/components/portal/compositions/flow'
 import { ProviderRowMenu } from '@/components/modules/providers/shared'
 import { BookingStatusBadge, Ltr, MessagePatientDialog, RecordMeta, num, useBookingAccess, useBookingText } from '../shared'
 import { NewTicketDialog } from '@/components/modules/bookings/tickets'
+import { Arrival, LiveCard, cardActionKind, chipFromFilter, chipStatus, rowActionKind, rowsForChip } from '../home-visits'
 
 const ALL = 'all'
 const NO_FILTERS = { q: '', city: ALL, status: ALL }
@@ -91,7 +102,8 @@ function FromQuery() {
   const sp = useSearchParams()
   const q = sp.get('tab')
   const tab = BOOKING_TABS.includes(q) ? q : 'bookings'
-  return <ListBody key={tab} tab={tab} forced={sp.get('state')} />
+  const filter = tab === 'home-visits' ? sp.get('filter') : null
+  return <ListBody key={`${tab}:${filter ?? ''}`} tab={tab} forced={sp.get('state')} filter={filter} map={sp.get('map')} />
 }
 
 /* ------------------------------------------------------------------ body */
@@ -105,7 +117,7 @@ function useListState() {
   return React.useMemo(() => ({ data: { bookings, tickets, users, providers, admins } }), [bookings, tickets, users, providers, admins])
 }
 
-function ListBody({ tab, forced }) {
+function ListBody({ tab, forced, filter = null, map = null }) {
   const t = useTranslations('bookings.list')
   const tb = useTranslations('bookings')
   const router = useRouter()
@@ -118,11 +130,18 @@ function ListBody({ tab, forced }) {
   const [shown, setShown] = React.useState(PAGE_SIZE[tab])
   const [shownCards, setShownCards] = React.useState(CARD_PAGE_SIZE[tab])
   const [dialog, setDialog] = React.useState(null) // { kind: ticket | message, record }
+  const homeVisits = tab === 'home-visits'
+  const [chip, setChip] = React.useState(() => chipFromFilter(filter))
+  const { role, matrix } = useAccess()
+  const canSeeLive = homeVisits && canSeeLiveLocation(role, matrix)
 
   const loading = forced === 'loading' || !hydrated
   const error = forced === 'error'
   const rows = React.useMemo(() => tabRows(state, tab), [state, tab])
-  const filtered = React.useMemo(() => filterRows(state, rows, filters), [state, rows, filters])
+  const filtered = React.useMemo(() => {
+    const base = filterRows(state, rows, filters)
+    return homeVisits ? rowsForChip(base, chipStatus(chip, filter)) : base
+  }, [state, rows, filters, homeVisits, chip, filter])
   const stats = React.useMemo(() => tabStats(state, tab), [state, tab])
   const hasFilters = filters.q !== '' || filters.city !== ALL || filters.status !== ALL
   const allClear = !loading && !error && tab === 'tickets' && rows.length === 0
@@ -189,6 +208,21 @@ function ListBody({ tab, forced }) {
       <TabsRow tabs={tabs} value={tab} label={t('tabsLabel')} actions={actions} />
       <Filters tab={tab} filters={filters} onChange={setFilters} results={results} />
       {loading ? <StatsSkeleton /> : !error && !noResults && !allClear && <Stats tab={tab} stats={stats} />}
+      {homeVisits && !error && rows.length > 0 && (
+        <LiveCard
+          rows={rows}
+          visibleIds={visible.map((r) => r.id)}
+          chip={chip}
+          onChipChange={(k) => {
+            setChip(k)
+            setShown(PAGE_SIZE[tab])
+            setShownCards(CARD_PAGE_SIZE[tab])
+          }}
+          canSeeLive={canSeeLive}
+          state={loading ? 'loading' : map === 'error' ? 'error' : 'ready'}
+          onRetry={() => router.replace(`/bookings?tab=${tab}`)}
+        />
+      )}
       {error ? (
         <StateCard slot="bookings-error" icon="danger" title={t('error.title')} body={t('error.body')} action={{ label: t('error.action'), icon: 'refresh', onClick: () => router.replace(`/bookings?tab=${tab}`) }} />
       ) : loading ? (
@@ -220,12 +254,12 @@ function ListBody({ tab, forced }) {
             </>
           ) : (
             <>
-              <RecordsTable tab={tab} rows={visible} lookups={lookups} onDialog={setDialog} />
-              <RecordCards tab={tab} rows={cards} lookups={lookups} />
+              <RecordsTable tab={tab} rows={visible} lookups={lookups} onDialog={setDialog} canSeeLive={canSeeLive} />
+              <RecordCards tab={tab} rows={cards} lookups={lookups} canSeeLive={canSeeLive} />
             </>
           )}
-          {remaining > 0 && <ShowMore n={Math.min(SHOW_MORE, remaining)} onClick={more} className="max-lg:hidden" />}
-          {remainingCards > 0 && <ShowMore n={Math.min(SHOW_MORE, remainingCards)} onClick={more} className="lg:hidden" />}
+          {remaining > 0 && <ShowMore tab={tab} n={Math.min(SHOW_MORE, remaining)} onClick={more} className="max-lg:hidden" />}
+          {remainingCards > 0 && <ShowMore tab={tab} n={Math.min(SHOW_MORE, remainingCards)} onClick={more} className="lg:hidden" />}
           {tab === 'tickets' && (
             <Alert variant="info" data-slot="tickets-sla-info" className="max-lg:hidden">
               <AlertDescription>{t('slaInfo')}</AlertDescription>
@@ -240,13 +274,14 @@ function ListBody({ tab, forced }) {
   )
 }
 
-function ShowMore({ n, onClick, className }) {
+function ShowMore({ tab, n, onClick, className }) {
   const t = useTranslations('bookings.list')
   return (
     <div data-slot="bookings-show-more" className={cn('flex justify-center', className)}>
       <Button variant="outline" onClick={onClick} className="max-lg:h-11">
         <Icon name="arrow-down-2" size={16} />
-        {t('showMore', { n })}
+        {/* Home visits: the drawn, fixed label «اعرض 20 زيارة زيادة» (B 1080:13712 / 1086:16456). */}
+        {tab === 'home-visits' ? t('showMoreVisits', { num: num(SHOW_MORE) }) : t('showMore', { n })}
       </Button>
     </div>
   )
@@ -351,16 +386,27 @@ function PatientCell({ record, user }) {
   return <TwoLine value={x.name(user) || '—'} caption={<RecordMeta id={record.id} note={x.pick(record.service)} />} />
 }
 
-function RecordsTable({ tab, rows, lookups, onDialog }) {
+function RecordsTable({ tab, rows, lookups, onDialog, canSeeLive = true }) {
   const t = useTranslations('bookings.list')
   const x = useBookingText()
   const menu = useRecordMenu(onDialog, lookups)
   const pharmacy = tab === 'pharmacy'
+  const hv = tab === 'home-visits'
+  const firstId = rows[0]?.id
+  // Home visits (B 1003:3841): provider 200 · «الموعد والوصول» 170 (two lines) · status 130; one icon action per row.
+  const when = hv
+    ? (r) => (
+        <span className="flex flex-col whitespace-nowrap">
+          <span>{x.at(r.at)}</span>
+          <Arrival record={r} live={canSeeLive} />
+        </span>
+      )
+    : (r) => <span className="whitespace-nowrap">{x.at(r.at)}</span>
   const columns = [
     { key: 'patient', header: t('cols.patient'), mobile: 'title', cell: (r) => <PatientCell record={r} user={lookups.users.get(r.userId)} /> },
-    { key: 'provider', header: t(pharmacy ? 'cols.pharmacy' : 'cols.provider'), width: 260, mobile: 'meta', cell: (r) => x.pick(r.providerName) },
-    { key: 'when', header: t(pharmacy ? 'cols.date' : 'cols.appointment'), width: 170, cell: (r) => <span className="whitespace-nowrap">{x.at(r.at)}</span> },
-    { key: 'status', header: t('cols.status'), width: 150, mobile: 'status', cell: (r) => <BookingStatusBadge record={r} user={lookups.users.get(r.userId)} /> },
+    { key: 'provider', header: t(pharmacy ? 'cols.pharmacy' : 'cols.provider'), width: hv ? 200 : 260, mobile: 'meta', cell: (r) => x.pick(r.providerName) },
+    { key: 'when', header: t(pharmacy ? 'cols.date' : hv ? 'cols.appointmentArrival' : 'cols.appointment'), width: 170, cell: when },
+    { key: 'status', header: t('cols.status'), width: hv ? 130 : 150, mobile: 'status', cell: (r) => <BookingStatusBadge record={r} user={lookups.users.get(r.userId)} /> },
     { key: 'amount', header: t('cols.amount'), width: 120, align: 'end', mobile: 'amount', cell: (r) => <span className="whitespace-nowrap type-label-sm tabular-nums">{x.money(r.amount)}</span> },
   ]
   return (
@@ -372,9 +418,49 @@ function RecordsTable({ tab, rows, lookups, onDialog }) {
       rowTour="booking-row"
       rowLabel={(r) => `${x.name(lookups.users.get(r.userId))} ${r.id}`}
       actionsHeader={t('cols.actions')}
-      rowActions={menu}
+      rowActions={hv ? (r) => <HomeVisitAction record={r} tour={r.id === firstId} /> : menu}
       caption={t(`tabs.${tab}`)}
     />
+  )
+}
+
+/**
+ * Home visits row action (B 1003:3856 «Track» / 1003:3938 «View details»): one icon button, Tooltip + aria-label.
+ * `gps` «تتبّع» on every visit but a completed one, `eye` «اعرض التفاصيل» on completed (HC-3307) — both open the visit
+ * page, never the refund. 44 px below 1024. tour: the first row's anchor for tour 27.
+ */
+function HomeVisitAction({ record, tour = false }) {
+  const t = useTranslations('bookings.list.homeVisits.actions')
+  const kind = rowActionKind(record)
+  const label = t(kind)
+  return (
+    <SimpleTooltip label={label}>
+      <Button asChild variant="ghost" size="icon-sm">
+        <Link
+          href={recordPageHref(record)}
+          aria-label={t(`${kind}Aria`, { id: record.id })}
+          data-slot="home-visit-action"
+          data-action={kind}
+          data-tour={tour && kind === 'track' ? 'home-visit-track' : undefined}
+        >
+          <Icon name={kind === 'view' ? 'eye' : 'gps'} size={16} aria-hidden="true" />
+        </Link>
+      </Button>
+    </SimpleTooltip>
+  )
+}
+
+/** 768 / 390 card button (B 1080:13729): Outline sm, full width; «تتبّع» (gps) live · «افتح الزيارة» · «اعرض التفاصيل». */
+function HomeVisitCardAction({ record }) {
+  const t = useTranslations('bookings.list.homeVisits.actions')
+  const kind = cardActionKind(record)
+  return (
+    <Button asChild variant="outline" size="sm" className="relative z-10 w-full">
+      <Link href={recordPageHref(record)} data-slot="home-visit-card-action" data-action={kind} aria-label={t(`${kind}Aria`, { id: record.id })}>
+        {kind === 'track' && <Icon name="gps" size={16} aria-hidden="true" />}
+        {t(kind)}
+      </Link>
+    </Button>
   )
 }
 
@@ -391,7 +477,7 @@ const CARD_LINK =
   "type-label text-foreground no-underline outline-none after:absolute after:inset-0 after:rounded-xl after:content-[''] focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50"
 const TILE = { bookings: 'calendar-2', 'home-visits': 'truck-fast', pharmacy: 'box' }
 
-function RecordCards({ tab, rows, lookups }) {
+function RecordCards({ tab, rows, lookups, canSeeLive = true }) {
   const t = useTranslations('bookings.list')
   const x = useBookingText()
   return (
@@ -415,9 +501,11 @@ function RecordCards({ tab, rows, lookups }) {
               <ul className="flex flex-col gap-3 type-body-sm text-foreground">
                 <Line icon={tab === 'pharmacy' ? 'shop' : 'hospital'}>{x.pick(r.providerName)}</Line>
                 <Line icon="calendar-2">{x.at(r.at)}</Line>
+                {tab === 'home-visits' && <Arrival record={r} live={canSeeLive} variant="line" />}
                 <Line icon="wallet-money">{x.money(r.amount)}</Line>
               </ul>
               <span aria-hidden="true" className="flex-1" />
+              {tab === 'home-visits' && <HomeVisitCardAction record={r} />}
             </Card>
           </li>
         )

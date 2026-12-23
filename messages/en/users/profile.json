@@ -73,6 +73,7 @@
         "completed": "Completed",
         "onTheWay": "On the way",
         "late": "Late",
+        "atPatient": "At the patient",
         "noShow": "No-show",
         "providerCancelled": "Cancelled by provider",
         "cancelled": "Cancelled",
@@ -81,6 +82,16 @@
         "incomplete": "Delivered short"
       },
       "view": "View details",
+      "track": "Track",
+      "trackLabel": "Track {id}",
+      "today": "Today · {time}",
+      "live": {
+        "eta": "on the way, arrives {time}",
+        "onTheWay": "on the way",
+        "late": "{min} min late",
+        "atPatient": "at the patient",
+        "gpsLost": "location lost"
+      },
       "options": "Options for {id}",
       "empty": "No bookings or orders yet",
       "info": "Each booking, order and refund has its full detail in Bookings & orders."

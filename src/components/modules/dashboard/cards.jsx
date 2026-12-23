@@ -11,7 +11,8 @@ import { formatMoney } from '@/lib/money'
 import { hijriMonthName, toHijri } from '@/lib/dates'
 import { recordHref } from '@/lib/domain/record-href'
 import { useAccess } from '@/lib/domain/session'
-import { dayWord, trendFoot } from '@/lib/domain/dashboard'
+import { clockParts, dayWord, trendFoot } from '@/lib/domain/dashboard'
+import { canSeeLiveLocation } from '@/lib/domain/home-visits'
 import { Link } from '@/i18n/navigation'
 import { Icon } from '@/components/icons'
 import { StatCard } from '@/components/nabdi/stat-card'
@@ -124,6 +125,21 @@ function attentionLines(row, x) {
         ? { title: t('attention.bookings.title', { count: row.count }), detail: t('attention.bookings.escalated', { count: row.escalated }), meta: nearest, action: t('attention.bookings.action') }
         : { title: t('attention.bookings.title', { count: row.count }), detail: null, meta: nearest, action: t('attention.bookings.action') }
     }
+    case 'homeVisits': {
+      // V1.5 (A 58:10873 / 89:12739, EN 91:12727): the most-late visit. The auditor never gets the ETA (brief §6d/§6e;
+      // Figma's auditor frame 58:12149 still draws it: privacy wins).
+      const ltr = (chunks) => <bdi dir="ltr">{chunks}</bdi>
+      const provider = x.pick(row.providerName)
+      const eta = x.live && row.etaAt ? clockParts(row.etaAt) : null
+      return {
+        title: t('attention.homeVisits.title', { count: row.count }),
+        detail: row.id ? t.rich(row.hasTicket ? 'attention.homeVisits.detailTicket' : 'attention.homeVisits.detail', { id: row.id, provider, ltr }) : null,
+        meta: eta
+          ? t('attention.homeVisits.lateEta', { min: row.lateMinutes, time: `${eta.h}:${eta.mm}`, pm: String(eta.pm) })
+          : t('attention.homeVisits.late', { min: row.lateMinutes }),
+        action: t('attention.homeVisits.action'),
+      }
+    }
     case 'noof': {
       const detail = row.waiting === row.count ? t('attention.noof.waitingAll') : row.waiting > 0 ? t('attention.noof.waitingSome', { count: row.waiting }) : t('attention.noof.withStaff')
       return {
@@ -147,7 +163,8 @@ function attentionLines(row, x) {
 
 function AttentionRow({ row, first }) {
   const x = useDashText()
-  const l = attentionLines(row, x)
+  const { role, matrix } = useAccess()
+  const l = attentionLines(row, { ...x, live: canSeeLiveLocation(role, matrix) })
   return (
     <div data-slot="attention-row" data-row={row.key} className="flex items-center gap-4 py-4 max-sm:flex-wrap">
       <IconTile icon={row.icon} tone={row.tone} />

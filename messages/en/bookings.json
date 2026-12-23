@@ -92,7 +92,11 @@
     "toast": "Message sent to {to}",
     "drawn": {
       "BK-48172": "Hi Abdulrahman, sorry your appointment was cancelled. We refunded you in full, and you can book another slot in the app.",
-      "OR-11846": "Hi Noura, we got your note about the missing cream. The pharmacy will cover it, and we’ll refund you today."
+      "OR-11846": "Hi Noura, we got your note about the missing cream. The pharmacy will cover it, and we’ll refund you today.",
+      "HC-3318": "Hi Munira, nurse Mona Al-Ghamdi is on her way and arrives around 4:48 PM. If you need anything, reply to us here.",
+      "HC-3316": "Hi Abdullah, sorry for the delay. Technician Omar Al-Hazmi arrives around 4:50 PM, and we’ve followed up with the provider.",
+      "HC-3312": "Hi Turki, a reminder of your physiotherapy visit tomorrow, 9 Rajab at 5:00 PM, with physiotherapist Rakan Al-Anazi.",
+      "HC-3307": "Hi Noura, your partial refund RF-0912 of SAR 1,800 is now with Finance. We’ll tell you as soon as it’s decided."
     }
   },
   "today": "Today",

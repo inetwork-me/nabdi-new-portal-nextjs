@@ -1,4 +1,4 @@
-// Wave 10 guided tours (brief §6j, docs/WAVE10_MAP.md §2, WAVE10_PLUMBING): the 26 tours are defined (do-it steps on
+// Wave 10 guided tours (brief §6j, docs/WAVE10_MAP.md §2, WAVE10_PLUMBING) + V1.5 tour 27: the 27 tours are defined (do-it steps on
 // real anchors), tokens resolve on the seed for every role that runs the tour, role filtering (?as= views, auditor =
 // read walk-throughs), the Help card model, «جولة سريعة», and the AR + EN copy (Saudi tone, singular, no «تم»).
 import { describe, expect, it } from 'vitest'
@@ -72,9 +72,9 @@ const seed = () => seedState()
 const userFor = (s, role) => adminForRole(s.data.admins, role)
 const allSteps = TOURS.flatMap((t) => t.steps.map((st) => ({ tour: t.key, ...st })))
 
-describe('tours: the 26 tours are defined', () => {
+describe('tours: the 27 tours are defined', () => {
   it('one tour per flow, every tour has steps and passes tourProblems', () => {
-    expect(TOURS).toHaveLength(26)
+    expect(TOURS).toHaveLength(27)
     expect(TOURS.map((t) => t.key)).toEqual(TOUR_FLOWS.map((f) => f.key))
     for (const t of TOURS) {
       expect(t.steps.length, t.key).toBeGreaterThanOrEqual(5)
@@ -143,6 +143,7 @@ describe('tours: tokens from live data', () => {
       supplierRequest: 'SP-0318',
       dispute: 'DR-0142',
       admin: 'AD-07',
+      homeVisit: 'HC-3316',
     })
     for (const k of TOUR_TOKENS) expect(tokens[k], k).toBeTruthy()
   })
@@ -167,6 +168,19 @@ describe('tours: tokens from live data', () => {
     expect(tourTokens(s, userFor(s, 'super')).tokens.dispute).toBeNull()
     const plan = planTour(TOUR_BY_KEY['supply-ops'], userFor(s, 'super'), tourTokens(s, userFor(s, 'super')), ADMIN_ROLE_CELLS)
     expect(plan.find((p) => p.key === 'decision').noRow).toBe(true)
+  })
+
+  it('tour 27: homeVisit = the most-late live visit, else the first live one; hasLateVisit follows', () => {
+    const s = seed()
+    expect(tourTokens(s, userFor(s, 'support')).facts.hasLateVisit).toBe(true)
+    // HC-3316 arrives: no late visit left → a live visit is still offered, the late step is dropped.
+    s.data.bookings = s.data.bookings.map((b) =>
+      b.id === 'HC-3316' ? { ...b, tracking: { ...b.tracking, events: [...b.tracking.events, { step: 'arrived', at: '2026-12-17T16:29:00+03:00' }] } } : b,
+    )
+    const { tokens, facts } = tourTokens(s, userFor(s, 'support'))
+    expect(facts.hasLateVisit).toBe(false)
+    expect(tokens.homeVisit).toBeTruthy()
+    expect(stepsFor(TOUR_BY_KEY['home-visit'], userFor(s, 'support'), facts, s.data.roleMatrix).map((p) => p.key)).not.toContain('late')
   })
 
   it('facts read the seed: run stages ahead, audit section by role', () => {
@@ -241,6 +255,10 @@ describe('tours: roles', () => {
     expect(plan('super', 'dashboard').slice(0, 4)).toEqual(['stats', 'attention', 'row', 'back'])
     expect(plan('support', 'refund')).toContain('approveRead')
     expect(plan('auditor', 'team')).toEqual(expect.arrayContaining(['inviteRead', 'roleRead', 'matrixRead']))
+    // V1.5 tour 27: the whole walk for support (late visit at seed → the «متأخرة» step); nothing for the auditor.
+    expect(plan('support', 'home-visit')).toEqual(['live', 'map', 'late', 'track', 'detail', 'timeline', 'practitioner', 'message', 'messageSend', 'link', 'linkSend'])
+    expect(tourAccess(userFor(s, 'auditor'), 'home-visit', s.data.roleMatrix)).toBe('none')
+    expect(tourAccess(userFor(s, 'marketing'), 'home-visit', s.data.roleMatrix)).toBe('none')
   })
 
   it('a role switched with ?as= sees its own list', () => {
@@ -269,7 +287,7 @@ describe('tours: Help card and «جولة سريعة»', () => {
   it('the card lists the role’s tours with roles, steps and progress; super vs auditor', () => {
     const s = seed()
     const sup = tourCard(s)
-    expect(sup.total).toBe(23)
+    expect(sup.total).toBe(24)
     expect(sup.suggested.map((r) => r.key)).toEqual(['dashboard', 'provider-request', 'rules', 'team'])
     const team = sup.suggested.find((r) => r.key === 'team')
     expect(team.roles).toEqual([

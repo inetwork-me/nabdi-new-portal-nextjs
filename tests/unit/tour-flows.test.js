@@ -9,11 +9,11 @@ import { NAMESPACES, PARTS } from '@/i18n/request'
 
 const json = (p) => JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '../../messages', p), 'utf8'))
 
-describe('tour-flows: the 26-flow table', () => {
-  it('has 26 flows, ids 1–26 in order, unique keys', () => {
-    expect(TOUR_FLOWS).toHaveLength(26)
-    expect(TOUR_FLOWS.map((f) => f.id)).toEqual(Array.from({ length: 26 }, (_, i) => i + 1))
-    expect(new Set(TOUR_FLOWS.map((f) => f.key)).size).toBe(26)
+describe('tour-flows: the 27-flow table', () => {
+  it('has 27 flows, ids 1–27 in order, unique keys', () => {
+    expect(TOUR_FLOWS).toHaveLength(27)
+    expect(TOUR_FLOWS.map((f) => f.id)).toEqual(Array.from({ length: 27 }, (_, i) => i + 1))
+    expect(new Set(TOUR_FLOWS.map((f) => f.key)).size).toBe(27)
   })
 
   it.each(TOUR_FLOWS.map((f) => [f.id, f.key, f]))('flow %i %s: roles, scopes, abilities, module and routes are real', (_, key, f) => {
@@ -38,6 +38,16 @@ describe('tour-flows: the 26-flow table', () => {
     expect(flowScope('refund', 'support')).toBe('upTo500')
     expect(flowScope('ticket', 'support')).toBeNull()
     expect(flowScope('ticket', 'marketing')).toBeUndefined()
+  })
+
+  it('flow 27 (V1.5) tracks a home visit: super, operations, support; never the auditor', () => {
+    const f = TOUR_FLOW_BY_KEY['home-visit']
+    expect(f.id).toBe(27)
+    expect(f.module).toBe('bookings')
+    expect(f.roles).toEqual(['super', 'operations', 'support'])
+    expect(f.abilities).toEqual(['homeVisit.messageProvider', 'homeVisit.sendLink'])
+    expect(f.routes).toEqual(['/bookings?tab=home-visits', '/bookings/:id'])
+    expect(flowScope('home-visit', 'auditor')).toBeUndefined()
   })
 })
 

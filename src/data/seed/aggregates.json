@@ -34,7 +34,7 @@
     "homeVisits": [
       { "key": "today", "value": 18, "unit": "count", "caption": { "ar": "4 منها الحين في الطريق", "en": "4 on the way now" } },
       { "key": "thisWeek", "value": 86, "unit": "count", "caption": { "ar": "زاد 11% عن الأسبوع اللي فات", "en": "Up 11% on last week" } },
-      { "key": "avgArrival", "value": 34, "unit": "minutes", "caption": { "ar": "من تأكيد الطلب · اليوم", "en": "From confirmation · today" } }
+      { "key": "avgArrival", "value": 34, "unit": "minutes", "caption": { "ar": "من تأكيد الطلب · اليوم", "en": "From order confirmation · today" } }
     ],
     "pharmacy": [
       { "key": "today", "value": 64, "unit": "count", "caption": { "ar": "زاد 5% عن الخميس اللي فات", "en": "Up 5% on last Thursday" } },

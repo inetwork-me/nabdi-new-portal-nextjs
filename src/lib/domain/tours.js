@@ -2,7 +2,7 @@
 // tour-actions.js (start / step / end, through write()) and the unit tests read it. Ported from charity-portal-web
 // @ f97c7a8 with the registry rewritten for the Main 26-flow table (tour-flows.js).
 //
-// TOURS = 26 entries, one per flow (id = DESIGN_LOG flow number, key = flow key = the tour id used by entry points and
+// TOURS = 27 entries (V1.5 adds 27 · home-visit), one per flow (id = DESIGN_LOG flow number, key = flow key = the tour id used by entry points and
 // copy: messages/<loc>/tours.json + tours/<part>.json › <key>.{title, summary?, done?, steps.<step>.{title, text, missing?}}).
 //
 // Steps are do-it steps on the real controls (data-tour ids, page slots, or raw selectors on stable data-slot / data-testid
@@ -28,6 +28,7 @@ import { supplierPhase } from './supply-suppliers'
 import { adminStatus } from './settings-team'
 import { integrationByKey, keyExpiringSoon } from './settings-platform'
 import { dashboardKpis, needsAttention, visibleKpis } from './dashboard'
+import { lateVisits, liveVisits } from './home-visits'
 
 /**
  * @typedef {'click'|'input'|'route'|'open'|'gone'|'manual'} AdvanceOn
@@ -66,7 +67,7 @@ export const S = (key, advanceOn, rest = {}) => ({ key, advanceOn, ...rest })
 const ALERT_OK = '[data-slot="alert-dialog-action"]'
 
 /**
- * The steps of each tour, by key (26, registry order = flow order; copy in messages/<loc>/tours/<part>.json).
+ * The steps of each tour, by key (27, registry order = flow order; copy in messages/<loc>/tours/<part>.json).
  * @type {Record<string, TourStep[]>}
  */
 export const TOUR_STEPS = {
@@ -452,6 +453,25 @@ export const TOUR_STEPS = {
     S('inviteRead', 'manual', { target: 'greeting-primary', needs: '!provider.invite' }),
     S('menu', 'manual', { target: 'user-menu' }),
   ],
+  'home-visit': [
+    // Tour 27 · home-visit (V1.5; super, operations, support: all have both abilities). Token: homeVisit (the most-late
+    // live visit, HC-3316 at seed; else the first live one). Nabdi watches and acts, it never assigns. Hooks: the tab
+    // (home-visits-live / -map / home-visit-track = the first row's `gps` action) and the detail (visit-live / -timeline /
+    // -practitioner / -message-provider / -send-link). The dialogs' primary carries `dialog-confirm` like the other dialogs.
+    S('live', 'manual', { route: '/bookings?tab=home-visits', target: 'home-visits-live', waitFor: 8000 }),
+    S('map', 'manual', { target: 'home-visits-map' }),
+    // «متأخرة» chip: the tab filtered to late (the Dashboard «تابعها» lands here too).
+    S('late', 'manual', { route: '/bookings?tab=home-visits&filter=late', target: 'home-visits-live', when: 'hasLateVisit' }),
+    S('track', 'route', { target: 'home-visit-track', path: '/bookings/*' }),
+    S('detail', 'manual', { route: '/bookings/:homeVisit', target: 'visit-live', waitFor: 8000 }),
+    S('timeline', 'manual', { target: 'visit-timeline' }),
+    S('practitioner', 'manual', { target: 'visit-practitioner' }),
+    S('message', 'click', { target: 'visit-message-provider', needs: 'homeVisit.messageProvider' }),
+    S('messageSend', 'gone', { target: 'dialog-confirm', needs: 'homeVisit.messageProvider', waitFor: 15000 }),
+    // Below 1024 «أرسل رابط التتبع» sits in the page ⋯ menu (copy: missing).
+    S('link', 'click', { target: 'visit-send-link', needs: 'homeVisit.sendLink' }),
+    S('linkSend', 'gone', { target: 'dialog-confirm', needs: 'homeVisit.sendLink', waitFor: 15000 }),
+  ],
 }
 
 const minutesOf = (n) => (n <= 4 ? 2 : n <= 7 ? 3 : 4)
@@ -566,6 +586,7 @@ export const TOUR_TOKENS = [
   'supplierRequest',
   'dispute',
   'admin',
+  'homeVisit',
 ]
 
 /** The drawn record while it still fits the step, else the first record that fits, else null (never a hard-coded id). */
@@ -599,6 +620,9 @@ export function tourTokens(state, user = currentUser(state)) {
   const refund = (mine.find((r) => r.status === wantStatus) ?? mine[0] ?? pending.find((r) => r.id === 'RF-0912') ?? pending[0])?.id ?? null
   const templates = templateRows(state)
   const admins = (d.admins ?? []).filter((a) => adminStatus(a) === 'active' && a.role !== 'super' && a.id !== state.session?.userId)
+  // Home visits (27): the most-late live visit (the first row once the tab is filtered to late), else the first live one.
+  const late = lateVisits(d.bookings ?? []).sort((a, b) => (b.lateMinutes ?? 0) - (a.lateMinutes ?? 0))
+  const homeVisit = (late[0] ?? liveVisits(d.bookings ?? [])[0])?.id ?? null
   return {
     tokens: {
       providerRequest: pref(P, 'PR-0142', (p) => providerPhase(p) === 'docs' && providerDocs(p).toSend.length > 0), // PR-0142
@@ -619,6 +643,7 @@ export function tourTokens(state, user = currentUser(state)) {
       supplierRequest: (d.suppliers ?? []).find((s) => ['docs', 'ready'].includes(supplierPhase(s)) && !(s.documents ?? []).some((x) => x.state === 'missing'))?.id ?? null, // SP-0318
       dispute: openDisputes(state).find((x) => !x.decision)?.id ?? null, // DR-0142
       admin: pref(admins, 'AD-07', () => true), // AD-07
+      homeVisit, // HC-3316 (20 min late)
     },
     facts: {
       // 11 · the role can approve the refund it's shown (support on RF-0912: no → the approve button is explained).
@@ -640,6 +665,8 @@ export function tourTokens(state, user = currentUser(state)) {
       // 26 · the role has stat cards / needs-attention rows (marketing and supply have neither: lead decision 5).
       hasKpis: !!role && visibleKpis(dashboardKpis(state), role, roleMatrix(state)).length > 0,
       hasAttention: !!role && needsAttention(state, role, roleMatrix(state)).length > 0,
+      // 27 · a live visit is late (the «متأخرة» chip step).
+      hasLateVisit: late.length > 0,
     },
   }
 }

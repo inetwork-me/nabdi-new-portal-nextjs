@@ -111,12 +111,17 @@ export function ActivityCard({ view }) {
 
 /* ------------------------------------------------------------------ payment */
 
-/** Payment card (BK-48172 «الدفع»; the order page shows the same card without the commission row). */
-export function PaymentCard({ view, commission = true }) {
+/**
+ * Payment card (BK-48172 «الدفع»; the order page shows the same card without the commission row).
+ * V1.5 home visits (additive, defaults keep the booking / order cards as they were): payment = { method, rate,
+ * commission } when the record has no detail.payment; refundRows = false hides the refund rows (the visit links its
+ * refund in its own card); chargedTo = false hides «على المزود»; extraRows are appended (the visit's «التسوية» row).
+ */
+export function PaymentCard({ view, commission = true, payment, refundRows: showRefunds = true, chargedTo = true, extraRows = [] }) {
   const t = useTranslations('bookings.detail.payment')
   const x = useBookingText()
   const { rec, detail, refunds, settlement } = view
-  const pay = detail.payment
+  const pay = detail.payment ?? payment ?? null
   const pct = pay ? `${Math.round(pay.rate * 100)}%` : null
   const refundRows = refunds.map((r) => {
     const state = r.status === 'declined' ? t('refundDeclined') : ['auto', 'approved'].includes(r.status) ? null : t('refundWaiting')
@@ -147,8 +152,9 @@ export function PaymentCard({ view, commission = true }) {
         </>
       ),
     },
-    ...refundRows,
-    settlement && { key: 'chargedTo', label: t('chargedTo'), value: t('chargedToValue', { day: x.hijri(settlement.transferOn, { year: false }) }) },
+    ...(showRefunds ? refundRows : []),
+    chargedTo && settlement && { key: 'chargedTo', label: t('chargedTo'), value: t('chargedToValue', { day: x.hijri(settlement.transferOn, { year: false }) }) },
+    ...extraRows,
   ].filter(Boolean)
   return <InfoCard data-slot="payment-card" title={t('title')} rows={rows} className="h-auto" />
 }

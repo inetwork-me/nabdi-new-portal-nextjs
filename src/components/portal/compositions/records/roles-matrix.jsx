@@ -9,13 +9,15 @@
 //   The super admin column (locked) shows `lock` 14 in its head with a tooltip and is never editable.
 // Legend caption under the card. Editable cells open a DS Dropdown Menu (Full / View / — and the original limit).
 // Below 1024 the grid scrolls sideways; the area column stays put (sticky at the logical start).
+// V1.5: footnoted cells (roles.js CELL_NOTES / cellNote) add their mark («عرض*», auditor × «تتبّع الزيارات المنزلية»,
+// A 89:22628) and the legend gets « · * بدون الموقع المباشر، خط السير والملخص بس.» (46:5698 / EN 53:10725).
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
 import { Icon } from '@/components/icons'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { SimpleTooltip } from '@/components/ui/tooltip'
-import { ADMIN_ROLES, ADMIN_AREAS, ADMIN_ROLE_CELLS } from '@/lib/domain/roles'
+import { ADMIN_ROLES, ADMIN_AREAS, ADMIN_ROLE_CELLS, cellNote } from '@/lib/domain/roles'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -30,9 +32,34 @@ const isLevel = (v) => LEVELS.includes(v)
 
 export { ADMIN_ROLES, ADMIN_AREAS, ADMIN_ROLE_CELLS }
 
-function CellText({ value, locale, t }) {
-  if (value === 'full') return <span className="type-label-sm text-primary">{t('full')}</span>
-  if (value === 'view') return <span className="type-body-sm text-foreground">{t('view')}</span>
+/** The cell's footnote mark («*») + the note for screen readers; nothing on «—». */
+function NoteMark({ note, locale }) {
+  if (!note) return null
+  return (
+    <>
+      <span aria-hidden="true">{note.mark}</span>
+      <span className="sr-only">{` (${pick(note.note, locale)})`}</span>
+    </>
+  )
+}
+
+function CellText({ value, locale, t, note }) {
+  const marked = Boolean(note) && value !== 'none'
+  const mark = marked ? <NoteMark note={note} locale={locale} /> : null
+  if (value === 'full')
+    return (
+      <span className="type-label-sm text-primary" data-note={marked ? note.mark : undefined}>
+        {t('full')}
+        {mark}
+      </span>
+    )
+  if (value === 'view')
+    return (
+      <span className="type-body-sm text-foreground" data-note={marked ? note.mark : undefined}>
+        {t('view')}
+        {mark}
+      </span>
+    )
   if (value === 'none')
     return (
       <span className="type-body-sm text-muted-foreground">
@@ -43,6 +70,7 @@ function CellText({ value, locale, t }) {
   return (
     <span className="type-body-sm whitespace-nowrap text-foreground" dir="auto">
       {pick(value, locale)}
+      {mark}
     </span>
   )
 }
@@ -77,7 +105,10 @@ export function RolesMatrix({
   // Guided tours (flow 22): the first editable cell of the first area is `roles-matrix-cell`.
   const tourRole = roles.find((r) => !r.locked)
   const noteText = note === undefined ? t('note') : note
-  const legendText = legend === undefined ? t('legend') : legend
+  // Footnotes of the cells on show (one per distinct mark), appended to the legend as Figma draws it.
+  const notes = [...new Map(areas.flatMap((a) => roles.map((r) => cellNote(a.key, r.key))).filter(Boolean).map((n) => [n.mark, n])).values()]
+  const baseLegend = legend === undefined ? t('legend') : legend
+  const legendText = baseLegend && notes.length ? [String(baseLegend).replace(/\.\s*$/, ''), ...notes.map((n) => `${n.mark} ${pick(n.note, locale)}`)].join(' · ') : baseLegend
 
   return (
     <div data-slot="roles-matrix" className={cn('flex flex-col gap-4', className)}>
@@ -123,7 +154,7 @@ export function RolesMatrix({
                   if (!editable || r.locked)
                     return (
                       <td key={r.key} className="px-1 py-3 text-center">
-                        <CellText value={v} locale={locale} t={t} />
+                        <CellText value={v} locale={locale} t={t} note={cellNote(a.key, r.key)} />
                       </td>
                     )
                   const options = [...LEVELS, ...(original && !isLevel(original) ? ['custom'] : [])]
@@ -138,7 +169,7 @@ export function RolesMatrix({
                             aria-label={t('cell', { area: pick(a.label, locale), role: pick(r.label, locale), value: label(v) })}
                             className="inline-flex min-h-9 w-full items-center justify-center rounded-md px-1 outline-none transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 max-lg:min-h-11"
                           >
-                            <CellText value={v} locale={locale} t={t} />
+                            <CellText value={v} locale={locale} t={t} note={cellNote(a.key, r.key)} />
                           </button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="center">
@@ -159,7 +190,7 @@ export function RolesMatrix({
           </tbody>
         </table>
       </div>
-      {legendText && <p className="type-caption text-muted-foreground">{legendText}</p>}
+      {legendText && <p data-slot="roles-matrix-legend" className="type-caption text-muted-foreground">{legendText}</p>}
     </div>
   )
 }

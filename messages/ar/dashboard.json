@@ -36,6 +36,14 @@
       "nearest": "{h, plural, =0 {أقرب موعد بعد {m} د} other {أقرب موعد بعد # س {m} د}}",
       "action": "افتح الشكاوى"
     },
+    "homeVisits": {
+      "title": "{count, plural, one {زيارة منزلية متأخرة} two {زيارتين منزليتين متأخرتين} few {# زيارات منزلية متأخرة} other {# زيارة منزلية متأخرة}}",
+      "detailTicket": "‏<ltr>{id}</ltr> · {provider}، والمريض فتح تذكرة يسأل عنها.",
+      "detail": "‏<ltr>{id}</ltr> · {provider}.",
+      "lateEta": "متأخرة {min, plural, one {دقيقة} two {دقيقتين} few {# دقايق} other {# دقيقة}} · يوصل {time} {pm, select, true {م} other {ص}} تقريبًا",
+      "late": "متأخرة {min, plural, one {دقيقة} two {دقيقتين} few {# دقايق} other {# دقيقة}}",
+      "action": "تابعها"
+    },
     "noof": {
       "title": "‏{count, plural, one {محادثة نوف وحدة محوّلة لواتساب} two {محادثتين نوف محوّلتين لواتساب} few {# محادثات نوف محوّلة لواتساب} other {# محادثة نوف محوّلة لواتساب}}",
       "waitingAll": "تنتظر موظف يرد عليها.",

@@ -36,6 +36,14 @@
       "nearest": "{h, plural, =0 {Nearest deadline in {m} min} other {Nearest deadline in # h {m} min}}",
       "action": "Open complaints"
     },
+    "homeVisits": {
+      "title": "{count, plural, one {Late home visit} other {# late home visits}}",
+      "detailTicket": "<ltr>{id}</ltr> · {provider}, and the patient opened a ticket asking about it.",
+      "detail": "<ltr>{id}</ltr> · {provider}.",
+      "lateEta": "{min} min late · arrives about {time} {pm, select, true {PM} other {AM}}",
+      "late": "{min} min late",
+      "action": "Track it"
+    },
     "noof": {
       "title": "{count, plural, one {# Noof chat handed over to WhatsApp} other {# Noof chats handed over to WhatsApp}}",
       "waitingAll": "Waiting for a staff member to reply.",

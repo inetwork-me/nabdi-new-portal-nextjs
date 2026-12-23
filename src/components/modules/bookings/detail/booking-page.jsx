@@ -16,13 +16,14 @@ import { InfoCard, RecordHeaderCard } from '@/components/portal/compositions/flo
 import { MessagePatientDialog, PersonCard, RecordMeta, useBookingAccess, useBookingText } from '../shared'
 import { NewTicketDialog } from '@/components/modules/bookings/tickets'
 import { ActivityCard, DetailColumns, DetailFrame, LinkedTicketCard, PaymentCard } from './parts'
+import { HomeVisitBody } from './home-visit-page'
 
 const accept = (rec) => rec.kind !== 'pharmacy'
 
 export function BookingDetailPage() {
   return (
     <DetailFrame kind="booking" accept={accept} slot="booking-detail" back="/bookings?tab=bookings">
-      {(view) => <BookingBody view={view} />}
+      {(view) => (view.rec.kind === 'homeVisit' ? <HomeVisitBody view={view} /> : <BookingBody view={view} />)}
     </DetailFrame>
   )
 }

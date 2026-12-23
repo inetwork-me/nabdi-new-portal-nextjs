@@ -2,6 +2,8 @@
 // decisions §6), AR + EN, 1440 + 768: greeting row + actions (768: round ⋯ + user-add), live numbers (stat cards,
 // needs attention = sidebar badges, ST-1448-28, Tamara warning, trend foot, recent sensitive changes), every link,
 // the auditor and marketing views, the 1.5 s Loading after sign-in, the first-visit tours Alert, the tour anchors.
+// V1.5: the late home visit row «زيارة منزلية متأخرة» after complaints (A 89:12739 / EN 91:12727) → count 5; the
+// auditor's row keeps the lateness but never the ETA (brief §6d).
 // Runs against the static build (serve:pages): `:visible` filters only.
 import { test, expect } from '@playwright/test'
 
@@ -24,10 +26,13 @@ const COPY = {
     rows: {
       providers: ['4 مزودين ينتظرون الاعتماد', 'ثنين منها ناقصهم مستندات، وواحد جاهز للعقد.', 'أقدم طلب من يومين', 'راجع الطلبات'],
       bookings: ['3 شكاوى مفتوحة', 'أقرب موعد بعد 3 س 32 د', 'افتح الشكاوى'],
+      homeVisits: ['زيارة منزلية متأخرة', 'HC-3316 · مختبرات دقة الطبية، والمريض فتح تذكرة يسأل عنها.', 'متأخرة 20 دقيقة · يوصل 4:50 م تقريبًا', 'تابعها'],
       noof: ['12 محادثة نوف محوّلة لواتساب', '8 منها تنتظر موظف يرد عليها.', 'أقدمها من 18 دقيقة', 'افتح المحوّلة'],
       finance: ['التسوية الأسبوعية', 'ST-1448-28', 'تقفل السبت، والتحويل الأحد لـ 24 مزود.', '1,378,462.57 ر.س', 'فيها 3 استثناءات', 'جهّز التسوية'],
     },
     view: 'شوف التسوية',
+    auditorLate: 'متأخرة 20 دقيقة',
+    eta: 'يوصل 4:50 م',
     tamara: ['تمارا · قسّمها', 'المفتاح ينتهي بعد 12 يوم', 'المفتاح ينتهي قريب'],
     metas: ['آخر دفعة قبل دقيقتين', 'آخر قيد الأحد 4 رجب', 'آخر مزامنة 9:41 ص', 'آخر رسالة قبل دقيقة', 'الرصيد 48,200 رسالة'],
     trend: ['الحجوزات آخر 12 يوم', 'من 26 جمادى الآخرة إلى 8 رجب 1448 · اليوم لين الحين', 'الجمعة أهدأ يوم، والذروة الأربعاء 7 رجب بـ 629 حجز.'],
@@ -53,10 +58,13 @@ const COPY = {
     rows: {
       providers: ['4 providers are waiting for approval', '2 missing documents, 1 ready for contract.', 'Oldest request 2 days ago', 'Review requests'],
       bookings: ['3 open complaints', 'Nearest deadline in 3 h 32 min', 'Open complaints'],
+      homeVisits: ['Late home visit', 'HC-3316 · Diqqa Medical Labs, and the patient opened a ticket asking about it.', '20 min late · arrives about 4:50 PM', 'Track it'],
       noof: ['12 Noof chats handed over to WhatsApp', '8 are waiting for a staff member to reply.', 'Oldest 18 minutes ago', 'Open handovers'],
       finance: ['Weekly settlement', 'ST-1448-28', 'Closes Saturday; transfer to 24 providers on Sunday.', 'SAR 1,378,462.57', '3 exceptions to clear', 'Prepare settlement'],
     },
     view: 'View settlement',
+    auditorLate: '20 min late',
+    eta: 'arrives about 4:50 PM',
     tamara: ['Tamara · Pay later', 'Key expires in 12 days', 'Key expires soon'],
     metas: ['Last payment 2 min ago', 'Last entry Sun 4 Rajab', 'Last sync 9:41 am', 'Last message 1 min ago', 'Balance 48,200 messages'],
     trend: ['Bookings in the last 12 days', '26 Jumada II to 8 Rajab 1448 · today so far', 'Friday is the quietest day; the peak was Wednesday 7 Rajab with 629 bookings.'],
@@ -106,10 +114,10 @@ for (const locale of ['ar', 'en']) {
 
     const card = page.locator('[data-tour="needs-attention"]')
     await expect(card).toContainText(c.attention)
-    await expect(card.locator('[data-slot="attention-count"]')).toHaveText('4')
+    await expect(card.locator('[data-slot="attention-count"]')).toHaveText('5')
     const rows = card.locator('[data-slot="attention-row"]')
-    await expect(rows).toHaveCount(4)
-    for (const [i, key] of ['providers', 'bookings', 'noof', 'finance'].entries()) {
+    await expect(rows).toHaveCount(5)
+    for (const [i, key] of ['providers', 'bookings', 'homeVisits', 'noof', 'finance'].entries()) {
       await expect(rows.nth(i)).toHaveAttribute('data-row', key)
       for (const text of c.rows[key]) await expect(rows.nth(i)).toContainText(text)
     }
@@ -157,6 +165,9 @@ for (const locale of ['ar', 'en']) {
     await page.locator('[data-tour="attention-bookings"]').click()
     await expect(page).toHaveURL(/\/bookings\/?\?tab=tickets/)
     await go()
+    await page.locator('[data-tour="attention-homeVisits"]').click()
+    await expect(page).toHaveURL(/\/bookings\/?\?tab=home-visits&filter=late/)
+    await go()
     await page.locator('[data-tour="attention-noof"]').click()
     await expect(page).toHaveURL(/\/noof\/?\?tab=handed-over/)
     await go()
@@ -182,7 +193,10 @@ for (const locale of ['ar', 'en']) {
     await page.goto(`${locale}/?as=auditor`, { waitUntil: 'networkidle' })
     await ready(page)
     await expect(page.locator('[data-slot="greeting-row"] h1')).toHaveText(c.auditorGreeting)
-    await expect(page.locator('[data-tour="needs-attention"] [data-slot="attention-row"]')).toHaveCount(4)
+    await expect(page.locator('[data-tour="needs-attention"] [data-slot="attention-row"]')).toHaveCount(5)
+    const late = page.locator('[data-slot="attention-row"][data-row="homeVisits"]')
+    await expect(late).toContainText(c.auditorLate)
+    await expect(late).not.toContainText(c.eta)
     const invite = page.locator('[data-tour="greeting-primary"]:visible')
     await expect(invite).toHaveAttribute('aria-disabled', 'true')
     if (c.inviteDeny) await expect(invite).toHaveAttribute('data-disabled-reason', c.inviteDeny)

@@ -53,7 +53,7 @@ test.beforeEach(async ({ page }) => {
 })
 
 test.describe('Help › tours card', () => {
-  test('super sees its 4 suggested tours, 23 in all, with role badges; auditor sees its read list', async ({ page }) => {
+  test('super sees its 4 suggested tours, 24 in all (V1.5 tour 27), with role badges; auditor sees its read list', async ({ page }) => {
     const errors = watchErrors(page)
     await page.goto('ar/help/', { waitUntil: 'networkidle' })
     const help = page.locator('[data-tour="help-tour"]')
@@ -61,10 +61,11 @@ test.describe('Help › tours card', () => {
     await expect(help.locator('[data-slot="help-tour-suggested"] [data-tour-row]')).toHaveCount(4)
     for (const k of ['dashboard', 'provider-request', 'rules', 'team']) await expect(help.locator(`[data-tour-row="${k}"]`)).toBeVisible()
     await expect(help.locator('[data-tour-row="team"]')).toContainText('مدقق / مطّلع · قراءة')
-    await expect(help.getByTestId('help-all-tours')).toHaveText(/كل الجولات \(23\)/)
+    await expect(help.getByTestId('help-all-tours')).toHaveText(/كل الجولات \(24\)/)
     await help.getByTestId('help-all-tours').click()
     const sheet = page.getByRole('dialog')
-    await expect(sheet.locator('[data-tour-row]')).toHaveCount(23)
+    await expect(sheet.locator('[data-tour-row]')).toHaveCount(24)
+    await expect(sheet.locator('[data-tour-row="home-visit"]')).toBeVisible()
     await expect(sheet.locator('[data-tour-row="settlement-approve"]')).toHaveCount(0)
     await page.keyboard.press('Escape')
 
@@ -76,6 +77,7 @@ test.describe('Help › tours card', () => {
     await expect(page.getByRole('dialog').locator('[data-tour-row]')).toHaveCount(5)
     await expect(page.getByRole('dialog').locator('[data-tour-row="provider-commission"]')).toHaveCount(0) // flow 4: finance manager, super
     await expect(page.getByRole('dialog').locator('[data-tour-row="team"]')).toBeVisible()
+    await expect(page.getByRole('dialog').locator('[data-tour-row="home-visit"]')).toHaveCount(0) // V1.5: no tour 27 for the auditor
     expect(errors).toEqual([])
   })
 

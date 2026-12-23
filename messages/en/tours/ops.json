@@ -526,5 +526,60 @@
       }
     },
     "donePart": "You requested a refund and saw the approval ladder. Support approves up to SAR 500, Finance up to SAR 2,000, and the finance manager above."
+  },
+  "home-visit": {
+    "title": "Track a home visit",
+    "summary": "See where home visits are right now, open the late one, message the provider and send the patient the tracking link.",
+    "done": "You followed a home visit from the map to messaging the provider and sending the tracking link. Nabdi watches and acts; the provider assigns the practitioner.",
+    "steps": {
+      "live": {
+        "title": "Live home visits",
+        "text": "Every home visit on the way or at the patient, across all providers. Updates every 30 seconds from the practitioners’ apps. Press Next.",
+        "missing": "The live visits card hasn't shown up yet. Press Next and we'll carry on."
+      },
+      "map": {
+        "title": "The map",
+        "text": "Each pin is a visit, and its colour tells its status: on the way, at the patient, or late. Click a pin for its summary and Open visit. The location only shows during the visit. Press Next."
+      },
+      "late": {
+        "title": "Late only",
+        "text": "The Late chip filters the table to visits 15 minutes past the start of their window with no arrival. Press Next."
+      },
+      "track": {
+        "title": "Track the visit",
+        "text": "Click Track on the first row to open the visit.",
+        "missing": "The visit isn't in the table right now. Press Next and we'll open it."
+      },
+      "detail": {
+        "title": "Live tracking",
+        "text": "Where the practitioner is on the map, about when they arrive and how far they are. We only see the district, never the patient's address. Press Next.",
+        "missing": "Live tracking only shows while the practitioner is on the way. Press Next."
+      },
+      "timeline": {
+        "title": "Visit timeline",
+        "text": "Seven steps from the request to the end of the visit, each with its time. A late step shows in the warning colour. Press Next."
+      },
+      "practitioner": {
+        "title": "Practitioner & vehicle",
+        "text": "The practitioner's name and role, and the vehicle's plate. There's no direct contact with the practitioner: we go through the provider. Press Next."
+      },
+      "message": {
+        "title": "Message the provider",
+        "text": "Press Message provider to ask about the visit."
+      },
+      "messageSend": {
+        "title": "Reason and message",
+        "text": "Pick a reason, like Late or Patient asking, edit the message if you like, then press Send to provider. It goes to the provider's coordinator and is kept in the visit log."
+      },
+      "link": {
+        "title": "Send tracking link",
+        "text": "Press Send tracking link so the patient can follow the practitioner.",
+        "missing": "On smaller screens it's under ⋯."
+      },
+      "linkSend": {
+        "title": "Channels",
+        "text": "Pick the channels and press Send link. We never send it by the app alone: SMS or WhatsApp always goes with it. The link closes when the visit ends."
+      }
+    }
   }
 }

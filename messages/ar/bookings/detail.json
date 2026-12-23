@@ -88,6 +88,204 @@
       "shipped": "طلع مع {carrier}",
       "lateDelivery": "متأخر عن موعد التوصيل",
       "onTheWayOrder": "في الطريق مع {carrier}"
+    },
+    "homeVisit": {
+      "actions": {
+        "sendLink": "أرسل رابط التتبع",
+        "messageProvider": "راسل المزوّد"
+      },
+      "badge": {
+        "late": "متأخرة {n} د",
+        "gpsLost": "الموقع منقطع",
+        "live": "مباشر"
+      },
+      "auditor": "دورك مدقق: تشوف خط السير والملخص بس، والموقع المباشر ما يطلع لك.",
+      "late": {
+        "line": "متأخرة {n} دقيقة. الممارس على بعد {km} كم ويوصل {time} تقريبًا.",
+        "lineNoEta": "متأخرة {n} دقيقة عن الموعد.",
+        "auditor": "متأخرة {n} دقيقة عن الموعد.",
+        "ticket": "{sex, select, female {المريضة فتحت تذكرة {id} تسأل وين {role}.} other {المريض فتح تذكرة {id} يسأل وين {role}.}}"
+      },
+      "live": {
+        "title": "التتبع المباشر",
+        "eta": "يوصل {time} تقريبًا",
+        "distance": "على بعد {km} كم",
+        "late": "متأخرة {n} د",
+        "updated": "آخر تحديث {ago} · من تطبيق الممارس",
+        "agoSeconds": "قبل {n, plural, one {ثانية} two {ثانيتين} few {# ثواني} other {# ثانية}}",
+        "agoMinutes": "قبل {n, plural, one {دقيقة} two {دقيقتين} few {# دقائق} other {# دقيقة}}",
+        "district": "حي {district}",
+        "pin": "{name}",
+        "pinLate": "{name} · متأخر",
+        "mapLabel": "خريطة موقع {name}",
+        "lost": {
+          "title": "ما وصلنا موقع الممارس من {n, plural, one {دقيقة} two {دقيقتين} few {# دقائق} other {# دقيقة}}.",
+          "desc": "آخر موقع وصلنا {time}. يمكن {psex, select, female {جوالها} other {جواله}} بدون شبكة؛ راسل المزوّد يتأكد.",
+          "eta": "آخر تقدير {time}",
+          "distance": "{psex, select, female {كانت} other {كان}} على بعد {km} كم",
+          "pin": "{name} · آخر موقع {time}"
+        },
+        "waiting": {
+          "title": "التتبع يبدأ لما يطلع الممارس · الموعد {when}",
+          "desc": "الموقع يطلع هنا أول ما {psex, select, female {تسجّل} other {يسجّل}} {name} «طلعت» من {psex, select, female {تطبيقها} other {تطبيقه}}."
+        },
+        "atPatient": {
+          "title": "الممارس عند المريض من {time}",
+          "desc": "ما نعرض موقع الممارس بعد ما يوصل."
+        }
+      },
+      "summary": {
+        "title": "ملخص الزيارة",
+        "left": "طلع",
+        "arrived": "وصل",
+        "done": "خلصت",
+        "duration": "مدة الزيارة",
+        "minutes": "{n} د",
+        "arrivedLate": "{time} · متأخر {late}",
+        "caption": "ما نحتفظ بموقع الممارس بعد ما تخلص الزيارة."
+      },
+      "span": {
+        "hours": "{n, plural, one {ساعة} two {ساعتين} few {# ساعات} other {# ساعة}}",
+        "minutes": "{n, plural, one {دقيقة} two {دقيقتين} few {# دقائق} other {# دقيقة}}"
+      },
+      "timeline": {
+        "title": "خط سير الزيارة",
+        "steps": {
+          "requested": "انطلب من نبضي",
+          "assigned": "انعيّن الممارس",
+          "left": "طلع",
+          "onTheWay": "في الطريق",
+          "arrived": "وصل",
+          "confirmed": "المريض أكّد بالرمز",
+          "done": "خلصت"
+        },
+        "lateTitle": "في الطريق · متأخرة {n} دقيقة",
+        "auto": "تلقائي، {name}",
+        "coordinator": "المنسّق، {name}",
+        "eta": "يوصل {time} تقريبًا · الموعد {window}",
+        "window": "الموعد {window}",
+        "lost": "آخر تقدير {time} · الموعد {window} · الموقع منقطع",
+        "travel": "{n} د",
+        "arrivedLate": "{time} · الموعد {window} · متأخر {late}",
+        "doneHold": "{time} · التسوية موقوفة لين يتقرر الاسترداد",
+        "next": {
+          "left": "قبل الموعد بنص ساعة تقريبًا",
+          "onTheWay": "الموعد {when}",
+          "arrived": "يسجّل دخول بالموقع",
+          "confirmed": "6 أرقام من تطبيق نبضي أو رسالة",
+          "done": "المبلغ يدخل تسوية المزوّد الأسبوعية"
+        }
+      },
+      "practitioner": {
+        "title": "الممارس والمركبة",
+        "meta": "{role} · {provider}",
+        "vehicle": "{type} · {id}",
+        "leftIn": "{psex, select, female {طلعت} other {طلع}} فيها {when}",
+        "ready": "جاهزة للموعد",
+        "plate": "اللوحة {number} {letters}",
+        "caption": "ما فيه اتصال مباشر بالممارس. نتواصل عن طريق المزوّد."
+      },
+      "patient": {
+        "title": "المريض",
+        "name": "الاسم",
+        "userNo": "رقم المستخدم",
+        "visitFor": "الزيارة لـ",
+        "family": {
+          "mother": "{sex, select, female {والدتها} other {والدته}}",
+          "father": "{sex, select, female {والدها} other {والده}}",
+          "child": "{sex, select, female {ولدها} other {ولده}}",
+          "spouse": "{sex, select, female {زوجها} other {زوجته}}"
+        },
+        "district": "الحي",
+        "privacy": "العنوان الكامل ورقم الجوال عند المزوّد بس، يطلعون للممارس وقت الزيارة.",
+        "open": "افتح الملف",
+        "openLabel": "افتح ملف {name}"
+      },
+      "payment": {
+        "settlement": "التسوية",
+        "joins": "تدخل تسوية المزوّد لما تخلص الزيارة",
+        "in": "دخلت تسوية المزوّد",
+        "hold": "موقوفة لين يتقرر الاسترداد {id}"
+      },
+      "refund": {
+        "title": "الاسترداد المرتبط",
+        "partial": "استرداد جزئي {id}",
+        "full": "استرداد {id}",
+        "meta": "{amount} من {total} · {state}",
+        "state": {
+          "waiting": "بانتظار المالية",
+          "approved": "رجّعناه",
+          "declined": "مرفوض"
+        },
+        "open": "افتح",
+        "openLabel": "افتح الاسترداد {id}"
+      },
+      "activity": {
+        "title": "السجل",
+        "requested": "{sex, select, female {طلبتها من التطبيق} other {طلبها من التطبيق}}",
+        "paid": "{sex, select, female {دفعت} other {دفع}} {with}",
+        "assigned": "المزوّد عيّن {name}",
+        "auto": "تلقائي",
+        "coordinator": "المنسّق",
+        "left": "{role} {psex, select, female {طلعت} other {طلع}} {sex, select, female {للمريضة} other {للمريض}}",
+        "linkSent": "وصل رابط التتبع {sex, select, female {للمريضة} other {للمريض}}",
+        "linkSentAgain": "أرسلنا رابط التتبع مرة ثانية",
+        "ticketOpened": "{sex, select, female {المريضة فتحت تذكرة {id}} other {المريض فتح تذكرة {id}}}",
+        "asks": "{sex, select, female {تسأل وين {role}} other {يسأل وين {role}}}",
+        "done": "الزيارة خلصت",
+        "refundRaised": "رفعنا استرداد جزئي {id} للمالية",
+        "afterTicket": "بعد تذكرة {id}",
+        "providerMessaged": "راسلنا المزوّد عن الزيارة",
+        "reasons": "{list}"
+      },
+      "sendLink": {
+        "title": "أرسل رابط التتبع",
+        "body": "{sex, select, female {الرسالة اللي توصلها} other {الرسالة اللي توصله}}",
+        "placeholder": "اكتب الرسالة…",
+        "prefill": "هلا {first}، {role} {name} في الطريق لك و{psex, select, female {توصل} other {يوصل}} {time} تقريبًا. {psex, select, female {تتابعها} other {تتابعه}} من هنا: {link}",
+        "prefillNoEta": "هلا {first}، {role} {name} في الطريق لك. {psex, select, female {تتابعها} other {تتابعه}} من هنا: {link}",
+        "legend": "أرسله عبر",
+        "hint": "الرابط يشتغل لين تخلص الزيارة، وبعدها يقفل.",
+        "noEmail": "{sex, select, female {ما عندنا إيميل لها} other {ما عندنا إيميل له}}",
+        "cancel": "إلغاء",
+        "send": "أرسل الرابط",
+        "toast": "أرسلنا رابط التتبع {to}",
+        "errors": {
+          "text": "اكتب الرسالة أول.",
+          "channels": "اختر قناة وحدة على الأقل.",
+          "appOnly": "ما نرسل الرابط عبر التطبيق بس. اختر معه رسالة نصية أو واتساب."
+        }
+      },
+      "messageProvider": {
+        "title": "راسل المزوّد",
+        "reason": "السبب",
+        "reasons": {
+          "late": "متأخرة",
+          "patientAsks": "المريض يسأل",
+          "notMoving": "ما يتحرك"
+        },
+        "body": "الرسالة",
+        "placeholder": "اكتب رسالتك للمزوّد…",
+        "hint": "تروح لمنسّق المزوّد، وتنحفظ في سجل الزيارة.",
+        "cancel": "إلغاء",
+        "send": "أرسل للمزوّد",
+        "toast": "وصلت رسالتك {to}",
+        "toastDesc": "حفظناها في سجل الزيارة",
+        "errors": {
+          "text": "اكتب الرسالة أول."
+        },
+        "drawn": {
+          "HC-3316": "الفني عمر الحازمي متأخر 20 دقيقة، والمريض فتح تذكرة يسأل عنه. متى يوصل بالضبط؟",
+          "HC-3318": "المريضة منيرة السبيعي تسأل عن وقت وصول الممرضة منى. تقدرون تأكدون لنا؟",
+          "HC-3312": "نبي نتأكد إن الأخصائي راكان العنزي جاهز لموعد تركي القحطاني بكرة 5:00 م.",
+          "HC-3307": "رفعنا استرداد جزئي RF-0912 لزيارة 2 رجب لأن الفريق وصل متأخر ساعتين. ممكن ترسلون لنا ملاحظات الممرضة هند الشهري؟"
+        }
+      },
+      "providerShort": {
+        "PR-0146": "مختبرات دقة",
+        "PR-0009": "مستشفى طيبة",
+        "PR-0128": "مركز توازن"
+      }
     }
   }
 }

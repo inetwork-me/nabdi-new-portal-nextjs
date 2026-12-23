@@ -83,9 +83,13 @@ for (const locale of ['ar', 'en']) {
     const first = page.locator('[data-slot="bookings-list"] a[href*="/bookings/tickets/"]:visible').first()
     await expect(first).toHaveAttribute('href', /NB-T-2309/)
     if (desktop()) await expect(page.locator('[data-slot="tickets-sla-info"]')).toContainText(c.slaInfo)
-    // Home visits: HC-3307 opens its refund.
+    // Home visits (V1.5): the HC-3307 row still opens its refund; its single action (`eye` row icon ≥ 1024 / «اعرض
+    // التفاصيل» card button below) opens the visit itself. No ⋯ on home-visit rows.
     await page.goto(`${locale}/bookings/?tab=home-visits`, { waitUntil: 'networkidle' })
     await expect(page.locator('[data-slot="bookings-list"] a[href*="/bookings/refunds/RF-0912"]:visible').first()).toBeVisible()
+    const view = page.locator('[data-action="view"][href*="/bookings/HC-3307"]:visible').first()
+    await expect(view).toBeVisible()
+    await expect(page.locator('[data-slot="home-visit-action"][data-action="track"][href*="/bookings/HC-3318"]:visible, [data-slot="home-visit-card-action"][data-action="track"][href*="/bookings/HC-3318"]:visible').first()).toBeVisible()
   })
 
   test(`${locale}: searching BK-49930 shows No results without stat cards`, async ({ page }) => {

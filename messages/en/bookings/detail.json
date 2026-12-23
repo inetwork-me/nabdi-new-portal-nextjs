@@ -88,6 +88,204 @@
       "shipped": "Left with {carrier}",
       "lateDelivery": "Late for delivery",
       "onTheWayOrder": "On the way with {carrier}"
+    },
+    "homeVisit": {
+      "actions": {
+        "sendLink": "Send tracking link",
+        "messageProvider": "Message the provider"
+      },
+      "badge": {
+        "late": "{n} min late",
+        "gpsLost": "Location lost",
+        "live": "Live"
+      },
+      "auditor": "You’re an auditor: you see the timeline and summary only, not the live location.",
+      "late": {
+        "line": "{n} minutes late. The practitioner is {km} km away and arrives around {time}.",
+        "lineNoEta": "{n} minutes late.",
+        "auditor": "{n} minutes late.",
+        "ticket": "The patient opened ticket {id} asking where the {role} is."
+      },
+      "live": {
+        "title": "Live tracking",
+        "eta": "Arrives about {time}",
+        "distance": "{km} km away",
+        "late": "{n} min late",
+        "updated": "Updated {ago} · from the practitioner’s app",
+        "agoSeconds": "{n, plural, one {# second} other {# seconds}} ago",
+        "agoMinutes": "{n, plural, one {# minute} other {# minutes}} ago",
+        "district": "{district}",
+        "pin": "{name}",
+        "pinLate": "{name} · late",
+        "mapLabel": "Map of {name}’s location",
+        "lost": {
+          "title": "We haven’t had the practitioner’s location for {n, plural, one {# minute} other {# minutes}}.",
+          "desc": "Last location came at {time}. {psex, select, female {Her} other {His}} phone may be offline; message the provider to check.",
+          "eta": "Last estimate {time}",
+          "distance": "Was {km} km away",
+          "pin": "{name} · last seen {time}"
+        },
+        "waiting": {
+          "title": "Tracking starts when the practitioner leaves · visit {when}",
+          "desc": "The location shows here as soon as {name} taps “Left” in {psex, select, female {her} other {his}} app."
+        },
+        "atPatient": {
+          "title": "The practitioner has been with the patient since {time}",
+          "desc": "We don’t show the practitioner’s location after arrival."
+        }
+      },
+      "summary": {
+        "title": "Visit summary",
+        "left": "Left",
+        "arrived": "Arrived",
+        "done": "Done",
+        "duration": "Visit length",
+        "minutes": "{n} min",
+        "arrivedLate": "{time} · {late} late",
+        "caption": "We don’t keep the practitioner’s location after the visit ends."
+      },
+      "span": {
+        "hours": "{n} h",
+        "minutes": "{n} min"
+      },
+      "timeline": {
+        "title": "Visit timeline",
+        "steps": {
+          "requested": "Requested on Nabdi",
+          "assigned": "Practitioner assigned",
+          "left": "Left",
+          "onTheWay": "On the way",
+          "arrived": "Arrived",
+          "confirmed": "Patient confirmed with the code",
+          "done": "Done"
+        },
+        "lateTitle": "On the way · {n} minutes late",
+        "auto": "automatic, {name}",
+        "coordinator": "coordinator, {name}",
+        "eta": "Arrives about {time} · window {window}",
+        "window": "Window {window}",
+        "lost": "Last estimate {time} · window {window} · location lost",
+        "travel": "{n} min",
+        "arrivedLate": "{time} · window {window} · {late} late",
+        "doneHold": "{time} · settlement on hold until the refund is decided",
+        "next": {
+          "left": "About half an hour before the visit",
+          "onTheWay": "Visit {when}",
+          "arrived": "Checks in on location",
+          "confirmed": "6 digits from the Nabdi app or a message",
+          "done": "The amount joins the provider’s weekly settlement"
+        }
+      },
+      "practitioner": {
+        "title": "Practitioner & vehicle",
+        "meta": "{role} · {provider}",
+        "vehicle": "{type} · {id}",
+        "leftIn": "Left in it at {when}",
+        "ready": "Ready for the visit",
+        "plate": "Plate {number} {letters}",
+        "caption": "No direct calls to the practitioner. We reach them through the provider."
+      },
+      "patient": {
+        "title": "Patient",
+        "name": "Name",
+        "userNo": "User ID",
+        "visitFor": "Visit for",
+        "family": {
+          "mother": "{sex, select, female {Her mother} other {His mother}}",
+          "father": "{sex, select, female {Her father} other {His father}}",
+          "child": "{sex, select, female {Her child} other {His child}}",
+          "spouse": "{sex, select, female {Her husband} other {His wife}}"
+        },
+        "district": "District",
+        "privacy": "The full address and phone number stay with the provider; the practitioner sees them during the visit.",
+        "open": "Open profile",
+        "openLabel": "Open {name}’s profile"
+      },
+      "payment": {
+        "settlement": "Settlement",
+        "joins": "Joins the provider’s settlement once the visit is done",
+        "in": "In the provider’s settlement",
+        "hold": "On hold until refund {id} is decided"
+      },
+      "refund": {
+        "title": "Linked refund",
+        "partial": "Partial refund {id}",
+        "full": "Refund {id}",
+        "meta": "{amount} of {total} · {state}",
+        "state": {
+          "waiting": "with Finance",
+          "approved": "refunded",
+          "declined": "declined"
+        },
+        "open": "Open",
+        "openLabel": "Open refund {id}"
+      },
+      "activity": {
+        "title": "Activity",
+        "requested": "Booked in the app",
+        "paid": "Paid {with}",
+        "assigned": "Provider assigned {name}",
+        "auto": "automatic",
+        "coordinator": "coordinator",
+        "left": "{role} left for the patient",
+        "linkSent": "Tracking link reached the patient",
+        "linkSentAgain": "We sent the tracking link again",
+        "ticketOpened": "Patient opened ticket {id}",
+        "asks": "asking where the {role} is",
+        "done": "Visit done",
+        "refundRaised": "Partial refund {id} sent to Finance",
+        "afterTicket": "after ticket {id}",
+        "providerMessaged": "We messaged the provider about the visit",
+        "reasons": "{list}"
+      },
+      "sendLink": {
+        "title": "Send tracking link",
+        "body": "Message {sex, select, female {she} other {he}} gets",
+        "placeholder": "Write the message…",
+        "prefill": "Hi {first}, {role} {name} is on {psex, select, female {her} other {his}} way and arrives around {time}. Follow {psex, select, female {her} other {him}} here: {link}",
+        "prefillNoEta": "Hi {first}, {role} {name} is on {psex, select, female {her} other {his}} way. Follow {psex, select, female {her} other {him}} here: {link}",
+        "legend": "Send it by",
+        "hint": "The link works until the visit ends, then it closes.",
+        "noEmail": "No email on file",
+        "cancel": "Cancel",
+        "send": "Send link",
+        "toast": "Tracking link sent to {to}",
+        "errors": {
+          "text": "Write the message first.",
+          "channels": "Pick at least one channel.",
+          "appOnly": "We never send the link by the app alone. Add SMS or WhatsApp."
+        }
+      },
+      "messageProvider": {
+        "title": "Message the provider",
+        "reason": "Reason",
+        "reasons": {
+          "late": "Late",
+          "patientAsks": "Patient asking",
+          "notMoving": "Not moving"
+        },
+        "body": "Message",
+        "placeholder": "Write your message to the provider…",
+        "hint": "It goes to the provider’s coordinator and is saved to the visit log.",
+        "cancel": "Cancel",
+        "send": "Send to provider",
+        "toast": "Message sent to {to}",
+        "toastDesc": "Saved to the visit log",
+        "errors": {
+          "text": "Write the message first."
+        },
+        "drawn": {
+          "HC-3316": "Technician Omar Al-Hazmi is 20 minutes late, and the patient opened a ticket asking about him. When exactly will he arrive?",
+          "HC-3318": "Patient Munira Al-Subaie is asking when nurse Mona will arrive. Can you confirm?",
+          "HC-3312": "We want to make sure physiotherapist Rakan Al-Anazi is ready for Turki Al-Qahtani’s visit tomorrow at 5:00 PM.",
+          "HC-3307": "We sent partial refund RF-0912 for the 2 Rajab visit because the team arrived 2 hours late. Could you send us nurse Hind Al-Shehri’s notes?"
+        }
+      },
+      "providerShort": {
+        "PR-0146": "Diqqa Labs",
+        "PR-0009": "Taiba Hospital",
+        "PR-0128": "Tawazun Centre"
+      }
     }
   }
 }
