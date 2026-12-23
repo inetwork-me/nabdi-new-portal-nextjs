@@ -41,6 +41,7 @@ import {
   logBookingsExport,
   minutesLeft,
   recordPageHref,
+  rowCity,
   tabRows,
   tabStats,
   tabTotal,
@@ -49,6 +50,7 @@ import {
 } from '@/lib/domain/bookings'
 import { ticketPersonLabel } from '@/lib/domain/tickets'
 import { canSeeLiveLocation } from '@/lib/domain/home-visits'
+import { accessLevel } from '@/lib/domain/roles'
 import { useAccess } from '@/lib/domain/session'
 import { Icon } from '@/components/icons'
 import { notify } from '@/components/nabdi/notify'
@@ -132,18 +134,23 @@ function ListBody({ tab, forced, filter = null, map = null }) {
   const [dialog, setDialog] = React.useState(null) // { kind: ticket | message, record }
   const homeVisits = tab === 'home-visits'
   const [chip, setChip] = React.useState(() => chipFromFilter(filter))
+  const [liveCity, setLiveCity] = React.useState(ALL) // the live card's city narrows the table too (review V1.5 #4)
   const { role, matrix } = useAccess()
   const canSeeLive = homeVisits && canSeeLiveLocation(role, matrix)
+  const trackingOpen = accessLevel(role, 'homeVisitTracking', matrix) !== 'none' // «—» in the matrix → no live card at all
 
   const loading = forced === 'loading' || !hydrated
   const error = forced === 'error'
   const rows = React.useMemo(() => tabRows(state, tab), [state, tab])
   const filtered = React.useMemo(() => {
     const base = filterRows(state, rows, filters)
-    return homeVisits ? rowsForChip(base, chipStatus(chip, filter)) : base
-  }, [state, rows, filters, homeVisits, chip, filter])
+    if (!homeVisits) return base
+    const byCity = liveCity === ALL ? base : base.filter((r) => rowCity(state, r) === liveCity)
+    return rowsForChip(byCity, chipStatus(chip, filter))
+  }, [state, rows, filters, homeVisits, chip, filter, liveCity])
   const stats = React.useMemo(() => tabStats(state, tab), [state, tab])
-  const hasFilters = filters.q !== '' || filters.city !== ALL || filters.status !== ALL
+  const liveFiltered = homeVisits && (chip !== ALL || liveCity !== ALL || filter === 'live')
+  const hasFilters = filters.q !== '' || filters.city !== ALL || filters.status !== ALL || liveFiltered
   const allClear = !loading && !error && tab === 'tickets' && rows.length === 0
   const noResults = !loading && !error && rows.length > 0 && !filtered.length
   const visible = filtered.slice(0, shown)
@@ -154,6 +161,11 @@ function ListBody({ tab, forced, filter = null, map = null }) {
     return { users: byId(state.data.users), providers: byId(state.data.providers), admins: byId(state.data.admins) }
   }, [state])
 
+  const clearAll = () => {
+    setFilters(NO_FILTERS)
+    setChip(ALL)
+    setLiveCity(ALL)
+  }
   const close = () => setDialog(null)
   const doExport = () => {
     const file = exportFileName(tab, toHijri(DEMO_TODAY))
@@ -208,13 +220,19 @@ function ListBody({ tab, forced, filter = null, map = null }) {
       <TabsRow tabs={tabs} value={tab} label={t('tabsLabel')} actions={actions} />
       <Filters tab={tab} filters={filters} onChange={setFilters} results={results} />
       {loading ? <StatsSkeleton /> : !error && !noResults && !allClear && <Stats tab={tab} stats={stats} />}
-      {homeVisits && !error && rows.length > 0 && (
+      {homeVisits && trackingOpen && !error && rows.length > 0 && (
         <LiveCard
           rows={rows}
           visibleIds={visible.map((r) => r.id)}
           chip={chip}
           onChipChange={(k) => {
             setChip(k)
+            setShown(PAGE_SIZE[tab])
+            setShownCards(CARD_PAGE_SIZE[tab])
+          }}
+          city={liveCity}
+          onCityChange={(c) => {
+            setLiveCity(c)
             setShown(PAGE_SIZE[tab])
             setShownCards(CARD_PAGE_SIZE[tab])
           }}
@@ -243,7 +261,7 @@ function ListBody({ tab, forced, filter = null, map = null }) {
           icon="search-normal-1"
           title={t(`noResults.${tab}.title`)}
           body={t(`noResults.${tab}.body`)}
-          action={{ label: t('noResults.action'), icon: 'refresh', onClick: () => setFilters(NO_FILTERS) }}
+          action={{ label: t('noResults.action'), icon: 'refresh', onClick: clearAll }}
         />
       ) : (
         <>
@@ -451,12 +469,12 @@ function HomeVisitAction({ record, tour = false }) {
 }
 
 /** 768 / 390 card button (B 1080:13729): Outline sm, full width; «تتبّع» (gps) live · «افتح الزيارة» · «اعرض التفاصيل». */
-function HomeVisitCardAction({ record }) {
+function HomeVisitCardAction({ record, tour = false }) {
   const t = useTranslations('bookings.list.homeVisits.actions')
   const kind = cardActionKind(record)
   return (
     <Button asChild variant="outline" size="sm" className="relative z-10 w-full">
-      <Link href={recordPageHref(record)} data-slot="home-visit-card-action" data-action={kind} aria-label={t(`${kind}Aria`, { id: record.id })}>
+      <Link href={recordPageHref(record)} data-slot="home-visit-card-action" data-action={kind} data-tour={tour && kind === 'track' ? 'home-visit-track' : undefined} aria-label={t(`${kind}Aria`, { id: record.id })}>
         {kind === 'track' && <Icon name="gps" size={16} aria-hidden="true" />}
         {t(kind)}
       </Link>
@@ -505,7 +523,7 @@ function RecordCards({ tab, rows, lookups, canSeeLive = true }) {
                 <Line icon="wallet-money">{x.money(r.amount)}</Line>
               </ul>
               <span aria-hidden="true" className="flex-1" />
-              {tab === 'home-visits' && <HomeVisitCardAction record={r} />}
+              {tab === 'home-visits' && <HomeVisitCardAction record={r} tour={i === 0} />}
             </Card>
           </li>
         )

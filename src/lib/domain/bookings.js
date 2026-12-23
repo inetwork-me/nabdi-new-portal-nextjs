@@ -11,7 +11,7 @@ import { minutesLeft, ticketOwnerId } from './tickets'
 import { addAudit } from './audit'
 import { currentUser } from './session'
 import { can } from './roles'
-import { LIVE_STATUSES, liveRecord } from './home-visits'
+import { LIVE_STATUSES, liveCounts, liveRecord } from './home-visits'
 
 /* ------------------------------------------------------------------ tabs, kinds, tones */
 
@@ -174,7 +174,8 @@ export function tabStats(state, tab, now = DEMO_NOW) {
     const late = rows.filter((r) => r.status === 'late')
     const most = Math.max(0, ...late.map((r) => r.lateMinutes ?? 0))
     return [
-      P('today', 'truck-fast'),
+      // the caption follows the live list (V1.5): «4 منها الحين في الطريق»
+      P('today', 'truck-fast', { caption: { key: 'onTheWayNow', values: { n: liveCounts(rows, now).onTheWay } } }),
       P('thisWeek', 'calendar-2', { trend: 'up' }),
       P('avgArrival', 'clock'),
       { key: 'late', icon: 'timer-1', value: late.length, unit: 'count', caption: late.length ? { key: 'teamLate', values: { n: most } } : { key: 'noneLate' } },

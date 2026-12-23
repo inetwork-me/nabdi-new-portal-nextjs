@@ -63,7 +63,7 @@ export function isGpsLost(rec, now = DEMO_NOW) {
   if (s !== 'onTheWay' && s !== 'late') return false
   if (!has(rec, 'left', now)) return false
   const up = rec.tracking?.position?.updatedAt
-  return Boolean(up) && minutesBetween(up, now) > GPS_LOST_AFTER_MIN
+  return Boolean(up) && ms(now) - ms(up) > GPS_LOST_AFTER_MIN * 60000
 }
 
 /** Seconds since the last position (null without one). */

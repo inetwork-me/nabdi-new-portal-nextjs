@@ -57,7 +57,8 @@ export function SendLinkDialog({ rec, user, open, onOpenChange, onSent }) {
     }
   }
   if (!rec || !user) return null
-  const sendTo = form.channels.filter((k) => rows.some((r) => r.key === k && !r.disabledReason))
+  // row order, not click order (re-ticking a channel must not move it to the end of the toast / log)
+  const sendTo = rows.filter((r) => !r.disabledReason && form.channels.includes(r.key)).map((r) => r.key)
   const error = !String(form.text ?? '').trim() ? 'text' : trackingLinkError(sendTo)
   const show = (k) => (tried && error === k ? t(`errors.${k}`) : null)
   const channelError = show('channels') ?? show('appOnly')

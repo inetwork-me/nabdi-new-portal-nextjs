@@ -17,7 +17,7 @@ import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { DEMO_NOW } from '@/lib/clock'
 import { refundHref } from '@/lib/domain/bookings'
-import { canSeeLiveLocation, isGpsLost, liveRecord, showsPosition } from '@/lib/domain/home-visits'
+import { LIVE_HIDDEN_ROLES, canSeeLiveLocation, isGpsLost, liveRecord, showsPosition } from '@/lib/domain/home-visits'
 import { useAccess } from '@/lib/domain/session'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -105,7 +105,7 @@ function HomeVisitView({ view, demo }) {
               badge={badge}
               data-slot="record-header"
             />
-            {!live && (
+            {LIVE_HIDDEN_ROLES.includes(role) && (
               <Alert variant="info" data-slot="visit-auditor">
                 <AlertDescription>{th('auditor')}</AlertDescription>
               </Alert>
@@ -142,7 +142,8 @@ function HomeVisitView({ view, demo }) {
             <VisitPatientCard rec={rec} user={user} />
             <PractitionerCard rec={rec} onMessageProvider={openProvider} messageReason={providerReason} />
             {ticket && <LinkedTicketCard ticket={ticket} />}
-            {refunds[0] && <LinkedRefundCard refund={refunds[0]} rec={rec} />}
+            {/* only the visit's own refund (HC-3307 → RF-0912); HC-3316's older Finance refund RF-0881 isn't drawn */}
+            {rec.refundId && refunds.find((r) => r.id === rec.refundId) && <LinkedRefundCard refund={refunds.find((r) => r.id === rec.refundId)} rec={rec} />}
             <VisitActivityCard rec={rec} user={user} />
           </>
         }

@@ -51,13 +51,15 @@ function useStateDoc() {
  * get a label). chip / onChipChange: the selected chip. canSeeLive: canSeeLiveLocation(role). state: 'ready' |
  * 'loading' | 'error'. onRetry: «جرّب مرة ثانية».
  */
-export function LiveCard({ rows = [], visibleIds = [], chip = ALL, onChipChange, canSeeLive = true, state = 'ready', onRetry, className }) {
+export function LiveCard({ rows = [], visibleIds = [], chip = ALL, onChipChange, city: cityProp, onCityChange, canSeeLive = true, state = 'ready', onRetry, className }) {
   const t = useTranslations('bookings.list.homeVisits.live')
   const tm = useTranslations('bookings.list.homeVisits.map')
   const x = useBookingText()
   const doc = useStateDoc()
   const cities = useLiveCities()
-  const [city, setCity] = React.useState(ALL)
+  const [cityOwn, setCityOwn] = React.useState(ALL)
+  const city = cityProp ?? cityOwn // controlled by the list (it narrows the table too) or own state
+  const setCity = (c) => (onCityChange ? onCityChange(c) : setCityOwn(c))
   const [selected, setSelected] = React.useState(null)
 
   const cityRows = React.useMemo(() => (city === ALL ? rows : rows.filter((r) => rowCity(doc, r) === city)), [rows, city, doc])

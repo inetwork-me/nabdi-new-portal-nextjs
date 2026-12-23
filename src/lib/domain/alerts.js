@@ -8,7 +8,7 @@
 //   roles     each admin sees alerts addressed to them (`to`) or, without `to`, from a module they can open.
 import { DEMO_TODAY, addDays } from '@/lib/dates'
 import { write, logEvent } from '@/lib/store/store'
-import { can, canOpen, canOpenSettingsSection } from './roles'
+import { accessLevel, can, canOpen, canOpenSettingsSection } from './roles'
 import { currentUser } from './session'
 import { docSummary } from './provider-requests'
 import { isOpenHandover } from './noof'
@@ -29,7 +29,7 @@ export const ALERT_GROUPS = [
 
 /** Source → row icon, the source label («source · time») and the module whose access shows the alert. */
 export const ALERT_SOURCES = {
-  bookings: { icon: 'truck-fast', label: tx('الحجوزات والطلبات', 'Bookings & orders'), module: 'bookings' }, // V1.5 late home visit
+  bookings: { icon: 'truck-fast', label: tx('الحجوزات والطلبات', 'Bookings & orders'), module: 'bookings', area: 'homeVisitTracking' }, // V1.5 late home visit (needs the tracking area too)
   shipping: { icon: 'danger', label: tx('الشحن والتوصيل', 'Shipping & delivery'), module: 'shipping' },
   noof: { icon: 'profile-2-user', label: tx('نوف', 'Noof'), module: 'noof' },
   providers: { icon: 'hospital', label: tx('مزودو الخدمة', 'Providers'), module: 'providers' },
@@ -110,6 +110,7 @@ export function visibleAlerts(state, { role = 'super', selfId = state.session?.u
     const src = ALERT_SOURCES[a.source]
     const m = matrix ?? state.data.roleMatrix
     if (src?.section) return canOpenSettingsSection(role, src.section, m)
+    if (src?.area && accessLevel(role, src.area, m) === 'none') return false
     return src?.module ? canOpen(role, src.module, m) : true
   })
 }

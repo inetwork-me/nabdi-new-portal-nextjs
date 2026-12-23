@@ -61,6 +61,7 @@
       },
       "captions": {
         "teamLate": "Team {n} min late",
+        "onTheWayNow": "{n} on the way now",
         "noneLate": "All on time",
         "oldestSince": "Oldest since {day}",
         "incompleteCaption": "This week · with tickets",

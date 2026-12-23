@@ -61,6 +61,7 @@
       },
       "captions": {
         "teamLate": "الفريق تأخر {n} دقيقة",
+        "onTheWayNow": "{n} منها الحين في الطريق",
         "noneLate": "كلها في وقتها",
         "oldestSince": "أقدمها من {day}",
         "incompleteCaption": "هالأسبوع · فيها تذاكر",

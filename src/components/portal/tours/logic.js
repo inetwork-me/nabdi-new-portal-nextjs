@@ -42,6 +42,7 @@ export const MORE_STANDINS = {
   'page-secondary': ['page-more'],
   'page-export': ['page-more'],
   'greeting-secondary': ['greeting-more', 'page-more'],
+  'visit-send-link': ['page-more'], // V1.5: «أرسل رابط التتبع» sits in ⋯ below 1024
 }
 /**
  * Selectors to try for a target, in order: the target itself, elements that stand in for it (`data-tour-fallback~=id`),

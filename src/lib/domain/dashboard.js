@@ -19,7 +19,7 @@ import { handoverSummary } from './noof'
 import { lateVisits } from './home-visits'
 import { docSummary, requestPhase } from './provider-requests'
 import { providerStats } from './providers'
-import { ADMIN_ROLE_CELLS, can, canOpen, canOpenSettingsSection } from './roles'
+import { ADMIN_ROLE_CELLS, accessLevel, can, canOpen, canOpenSettingsSection } from './roles'
 import { citySummary, integrationBadge, keyDaysLeft, keyExpiringSoon, orderedIntegrations } from './settings-platform'
 import { minutesLeft } from './tickets'
 
@@ -157,7 +157,8 @@ export function settlementRow(state, role, matrix) {
 export function needsAttention(state, role = 'super', matrix = ADMIN_ROLE_CELLS, now = DEMO_NOW) {
   const today = String(now).slice(0, 10)
   return [providersRow(state, today), ticketsRow(state, now), homeVisitsLateRow(state, now), noofRow(state, now), settlementRow(state, role, matrix)].filter(
-    (r) => r.count > 0 && canOpen(role, r.module, matrix),
+    // the late-visit row also needs «تتبّع الزيارات المنزلية» (it hides with that area, brief §8)
+    (r) => r.count > 0 && canOpen(role, r.module, matrix) && (r.key !== 'homeVisits' || accessLevel(role, 'homeVisitTracking', matrix) !== 'none'),
   )
 }
 

@@ -12,6 +12,10 @@ globalThis.localStorage = {
 globalThis.window = { localStorage: globalThis.localStorage, addEventListener() {} }
 const { getState, __resetForTests } = await import('@/lib/store/store')
 const H = await import('@/lib/domain/home-visits')
+const { ADMIN_ROLE_CELLS } = await import('@/lib/domain/roles')
+const D = await import('@/lib/domain/dashboard')
+const A = await import('@/lib/domain/alerts')
+const B = await import('@/lib/domain/bookings')
 
 const visits = () => getState().data.bookings
 const v = (id) => visits().find((b) => b.id === id)
@@ -104,5 +108,25 @@ describe('writes', () => {
     expect(H.messageProvider({ visitId: 'HC-3316', reasons: ['late'], text: '' })).toBeNull()
     expect(H.messageProvider({ visitId: 'HC-3316', reasons: ['late', 'patientAsks'], text: 'وين الفني؟' })).toMatchObject({ ok: true })
     expect(v('HC-3316').tracking.log.at(-1)).toMatchObject({ type: 'providerMessaged', reasons: ['late', 'patientAsks'] })
+  })
+})
+
+describe('review fixes (V1.5)', () => {
+  it('GPS lost strictly after 5 minutes: 5 min 30 s → lost, 4 min 59 s → not', () => {
+    const at = (iso) => ({ ...v('HC-3318'), tracking: { ...v('HC-3318').tracking, position: { ...v('HC-3318').tracking.position, updatedAt: iso } } })
+    expect(H.isGpsLost(at('2026-12-17T16:24:30+03:00'))).toBe(true)
+    expect(H.isGpsLost(at('2026-12-17T16:25:01+03:00'))).toBe(false)
+  })
+  it('tracking area «—» hides the Dashboard row and AL-119; Bookings alone is not enough', () => {
+    const off = { ...ADMIN_ROLE_CELLS, homeVisitTracking: { ...ADMIN_ROLE_CELLS.homeVisitTracking, operations: 'none' } }
+    const s = getState()
+    expect(D.needsAttention(s, 'operations').map((r) => r.key)).toContain('homeVisits')
+    expect(D.needsAttention(s, 'operations', off).map((r) => r.key)).not.toContain('homeVisits')
+    expect(A.visibleAlerts(s, { role: 'operations', selfId: 'AD-02' }).map((a) => a.id)).toContain('AL-119')
+    expect(A.visibleAlerts(s, { role: 'operations', selfId: 'AD-02', matrix: off }).map((a) => a.id)).not.toContain('AL-119')
+  })
+  it('the «اليوم» stat caption counts the visits on the way now', () => {
+    const today = B.tabStats(getState(), 'home-visits').find((x) => x.key === 'today')
+    expect(today.caption).toEqual({ key: 'onTheWayNow', values: { n: 4 } })
   })
 })
