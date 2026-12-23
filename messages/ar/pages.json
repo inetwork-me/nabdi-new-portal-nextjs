@@ -33,6 +33,10 @@
         "points": "{n, plural, one {يعدّل النقاط} other {يعدّلون النقاط}}",
         "message": "{n, plural, one {يراسل المستخدمين} other {يراسلون المستخدمين}}"
       },
+      "homeVisit": {
+        "messageProvider": "{n, plural, one {يراسل المزوّد عن الزيارة} other {يراسلون المزوّد عن الزيارة}}",
+        "sendLink": "{n, plural, one {يرسل رابط التتبع} other {يرسلون رابط التتبع}}"
+      },
       "booking": {
         "message": "{n, plural, one {يراسل المرضى عن الحجوزات} other {يراسلون المرضى عن الحجوزات}}"
       },

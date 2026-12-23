@@ -28,11 +28,12 @@ export const ADMIN_ROLES = ROLES.map((key) => ({
   label: ROLE_SHORT_LABELS[key],
 }))
 
-/** The 12 areas (rows), reading order. */
+/** The 13 areas (rows), reading order. V1.5 adds «تتبّع الزيارات المنزلية» after «الحجوزات والتذاكر» (A 46:5438). */
 export const ADMIN_AREAS = [
   { key: 'users', label: { ar: 'المستخدمين', en: 'Users' } },
   { key: 'providers', label: { ar: 'المزودين والجمعيات', en: 'Providers & charities' } },
   { key: 'bookings', label: { ar: 'الحجوزات والتذاكر', en: 'Bookings & tickets' } },
+  { key: 'homeVisitTracking', label: { ar: 'تتبّع الزيارات المنزلية', en: 'Home visit tracking' } },
   { key: 'refunds', label: { ar: 'المبالغ المستردة', en: 'Refunds' } },
   { key: 'settlements', label: { ar: 'التسويات', en: 'Settlements' } },
   { key: 'commissions', label: { ar: 'العمولات والنقاط', en: 'Commissions & points' } },
@@ -53,6 +54,7 @@ export const ADMIN_ROLE_CELLS = Object.fromEntries(
     users: [F, V, F, V, V, N, N, V],
     providers: [F, F, V, V, V, N, N, V],
     bookings: [F, F, F, V, V, N, N, V],
+    homeVisitTracking: [F, F, F, V, V, N, N, V], // auditor «عرض*»: CELL_NOTES
     refunds: [F, N, { ar: 'لين 500', en: 'Up to 500' }, { ar: 'لين 2,000', en: 'Up to 2,000' }, F, N, N, V],
     settlements: [F, N, N, { ar: 'تجهيز', en: 'Prepare' }, { ar: 'اعتماد', en: 'Approve' }, N, N, V],
     commissions: [F, N, N, V, F, N, N, V],
@@ -64,6 +66,18 @@ export const ADMIN_ROLE_CELLS = Object.fromEntries(
     audit: [F, N, N, N, V, N, N, V],
   }).map(([area, row]) => [area, Object.fromEntries(ADMIN_ROLES.map((r, i) => [r.key, row[i]]))]),
 )
+
+/**
+ * Footnoted cells (V1.5): the matrix shows «عرض*» and the legend line. The auditor's «تتبّع الزيارات المنزلية» is View
+ * without the live location (home-visits.js canSeeLiveLocation / LIVE_HIDDEN_ROLES).
+ */
+export const CELL_NOTES = {
+  homeVisitTracking: {
+    auditor: { mark: '*', note: { ar: 'بدون الموقع المباشر، خط السير والملخص بس.', en: 'No live location, only the timeline and summary.' } },
+  },
+}
+/** The footnote of a cell, or null. */
+export const cellNote = (area, role) => CELL_NOTES[area]?.[role] ?? null
 
 /** `?as=<role>` (brief §6i): a role key, or null. Wave 1 maps it to that role's seeded admin. */
 export function roleOverride(as) {
@@ -192,6 +206,9 @@ export const ACTIONS = {
   // 9–11 bookings, tickets, refunds (refund approval by amount: see refundApprovers in refunds.js)
   'booking.message': ['super', 'operations', 'support'],
   'ticket.handle': ['super', 'support', 'operations'],
+  // 27 home visit tracking (V1.5): message the provider about a visit, send the patient the tracking link
+  'homeVisit.messageProvider': ['super', 'operations', 'support'],
+  'homeVisit.sendLink': ['super', 'operations', 'support'],
   'refund.request': ['super', 'support', 'finance', 'financeManager'], // matrix: operations has no refunds
   // 12–14 finance
   'settlement.prepare': ['super', 'finance', 'financeManager'],
@@ -298,6 +315,8 @@ export const ACTION_AREA = {
   'user.message': 'users',
   'booking.message': 'bookings',
   'ticket.handle': 'bookings',
+  'homeVisit.messageProvider': 'homeVisitTracking',
+  'homeVisit.sendLink': 'homeVisitTracking',
   'refund.request': 'refunds',
   'settlement.prepare': 'settlements',
   'settlement.approve': 'settlements',

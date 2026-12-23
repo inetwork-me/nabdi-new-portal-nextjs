@@ -61,8 +61,8 @@ describe('seed counts (Figma 4 · 1 · 3 · 1 · 3 · 12 · 3)', () => {
   })
   it('the [A] stats compute from the rows', () => {
     const open = d.tickets.filter((t) => t.status !== 'resolved')
-    expect(open).toHaveLength(23) // «تذاكر مفتوحة 23»
-    expect(count(open, (t) => t.createdAt.startsWith('2026-12-17'))).toBe(8) // «8 منها جديدة اليوم»
+    expect(open).toHaveLength(24) // «تذاكر مفتوحة 23» + V1.5 NB-T-2327
+    expect(count(open, (t) => t.createdAt.startsWith('2026-12-17'))).toBe(9) // «8 منها جديدة اليوم» + NB-T-2327 (user 2026-12-23)
     expect(count(open, (t) => new Date(t.dueAt).getTime() < nowMs)).toBe(1) // «متأخرة 1»
     const nb2309 = d.tickets.find((t) => t.id === 'NB-T-2309')
     expect(nb2309.status).toBe('escalated')

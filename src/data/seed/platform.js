@@ -152,6 +152,8 @@ export const audit = [
 ]
 
 export const alerts = [
+  // V1.5: a late home visit (resolved when no visit is late; home-visits.js lateVisits).
+  { id: 'AL-119', source: 'bookings', text: tx('زيارة HC-3316 متأخرة 20 دقيقة', 'Visit HC-3316 is 20 minutes late'), at: ht(R, 8, '16:30'), read: false, needsAction: true, action: tx('افتح الزيارة', 'Open visit'), href: '/bookings/HC-3316' },
   { id: 'AL-118', source: 'shipping', text: tx('3 شحنات متأخرة، وحدة منها يوم كامل', '3 shipments are late, one by a full day'), at: ht(R, 8, '09:30'), read: false, needsAction: true, action: tx('شوف المتأخرة', 'View late'), href: '/shipping?tab=late' },
   { id: 'AL-117', source: 'noof', text: tx('12 محادثة تنتظر موظف في نوف', '12 conversations are waiting for staff in Noof'), at: ht(R, 8, '09:20'), read: false, needsAction: true, action: tx('افتح المحوّلة', 'Open handovers'), href: '/noof?tab=handed-over' },
   { id: 'AL-116', source: 'providers', text: tx('طلب PR-0142 ناقصه مستندين', 'Request PR-0142 is missing 2 documents'), at: ht(R, 8, '08:55'), read: false, needsAction: true, action: tx('افتح الطلب', 'Open request'), providerId: 'PR-0142' },

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 
 // Shipping actions (WAVE8_MAP §9.1–9.6, §10, §12.1–12.3, §15, lead decisions §17.4–17.8): notify the patient (default
-// text, gender, never app-only, Send-log rows after MS-7731955), open a ticket (NB-T-2327, operations owner, linked to the
+// text, gender, never app-only, Send-log rows after MS-7731955), open a ticket (NB-T-2328, operations owner, linked to the
 // shipment), print, zone fees (AU-20931 only for the drawn change, pendingFees), new zone (ZN-05), settings (diff
 // sentence, applies tomorrow, last change), export (no patient data), role guards. Real store, in-memory localStorage.
 const mem = new Map()
@@ -67,19 +67,19 @@ describe('notify the patient (C 1019:3027 → toast 1019:3917)', () => {
 })
 
 describe('open a ticket (C 1019:3211 → toast 1019:3939, decision 4)', () => {
-  it('NB-T-2327, shipping, owner = operations (AD-02), linked to SH-90377 / OR-55844', () => {
+  it('NB-T-2328, shipping, owner = operations (AD-02), linked to SH-90377 / OR-55844', () => {
     const note = S.ticketNote(getState(), ship('SH-90377'))
     expect(note.ar).toBe('تأخر يوم والمريضة ردّت على الرسالة. تابعوا مع أرامكس.')
     const res = S.openShipmentTicket({ shipmentId: 'SH-90377', note: note.ar })
-    expect(res).toEqual({ id: 'NB-T-2327', team: 'operations', ownerId: 'AD-02' })
-    const t = getState().data.tickets.find((x) => x.id === 'NB-T-2327')
+    expect(res).toEqual({ id: 'NB-T-2328', team: 'operations', ownerId: 'AD-02' })
+    const t = getState().data.tickets.find((x) => x.id === 'NB-T-2328')
     expect(t).toMatchObject({ category: 'shipping', userId: 'U-20951', ownerId: 'AD-02', shipmentId: 'SH-90377', orderRef: 'OR-55844', source: 'shipping', status: 'open' })
-    expect(ship('SH-90377').ticketIds).toEqual(['NB-T-2327'])
+    expect(ship('SH-90377').ticketIds).toEqual(['NB-T-2328'])
     // M2: the note is an internal staff note by the acting admin, the subject comes from the shipment.
     expect(t.subject).toEqual({ ar: 'تأخر الشحنة SH-90377', en: 'Shipment SH-90377 delayed' })
     expect(t.detail.messages[0]).toMatchObject({ id: 'M1', kind: 'note', authorId: 'AD-01', body: { ar: note.ar } })
     expect(t.detail.messages[0].recordedBy).toBeUndefined()
-    expect(S.openShipmentTicket({ shipmentId: 'SH-90377', note: 'again' }).id).toBe('NB-T-2328')
+    expect(S.openShipmentTicket({ shipmentId: 'SH-90377', note: 'again' }).id).toBe('NB-T-2329')
   })
   it('an empty note or a role without shipping.ticket opens nothing', () => {
     expect(S.openShipmentTicket({ shipmentId: 'SH-90377', note: ' ' })).toBeNull()

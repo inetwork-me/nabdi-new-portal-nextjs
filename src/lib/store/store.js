@@ -14,7 +14,7 @@ import { DEMO_NOW } from '@/lib/clock'
 import { registerMatrixSource } from '@/lib/domain/roles'
 
 export const STORAGE_KEY = 'nabdi-admin:v1'
-export const SCHEMA = 10
+export const SCHEMA = 11
 
 const clone = (v) => (typeof structuredClone === 'function' ? structuredClone(v) : JSON.parse(JSON.stringify(v)))
 

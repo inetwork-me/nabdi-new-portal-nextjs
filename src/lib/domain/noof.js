@@ -9,7 +9,7 @@
 // Clock      waits are computed from handover.at vs the demo now (NF-88213: 11 min, handed over at 4:19 pm). Its
 //            transcript is rebased to that handover (lead decision 2), so list, wait and bubbles agree.
 // Tickets    a conversation's tickets = its ticketId + any ticket whose conversationId is it (NB-T-2287, then the ones
-//            the demo creates: NB-T-2327…). Hand back names every open one (§14.13).
+//            the demo creates: NB-T-2328…). Hand back names every open one (§14.13).
 import { AGGREGATES } from '@/data/seed'
 import { DEMO_NOW } from '@/lib/clock'
 import { write, logEvent } from '@/lib/store/store'
@@ -284,7 +284,7 @@ export const noofTicketSubject = (c, category) =>
     : { ar: `شكوى من نوف · ${c.id}`, en: `Complaint from Noof · ${c.id}` }
 
 /**
- * Create ticket (C 1022:3867 → toast with a link): the next NB-T id (NB-T-2327 with the seed), owned by the team's
+ * Create ticket (C 1022:3867 → toast with a link): the next NB-T id (NB-T-2328 with the seed), owned by the team's
  * admin, linked to the conversation (+ its booking); the whole conversation is attached to the ticket thread as a
  * Noof entry «المحادثة من نوف · NF-88213». → { id, ownerId, team } | null.
  */

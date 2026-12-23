@@ -16,6 +16,7 @@ import { inProviderReview, navCounts, ticketsCloseToSlaList } from './counts'
 import { exceptionsOf } from './finance-tabs'
 import { runStatus, settlementHref, weeklySettlement, weekTotals } from './finance'
 import { handoverSummary } from './noof'
+import { lateVisits } from './home-visits'
 import { docSummary, requestPhase } from './provider-requests'
 import { providerStats } from './providers'
 import { ADMIN_ROLE_CELLS, can, canOpen, canOpenSettingsSection } from './roles'
@@ -86,6 +87,29 @@ export function ticketsRow(state, now = DEMO_NOW) {
   }
 }
 
+/**
+ * V1.5 row · «زيارة منزلية متأخرة» (A 58:10873, after complaints): shown only while a home visit is late; counts them.
+ * The first (most late) visit gives the line «‏HC-3316 · مختبرات دقة الطبية…» and «متأخرة 20 دقيقة · يوصل 4:50 م».
+ * «تابعها» → Home visits filtered to late.
+ */
+export function homeVisitsLateRow(state, now = DEMO_NOW) {
+  const late = lateVisits(state.data.bookings ?? [], now).sort((a, b) => (b.lateMinutes ?? 0) - (a.lateMinutes ?? 0))
+  const first = late[0] ?? null
+  return {
+    key: 'homeVisits',
+    module: 'bookings',
+    icon: 'truck-fast',
+    tone: 'warning',
+    href: '/bookings?tab=home-visits&filter=late',
+    count: late.length,
+    id: first?.id ?? null,
+    providerName: first?.providerName ?? null,
+    hasTicket: Boolean(first?.ticketId),
+    lateMinutes: first?.lateMinutes ?? 0,
+    etaAt: first?.tracking?.etaAt ?? null,
+  }
+}
+
 /** Row 3 · Noof chats handed over (= the Noof badge). */
 export function noofRow(state, now = DEMO_NOW) {
   const h = handoverSummary(state, now)
@@ -129,10 +153,10 @@ export function settlementRow(state, role, matrix) {
   }
 }
 
-/** The rows a role sees, in Figma's order: providers · tickets · Noof · settlement (module open AND count > 0). */
+/** The rows a role sees, in Figma's order: providers · tickets · late home visits (V1.5) · Noof · settlement (module open AND count > 0). */
 export function needsAttention(state, role = 'super', matrix = ADMIN_ROLE_CELLS, now = DEMO_NOW) {
   const today = String(now).slice(0, 10)
-  return [providersRow(state, today), ticketsRow(state, now), noofRow(state, now), settlementRow(state, role, matrix)].filter(
+  return [providersRow(state, today), ticketsRow(state, now), homeVisitsLateRow(state, now), noofRow(state, now), settlementRow(state, role, matrix)].filter(
     (r) => r.count > 0 && canOpen(role, r.module, matrix),
   )
 }

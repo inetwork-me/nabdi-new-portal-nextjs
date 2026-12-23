@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 
 // Noof conversation actions (WAVE8_MAP §5, §9.7–9.8, §9.11, §10, §12.4–12.5, §15, lead decisions 2–4): take over (intro
 // bubble, Noof paused, WhatsApp logged), reply (holder only, never empty), hand back (badge 12 → 11, tickets stay open),
-// create ticket (NB-T-2327, owner team, conversation attached), export (no names / topics, audit). Real store.
+// create ticket (NB-T-2328, owner team, conversation attached), export (no names / topics, audit). Real store.
 const mem = new Map()
 globalThis.localStorage = {
   getItem: (k) => (mem.has(k) ? mem.get(k) : null),
@@ -103,13 +103,13 @@ describe('hand back (C 1022:4128)', () => {
 })
 
 describe('create ticket (C 1022:3867)', () => {
-  it('payment → Finance team (Majed AD-04), NB-T-2327 linked to NF-88213 + BK-48390, conversation attached', () => {
+  it('payment → Finance team (Majed AD-04), NB-T-2328 linked to NF-88213 + BK-48390, conversation attached', () => {
     const c = conv('NF-88213')
     expect(N.ticketClassFor(c)).toBe('payment')
     expect(N.TEAM_OF_CATEGORY.payment).toBe('finance')
     const res = N.createNoofTicket({ conversationId: 'NF-88213', category: 'payment', team: 'finance', note: 'المستخدمة تقول المبلغ انخصم مرتين. البنك يقول الثانية معلّقة.' })
-    expect(res).toEqual({ id: 'NB-T-2327', ownerId: 'AD-04', team: 'finance' })
-    const t = ticket('NB-T-2327')
+    expect(res).toEqual({ id: 'NB-T-2328', ownerId: 'AD-04', team: 'finance' })
+    const t = ticket('NB-T-2328')
     expect(t).toMatchObject({ conversationId: 'NF-88213', source: 'noof', bookingId: 'BK-48390', category: 'payment', userId: 'U-15207', status: 'open' })
     // M2: the note is an internal staff note; the subject comes from the conversation.
     expect(t.subject).toEqual({ ar: 'شكوى دفع من نوف · NF-88213', en: 'Payment complaint from Noof · NF-88213' })
@@ -117,10 +117,10 @@ describe('create ticket (C 1022:3867)', () => {
     const att = t.detail.messages.at(-1)
     expect(att.kind).toBe('noof')
     expect(att.attachment.transcript).toHaveLength(4)
-    expect(N.conversationTickets(getState(), conv('NF-88213')).map((x) => x.id)).toEqual(['NB-T-2287', 'NB-T-2327'])
+    expect(N.conversationTickets(getState(), conv('NF-88213')).map((x) => x.id)).toEqual(['NB-T-2287', 'NB-T-2328'])
     // hand back now names both
     N.takeOver({ conversationId: 'NF-88213' })
-    expect(N.handBack({ conversationId: 'NF-88213' }).ticketIds).toEqual(['NB-T-2287', 'NB-T-2327'])
+    expect(N.handBack({ conversationId: 'NF-88213' }).ticketIds).toEqual(['NB-T-2287', 'NB-T-2328'])
   })
 
   it('validation and role', () => {

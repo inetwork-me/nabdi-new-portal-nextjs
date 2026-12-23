@@ -11,6 +11,7 @@ import { minutesLeft, ticketOwnerId } from './tickets'
 import { addAudit } from './audit'
 import { currentUser } from './session'
 import { can } from './roles'
+import { LIVE_STATUSES, liveRecord } from './home-visits'
 
 /* ------------------------------------------------------------------ tabs, kinds, tones */
 
@@ -32,6 +33,7 @@ export const STATUS_TONE = {
   providerCancelled: 'destructive',
   noShow: 'secondary',
   onTheWay: 'info',
+  atPatient: 'success', // V1.5
   late: 'warning',
   scheduled: 'secondary',
   completed: 'success',
@@ -82,12 +84,17 @@ const byDue = (a, b) => String(a.dueAt).localeCompare(String(b.dueAt))
 export function tabRows(state, tab) {
   if (tab === 'tickets') return (state.data.tickets ?? []).filter(isOpenTicket).sort(byDue)
   const kind = TAB_KIND[tab] ?? 'booking'
-  return (state.data.bookings ?? []).filter((b) => b.kind === kind)
+  const rows = (state.data.bookings ?? []).filter((b) => b.kind === kind)
+  // V1.5: home visits carry their status derived from tracking + the demo clock (home-visits.js).
+  return kind === 'homeVisit' ? rows.map((r) => liveRecord(r, DEMO_NOW)) : rows
 }
 
-/** First page per tab ≥ 1024 (Bookings 1003:54 draws 5 rows; the others no Show more) and below it (768: 4 cards). */
-export const PAGE_SIZE = { bookings: 5, 'home-visits': Infinity, pharmacy: Infinity, tickets: Infinity }
-export const CARD_PAGE_SIZE = { bookings: 4, 'home-visits': Infinity, pharmacy: Infinity, tickets: Infinity }
+/**
+ * First page per tab ≥ 1024 (Bookings 1003:54 draws 5 rows; Home visits 4 since V1.5 + «اعرض 20 زيارة زيادة»; the
+ * others no Show more) and below it (768: 4 cards).
+ */
+export const PAGE_SIZE = { bookings: 5, 'home-visits': 4, pharmacy: Infinity, tickets: Infinity }
+export const CARD_PAGE_SIZE = { bookings: 4, 'home-visits': 4, pharmacy: Infinity, tickets: Infinity }
 export const SHOW_MORE = 20
 
 const norm = (s) => String(s ?? '').toLowerCase().replace(/[ً-ْ]/g, '').trim()
@@ -103,21 +110,23 @@ export function rowCity(state, rec) {
 /** Status keys offered by a tab's status Select (in badge order). */
 export const TAB_STATUSES = {
   bookings: ['confirmed', 'attended', 'providerCancelled', 'noShow', 'completed', 'cancelled'],
-  'home-visits': ['onTheWay', 'late', 'scheduled', 'completed'],
+  'home-visits': ['onTheWay', 'atPatient', 'late', 'scheduled', 'completed'],
   pharmacy: ['incomplete', 'late', 'shipping', 'delivered'],
   tickets: ['open', 'escalated'],
 }
 
 /**
  * Filters: q = record id, patient / user name (AR or EN), mobile digits (≥ 3) or, on tickets, the subject; city / status
- * = keys ('all' or '' = any).
+ * = keys ('all' or '' = any). status 'live' (V1.5 «الكل» chip) = the visits with a live practitioner (LIVE_STATUSES).
  */
 export function filterRows(state, rows, { q = '', city = 'all', status = 'all' } = {}) {
   const query = norm(q)
   const qDigits = digits(q)
   return rows.filter((r) => {
     if (city && city !== 'all' && rowCity(state, r) !== city) return false
-    if (status && status !== 'all' && r.status !== status) return false
+    if (status === 'live') {
+      if (!LIVE_STATUSES.includes(r.status)) return false
+    } else if (status && status !== 'all' && r.status !== status) return false
     if (!query) return true
     const u = userOf(state, r.userId)
     const fields = [r.id, u?.id, u?.name?.ar, u?.name?.en, r.subject?.ar, r.subject?.en, r.bookingId]
@@ -242,8 +251,9 @@ export function itemsSummary(rec) {
  * plus any refund that names it), its ticket, the settlement day a provider-charged refund comes off.
  */
 export function recordView(state, id) {
-  const rec = bookingById(state, id)
-  if (!rec) return null
+  const stored = bookingById(state, id)
+  if (!stored) return null
+  const rec = liveRecord(stored, DEMO_NOW) // V1.5: a home visit's derived status (the detail applies ?demo= itself)
   const user = userOf(state, rec.userId)
   const provider = providerOf(state, rec.providerId)
   // Every refund that names the record (refunds made in the browser carry bookingId only), newest first.

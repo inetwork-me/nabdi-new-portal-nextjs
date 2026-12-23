@@ -3,6 +3,7 @@
   "new": "New",
   "done": "Done",
   "sources": {
+    "bookings": "Bookings & orders",
     "shipping": "Shipping & delivery",
     "noof": "Noof",
     "providers": "Providers",

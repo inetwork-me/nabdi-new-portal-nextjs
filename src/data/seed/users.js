@@ -36,4 +36,7 @@ export const users = [
   // Wave 5: Fahad Al-Anazi, the off-Nabdi report on Finance (B 1022:7388)
   u({ id: 'U-21352', name: tx('فهد العنزي', 'Fahad Al-Anazi'), initials: tx('فع', 'FA'), city: 'riyadh', mobile: '+966 55 ••• 7413', bookings: 2, lastActive: ht(M.rajab, 6, '19:20'), points: 120, joinedOn: hd(M.jumada2, 10) }),
   u({ id: 'U-21460', name: tx('رهف الدخيل', 'Rahaf Al-Dakhil'), initials: tx('رد', 'RD'), city: 'riyadh', mobile: '+966 56 ••• 4473', bookings: 3, lastActive: at(hd(M.rajab, 8), '16:26'), points: 160, joinedOn: hd(M.rabi2, 14) }),
+  // V1.5 (CODE_CHAT V1.5 §7): new active patients for HC-3316 and HC-3312 (Salman U-18742 and Faisal U-16511 stay blocked).
+  u({ id: 'U-20533', name: tx('عبدالله الشمري', 'Abdullah Al-Shammari'), initials: tx('عش', 'AS'), city: 'madinah', mobile: '+966 55 ••• 2864', bookings: 4, lastActive: ht(M.rajab, 8, '16:24'), points: 210, joinedOn: hd(M.rabi2, 11, 1447) }),
+  u({ id: 'U-21907', name: tx('تركي القحطاني', 'Turki Al-Qahtani'), initials: tx('تق', 'TQ'), city: 'riyadh', mobile: '+966 50 ••• 7319', bookings: 6, lastActive: ht(M.rajab, 7, '12:10'), points: 330, joinedOn: hd(M.ramadan, 20, 1446) }),
 ]

@@ -40,10 +40,10 @@ beforeEach(() => {
   __resetForTests()
 })
 
-describe('store: SCHEMA 10 and the Wave 9 slices', () => {
+describe('store: SCHEMA 11 (V1.5) and the Wave 9 slices', () => {
   it('roleMatrix = the Figma cells, cities, invoiceSettings, alertPrefs, supportRequests', () => {
     const d = seedState().data
-    expect(SCHEMA).toBe(10)
+    expect(SCHEMA).toBe(11)
     expect(d.roleMatrix).toEqual(R.ADMIN_ROLE_CELLS)
     expect(d.cities).toHaveLength(15)
     expect(d.invoiceSettings).toMatchObject({ prefix: 'NB-INV-', pendingPrefix: null, invoiceCycle: 'weekly', vatRate: 0.15, cr: '1010000000', vatNumber: '300000000000003', sendToProvider: true })
@@ -228,12 +228,12 @@ describe('team (decisions 6, 9)', () => {
     expect(T.nextAdminId(s)).toBe('AD-11')
     expect(T.inviteExpiresOn()).toBe(Rj(15))
   })
-  it('«وش تقدر تسوي»: Full + limited cells only (Sara / support: 4 rows, no View); auditor none', () => {
+  it('«وش تقدر تسوي»: Full + limited cells only (Sara / support: 5 rows with V1.5 tracking, no View); auditor none', () => {
     const p = T.adminPermissions('support')
-    expect(p.map((x) => x.area)).toEqual(['users', 'bookings', 'refunds', 'shipping'])
-    expect(p[2].cell).toEqual({ ar: 'لين 500', en: 'Up to 500' })
+    expect(p.map((x) => x.area)).toEqual(['users', 'bookings', 'homeVisitTracking', 'refunds', 'shipping'])
+    expect(p[3].cell).toEqual({ ar: 'لين 500', en: 'Up to 500' })
     expect(T.adminPermissions('auditor')).toEqual([])
-    expect(T.adminPermissions('super')).toHaveLength(12)
+    expect(T.adminPermissions('super')).toHaveLength(13)
   })
   it('pause hands open tickets to the team lead AD-03; pausing the lead → the acting admin; guards', () => {
     const s = seedState()
@@ -302,15 +302,15 @@ describe('cities, VAT, integrations (decisions 3, 8, 10)', () => {
 /* ------------------------------------------------------------------ alerts */
 
 describe('my alerts (decision 5)', () => {
-  it('groups: today AL-118 · 117 · 116 · 115, yesterday AL-114 · 112; tabs 6 · 4 · 6', () => {
+  it('groups: today AL-119 (V1.5, first) · 118 · 117 · 116 · 115, yesterday AL-114 · 112; tabs 7 · 5 · 7', () => {
     const s = seedState()
     const g = A.alertGroups(s.data.alerts)
     expect(g.map((x) => [x.key, x.items.map((i) => i.id)])).toEqual([
-      ['today', ['AL-118', 'AL-117', 'AL-116', 'AL-115']],
+      ['today', ['AL-119', 'AL-118', 'AL-117', 'AL-116', 'AL-115']],
       ['yesterday', ['AL-114', 'AL-112']],
     ])
-    expect(A.alertCounts(s)).toEqual({ all: 6, unread: 4, action: 6 })
-    expect(A.unreadIds(s)).toEqual(['AL-118', 'AL-117', 'AL-116', 'AL-114'])
+    expect(A.alertCounts(s)).toEqual({ all: 7, unread: 5, action: 7 })
+    expect(A.unreadIds(s)).toEqual(['AL-119', 'AL-118', 'AL-117', 'AL-116', 'AL-114'])
   })
   it('needs action is live: renewing Tamara / accepting the invite / no late shipments resolve their alert', () => {
     const s = seedState()
@@ -322,13 +322,16 @@ describe('my alerts (decision 5)', () => {
     expect(A.isResolved(s, al('AL-112'))).toBe(true)
     for (const x of s.data.shipments) if (x.status === 'late') x.status = 'delivered'
     expect(A.needsActionNow(s, al('AL-118'))).toBe(false)
-    expect(A.alertCounts(s).action).toBe(3)
+    expect(A.alertCounts(s).action).toBe(4) // + V1.5 AL-119 while HC-3316 is late
+    s.data.bookings.find((b) => b.id === 'HC-3316').tracking.events.push({ step: 'arrived', at: '2026-12-17T16:28:00+03:00' })
+    expect(A.isResolved(s, al('AL-119'))).toBe(true)
   })
   it('role views: support sees Noof + providers (View); finance manager sees shipping + providers + finance (not integrations / team); links', () => {
     const s = seedState()
-    expect(A.visibleAlerts(s, { role: 'support', selfId: 'AD-07' }).map((a) => a.id)).toEqual(['AL-117', 'AL-116'])
-    expect(A.visibleAlerts(s, { role: 'financeManager', selfId: 'AD-05' }).map((a) => a.id)).toEqual(['AL-118', 'AL-116', 'AL-115'])
-    expect(A.visibleAlerts(s, { role: 'auditor', selfId: 'AD-08' })).toHaveLength(6)
+    expect(A.visibleAlerts(s, { role: 'support', selfId: 'AD-07' }).map((a) => a.id)).toEqual(['AL-119', 'AL-117', 'AL-116'])
+    expect(A.visibleAlerts(s, { role: 'financeManager', selfId: 'AD-05' }).map((a) => a.id)).toEqual(['AL-119', 'AL-118', 'AL-116', 'AL-115'])
+    expect(A.visibleAlerts(s, { role: 'auditor', selfId: 'AD-08' })).toHaveLength(7)
+    expect(A.alertHref(s.data.alerts.find((a) => a.id === 'AL-119'))).toBe('/bookings/HC-3316')
     expect(A.alertHref(s.data.alerts.find((a) => a.id === 'AL-114'))).toBe('/settings/integrations?renew=tamara')
     expect(A.alertHref(s.data.alerts.find((a) => a.id === 'AL-116'))).toBe('/providers/requests/PR-0142')
     expect(A.alertPrefsOf(s)).toEqual({ bell: true, dailyEmail: true, urgentSms: true })

@@ -16,6 +16,7 @@
     "providerCancelled": "ألغاه المزود",
     "noShow": "{sex, select, female {ما حضرت} other {ما حضر}}",
     "onTheWay": "في الطريق",
+    "atPatient": "عند المريض",
     "late": "متأخرة",
     "lateMinutes": "متأخرة {n} دقيقة",
     "lateOrder": "متأخر",

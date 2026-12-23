@@ -7,7 +7,7 @@
 //                      المحادثة لنوف · NF-88213» → Handed over.
 //   CreateTicketDialog Dialog 512 «سوّ تذكرة»: النوع (default from the handover rule) · المسؤول (team, default from the
 //                      class) · ملاحظة (required; NF-88213 = the drawn note) → createNoofTicket → toast «انسوّت التذكرة ·
-//                      NB-T-2327 · فريق المالية» with «افتح التذكرة» (→ /bookings/tickets/[id]).
+//                      NB-T-2328 · فريق المالية» with «افتح التذكرة» (→ /bookings/tickets/[id]).
 // Arabic copy follows the acting admin (isShe) and the user (stored gender).
 import * as React from 'react'
 import { useTranslations } from 'next-intl'

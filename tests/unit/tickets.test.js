@@ -82,18 +82,18 @@ describe('targets', () => {
 
 describe('new ticket', () => {
   it('takes the next free id (never NB-T-2318), the owner and dueAt = now + SLA', () => {
-    expect(T.nextTicketId(getState())).toBe('NB-T-2327')
+    expect(T.nextTicketId(getState())).toBe('NB-T-2328')
     const res = T.newTicket({ userId: 'U-20417', bookingId: 'BK-48211', category: 'provider', slaHours: 24, ownerId: 'AD-07', description: 'الموعد تأخر. والعيادة ما ردت' })
-    expect(res).toEqual({ id: 'NB-T-2327', ownerId: 'AD-07', slaHours: 24 })
-    const t = ticket('NB-T-2327')
+    expect(res).toEqual({ id: 'NB-T-2328', ownerId: 'AD-07', slaHours: 24 })
+    const t = ticket('NB-T-2328')
     expect(t.status).toBe('open')
     expect(t.subject.ar).toBe('الموعد تأخر')
     expect(t.dueAt).toBe('2026-12-18T16:30:00+03:00')
     expect(t.detail.messages[0]).toMatchObject({ kind: 'user', via: 'portal', recordedBy: 'AD-01' })
-    expect(getState().data.bookings.find((b) => b.id === 'BK-48211').ticketId).toBe('NB-T-2327')
-    expect(T.nextTicketId(getState())).toBe('NB-T-2328')
+    expect(getState().data.bookings.find((b) => b.id === 'BK-48211').ticketId).toBe('NB-T-2328')
+    expect(T.nextTicketId(getState())).toBe('NB-T-2329')
     expect(userTickets(getState(), 'U-20417')[0].id).toBe('NB-T-2304')
-    expect(getState().log[0]).toMatchObject({ type: 'ticketOpen', ticketId: 'NB-T-2327' })
+    expect(getState().log[0]).toMatchObject({ type: 'ticketOpen', ticketId: 'NB-T-2328' })
   })
 
   it('validates every field', () => {

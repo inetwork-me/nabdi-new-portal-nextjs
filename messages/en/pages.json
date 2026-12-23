@@ -33,6 +33,10 @@
         "points": "adjust points",
         "message": "message users"
       },
+      "homeVisit": {
+        "messageProvider": "message the provider about a visit",
+        "sendLink": "send the tracking link"
+      },
       "booking": {
         "message": "message patients about bookings"
       },

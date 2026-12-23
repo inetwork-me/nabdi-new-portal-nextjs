@@ -76,6 +76,7 @@ const OPENING = {
   'NB-T-2316': tx('ألغيت الحجز من أسبوع وللحين ما رجع المبلغ.', 'I cancelled a week ago and the refund still hasn’t come.'),
   'NB-T-2317': tx('نوف حجزت لي في فرع غير اللي طلبته.', 'Noof booked me at a different branch from the one I asked for.'),
   'NB-T-2318': tx('الدواء يحتاج تبريد ووصلني حار.', 'The medicine needs cooling and it arrived warm.'),
+  'NB-T-2327': tx('الموعد 4:10 والفني للحين ما وصل. وينه؟', 'The visit was at 4:10 and the technician still isn’t here. Where is he?'),
   'NB-T-2319': tx('الفاتورة فيها أشعة ما سوّيتها.', 'The invoice has an X-ray I never had.'),
   'NB-T-2287': tx('انخصم مبلغ الحجز BK-48390 مرتين من بطاقتي. (المحادثة من نوف · NF-88213)', 'The amount for booking BK-48390 was charged twice on my card. (Noof conversation · NF-88213)'),
   'NB-T-2321': tx('المندوب اتصل مرة وحدة وبعدها ما يرد.', 'The courier called once and then stopped answering.'),

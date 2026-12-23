@@ -46,14 +46,15 @@ describe('numbers at seed load (super admin)', () => {
     expect(k.satisfaction.value).toBe(4.7)
   })
 
-  it('needs attention: 4 rows in Figma order, equal to the sidebar badges', () => {
+  it('needs attention: 5 rows in Figma order (V1.5 late home visit after complaints), equal to the sidebar badges', () => {
     const rows = rowsOf(s, 'super')
-    expect(rows.map((r) => r.key)).toEqual(['providers', 'bookings', 'noof', 'finance'])
+    expect(rows.map((r) => r.key)).toEqual(['providers', 'bookings', 'homeVisits', 'noof', 'finance'])
     const r = byKey(rows)
     expect(r.providers).toMatchObject({ count: 4, missing: 2, ready: 1, oldestDays: 2, href: '/providers?tab=new' })
     expect(r.providers.count).toBe(navCounts(s).providers)
     expect(r.bookings).toMatchObject({ count: 3, escalated: 0, nearestMin: 212, href: '/bookings?tab=tickets' })
     expect(r.bookings.count).toBe(FIGMA_COUNTS.bookings)
+    expect(r.homeVisits).toMatchObject({ count: 1, id: 'HC-3316', lateMinutes: 20, hasTicket: true, href: '/bookings?tab=home-visits&filter=late' })
     expect(r.noof).toMatchObject({ count: 12, waiting: 8, withStaff: 4, oldestMin: 18, href: '/noof?tab=handed-over' })
     expect(r.finance).toMatchObject({
       id: 'ST-1448-28',
@@ -110,12 +111,12 @@ describe('numbers at seed load (super admin)', () => {
 describe('per role (lead decision 5, WAVE10_MAP §1.7)', () => {
   const s = seedState()
   const cases = {
-    super: ['providers', 'bookings', 'noof', 'finance'],
-    auditor: ['providers', 'bookings', 'noof', 'finance'],
-    operations: ['providers', 'bookings', 'noof'],
-    support: ['providers', 'bookings', 'noof'],
-    finance: ['providers', 'bookings', 'finance'],
-    financeManager: ['providers', 'bookings', 'finance'],
+    super: ['providers', 'bookings', 'homeVisits', 'noof', 'finance'],
+    auditor: ['providers', 'bookings', 'homeVisits', 'noof', 'finance'],
+    operations: ['providers', 'bookings', 'homeVisits', 'noof'],
+    support: ['providers', 'bookings', 'homeVisits', 'noof'],
+    finance: ['providers', 'bookings', 'homeVisits', 'finance'],
+    financeManager: ['providers', 'bookings', 'homeVisits', 'finance'],
     marketing: [],
     supply: [],
   }

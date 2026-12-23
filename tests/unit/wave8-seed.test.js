@@ -1,6 +1,6 @@
 // Wave 8 plumbing (WAVE8_MAP §12 + lead decisions §17): the Shipping and Noof seed ties to Figma and to the computed
 // rules — late durations and badges from the demo clock, zone fees (VAT-inclusive net / VAT), the drawn fee change,
-// next ids (ZN-05, NB-T-2327, KN-0149), handover waits and counts, the NF-88213 rebase, NB-T-2287 / BK-48390, follow-up
+// next ids (ZN-05, NB-T-2328, KN-0149), handover waits and counts, the NF-88213 rebase, NB-T-2287 / BK-48390, follow-up
 // order and links, settings diffs, the gender helper, roles, namespaces, routes, SCHEMA 9.
 import { describe, expect, it } from 'vitest'
 import { SEED } from '@/data/seed'
@@ -242,16 +242,16 @@ describe('tickets: NB-T-2287 + BK-48390 (decisions 3–4)', () => {
     const t = byId(d.tickets, 'NB-T-2287')
     expect(t).toMatchObject({ userId: 'U-15207', category: 'payment', ownerId: 'AD-04', bookingId: 'BK-48390', source: 'noof', conversationId: 'NF-88213', createdAt: `${R(8)}T16:19:00+03:00`, status: 'open' })
     const open = d.tickets.filter((x) => x.status !== 'resolved')
-    expect(open).toHaveLength(23)
-    expect(open.filter((x) => x.createdAt.startsWith(R(8)))).toHaveLength(8)
+    expect(open).toHaveLength(24) // + V1.5 NB-T-2327
+    expect(open.filter((x) => x.createdAt.startsWith(R(8)))).toHaveLength(9)
     expect(t.detail.messages[0]).toMatchObject({ kind: 'user', via: 'whatsapp' })
   })
   it('BK-48390: 350 SAR, one payment ok + one held', () => {
     expect(byId(d.bookings, 'BK-48390')).toMatchObject({ userId: 'U-15207', amount: 35000, status: 'confirmed', ticketId: 'NB-T-2287' })
     expect(byId(d.bookings, 'BK-48390').payments.map((p) => p.status)).toEqual(['ok', 'held'])
   })
-  it('new tickets keep the computed next id (NB-T-2327), owner team by class', () => {
-    expect(nextTicketId(state)).toBe('NB-T-2327')
+  it('new tickets keep the computed next id (NB-T-2328), owner team by class', () => {
+    expect(nextTicketId(state)).toBe('NB-T-2328')
     expect(TEAM_OF_CATEGORY).toMatchObject({ payment: 'finance', shipping: 'operations', noof: 'support' })
     expect([teamOwnerId(state, 'operations'), teamOwnerId(state, 'support'), teamOwnerId(state, 'finance')]).toEqual(['AD-02', 'AD-03', 'AD-04'])
   })

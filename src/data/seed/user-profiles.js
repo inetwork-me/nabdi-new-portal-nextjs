@@ -96,7 +96,8 @@ function generated(u) {
     source: n % 4 === 0 ? 'web' : 'app',
     mobile: u.id === 'U-19866' ? '0567 230 118' : fullMobile(u.mobile, n), // Abdulrahman as drawn (B 1004:2858)
     // Khalid (U-17320) is the drawn Block template, which ticks Email: he keeps an email.
-    email: n % 5 === 0 && u.id !== 'U-17320' ? null : `${emailUser(u.name.en)}${n % 90}@mail.sa`,
+    // V1.5: Munira (U-21118) has no email → the tracking link's Email channel is disabled «ما عندنا إيميل لها».
+    email: (n % 5 === 0 && u.id !== 'U-17320') || u.id === 'U-21118' ? null : `${emailUser(u.name.en)}${n % 90}@mail.sa`,
     district: districts[n % districts.length],
     dob: fromHijri(1390 + (n % 40), 1 + (n % 12), 1 + (n % 28)),
     insurance: INSURERS[n % INSURERS.length],

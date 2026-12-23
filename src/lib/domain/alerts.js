@@ -13,6 +13,7 @@ import { currentUser } from './session'
 import { docSummary } from './provider-requests'
 import { isOpenHandover } from './noof'
 import { keyExpiringSoon } from './settings-platform'
+import { lateVisits } from './home-visits'
 
 const tx = (ar, en) => ({ ar, en })
 const dayOf = (at) => String(at ?? '').slice(0, 10)
@@ -28,6 +29,7 @@ export const ALERT_GROUPS = [
 
 /** Source → row icon, the source label («source · time») and the module whose access shows the alert. */
 export const ALERT_SOURCES = {
+  bookings: { icon: 'truck-fast', label: tx('الحجوزات والطلبات', 'Bookings & orders'), module: 'bookings' }, // V1.5 late home visit
   shipping: { icon: 'danger', label: tx('الشحن والتوصيل', 'Shipping & delivery'), module: 'shipping' },
   noof: { icon: 'profile-2-user', label: tx('نوف', 'Noof'), module: 'noof' },
   providers: { icon: 'hospital', label: tx('مزودو الخدمة', 'Providers'), module: 'providers' },
@@ -64,7 +66,7 @@ export function alertHref(alert) {
 }
 
 /**
- * Is the alert's condition gone (decision 7)? shipping → no late shipment · noof → no open handover · provider request →
+ * Is the alert's condition gone (decision 7)? bookings → no late home visit (V1.5) · shipping → no late shipment · noof → no open handover · provider request →
  * nothing missing or the request moved on · settlement → transferred · integration → key no longer ending soon ·
  * invite → accepted or cancelled. Info alerts (needsAction false) are never «resolved».
  */
@@ -73,6 +75,8 @@ export function isResolved(state, alert) {
   switch (alert?.source) {
     case 'shipping':
       return !(d.shipments ?? []).some((s) => s.status === 'late')
+    case 'bookings':
+      return lateVisits(d.bookings ?? []).length === 0
     case 'noof':
       return !(d.conversations ?? []).some(isOpenHandover)
     case 'providers': {

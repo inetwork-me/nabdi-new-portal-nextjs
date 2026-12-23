@@ -82,7 +82,7 @@ export function teamOwnerId(state, team) {
   return (state.data.admins ?? []).find((a) => a.role === team && isActive(a))?.id ?? null
 }
 
-/** Next free ticket id (never a drawn one already in use: Figma's toast NB-T-2318 exists → NB-T-2327 with the seed). */
+/** Next free ticket id (never a drawn one already in use: Figma's toast NB-T-2318 exists → NB-T-2328 with the seed; V1.5 seeds NB-T-2327). */
 export const nextTicketId = (state) => nextId('NB-T', state.data.tickets ?? [])
 
 /* ------------------------------------------------------------------ time */

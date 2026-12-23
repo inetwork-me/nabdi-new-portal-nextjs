@@ -2,8 +2,8 @@
 // §15, lead decisions 2–4, 9, 13), AR + EN, 1440 + 768 (playwright projects):
 // conversations: stats, «16 محادثة من 3,412», filters → no results → clear, NF-88213 → page; handed over: alert «12 …
 // أقدمها من 18 دقيقة», longest wait first, NF-88152 with Nawal; conversation: waiting alert → Take over → intro bubble
-// «معك ريم من فريق نبضي» + composer → Reply → bubble + toast → Create ticket → NB-T-2327 linked → Hand back (names
-// NB-T-2287 and NB-T-2327) → Handed over without NF-88213 (badge 11); ?as=auditor / financeManager: actions disabled or
+// «معك ريم من فريق نبضي» + composer → Reply → bubble + toast → Create ticket → NB-T-2328 linked → Hand back (names
+// NB-T-2287 and NB-T-2328) → Handed over without NF-88213 (badge 11); ?as=auditor / financeManager: actions disabled or
 // module hidden; empty Handed over after every handover is handed back is covered by the unit tests (no UI path).
 // Runs against the static build (serve:pages): `:visible` filters only, trailing-slash URLs.
 import { test, expect } from '@playwright/test'
@@ -125,7 +125,7 @@ for (const locale of ['ar', 'en']) {
     await expect(root.locator('[data-row="NF-88152"]:visible, tr:has-text("NF-88152"):visible').first()).toContainText(c.nawal)
   })
 
-  test(`${locale}: NF-88213 — take over → intro bubble + composer → reply → ticket NB-T-2327 → hand back → Handed over`, async ({ page }) => {
+  test(`${locale}: NF-88213 — take over → intro bubble + composer → reply → ticket NB-T-2328 → hand back → Handed over`, async ({ page }) => {
     await page.goto(`${locale}/noof/NF-88213/`, { waitUntil: 'networkidle' })
     const root = page.locator('[data-slot="conversation-page"]')
     await expect(root.locator('[data-slot="conversation-alert"]')).toHaveText(c.waitingAlert)
@@ -157,17 +157,17 @@ for (const locale of ['ar', 'en']) {
     await pageAction(page, 'secondary', c.createTicket)
     await expect(page.getByTestId('noof-ticket-dialog')).toContainText('NF-88213')
     await page.getByTestId('noof-ticket-confirm').click()
-    await expect(toast(page, c.ticketToast)).toContainText('NB-T-2327')
+    await expect(toast(page, c.ticketToast)).toContainText('NB-T-2328')
     await expect(toast(page, c.ticketToast)).toContainText(c.finance)
     let s = await stored(page)
-    expect(s.data.tickets.find((t) => t.id === 'NB-T-2327')).toMatchObject({ conversationId: 'NF-88213', source: 'noof', category: 'payment', ownerId: 'AD-04' })
+    expect(s.data.tickets.find((t) => t.id === 'NB-T-2328')).toMatchObject({ conversationId: 'NF-88213', source: 'noof', category: 'payment', ownerId: 'AD-04' })
     expect(s.data.messages.filter((m) => m.conversationId === 'NF-88213').every((m) => m.channel === 'whatsapp')).toBe(true)
 
     await pageAction(page, 'primary', c.handBack)
     const handBack = page.getByTestId('noof-hand-back-alert')
     await expect(handBack).toContainText(c.handBackTitle)
     await expect(handBack).toContainText('NB-T-2287')
-    await expect(handBack).toContainText('NB-T-2327')
+    await expect(handBack).toContainText('NB-T-2328')
     await page.getByTestId('noof-hand-back-confirm').click()
     await expect(toast(page, c.handedBackToast)).toBeVisible()
     await expect(page).toHaveURL(/\/noof\/?\?tab=handed-over/)

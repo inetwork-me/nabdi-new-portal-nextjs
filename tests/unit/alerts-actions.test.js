@@ -22,20 +22,20 @@ beforeEach(() => {
 })
 
 describe('mark read', () => {
-  it('one alert: AL-118 read, the unread count drops 4 → 3', () => {
-    expect(A.alertCounts(getState(), A.viewerOf(getState())).unread).toBe(4)
+  it('one alert: AL-118 read, the unread count drops 5 → 4 (V1.5 AL-119)', () => {
+    expect(A.alertCounts(getState(), A.viewerOf(getState())).unread).toBe(5)
     expect(A.markAlertRead({ id: 'AL-118' })).toMatchObject({ id: 'AL-118', readBy: ['AD-01'] })
     expect(A.isReadBy(al('AL-118'), 'AD-01')).toBe(true)
-    expect(A.alertCounts(getState(), A.viewerOf(getState())).unread).toBe(3)
+    expect(A.alertCounts(getState(), A.viewerOf(getState())).unread).toBe(4)
   })
-  it('mark all read: count = 4 at load (not the drawn 7), then 0; a second run marks nothing', () => {
+  it('mark all read: count = 5 at load (4 + V1.5 AL-119), then 0; a second run marks nothing', () => {
     const res = A.markAllAlertsRead()
-    expect(res.count).toBe(4)
-    expect(res.ids.sort()).toEqual(['AL-114', 'AL-116', 'AL-117', 'AL-118'])
+    expect(res.count).toBe(5)
+    expect(res.ids.sort()).toEqual(['AL-114', 'AL-116', 'AL-117', 'AL-118', 'AL-119'])
     expect(A.alertsForTab(getState(), 'unread', A.viewerOf(getState()))).toHaveLength(0)
     expect(A.markAllAlertsRead().count).toBe(0)
     // needs action stays live (not cleared by reading)
-    expect(A.alertCounts(getState(), A.viewerOf(getState())).action).toBe(6)
+    expect(A.alertCounts(getState(), A.viewerOf(getState())).action).toBe(7)
   })
   it('role views: support does not see the shipping alert and marks only what it sees', () => {
     asRole('support')

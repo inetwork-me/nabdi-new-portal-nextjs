@@ -2,7 +2,7 @@
 // shipments: stats, count «8 شحنات من 486», late badges from the demo clock, search → no results → clear, row → page;
 // late: alert, order, SH-90302 ⋯ → Notify → toast (gender) → stored; ?state=empty → Empty → «شوف الشحنات»;
 // SH-90377: alert, tracking, cards, action order (AR Notify · Open ticket · Print; EN mirrored) → notify / ticket
-// NB-T-2327 / print toasts; zones: ZN-01 → Edit (22 / 20 / 15 Rajab) → Confirm → toast → pendingFees + AU-20931; New
+// NB-T-2328 / print toasts; zones: ZN-01 → Edit (22 / 20 / 15 Rajab) → Confirm → toast → pendingFees + AU-20931; New
 // zone → ZN-05; settings: Save disabled until a change → sentence → toast → audit; ?as=auditor / financeManager.
 // Runs against the static build (serve:pages, playwright.config.mjs) at 1440 and 768: `:visible` filters only.
 import { test, expect } from '@playwright/test'
@@ -270,7 +270,7 @@ for (const locale of ['ar', 'en']) {
     await expect(page).toHaveURL(/\/shipping\/?\?tab=shipments/)
   })
 
-  test(`${locale}: SH-90377 — alert, tracking, cards, action order; notify, open ticket (NB-T-2327), print`, async ({ page }) => {
+  test(`${locale}: SH-90377 — alert, tracking, cards, action order; notify, open ticket (NB-T-2328), print`, async ({ page }) => {
     await page.goto(`${locale}/shipping/SH-90377/`, { waitUntil: 'networkidle' })
     const root = page.locator('[data-slot="shipment-page"]:visible').first()
     await expect(root.locator('[data-slot="shipment-alert"]')).toHaveText(c.detailAlert)
@@ -310,17 +310,17 @@ for (const locale of ['ar', 'en']) {
     await expect(ticket).toContainText('SH-90377')
     await expect(ticket).toContainText(c.ticketTeam)
     await ticket.getByRole('button', { name: c.ticketConfirm, exact: true }).click()
-    await expect(toast(page, c.ticketToast)).toContainText('NB-T-2327')
+    await expect(toast(page, c.ticketToast)).toContainText('NB-T-2328')
     await expect(toast(page, c.ticketToast)).toContainText(c.ticketTeam)
 
     await pageAction(page, 'export', c.print)
     await expect(toast(page, c.printToast)).toContainText('AWB 4471 2098 113')
 
     const state = await stored(page)
-    expect(state.data.tickets.find((t) => t.id === 'NB-T-2327')).toMatchObject({ shipmentId: 'SH-90377', category: 'shipping', ownerId: 'AD-02' })
+    expect(state.data.tickets.find((t) => t.id === 'NB-T-2328')).toMatchObject({ shipmentId: 'SH-90377', category: 'shipping', ownerId: 'AD-02' })
 
     // M2: the ticket shows the subject from the shipment, the note as an internal staff note, and links back.
-    await page.goto(`${locale}/bookings/tickets/NB-T-2327/`, { waitUntil: 'networkidle' })
+    await page.goto(`${locale}/bookings/tickets/NB-T-2328/`, { waitUntil: 'networkidle' })
     const detail = page.locator('[data-slot="ticket-detail"]')
     await expect(detail).toContainText(c.ticketSubject)
     const first = detail.locator('[data-slot="ticket-message"]').first()

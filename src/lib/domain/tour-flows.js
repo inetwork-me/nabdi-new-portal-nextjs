@@ -2,7 +2,7 @@
 // flow = one tour. Pure data: tours.js builds the registry from it, tour access reads it, the unit test checks it.
 //
 // TourFlow:
-//   id        the DESIGN_LOG flow number (1–26) = the tour id
+//   id        the DESIGN_LOG flow number (1–27) = the tour id
 //   key       the tour key (entry points, copy: messages/<loc>/tours*.json › <key>.*)
 //   module    the «كل الجولات» Sheet group (TOUR_MODULES in tours.js; copy tours.card.modules.<module>)
 //   opens     the sidebar module (roles.js MODULE_AREAS key) a role must be able to open to run the tour
@@ -145,6 +145,11 @@ export const TOUR_FLOWS = [
   F(24, 'reports', 'reports', 'reports', ['super', 'finance', 'financeManager', 'auditor'], { abilities: ['report.export'], routes: ['/reports'] }),
   F(25, 'alerts-help', 'help', 'alerts', ALL, { abilities: ['alerts.read', 'help.contact'], routes: ['/alerts', '/help'] }),
   F(26, 'dashboard', 'shell', 'dashboard', ALL, { abilities: ['provider.invite'], routes: ['/'] }),
+  // V1.5: track a home visit (DESIGN_LOG flow 27). The auditor gets no tour for it (read-only, no live location).
+  F(27, 'home-visit', 'bookings', 'bookings', ['super', 'operations', 'support'], {
+    abilities: ['homeVisit.messageProvider', 'homeVisit.sendLink'],
+    routes: ['/bookings?tab=home-visits', '/bookings/:id'],
+  }),
 ]
 
 export const TOUR_FLOW_BY_KEY = Object.fromEntries(TOUR_FLOWS.map((f) => [f.key, f]))

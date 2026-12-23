@@ -28,13 +28,14 @@ describe('list tabs', () => {
   it('the drawn rows come first on each tab, in Figma order', () => {
     const s = getState()
     expect(ids(B.tabRows(s, 'bookings')).slice(0, 5)).toEqual(['BK-48211', 'BK-48207', 'BK-48190', 'BK-48172', 'BK-48166'])
-    expect(ids(B.tabRows(s, 'home-visits'))).toEqual(['HC-3318', 'HC-3316', 'HC-3312', 'HC-3307'])
+    expect(ids(B.tabRows(s, 'home-visits')).slice(0, 4)).toEqual(['HC-3318', 'HC-3316', 'HC-3312', 'HC-3307'])
+    expect(B.tabRows(s, 'home-visits')).toHaveLength(9) // V1.5: + 5 fictional live visits
     expect(ids(B.tabRows(s, 'pharmacy')).slice(0, 4)).toEqual(['OR-11846', 'OR-11851', 'OR-11858', 'OR-11820'])
   })
 
-  it('tickets: 23 open, most urgent first; resolved ones left out', () => {
+  it('tickets: 24 open (V1.5 NB-T-2327), most urgent first; resolved ones left out', () => {
     const rows = B.tabRows(getState(), 'tickets')
-    expect(rows).toHaveLength(23)
+    expect(rows).toHaveLength(24)
     expect(rows.every(B.isOpenTicket)).toBe(true)
     expect(ids(rows).slice(0, 2)).toEqual(['NB-T-2309', 'NB-T-2304'])
     expect(ids(rows)).toContain('NB-T-2311')
@@ -83,17 +84,17 @@ describe('stats', () => {
     expect(toHijri(day)).toMatchObject({ month: 7, day: 6 })
     expect(s.incomplete.value).toBe(2)
   })
-  it('tickets: 23 open · 8 new today · 3 close to SLA · 1 past · 5.2 h', () => {
+  it('tickets: 24 open · 9 new today (V1.5 NB-T-2327, user 2026-12-23) · 3 close to SLA · 1 past · 5.2 h', () => {
     const s = byKey(B.tabStats(getState(), 'tickets'))
-    expect(s.open.value).toBe(23)
-    expect(s.open.caption.values.n).toBe(8)
+    expect(s.open.value).toBe(24)
+    expect(s.open.caption.values.n).toBe(9)
     expect(s.close.value).toBe(3)
     expect(s.past.value).toBe(1)
     expect(s.avgResolution.value).toBe(5.2)
   })
-  it('count lines: 1,284 today · 86 this week · 312 this week · 23 open', () => {
+  it('count lines: 1,284 today · 86 this week · 312 this week · 24 open', () => {
     const s = getState()
-    expect(['bookings', 'home-visits', 'pharmacy', 'tickets'].map((t) => B.tabTotal(s, t))).toEqual([1284, 86, 312, 23])
+    expect(['bookings', 'home-visits', 'pharmacy', 'tickets'].map((t) => B.tabTotal(s, t))).toEqual([1284, 86, 312, 24])
   })
 })
 

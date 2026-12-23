@@ -34,6 +34,7 @@
       "providerCancelled": "Provider cancelled",
       "noShow": "No-show",
       "onTheWay": "On the way",
+      "atPatient": "At the patient",
       "late": "Late",
       "lateVisit": "{minutes} min late",
       "scheduled": "Scheduled",

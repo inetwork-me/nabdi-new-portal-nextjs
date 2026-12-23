@@ -6,8 +6,8 @@
 //   طريق», the message Textarea pre-filled per shipment (notifyText; gender from the stored profile), footer Outline
 //   «إلغاء» + Primary «أرسل» → Send-log rows + toast «انبلّغت المريضة · نصية وواتساب وإشعار التطبيق».
 // - Open a ticket (Dialog 512, AR 1019:3211 / EN 1023:8840): «النوع» Select «شحن» + «المسؤول» Select «فريق التشغيل»
-//   (team follows the class), «ملاحظة» Textarea + hint «مدة الرد 48 ساعة» → NB-T-2327 linked to the shipment → toast
-//   «انفتحت التذكرة · NB-T-2327 · فريق التشغيل» with «شوف التذكرة».
+//   (team follows the class), «ملاحظة» Textarea + hint «مدة الرد 48 ساعة» → NB-T-2328 linked to the shipment → toast
+//   «انفتحت التذكرة · NB-T-2328 · فريق التشغيل» with «شوف التذكرة».
 // - Print waybill → toast «راحت البوليصة للطابعة · AWB 4471 2098 113» (no file, as drawn).
 // Bottom Sheets below md (ResponsiveDialog). Dialogs close on Escape; focus starts on the dialog itself because the
 // SMS / WhatsApp box can turn locked right after opening.

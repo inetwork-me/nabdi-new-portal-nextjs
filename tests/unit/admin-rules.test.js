@@ -95,8 +95,8 @@ describe('roles', () => {
     expect(ADMIN_ROLES.map((r) => r.key)).toEqual(ROLES)
     expect(ADMIN_ROLES[0].locked).toBe(true)
   })
-  it('12 areas, every cell filled', () => {
-    expect(ADMIN_AREAS).toHaveLength(12)
+  it('13 areas (V1.5 home visit tracking), every cell filled', () => {
+    expect(ADMIN_AREAS).toHaveLength(13)
     for (const a of ADMIN_AREAS) for (const r of ROLES) expect(ADMIN_ROLE_CELLS[a.key][r]).toBeTruthy()
   })
   it('only the finance manager approves settlements', () => {

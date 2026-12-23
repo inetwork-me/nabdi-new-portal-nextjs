@@ -1,6 +1,6 @@
 // Ticket detail + dialogs (brief §6e, §6g; WAVE4_MAP §5, §6, §9.1–9.4, §10): NB-T-2304 AR/EN shows the drawn thread and
 // the computed «باقي 3 ساعات»; a reply adds a bubble; Resolve → «محلولة» and the composer closes; NB-T-2309 shows the
-// automatic escalation alert; New ticket from the Tickets tab gets the next free id (NB-T-2327, not Figma's NB-T-2318);
+// automatic escalation alert; New ticket from the Tickets tab gets the next free id (NB-T-2328, not Figma's NB-T-2318);
 // a role without ticket.handle (?as=finance) sees the actions disabled with the role tooltip. Runs against the static
 // build (serve:pages on 3601, playwright.config.mjs). Below 1024 the page top folds into a round primary + ⋯, so action
 // buttons are found by their tour ids with :visible.
@@ -31,7 +31,7 @@ const COPY = {
     userOption: 'خالد المطيري',
     category: 'التصنيف',
     details: 'الوصف',
-    newToast: 'فتحنا التذكرة NB-T-2327',
+    newToast: 'فتحنا التذكرة NB-T-2328',
     deny: 'التشغيل والدعم والمشرف العام بس يفتحون تذاكر',
     providerMessage: 'رسالة للمزود',
     providerSubmit: 'حلّ وأبلغ المزود',
@@ -57,7 +57,7 @@ const COPY = {
     userOption: 'Khalid Al-Mutairi',
     category: 'Class',
     details: 'Description',
-    newToast: 'Ticket NB-T-2327 opened',
+    newToast: 'Ticket NB-T-2328 opened',
     deny: 'Only operations, support and the super admin can open tickets',
     providerMessage: 'Message to the provider',
     providerSubmit: 'Resolve and tell the provider',
@@ -146,7 +146,7 @@ for (const locale of ['ar', 'en']) {
     await dialog.getByRole('button', { name: c.newSubmit, exact: true }).click()
     await expect(toast(page, c.newToast)).toBeVisible()
     const state = JSON.parse(await page.evaluate(() => localStorage.getItem('nabdi-admin:v1')))
-    const t = state.data.tickets.find((x) => x.id === 'NB-T-2327')
+    const t = state.data.tickets.find((x) => x.id === 'NB-T-2328')
     expect(t.userId).toBe('U-17320')
     expect(t.status).toBe('open')
   })

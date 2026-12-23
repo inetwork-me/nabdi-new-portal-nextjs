@@ -10,7 +10,7 @@
 //         A fee change is scheduled (`pendingFees`, from a date) and read with zoneFeesOn(zone, date). The drawn change
 //         (Riyadh same day 25 → 22 from 15 Rajab 1448 = 24 Dec 2026) is audit AU-20931 at today 9:12 am
 //         (isDrawnFeeChange / DRAWN_FEE_CHANGE); any other change = DEMO_NOW + the next AU id (lead decision 7).
-// Ids     new zone = nextZoneId (ZN-05); new tickets = tickets.js nextTicketId (NB-T-2327…, lead decision 4).
+// Ids     new zone = nextZoneId (ZN-05); new tickets = tickets.js nextTicketId (NB-T-2328…, lead decision 4).
 import { AGGREGATES } from '@/data/seed'
 import { write, logEvent } from '@/lib/store/store'
 import { DEMO_NOW } from '@/lib/clock'
