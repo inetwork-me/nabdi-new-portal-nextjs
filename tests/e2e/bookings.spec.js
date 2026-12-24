@@ -15,7 +15,7 @@ const secondary = (page) => page.locator('[data-tour="page-secondary"]:visible')
 const COPY = {
   ar: {
     tabs: ['الحجوزات', 'الزيارات المنزلية', 'طلبات الصيدلية', 'الشكاوى والتذاكر'],
-    counts: ['1,284 حجز اليوم', '86 زيارة هالأسبوع', '312 طلب هالأسبوع', '23 تذكرة مفتوحة'],
+    counts: ['1,284 حجز اليوم', '86 زيارة هالأسبوع', '312 طلب هالأسبوع', '24 تذكرة مفتوحة'],
     search: 'دوّر برقم الحجز أو اسم المريض',
     noResults: 'ما لقينا حجز بهالبحث',
     noResultsCount: 'ما فيه نتائج للبحث',
@@ -39,7 +39,7 @@ const COPY = {
   },
   en: {
     tabs: ['Bookings', 'Home visits', 'Pharmacy orders', 'Complaints & tickets'],
-    counts: ['1,284 bookings today', '86 visits this week', '312 orders this week', '23 open tickets'],
+    counts: ['1,284 bookings today', '86 visits this week', '312 orders this week', '24 open tickets'],
     search: 'Search by booking no. or patient',
     noResults: 'No booking matches this search',
     noResultsCount: 'No results for this search',

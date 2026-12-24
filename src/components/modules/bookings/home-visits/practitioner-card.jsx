@@ -48,7 +48,7 @@ export function PractitionerCard({ rec, onMessageProvider, messageReason, classN
           <IconTile icon="car" tone="secondary" />
           <div className="flex min-w-0 flex-1 flex-col">
             <span className="type-label-sm text-foreground">
-              {x.pick(vehicle.type)} · <Ltr>{vehicle.id}</Ltr>
+              {x.pick(vehicle.type)} · <span className="whitespace-nowrap"><Ltr>{vehicle.id}</Ltr></span>
             </span>
             <span className="type-body-sm text-muted-foreground">{vehicleMeta}</span>
           </div>
