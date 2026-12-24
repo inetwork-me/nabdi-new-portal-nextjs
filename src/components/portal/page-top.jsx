@@ -26,6 +26,7 @@ import { Icon } from '@/components/icons'
 import { Link, useRouter } from '@/i18n/navigation'
 import { primaryRightmost } from '@/lib/reading-order'
 import { rememberTrigger } from '@/lib/focus-return'
+import { inPageUrl } from '@/lib/in-page-url'
 import { Button } from '@/components/ui/button'
 import { SimpleTooltip } from '@/components/ui/tooltip'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -240,7 +241,13 @@ export function TabsRow({ tabs, value, onValueChange, label, actions, className 
   const change = (v) => {
     if (onValueChange) return onValueChange(v)
     const tab = tabs.find((x) => x.value === v)
-    if (tab?.href) router.push(tab.href)
+    if (!tab?.href) return
+    // same page, new ?tab=: push the URL in the browser (no server round trip; see lib/in-page-url.js)
+    const local = typeof window !== 'undefined' ? inPageUrl(tab.href, window.location.pathname) : null
+    if (local) {
+      // Radix fires onValueChange on mousedown and on focus: never push the same URL twice
+      if (local !== window.location.pathname + window.location.search) window.history.pushState(null, '', local)
+    } else router.push(tab.href)
   }
   return (
     <div data-slot="tabs-row" className={cn('flex min-w-0 items-center gap-4 max-sm:flex-wrap max-sm:gap-3', hasTabs ? 'justify-between' : 'justify-end', className)}>
